@@ -1,0 +1,163 @@
+{
+  "format": "esasim.component/1",
+  "id": "radar-aptiv-flr4-imaging",
+  "role": "sensor",
+  "kind": "radar",
+  "make": "Aptiv",
+  "product": "FLR4+ 77 GHz forward imaging radar",
+  "name": "Radar front (FLR4+)",
+  "module": "cmp_radar_aptiv_flr4_imaging",
+  "summary": "Forward 4D imaging radar: up to 300 m on vehicles, range rate (Doppler), azimuth and elevation. The robotaxi's front radar.",
+  "gives": [
+    "detected",
+    "range_m",
+    "range_rate_mps",
+    "azimuth_deg",
+    "targets"
+  ],
+  "needs": [
+    "scans",
+    "scan_rates"
+  ],
+  "settings": {
+    "azimuth_accuracy_deg": {
+      "value": 0.5,
+      "unit": "deg",
+      "source": {
+        "kind": "assumed",
+        "note": "imaging radar"
+      },
+      "label": "Azimuth accuracy"
+    },
+    "cluster_m": {
+      "value": 1.5,
+      "unit": "m",
+      "source": {
+        "kind": "derived"
+      },
+      "label": "One object within"
+    },
+    "hfov_deg": {
+      "value": 120,
+      "unit": "deg",
+      "source": {
+        "kind": "assumed",
+        "note": "\u00b160\u00b0 near scan; Aptiv does not publish the FLR4+'s"
+      },
+      "label": "Azimuth field of view"
+    },
+    "latency_ms": {
+      "value": 60,
+      "unit": "ms",
+      "source": {
+        "kind": "assumed",
+        "note": "one cycle plus the network"
+      },
+      "label": "Latency"
+    },
+    "max_targets": {
+      "value": 8,
+      "unit": "",
+      "source": {
+        "kind": "derived"
+      },
+      "label": "Detections reported"
+    },
+    "min_range_m": {
+      "value": 0.5,
+      "unit": "m",
+      "source": {
+        "kind": "assumed"
+      },
+      "label": "Blind below"
+    },
+    "ped_rays_max": {
+      "value": 4,
+      "unit": "",
+      "source": {
+        "kind": "derived",
+        "note": "from the simulated ray grid"
+      },
+      "label": "Fewer hits than this: a small target"
+    },
+    "range_accuracy_m": {
+      "value": 0.1,
+      "unit": "m",
+      "source": {
+        "kind": "datasheet",
+        "note": "Gen 7 table: 0.1-0.2 m resolution",
+        "ref": "Aptiv radar pages (aptiv.com: FLR4+ '300 m', Gen 7 family table, 'What is a corner radar')"
+      },
+      "label": "Range accuracy"
+    },
+    "range_pedestrian_m": {
+      "value": 100,
+      "unit": "m",
+      "source": {
+        "kind": "assumed",
+        "note": "a pedestrian's radar cross-section is ~100x a car's"
+      },
+      "label": "Range, pedestrian"
+    },
+    "range_vehicle_m": {
+      "value": 300,
+      "unit": "m",
+      "source": {
+        "kind": "datasheet",
+        "note": "'range detection up to 300 meters'",
+        "ref": "Aptiv radar pages (aptiv.com: FLR4+ '300 m', Gen 7 family table, 'What is a corner radar')"
+      },
+      "label": "Range, vehicle"
+    },
+    "rate_accuracy_mps": {
+      "value": 0.05,
+      "unit": "m/s",
+      "source": {
+        "kind": "datasheet",
+        "note": "Gen 7 table: \u00b10.03-0.1 m/s",
+        "ref": "Aptiv radar pages (aptiv.com: FLR4+ '300 m', Gen 7 family table, 'What is a corner radar')"
+      },
+      "label": "Range-rate accuracy"
+    },
+    "sim_cols": {
+      "value": 61,
+      "unit": "",
+      "source": {
+        "kind": "derived",
+        "note": "2\u00b0 steps"
+      },
+      "label": "Simulated columns of rays"
+    },
+    "sim_rows": {
+      "value": 5,
+      "unit": "",
+      "source": {
+        "kind": "derived"
+      },
+      "label": "Simulated rows of rays"
+    },
+    "update_hz": {
+      "value": 20,
+      "unit": "Hz",
+      "source": {
+        "kind": "assumed",
+        "note": "50 ms cycle"
+      },
+      "label": "Update rate"
+    },
+    "vfov_deg": {
+      "value": 15,
+      "unit": "deg",
+      "source": {
+        "kind": "assumed",
+        "note": "'triples the vertical field of view' of the ~5\u00b0 FLR4 predecessor"
+      },
+      "label": "Elevation field of view"
+    }
+  },
+  "block": {
+    "id": "ws-radar-aptiv-flr4-imaging",
+    "version": 1,
+    "part": "radar_front"
+  }
+}

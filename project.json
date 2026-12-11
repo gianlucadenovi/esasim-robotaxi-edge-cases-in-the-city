@@ -10,6 +10,35 @@
     "cover": "c2",
     "cover_file": "assets/cover.svg",
     "readme": null,
-    "blueprints": [],
-    "blocks": []
+    "blueprints": [
+        {
+            "name": "2 · Drive the city",
+            "file": "blueprints/2-drive-the-city.json",
+            "published_version": 4,
+            "nodes": 7
+        },
+        {
+            "name": "Maintenance · Probe the city",
+            "file": "blueprints/maintenance-probe-the-city.json",
+            "published_version": 1,
+            "nodes": 2
+        }
+    ],
+    "blocks": [
+        {
+            "id": "ws-motional-ioniq-5-robotaxi",
+            "version": 12,
+            "name": "Motional IONIQ 5 robotaxi"
+        },
+        {
+            "id": "ws-city-map-click-to-go",
+            "version": 3,
+            "name": "City map · click to go"
+        },
+        {
+            "id": "ws-city-probe-meshes-and-rays",
+            "version": 2,
+            "name": "City probe (meshes and rays)"
+        }
+    ]
 }

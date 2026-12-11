@@ -1,0 +1,79 @@
+{
+  "format": "esasim.component/1",
+  "id": "camera-automotive-8-mp--cam-bumper-left",
+  "role": "sensor",
+  "kind": "camera",
+  "make": "(unpublished)",
+  "product": "Automotive camera, 8 MP class",
+  "name": "Camera bumper left (190\u00b0)",
+  "module": "cmp_camera_automotive_8_mp__cam_bumper_left",
+  "summary": "One of the robotaxi's 13 cameras: frame timing, where it looked, motion blur. Motional does not publish the camera's make.",
+  "gives": [
+    "frame_ready",
+    "camera_quat",
+    "motion_blur_px"
+  ],
+  "needs": [
+    "base_quat",
+    "base_ang_vel_b"
+  ],
+  "settings": {
+    "exposure_ms": {
+      "value": 8,
+      "unit": "ms",
+      "source": {
+        "kind": "assumed",
+        "note": "daylight"
+      },
+      "label": "Exposure"
+    },
+    "frame_rate_hz": {
+      "value": 30,
+      "unit": "Hz",
+      "source": {
+        "kind": "assumed"
+      },
+      "label": "Frame rate"
+    },
+    "hfov_deg": {
+      "value": 190,
+      "unit": "deg",
+      "source": {
+        "kind": "assumed",
+        "note": "each camera's own lens: the robot gives it (30\u00b0 to 190\u00b0)"
+      },
+      "label": "Horizontal field of view"
+    },
+    "latency_ms": {
+      "value": 50,
+      "unit": "ms",
+      "source": {
+        "kind": "assumed",
+        "note": "ISP and the link"
+      },
+      "label": "Latency"
+    },
+    "readout_ms": {
+      "value": 20,
+      "unit": "ms",
+      "source": {
+        "kind": "assumed"
+      },
+      "label": "Rolling-shutter readout"
+    },
+    "width_px": {
+      "value": 3840,
+      "unit": "px",
+      "source": {
+        "kind": "assumed",
+        "note": "8 MP automotive class (3840 x 2160)"
+      },
+      "label": "Image width"
+    }
+  },
+  "block": {
+    "id": "ws-camera-automotive-8-mp",
+    "version": 1,
+    "part": "cam_bumper_left"
+  }
+}

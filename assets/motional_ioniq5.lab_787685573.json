@@ -1,0 +1,20 @@
+{
+ "format": "esasim.robot-lab/1",
+ "id": "motional_ioniq5",
+ "title": "Motional IONIQ 5 robotaxi",
+ "kind": "wheeled",
+ "model": "motional_ioniq5_787685573.xml",
+ "profile": "motional_ioniq5_787685573.profile.json",
+ "floating": true,
+ "mass_kg": 2180.0,
+ "joints": 10,
+ "origin": "hyundai_ioniq_5_n_2025.glb (project owner); mesh by \"Hyundai Ioniq 5 N (2025)\" by [geyges](https://sketchfab.com/geyges) (https://sketchfab.com/geyges), Sketchfab Standard licence",
+ "notes": [
+  "a car on four sprung corners: steer_fl, steer_fr (steering), wheel_fl..rr (wheel spin, driven), susp_fl..rr (suspension, passive)",
+  "look: the IONIQ 5 N mesh repainted white (glossy), its N-line red trim silver and calipers dark; Motional's sensor kit as in Motional's photos; the Motional logo on the front doors; the cabin left out of the MuJoCo visuals (darker glass instead), kept in the GLB",
+  "sensors as the photos show them: roof VLS-128, 2 QT128 in the fender pods, FLR4+ and 10 corner radars, 13 cameras, GVPM. Reports give the car 4 short-range lidars; 2 are not visible in the photos and are not placed",
+  "checked (MuJoCo, parts in the loop): 0-100 km/h 5.28 s (Hyundai 5.2-5.3 s), 100-0 km/h 38.1 m, turning circle 12.15 m (11.98 m); city drive with a lane change round a parked van and a stop for a pedestrian seen by the lidars and radars",
+  "Robot Lab: no scenarios (wheeled vehicles: drive it with the robot block)"
+ ],
+ "curriculum": []
+}

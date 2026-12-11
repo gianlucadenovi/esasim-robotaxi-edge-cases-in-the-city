@@ -1,0 +1,200 @@
+{
+  "format": "esasim.robot-parts/1",
+  "robot": "motional_ioniq5",
+  "from": {
+    "block": "ws-motional-ioniq-5-robotaxi",
+    "title": "Parts for Robot Lab"
+  },
+  "sensors": {
+    "gnss_imu": {
+      "component": "gnss-imu-aptiv-gvpm",
+      "part": "gvpm",
+      "name": "GNSS/IMU (Aptiv GVPM)"
+    },
+    "battery": {
+      "component": "battery-hyundai-e-gmp-77-4-kwh",
+      "part": "battery",
+      "name": "Battery (77.4 kWh)"
+    },
+    "lidar_roof": {
+      "component": "lidar-ouster-alpha-prime-vls-128",
+      "part": "lidar_roof",
+      "name": "Roof lidar (VLS-128)"
+    },
+    "lidar_fender_left": {
+      "component": "lidar-hesai-qt128--lidar-fender-left",
+      "part": "lidar_fender_left",
+      "name": "Fender lidar left (QT128)"
+    },
+    "lidar_fender_right": {
+      "component": "lidar-hesai-qt128--lidar-fender-right",
+      "part": "lidar_fender_right",
+      "name": "Fender lidar right (QT128)"
+    },
+    "radar_front": {
+      "component": "radar-aptiv-flr4-imaging",
+      "part": "radar_front",
+      "name": "Radar front (FLR4+)"
+    },
+    "radar_front_left": {
+      "component": "radar-aptiv-corner-radar-srr-class--radar-front-left",
+      "part": "radar_front_left",
+      "name": "Radar front left (corner)"
+    },
+    "radar_front_right": {
+      "component": "radar-aptiv-corner-radar-srr-class--radar-front-right",
+      "part": "radar_front_right",
+      "name": "Radar front right (corner)"
+    },
+    "radar_fender_left": {
+      "component": "radar-aptiv-corner-radar-srr-class--radar-fender-left",
+      "part": "radar_fender_left",
+      "name": "Radar fender left (corner)"
+    },
+    "radar_fender_right": {
+      "component": "radar-aptiv-corner-radar-srr-class--radar-fender-right",
+      "part": "radar_fender_right",
+      "name": "Radar fender right (corner)"
+    },
+    "radar_roof_left": {
+      "component": "radar-aptiv-corner-radar-srr-class--radar-roof-left",
+      "part": "radar_roof_left",
+      "name": "Radar roof left (corner)"
+    },
+    "radar_roof_right": {
+      "component": "radar-aptiv-corner-radar-srr-class--radar-roof-right",
+      "part": "radar_roof_right",
+      "name": "Radar roof right (corner)"
+    },
+    "radar_roof_rear": {
+      "component": "radar-aptiv-corner-radar-srr-class--radar-roof-rear",
+      "part": "radar_roof_rear",
+      "name": "Radar roof rear (corner)"
+    },
+    "radar_rear": {
+      "component": "radar-aptiv-corner-radar-srr-class--radar-rear",
+      "part": "radar_rear",
+      "name": "Radar rear (corner)"
+    },
+    "radar_rear_left": {
+      "component": "radar-aptiv-corner-radar-srr-class--radar-rear-left",
+      "part": "radar_rear_left",
+      "name": "Radar rear left (corner)"
+    },
+    "radar_rear_right": {
+      "component": "radar-aptiv-corner-radar-srr-class--radar-rear-right",
+      "part": "radar_rear_right",
+      "name": "Radar rear right (corner)"
+    },
+    "cam_front_narrow": {
+      "component": "camera-automotive-8-mp--cam-front-narrow",
+      "part": "cam_front_narrow",
+      "name": "Camera front narrow (30\u00b0)"
+    },
+    "cam_front_mid": {
+      "component": "camera-automotive-8-mp--cam-front-mid",
+      "part": "cam_front_mid",
+      "name": "Camera front mid (60\u00b0)"
+    },
+    "cam_front_wide": {
+      "component": "camera-automotive-8-mp--cam-front-wide",
+      "part": "cam_front_wide",
+      "name": "Camera front wide (120\u00b0)"
+    },
+    "cam_left_front": {
+      "component": "camera-automotive-8-mp--cam-left-front",
+      "part": "cam_left_front",
+      "name": "Camera left front (100\u00b0)"
+    },
+    "cam_left_rear": {
+      "component": "camera-automotive-8-mp--cam-left-rear",
+      "part": "cam_left_rear",
+      "name": "Camera left rear (100\u00b0)"
+    },
+    "cam_right_front": {
+      "component": "camera-automotive-8-mp--cam-right-front",
+      "part": "cam_right_front",
+      "name": "Camera right front (100\u00b0)"
+    },
+    "cam_right_rear": {
+      "component": "camera-automotive-8-mp--cam-right-rear",
+      "part": "cam_right_rear",
+      "name": "Camera right rear (100\u00b0)"
+    },
+    "cam_rear_left": {
+      "component": "camera-automotive-8-mp--cam-rear-left",
+      "part": "cam_rear_left",
+      "name": "Camera rear left (60\u00b0)"
+    },
+    "cam_rear_right": {
+      "component": "camera-automotive-8-mp--cam-rear-right",
+      "part": "cam_rear_right",
+      "name": "Camera rear right (60\u00b0)"
+    },
+    "cam_fender_left": {
+      "component": "camera-automotive-8-mp--cam-fender-left",
+      "part": "cam_fender_left",
+      "name": "Camera fender left (120\u00b0)"
+    },
+    "cam_fender_right": {
+      "component": "camera-automotive-8-mp--cam-fender-right",
+      "part": "cam_fender_right",
+      "name": "Camera fender right (120\u00b0)"
+    },
+    "cam_bumper_left": {
+      "component": "camera-automotive-8-mp--cam-bumper-left",
+      "part": "cam_bumper_left",
+      "name": "Camera bumper left (190\u00b0)"
+    },
+    "cam_bumper_right": {
+      "component": "camera-automotive-8-mp--cam-bumper-right",
+      "part": "cam_bumper_right",
+      "name": "Camera bumper right (190\u00b0)"
+    }
+  },
+  "actuators": {
+    "front_axle": {
+      "component": "drive-unit-hyundai-e-gmp--drive-front",
+      "part": "drive_front",
+      "name": "Front drive unit (74 kW / 255 Nm)"
+    },
+    "rear_axle": {
+      "component": "drive-unit-hyundai-e-gmp--drive-rear",
+      "part": "drive_rear",
+      "name": "Rear drive unit (165 kW / 350 Nm)"
+    },
+    "brakes": {
+      "component": "brakes-hyundai-ioniq-5-with-abs",
+      "part": "brakes",
+      "name": "Brakes with ABS"
+    },
+    "steering": {
+      "component": "steering-hyundai-r-mdps",
+      "part": "steering",
+      "name": "Steering (R-MDPS)"
+    }
+  },
+  "functions": {
+    "driving_controller": {
+      "part": "driver",
+      "block": "ws-driving-controller-robotaxi-simplifi",
+      "version": 1,
+      "name": "Driving controller",
+      "settings": {
+        "aeb_decel_mps2": 9,
+        "corridor_half_width_m": 1.25,
+        "front_overhang_m": 2.36,
+        "lookahead_min_m": 6,
+        "lookahead_s": 0.9,
+        "max_accel_mps2": 2,
+        "max_decel_mps2": 3.5,
+        "min_obstacle_height_m": 0.3,
+        "obstacle_hold_s": 0.6,
+        "plan_decel_mps2": 2.5,
+        "speed_ki": 0.15,
+        "speed_kp": 0.9,
+        "stop_gap_m": 4
+      }
+    }
+  }
+}

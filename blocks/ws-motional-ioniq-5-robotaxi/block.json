@@ -1,0 +1,567 @@
+{
+    "id": "ws-motional-ioniq-5-robotaxi",
+    "version": "1",
+    "name": "Motional IONIQ 5 robotaxi",
+    "category": "Robots",
+    "icon": "robot-arm",
+    "side": "backend",
+    "customizable": true,
+    "summary": "The robotaxi as a system of parts (VLS-128 + 2 QT128 lidars, FLR4+ and 10 corner radars, 13 cameras, GVPM, E-GMP drive units, ABS brakes, R-MDPS steering, 77.4 kWh pack): Robot Lab files, a MuJoCo tes",
+    "help": "Use: Give its parts to Robot Lab (Robot in the lab: motional_ioniq5) writes its 33 parts as lab components. Simulate drives it in MuJoCo with the parts in the loop: wire lab/motional_ioniq5/robots/motional_ioniq5/* into Model. A city drive (50 km/h, a lane change round a parked van, a stop for a pedestrian that the lidars and radars see; the controller knows the car's pose only from the GVPM) and the car's own figures against Hyundai's (0-100 km/h, 100-0 km/h braking with ABS, turning circle). Writes drive.csv, report.json, drive.png and demo.json. The sensors' rays hit what is in geom group 0 (the road and the obstacles), never the car itself.",
+    "make": "Hyundai IONIQ 5 (AWD, 77.4 kWh) with Motional's sensor suite; parts from Ouster,",
+    "product": "Level 4 robotaxi, 4,655 x 1,890 mm, 3,000 mm wheelbase, ~2,180 kg with the sensor kit",
+    "inputs": [
+        {
+            "id": "model",
+            "label": "Model",
+            "type": "files",
+            "many": true,
+            "optional": true,
+            "formats": [
+                "xml",
+                "obj",
+                "png"
+            ],
+            "help": "Simulate, Drive the city: motional_ioniq5.xml, its .obj meshes and the logo .png"
+        },
+        {
+            "id": "city",
+            "label": "City",
+            "type": "files",
+            "many": true,
+            "optional": true,
+            "formats": [
+                "glb"
+            ],
+            "help": "Drive the city: the city pieces of the marketplace (procedural_city_5*.glb, new_york_city*.glb)"
+        }
+    ],
+    "outputs": [
+        {
+            "id": "lab",
+            "label": "Lab",
+            "type": "files",
+            "formats": [
+                "json",
+                "py"
+            ],
+            "help": "Its parts for Robot Lab"
+        },
+        {
+            "id": "result",
+            "label": "Drive",
+            "type": "files",
+            "formats": [
+                "csv",
+                "json",
+                "png",
+                "geojson"
+            ],
+            "help": "Simulate: drive.csv, report.json, drive.png, demo.json. Drive the city: drive.csv, report.json, route.geojson"
+        }
+    ],
+    "params": [
+        {
+            "key": "use",
+            "label": "Use",
+            "type": "select",
+            "default": "Give its parts to Robot Lab",
+            "options": [
+                "Drive the city",
+                "Simulate",
+                "Give its parts to Robot Lab"
+            ],
+            "help": "Give: its parts for Robot Lab. Simulate: a test drive and the car's own figures in MuJoCo with the parts in the loop. Drive the city: a route through the city, live, with traffic lights (wire the city pieces into City)"
+        },
+        {
+            "key": "lab_robot",
+            "label": "Robot in the lab",
+            "type": "text",
+            "default": "motional_ioniq5",
+            "help": "The robot's folder in Robot Lab (lab/ROBOT)"
+        },
+        {
+            "key": "city_speed_kmh",
+            "label": "Simulate: city speed",
+            "type": "number",
+            "default": 50,
+            "min": 10,
+            "max": 90,
+            "help": "km/h"
+        },
+        {
+            "key": "drive_s",
+            "label": "Simulate: longest drive",
+            "type": "number",
+            "default": 40,
+            "min": 10,
+            "max": 120,
+            "help": "s"
+        },
+        {
+            "key": "route_m",
+            "label": "City: route length",
+            "type": "number",
+            "default": 3000,
+            "min": 300,
+            "max": 20000,
+            "help": "m: the route goes from intersection to intersection until it is this long"
+        },
+        {
+            "key": "drive_min",
+            "label": "City: drive for",
+            "type": "number",
+            "default": 0,
+            "min": 0,
+            "max": 120,
+            "help": "minutes of simulated time; 0: until you stop the run (rides one after another)"
+        },
+        {
+            "key": "live_speed",
+            "label": "City: live speed",
+            "type": "number",
+            "default": 1,
+            "min": 0,
+            "max": 8,
+            "help": "1: real time in the 3D view; 2: twice as fast; 0: as fast as the worker goes, nothing live"
+        },
+        {
+            "key": "lidar_in_view",
+            "label": "City: lidar points in the view",
+            "type": "select",
+            "default": "true",
+            "options": [
+                "true",
+                "false"
+            ],
+            "help": "the three lidars' points, once a second, in the 3D view"
+        },
+        {
+            "key": "model_yaw_deg",
+            "label": "City: the 3D model's heading",
+            "type": "number",
+            "default": 90,
+            "help": "deg about z from the simulation's heading to the view's model (its glTF faces along -y)"
+        },
+        {
+            "key": "outside_c",
+            "label": "City: outside temperature",
+            "type": "number",
+            "default": 9,
+            "help": "deg C, for the dashboard and the battery"
+        },
+        {
+            "key": "drag_cd",
+            "label": "Drag coefficient (with the sensor kit)",
+            "type": "number",
+            "default": 0.33,
+            "help": "the IONIQ 5's own is 0.288 (Hyundai); the roof unit and pods add to it (assumed)"
+        },
+        {
+            "key": "frontal_area_m2",
+            "label": "Frontal area",
+            "type": "number",
+            "default": 2.75,
+            "help": "m2, with the roof unit (derived from the model)"
+        },
+        {
+            "key": "rolling_resistance",
+            "label": "Rolling resistance",
+            "type": "number",
+            "default": 0.011,
+            "help": "coefficient (assumed, low-rolling-resistance EV tyres)"
+        },
+        {
+            "key": "seed",
+            "label": "Seed",
+            "type": "number",
+            "default": 1,
+            "help": "the route, the lights' timing and the sensors' noise"
+        }
+    ],
+    "hardware": [
+        "cpu"
+    ],
+    "packages": [
+        "torch",
+        "mujoco>=3.3,<4",
+        "numpy",
+        "matplotlib",
+        "trimesh",
+        "open3d",
+        "pillow",
+        "scipy"
+    ],
+    "inner": [
+        {
+            "id": "gvpm",
+            "block": "ws-gnss-imu-aptiv-gvpm",
+            "version": 1,
+            "title": "GNSS/IMU (Aptiv GVPM)",
+            "x": 60,
+            "y": 60
+        },
+        {
+            "id": "battery",
+            "block": "ws-battery-hyundai-e-gmp-77-4-kwh",
+            "version": 1,
+            "title": "Battery (77.4 kWh)",
+            "x": 280,
+            "y": 60
+        },
+        {
+            "id": "drive_front",
+            "block": "ws-drive-unit-hyundai-e-gmp",
+            "version": 1,
+            "title": "Front drive unit (74 kW / 255 Nm)",
+            "params": {
+                "peak_power_kw": 74,
+                "peak_torque_nm": 255
+            },
+            "x": 500,
+            "y": 60
+        },
+        {
+            "id": "drive_rear",
+            "block": "ws-drive-unit-hyundai-e-gmp",
+            "version": 1,
+            "title": "Rear drive unit (165 kW / 350 Nm)",
+            "x": 720,
+            "y": 60
+        },
+        {
+            "id": "brakes",
+            "block": "ws-brakes-hyundai-ioniq-5-with-abs",
+            "version": 1,
+            "title": "Brakes with ABS",
+            "x": 940,
+            "y": 60
+        },
+        {
+            "id": "steering",
+            "block": "ws-steering-hyundai-r-mdps",
+            "version": 1,
+            "title": "Steering (R-MDPS)",
+            "x": 1160,
+            "y": 60
+        },
+        {
+            "id": "lidar_roof",
+            "block": "ws-lidar-ouster-alpha-prime-vls-128",
+            "version": 1,
+            "title": "Roof lidar (VLS-128)",
+            "x": 60,
+            "y": 170
+        },
+        {
+            "id": "lidar_fender_left",
+            "block": "ws-lidar-hesai-qt128",
+            "version": 1,
+            "title": "Fender lidar left (QT128)",
+            "x": 280,
+            "y": 170
+        },
+        {
+            "id": "lidar_fender_right",
+            "block": "ws-lidar-hesai-qt128",
+            "version": 1,
+            "title": "Fender lidar right (QT128)",
+            "x": 500,
+            "y": 170
+        },
+        {
+            "id": "radar_front",
+            "block": "ws-radar-aptiv-flr4-imaging",
+            "version": 1,
+            "title": "Radar front (FLR4+)",
+            "x": 720,
+            "y": 170
+        },
+        {
+            "id": "radar_front_left",
+            "block": "ws-radar-aptiv-corner-radar-srr-class",
+            "version": 1,
+            "title": "Radar front left (corner)",
+            "x": 940,
+            "y": 170
+        },
+        {
+            "id": "radar_front_right",
+            "block": "ws-radar-aptiv-corner-radar-srr-class",
+            "version": 1,
+            "title": "Radar front right (corner)",
+            "x": 1160,
+            "y": 170
+        },
+        {
+            "id": "radar_fender_left",
+            "block": "ws-radar-aptiv-corner-radar-srr-class",
+            "version": 1,
+            "title": "Radar fender left (corner)",
+            "x": 60,
+            "y": 280
+        },
+        {
+            "id": "radar_fender_right",
+            "block": "ws-radar-aptiv-corner-radar-srr-class",
+            "version": 1,
+            "title": "Radar fender right (corner)",
+            "x": 280,
+            "y": 280
+        },
+        {
+            "id": "radar_roof_left",
+            "block": "ws-radar-aptiv-corner-radar-srr-class",
+            "version": 1,
+            "title": "Radar roof left (corner)",
+            "x": 500,
+            "y": 280
+        },
+        {
+            "id": "radar_roof_right",
+            "block": "ws-radar-aptiv-corner-radar-srr-class",
+            "version": 1,
+            "title": "Radar roof right (corner)",
+            "x": 720,
+            "y": 280
+        },
+        {
+            "id": "radar_roof_rear",
+            "block": "ws-radar-aptiv-corner-radar-srr-class",
+            "version": 1,
+            "title": "Radar roof rear (corner)",
+            "x": 940,
+            "y": 280
+        },
+        {
+            "id": "radar_rear",
+            "block": "ws-radar-aptiv-corner-radar-srr-class",
+            "version": 1,
+            "title": "Radar rear (corner)",
+            "x": 1160,
+            "y": 280
+        },
+        {
+            "id": "radar_rear_left",
+            "block": "ws-radar-aptiv-corner-radar-srr-class",
+            "version": 1,
+            "title": "Radar rear left (corner)",
+            "x": 60,
+            "y": 390
+        },
+        {
+            "id": "radar_rear_right",
+            "block": "ws-radar-aptiv-corner-radar-srr-class",
+            "version": 1,
+            "title": "Radar rear right (corner)",
+            "x": 280,
+            "y": 390
+        },
+        {
+            "id": "cam_front_narrow",
+            "block": "ws-camera-automotive-8-mp",
+            "version": 1,
+            "title": "Camera front narrow (30°)",
+            "params": {
+                "hfov_deg": 30
+            },
+            "x": 500,
+            "y": 390
+        },
+        {
+            "id": "cam_front_mid",
+            "block": "ws-camera-automotive-8-mp",
+            "version": 1,
+            "title": "Camera front mid (60°)",
+            "params": {
+                "hfov_deg": 60
+            },
+            "x": 720,
+            "y": 390
+        },
+        {
+            "id": "cam_front_wide",
+            "block": "ws-camera-automotive-8-mp",
+            "version": 1,
+            "title": "Camera front wide (120°)",
+            "params": {
+                "hfov_deg": 120
+            },
+            "x": 940,
+            "y": 390
+        },
+        {
+            "id": "cam_left_front",
+            "block": "ws-camera-automotive-8-mp",
+            "version": 1,
+            "title": "Camera left front (100°)",
+            "params": {
+                "hfov_deg": 100
+            },
+            "x": 1160,
+            "y": 390
+        },
+        {
+            "id": "cam_left_rear",
+            "block": "ws-camera-automotive-8-mp",
+            "version": 1,
+            "title": "Camera left rear (100°)",
+            "params": {
+                "hfov_deg": 100
+            },
+            "x": 60,
+            "y": 500
+        },
+        {
+            "id": "cam_right_front",
+            "block": "ws-camera-automotive-8-mp",
+            "version": 1,
+            "title": "Camera right front (100°)",
+            "params": {
+                "hfov_deg": 100
+            },
+            "x": 280,
+            "y": 500
+        },
+        {
+            "id": "cam_right_rear",
+            "block": "ws-camera-automotive-8-mp",
+            "version": 1,
+            "title": "Camera right rear (100°)",
+            "params": {
+                "hfov_deg": 100
+            },
+            "x": 500,
+            "y": 500
+        },
+        {
+            "id": "cam_rear_left",
+            "block": "ws-camera-automotive-8-mp",
+            "version": 1,
+            "title": "Camera rear left (60°)",
+            "params": {
+                "hfov_deg": 60
+            },
+            "x": 720,
+            "y": 500
+        },
+        {
+            "id": "cam_rear_right",
+            "block": "ws-camera-automotive-8-mp",
+            "version": 1,
+            "title": "Camera rear right (60°)",
+            "params": {
+                "hfov_deg": 60
+            },
+            "x": 940,
+            "y": 500
+        },
+        {
+            "id": "cam_fender_left",
+            "block": "ws-camera-automotive-8-mp",
+            "version": 1,
+            "title": "Camera fender left (120°)",
+            "params": {
+                "hfov_deg": 120
+            },
+            "x": 1160,
+            "y": 500
+        },
+        {
+            "id": "cam_fender_right",
+            "block": "ws-camera-automotive-8-mp",
+            "version": 1,
+            "title": "Camera fender right (120°)",
+            "params": {
+                "hfov_deg": 120
+            },
+            "x": 60,
+            "y": 610
+        },
+        {
+            "id": "cam_bumper_left",
+            "block": "ws-camera-automotive-8-mp",
+            "version": 1,
+            "title": "Camera bumper left (190°)",
+            "params": {
+                "hfov_deg": 190
+            },
+            "x": 280,
+            "y": 610
+        },
+        {
+            "id": "cam_bumper_right",
+            "block": "ws-camera-automotive-8-mp",
+            "version": 1,
+            "title": "Camera bumper right (190°)",
+            "params": {
+                "hfov_deg": 190
+            },
+            "x": 500,
+            "y": 610
+        },
+        {
+            "id": "driver",
+            "block": "ws-driving-controller-robotaxi-simplifi",
+            "version": 1,
+            "title": "Driving controller",
+            "x": 720,
+            "y": 610
+        }
+    ],
+    "wires": [
+        {
+            "from": {
+                "node": "_in",
+                "port": "model"
+            },
+            "to": {
+                "node": "_fn",
+                "port": "model"
+            }
+        },
+        {
+            "from": {
+                "node": "_in",
+                "port": "city"
+            },
+            "to": {
+                "node": "_fn",
+                "port": "city"
+            }
+        },
+        {
+            "from": {
+                "node": "_fn",
+                "port": "lab"
+            },
+            "to": {
+                "node": "_out",
+                "port": "lab"
+            }
+        },
+        {
+            "from": {
+                "node": "_fn",
+                "port": "result"
+            },
+            "to": {
+                "node": "_out",
+                "port": "result"
+            }
+        },
+        {
+            "from": {
+                "node": "driver",
+                "port": "_obj"
+            },
+            "to": {
+                "node": "_fn",
+                "port": "driver"
+            }
+        }
+    ],
+    "esasim": {
+        "version": 12
+    }
+}

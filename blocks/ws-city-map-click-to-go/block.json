@@ -1,0 +1,29 @@
+{
+    "id": "ws-city-map-click-to-go",
+    "version": "1",
+    "name": "City map · click to go",
+    "category": "Visualizers",
+    "icon": "waypoints",
+    "side": "frontend",
+    "customizable": true,
+    "summary": "A live map of a driving simulation's city (streets, lights, route, car): click a street to send the vehicle there.",
+    "help": "Wire a Telemetry block's stream (channels site, car, lights, nav, as the robotaxi's Drive the city sends them) into Data. Click a street: the destination goes to the running drive on the control channel ({control: goal, value: [x, y]}). Anywhere: a random destination. Wheel to zoom, drag to move, Follow to keep the car in the middle.",
+    "inputs": [
+        {
+            "id": "data",
+            "label": "Data",
+            "type": "stream",
+            "help": "the drive's live channels: site, car, lights, nav"
+        }
+    ],
+    "outputs": [],
+    "params": [],
+    "view": {
+        "w": 6,
+        "h": 7,
+        "resize": "both"
+    },
+    "esasim": {
+        "version": 3
+    }
+}

@@ -1,0 +1,167 @@
+{
+  "format": "esasim.component/1",
+  "id": "drive-unit-hyundai-e-gmp--drive-front",
+  "role": "actuator",
+  "kind": "wheel_drive",
+  "make": "Hyundai",
+  "product": "E-GMP PMSM drive unit with single-speed reduction gear",
+  "name": "Front drive unit (74 kW / 255 Nm)",
+  "module": "cmp_drive_unit_hyundai_e_gmp__drive_front",
+  "summary": "One axle's motor, gear and open differential: rear 165 kW / 350 Nm (front 74 kW / 255 Nm), gear 10.65, torque at the wheels.",
+  "gives": [
+    "motor_torque_nm",
+    "motor_rpm",
+    "power_w",
+    "winding_c"
+  ],
+  "needs": [
+    "drive_cmd",
+    "wheel_speed"
+  ],
+  "settings": {
+    "command_delay_ms": {
+      "value": 20,
+      "unit": "ms",
+      "source": {
+        "kind": "assumed",
+        "note": "CAN and the inverter"
+      },
+      "label": "Command delay"
+    },
+    "coolant_c": {
+      "value": 40,
+      "unit": "\u00b0C",
+      "source": {
+        "kind": "assumed"
+      },
+      "label": "Coolant temperature"
+    },
+    "derate_start_c": {
+      "value": 150,
+      "unit": "\u00b0C",
+      "source": {
+        "kind": "assumed"
+      },
+      "label": "Derating from"
+    },
+    "efficiency_drive": {
+      "value": 0.9,
+      "unit": "",
+      "source": {
+        "kind": "assumed",
+        "note": "motor, inverter and gear"
+      },
+      "label": "Efficiency, driving"
+    },
+    "efficiency_regen": {
+      "value": 0.85,
+      "unit": "",
+      "source": {
+        "kind": "assumed"
+      },
+      "label": "Efficiency, regenerating"
+    },
+    "gear_efficiency": {
+      "value": 0.96,
+      "unit": "",
+      "source": {
+        "kind": "assumed",
+        "note": "single-speed reduction and differential"
+      },
+      "label": "Gear efficiency (torque)"
+    },
+    "gear_ratio": {
+      "value": 10.65,
+      "unit": "",
+      "source": {
+        "kind": "datasheet",
+        "note": "2.263 x 4.706",
+        "ref": "Hyundai IONIQ 5 specifications (hyundai.com spec sheets 2021-2026; Kia EV6 owner's manual for the shared E-GMP data)"
+      },
+      "label": "Gear ratio (reduction x final)"
+    },
+    "max_motor_rpm": {
+      "value": 14000,
+      "unit": "rpm",
+      "source": {
+        "kind": "derived",
+        "note": "185 km/h top speed at 0.372 m wheel radius x 10.65"
+      },
+      "label": "Highest motor speed"
+    },
+    "max_winding_c": {
+      "value": 180,
+      "unit": "\u00b0C",
+      "source": {
+        "kind": "assumed",
+        "note": "class H insulation"
+      },
+      "label": "Most winding temperature"
+    },
+    "peak_power_kw": {
+      "value": 74,
+      "unit": "kW",
+      "source": {
+        "kind": "datasheet",
+        "note": "AWD: rear 165 kW, front 74 kW",
+        "ref": "Hyundai IONIQ 5 specifications (hyundai.com spec sheets 2021-2026; Kia EV6 owner's manual for the shared E-GMP data)"
+      },
+      "label": "Peak power"
+    },
+    "peak_torque_nm": {
+      "value": 255,
+      "unit": "N m",
+      "source": {
+        "kind": "datasheet",
+        "note": "AWD: rear 350 Nm, front 255 Nm",
+        "ref": "Hyundai IONIQ 5 specifications (hyundai.com spec sheets 2021-2026; Kia EV6 owner's manual for the shared E-GMP data)"
+      },
+      "label": "Peak torque"
+    },
+    "regen_power_kw": {
+      "value": 150,
+      "unit": "kW",
+      "source": {
+        "kind": "assumed"
+      },
+      "label": "Regeneration, most power"
+    },
+    "regen_torque_nm": {
+      "value": 250,
+      "unit": "N m",
+      "source": {
+        "kind": "assumed"
+      },
+      "label": "Regeneration, most torque"
+    },
+    "thermal_capacity_j_per_k": {
+      "value": 9000,
+      "unit": "J/K",
+      "source": {
+        "kind": "assumed"
+      },
+      "label": "Winding heat capacity"
+    },
+    "thermal_resistance_k_per_w": {
+      "value": 0.012,
+      "unit": "K/W",
+      "source": {
+        "kind": "assumed"
+      },
+      "label": "Winding to coolant"
+    },
+    "torque_time_constant_s": {
+      "value": 0.03,
+      "unit": "s",
+      "source": {
+        "kind": "assumed"
+      },
+      "label": "Torque response"
+    }
+  },
+  "block": {
+    "id": "ws-drive-unit-hyundai-e-gmp",
+    "version": 1,
+    "part": "drive_front"
+  }
+}

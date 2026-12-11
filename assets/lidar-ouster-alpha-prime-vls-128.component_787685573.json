@@ -1,0 +1,149 @@
+{
+  "format": "esasim.component/1",
+  "id": "lidar-ouster-alpha-prime-vls-128",
+  "role": "sensor",
+  "kind": "lidar",
+  "make": "Ouster (Velodyne)",
+  "product": "Alpha Prime VLS-128 long-range spinning lidar",
+  "name": "Roof lidar (VLS-128)",
+  "module": "cmp_lidar_ouster_alpha_prime_vls_128",
+  "summary": "Long-range 128-channel spinning lidar: 360\u00b0 x 40\u00b0, >300 m at 10 %, \u00b13 cm, 0.2\u00b0 x 0.1\u00b0, 5-20 Hz. Motional's roof lidar.",
+  "gives": [
+    "points",
+    "valid",
+    "returns",
+    "nearest_m"
+  ],
+  "needs": [
+    "scans"
+  ],
+  "settings": {
+    "accuracy_m": {
+      "value": 0.03,
+      "unit": "m",
+      "source": {
+        "kind": "datasheet",
+        "note": "\u00b13 cm",
+        "ref": "Ouster VLS-128 product page (ouster.com/products/hardware/vls-128, 2025)"
+      },
+      "label": "Accuracy (bias per unit)"
+    },
+    "frame_rate_hz": {
+      "value": 10,
+      "unit": "Hz",
+      "source": {
+        "kind": "datasheet",
+        "note": "up to 20 Hz",
+        "ref": "Ouster VLS-128 product page (ouster.com/products/hardware/vls-128, 2025)"
+      },
+      "label": "Frame rate"
+    },
+    "hfov_deg": {
+      "value": 360,
+      "unit": "deg",
+      "source": {
+        "kind": "datasheet",
+        "ref": "Ouster VLS-128 product page (ouster.com/products/hardware/vls-128, 2025)"
+      },
+      "label": "Horizontal field of view"
+    },
+    "latency_ms": {
+      "value": 60,
+      "unit": "ms",
+      "source": {
+        "kind": "assumed",
+        "note": "half a revolution plus the packet pipeline"
+      },
+      "label": "Latency"
+    },
+    "min_range_m": {
+      "value": 1,
+      "unit": "m",
+      "source": {
+        "kind": "assumed",
+        "note": "typical of the VLS family"
+      },
+      "label": "Blind below"
+    },
+    "precision_m": {
+      "value": 0.015,
+      "unit": "m",
+      "source": {
+        "kind": "assumed",
+        "note": "half the accuracy"
+      },
+      "label": "Range noise (1 sigma)"
+    },
+    "range_10pct_m": {
+      "value": 300,
+      "unit": "m",
+      "source": {
+        "kind": "datasheet",
+        "note": "> 300 m (10 %), > 180 m (5 %)",
+        "ref": "Ouster VLS-128 product page (ouster.com/products/hardware/vls-128, 2025)"
+      },
+      "label": "Range at 10 % reflectivity"
+    },
+    "range_max_m": {
+      "value": 300,
+      "unit": "m",
+      "source": {
+        "kind": "datasheet",
+        "note": "> 300 m at 10 %; the simulation casts rays to here",
+        "ref": "Ouster VLS-128 product page (ouster.com/products/hardware/vls-128, 2025)"
+      },
+      "label": "Range on bright targets"
+    },
+    "sim_cols": {
+      "value": 360,
+      "unit": "",
+      "source": {
+        "kind": "derived",
+        "note": "1\u00b0 steps (the real unit: 0.2\u00b0)"
+      },
+      "label": "Simulated columns of rays"
+    },
+    "sim_rows": {
+      "value": 32,
+      "unit": "",
+      "source": {
+        "kind": "derived",
+        "note": "32 of the 128 channels"
+      },
+      "label": "Simulated rows of rays"
+    },
+    "target_reflectivity": {
+      "value": 0.3,
+      "unit": "",
+      "source": {
+        "kind": "assumed",
+        "note": "typical road users"
+      },
+      "label": "Target reflectivity"
+    },
+    "vfov_hi_deg": {
+      "value": 15,
+      "unit": "deg",
+      "source": {
+        "kind": "datasheet",
+        "ref": "Ouster VLS-128 product page (ouster.com/products/hardware/vls-128, 2025)"
+      },
+      "label": "Highest beam"
+    },
+    "vfov_lo_deg": {
+      "value": -25,
+      "unit": "deg",
+      "source": {
+        "kind": "datasheet",
+        "note": "40\u00b0 vertical: -25\u00b0 .. +15\u00b0",
+        "ref": "Ouster VLS-128 product page (ouster.com/products/hardware/vls-128, 2025)"
+      },
+      "label": "Lowest beam"
+    }
+  },
+  "block": {
+    "id": "ws-lidar-ouster-alpha-prime-vls-128",
+    "version": 1,
+    "part": "lidar_roof"
+  }
+}

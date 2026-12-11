@@ -1,0 +1,111 @@
+{
+  "format": "esasim.component/1",
+  "id": "brakes-hyundai-ioniq-5-with-abs",
+  "role": "actuator",
+  "kind": "brake",
+  "make": "Hyundai (Mando)",
+  "product": "Ventilated front / solid rear discs, IEB with ABS",
+  "name": "Brakes with ABS",
+  "module": "cmp_brakes_hyundai_ioniq_5_with_abs",
+  "summary": "Four disc brakes with hydraulic proportioning and anti-lock control: brake torque at each wheel.",
+  "gives": [
+    "pressure",
+    "abs_active"
+  ],
+  "needs": [
+    "brake_cmd",
+    "wheel_speed",
+    "speed"
+  ],
+  "settings": {
+    "abs_apply_rate": {
+      "value": 14,
+      "unit": "1/s",
+      "source": {
+        "kind": "assumed"
+      },
+      "label": "ABS apply rate"
+    },
+    "abs_min_speed_mps": {
+      "value": 1.5,
+      "unit": "m/s",
+      "source": {
+        "kind": "assumed"
+      },
+      "label": "ABS off below"
+    },
+    "abs_release_rate": {
+      "value": 6,
+      "unit": "1/s",
+      "source": {
+        "kind": "assumed"
+      },
+      "label": "ABS release rate"
+    },
+    "abs_target_slip": {
+      "value": 0.15,
+      "unit": "",
+      "source": {
+        "kind": "assumed"
+      },
+      "label": "ABS slip target"
+    },
+    "command_delay_ms": {
+      "value": 30,
+      "unit": "ms",
+      "source": {
+        "kind": "assumed"
+      },
+      "label": "Command delay"
+    },
+    "hold_speed_rad_s": {
+      "value": 0.5,
+      "unit": "rad/s",
+      "source": {
+        "kind": "derived"
+      },
+      "label": "Standstill hold smoothing"
+    },
+    "max_torque_front_nm": {
+      "value": 3200,
+      "unit": "N m",
+      "source": {
+        "kind": "derived",
+        "note": "enough to lock a front wheel on dry asphalt with the load transfer of a 1 g stop"
+      },
+      "label": "Most torque, each front wheel"
+    },
+    "max_torque_rear_nm": {
+      "value": 1700,
+      "unit": "N m",
+      "source": {
+        "kind": "derived"
+      },
+      "label": "Most torque, each rear wheel"
+    },
+    "pressure_time_constant_s": {
+      "value": 0.09,
+      "unit": "s",
+      "source": {
+        "kind": "assumed",
+        "note": "integrated electro-hydraulic booster"
+      },
+      "label": "Pressure build-up"
+    },
+    "wheel_radius_m": {
+      "value": 0.372,
+      "unit": "m",
+      "source": {
+        "kind": "datasheet",
+        "note": "235/55 R19 (the model's 21 in wheel has the same rolling radius)",
+        "ref": "Hyundai IONIQ 5 specifications (hyundai.com spec sheets 2021-2026; Kia EV6 owner's manual for the shared E-GMP data)"
+      },
+      "label": "Wheel radius"
+    }
+  },
+  "block": {
+    "id": "ws-brakes-hyundai-ioniq-5-with-abs",
+    "version": 1,
+    "part": "brakes"
+  }
+}

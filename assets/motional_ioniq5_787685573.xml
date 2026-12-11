@@ -1,0 +1,360 @@
+<mujoco model="motional_ioniq5">
+  <!-- Motional IONIQ 5 robotaxi (Hyundai IONIQ 5 AWD with Motional's sensor kit). Mesh: "Hyundai Ioniq 5 N (2025)" by
+       geyges (sketchfab.com/geyges), Sketchfab Standard licence; recoloured, sensor kit and logos added by EsaSim.
+       Units: metres, kilograms, seconds. Frame: x forward, y left, z up; origin on the ground at mid-wheelbase. -->
+  <compiler angle="radian" meshdir="." texturedir="." autolimits="true"/>
+  <option timestep="0.002" integrator="implicitfast" cone="elliptic" impratio="2"/>
+  <size memory="200M"/>
+  <visual><global offwidth="1600" offheight="900"/><quality shadowsize="4096"/><map znear="0.02" zfar="2000"/></visual>
+  <default>
+    <default class="visual"><geom type="mesh" contype="0" conaffinity="0" group="2" mass="0"/></default>
+    <default class="tyre"><geom group="3" contype="2" conaffinity="1" mass="0" friction="1.12 0.02 0.002" condim="6" solref="0.008 1" solimp="0.95 0.99 0.002" priority="1" rgba="0.1 0.1 0.1 1"/></default>
+    <default class="hull"><geom type="box" group="3" contype="4" conaffinity="1" mass="0" friction="0.5" rgba="0.8 0.3 0.3 0.3"/></default>
+  </default>
+  <asset>
+    <texture name="logo" type="2d" file="motional_ioniq5__motional_logo_787685573.png"/>
+    <material name="m_logo" texture="logo" rgba="1 1 1 1" specular="0.3" shininess="0.6"/>
+    <material name="m_BlackPlasticExterior" rgba="0.2186 0.2186 0.2186 1.0000" specular="0.30" shininess="0.50" reflectance="0.00"/>
+    <material name="m_BlackPlasticExterior_0" rgba="0.2186 0.2186 0.2186 1.0000" specular="0.30" shininess="0.50" reflectance="0.00"/>
+    <material name="m_BlackPlasticGlossyExterior" rgba="0.2186 0.2186 0.2186 1.0000" specular="0.30" shininess="0.80" reflectance="0.00"/>
+    <material name="m_BlackPlasticGlossyExterior_0" rgba="0.2186 0.2186 0.2186 1.0000" specular="0.30" shininess="0.80" reflectance="0.00"/>
+    <material name="m_BlackPlasticInterior" rgba="0.2186 0.2186 0.2186 1.0000" specular="0.30" shininess="0.50" reflectance="0.00"/>
+    <material name="m_BlackPlasticInterior_0" rgba="0.2186 0.2186 0.2186 1.0000" specular="0.30" shininess="0.50" reflectance="0.00"/>
+    <material name="m_BlackSpeaker" rgba="0.2186 0.2186 0.2186 1.0000" specular="0.30" shininess="0.30" reflectance="0.00"/>
+    <material name="m_Blue" rgba="0.2661 0.3952 1.0000 1.0000" specular="0.30" shininess="0.50" reflectance="0.00"/>
+    <material name="m_BrakeDisc" rgba="0.1662 0.1662 0.1662 1.0000" specular="0.45" shininess="0.60" reflectance="0.00"/>
+    <material name="m_CaliperRed" rgba="0.2717 0.2717 0.2828 1.0000" specular="0.30" shininess="0.50" reflectance="0.00"/>
+    <material name="m_Chrome" rgba="0.8511 0.8511 0.8511 1.0000" specular="0.30" shininess="0.90" reflectance="0.00"/>
+    <material name="m_ChromeTrimExterior" rgba="0.9629 0.9629 0.9629 1.0000" specular="0.30" shininess="0.95" reflectance="0.00"/>
+    <material name="m_Chrome_0" rgba="0.7185 0.7185 0.7185 1.0000" specular="0.30" shininess="0.85" reflectance="0.00"/>
+    <material name="m_Chrome_1" rgba="0.8511 0.8511 0.8511 1.0000" specular="0.30" shininess="0.90" reflectance="0.00"/>
+    <material name="m_Chrome_interior_matte" rgba="0.7787 0.7787 0.7787 1.0000" specular="0.30" shininess="0.60" reflectance="0.00"/>
+    <material name="m_ClearCoatPaintStandard_BLACK" rgba="0.1662 0.1662 0.1662 1.0000" specular="0.50" shininess="0.50" reflectance="0.00"/>
+    <material name="m_ClearCoatPaintStandard_BLACK_0" rgba="0.1662 0.1662 0.1662 1.0000" specular="0.50" shininess="0.50" reflectance="0.00"/>
+    <material name="m_Darkgrey" rgba="0.4116 0.4116 0.4116 1.0000" specular="0.30" shininess="0.50" reflectance="0.00"/>
+    <material name="m_DoorSeal" rgba="0.1500 0.1500 0.1500 1.0000" specular="0.30" shininess="0.50" reflectance="0.00"/>
+    <material name="m_DullChrome" rgba="0.6739 0.6739 0.6739 1.0000" specular="0.30" shininess="0.70" reflectance="0.00"/>
+    <material name="m_DullChromeInterior" rgba="0.7884 0.7884 0.7884 1.0000" specular="0.30" shininess="0.70" reflectance="0.00"/>
+    <material name="m_DullChromeInterior_0" rgba="0.7884 0.7884 0.7884 1.0000" specular="0.30" shininess="0.70" reflectance="0.00"/>
+    <material name="m_GreyTrim" rgba="0.4711 0.4711 0.4711 1.0000" specular="0.35" shininess="0.30" reflectance="0.00"/>
+    <material name="m_Leather" rgba="0.3525 0.3525 0.3525 1.0000" specular="0.30" shininess="0.60" reflectance="0.00"/>
+    <material name="m_LightGrey" rgba="0.9538 0.9538 0.9538 1.0000" specular="0.30" shininess="0.50" reflectance="0.00"/>
+    <material name="m_Matte_Black" rgba="0.0000 0.0000 0.0000 1.0000" specular="0.30" shininess="0.50" reflectance="0.00"/>
+    <material name="m_Mirror" rgba="0.7977 0.7977 0.7977 1.0000" specular="1.00" shininess="1.00" reflectance="0.00"/>
+    <material name="m_NlineRed" rgba="0.6800 0.6872 0.7014 1.0000" specular="0.30" shininess="0.50" reflectance="0.00"/>
+    <material name="m_NlineRed_0" rgba="0.6800 0.6872 0.7014 1.0000" specular="0.30" shininess="0.50" reflectance="0.00"/>
+    <material name="m_OrangeBumpPlasticLightCase" rgba="0.9965 0.6105 0.1809 1.0000" specular="0.55" shininess="0.70" reflectance="0.00"/>
+    <material name="m_RedBumpPlasticLightCase" rgba="0.6673 0.1898 0.1898 1.0000" specular="0.30" shininess="0.60" reflectance="0.00"/>
+    <material name="m_Silver" rgba="0.8511 0.8511 0.8511 1.0000" specular="0.30" shininess="0.70" reflectance="0.00"/>
+    <material name="m_SmoothLeather" rgba="0.2690 0.2690 0.2690 1.0000" specular="0.30" shininess="0.60" reflectance="0.00"/>
+    <material name="m_TintedRoofGlass" rgba="0.1944 0.1944 0.1944 0.8500" specular="1.00" shininess="1.00" reflectance="0.00"/>
+    <material name="m_TintedRoofGlass_0" rgba="0.1944 0.1944 0.1944 0.8500" specular="1.00" shininess="1.00" reflectance="0.00"/>
+    <material name="m_kit_black" rgba="0.1897 0.1897 0.2060 1.0000" specular="0.35" shininess="0.50" reflectance="0.00"/>
+    <material name="m_kit_blue" rgba="0.3492 0.6800 0.9309 1.0000" specular="0.40" shininess="0.75" reflectance="0.00"/>
+    <material name="m_kit_gloss" rgba="0.1517 0.1517 0.1718 1.0000" specular="0.45" shininess="0.88" reflectance="0.00"/>
+    <material name="m_kit_grey" rgba="0.7674 0.7797 0.7977 1.0000" specular="0.45" shininess="0.55" reflectance="0.00"/>
+    <material name="m_kit_lens" rgba="0.1517 0.1517 0.1897 1.0000" specular="0.45" shininess="0.95" reflectance="0.00"/>
+    <material name="m_kit_lightgrey" rgba="0.8650 0.8756 0.8860 1.0000" specular="0.40" shininess="0.65" reflectance="0.00"/>
+    <material name="m_kit_silver" rgba="0.8962 0.9063 0.9163 1.0000" specular="0.65" shininess="0.70" reflectance="0.00"/>
+    <material name="m_kit_white" rgba="0.9640 0.9686 0.9731 1.0000" specular="0.33" shininess="0.65" reflectance="0.00"/>
+    <material name="m_kit_window" rgba="0.4614 0.4731 0.4956 1.0000" specular="0.40" shininess="0.92" reflectance="0.00"/>
+    <material name="m_material" rgba="1.0000 0.0000 0.0000 1.0000" specular="0.30" shininess="0.50" reflectance="0.00"/>
+    <material name="m_material_inMaa" rgba="0.9063 0.9113 0.9163 1.0000" specular="0.85" shininess="0.95" reflectance="0.12"/>
+    <material name="m_BlackPlasticExterior_1" rgba="0.2186 0.2186 0.2186 1.0000" specular="0.30" shininess="0.50" reflectance="0.00"/>
+    <material name="m_ChromeTrimExterior_0" rgba="0.9629 0.9629 0.9629 1.0000" specular="0.30" shininess="0.95" reflectance="0.00"/>
+    <material name="m_Darkgrey_0" rgba="0.4116 0.4116 0.4116 1.0000" specular="0.30" shininess="0.50" reflectance="0.00"/>
+    <material name="m_LightGrey_0" rgba="0.9538 0.9538 0.9538 1.0000" specular="0.30" shininess="0.50" reflectance="0.00"/>
+    <material name="m_Matte_Black_0" rgba="0.0000 0.0000 0.0000 1.0000" specular="0.30" shininess="0.50" reflectance="0.00"/>
+    <material name="m_NLineTyre" rgba="0.1500 0.1500 0.1500 1.0000" specular="0.30" shininess="0.50" reflectance="0.00"/>
+    <material name="m_RadiatorDark" rgba="0.0498 0.0498 0.0498 1.0000" specular="0.30" shininess="0.20" reflectance="0.00"/>
+    <material name="m_Red_0" rgba="1.0000 0.0000 0.0000 1.0000" specular="0.30" shininess="0.50" reflectance="0.00"/>
+    <mesh name="chassis__BlackPlasticExterior" file="motional_ioniq5__chassis__BlackPlasticExterior_787685573.obj" inertia="shell"/>
+    <mesh name="chassis__BlackPlasticExterior_0" file="motional_ioniq5__chassis__BlackPlasticExterior_0_787685573.obj" inertia="shell"/>
+    <mesh name="chassis__BlackPlasticGlossyExterior" file="motional_ioniq5__chassis__BlackPlasticGlossyExterior_787685573.obj" inertia="shell"/>
+    <mesh name="chassis__BlackPlasticGlossyExterior_0" file="motional_ioniq5__chassis__BlackPlasticGlossyExterior_0_787685573.obj" inertia="shell"/>
+    <mesh name="chassis__BlackPlasticInterior" file="motional_ioniq5__chassis__BlackPlasticInterior_787685573.obj" inertia="shell"/>
+    <mesh name="chassis__BlackPlasticInterior_0" file="motional_ioniq5__chassis__BlackPlasticInterior_0_787685573.obj" inertia="shell"/>
+    <mesh name="chassis__BlackSpeaker" file="motional_ioniq5__chassis__BlackSpeaker_787685573.obj" inertia="shell"/>
+    <mesh name="chassis__Blue" file="motional_ioniq5__chassis__Blue_787685573.obj" inertia="shell"/>
+    <mesh name="chassis__BrakeDisc" file="motional_ioniq5__chassis__BrakeDisc_787685573.obj" inertia="shell"/>
+    <mesh name="chassis__CaliperRed" file="motional_ioniq5__chassis__CaliperRed_787685573.obj" inertia="shell"/>
+    <mesh name="chassis__Chrome" file="motional_ioniq5__chassis__Chrome_787685573.obj" inertia="shell"/>
+    <mesh name="chassis__ChromeTrimExterior" file="motional_ioniq5__chassis__ChromeTrimExterior_787685573.obj" inertia="shell"/>
+    <mesh name="chassis__Chrome_0" file="motional_ioniq5__chassis__Chrome_0_787685573.obj" inertia="shell"/>
+    <mesh name="chassis__Chrome_1" file="motional_ioniq5__chassis__Chrome_1_787685573.obj" inertia="shell"/>
+    <mesh name="chassis__Chrome_interior_matte" file="motional_ioniq5__chassis__Chrome_interior_matte_787685573.obj" inertia="shell"/>
+    <mesh name="chassis__ClearCoatPaintStandard_BLACK" file="motional_ioniq5__chassis__ClearCoatPaintStandard_BLACK_787685573.obj" inertia="shell"/>
+    <mesh name="chassis__ClearCoatPaintStandard_BLACK_0" file="motional_ioniq5__chassis__ClearCoatPaintStandard_BLACK_0_787685573.obj" inertia="shell"/>
+    <mesh name="chassis__Darkgrey" file="motional_ioniq5__chassis__Darkgrey_787685573.obj" inertia="shell"/>
+    <mesh name="chassis__DoorSeal" file="motional_ioniq5__chassis__DoorSeal_787685573.obj" inertia="shell"/>
+    <mesh name="chassis__DullChrome" file="motional_ioniq5__chassis__DullChrome_787685573.obj" inertia="shell"/>
+    <mesh name="chassis__DullChromeInterior" file="motional_ioniq5__chassis__DullChromeInterior_787685573.obj" inertia="shell"/>
+    <mesh name="chassis__DullChromeInterior_0" file="motional_ioniq5__chassis__DullChromeInterior_0_787685573.obj" inertia="shell"/>
+    <mesh name="chassis__GreyTrim" file="motional_ioniq5__chassis__GreyTrim_787685573.obj" inertia="shell"/>
+    <mesh name="chassis__Leather" file="motional_ioniq5__chassis__Leather_787685573.obj" inertia="shell"/>
+    <mesh name="chassis__LightGrey" file="motional_ioniq5__chassis__LightGrey_787685573.obj" inertia="shell"/>
+    <mesh name="chassis__Matte_Black" file="motional_ioniq5__chassis__Matte_Black_787685573.obj" inertia="shell"/>
+    <mesh name="chassis__Mirror" file="motional_ioniq5__chassis__Mirror_787685573.obj" inertia="shell"/>
+    <mesh name="chassis__NlineRed" file="motional_ioniq5__chassis__NlineRed_787685573.obj" inertia="shell"/>
+    <mesh name="chassis__NlineRed_0" file="motional_ioniq5__chassis__NlineRed_0_787685573.obj" inertia="shell"/>
+    <mesh name="chassis__OrangeBumpPlasticLightCase" file="motional_ioniq5__chassis__OrangeBumpPlasticLightCase_787685573.obj" inertia="shell"/>
+    <mesh name="chassis__RedBumpPlasticLightCase" file="motional_ioniq5__chassis__RedBumpPlasticLightCase_787685573.obj" inertia="shell"/>
+    <mesh name="chassis__Silver" file="motional_ioniq5__chassis__Silver_787685573.obj" inertia="shell"/>
+    <mesh name="chassis__SmoothLeather" file="motional_ioniq5__chassis__SmoothLeather_787685573.obj" inertia="shell"/>
+    <mesh name="chassis__TintedRoofGlass" file="motional_ioniq5__chassis__TintedRoofGlass_787685573.obj" inertia="shell"/>
+    <mesh name="chassis__TintedRoofGlass_0" file="motional_ioniq5__chassis__TintedRoofGlass_0_787685573.obj" inertia="shell"/>
+    <mesh name="chassis__kit_black" file="motional_ioniq5__chassis__kit_black_787685573.obj" inertia="shell"/>
+    <mesh name="chassis__kit_blue" file="motional_ioniq5__chassis__kit_blue_787685573.obj" inertia="shell"/>
+    <mesh name="chassis__kit_gloss" file="motional_ioniq5__chassis__kit_gloss_787685573.obj" inertia="shell"/>
+    <mesh name="chassis__kit_grey" file="motional_ioniq5__chassis__kit_grey_787685573.obj" inertia="shell"/>
+    <mesh name="chassis__kit_lens" file="motional_ioniq5__chassis__kit_lens_787685573.obj" inertia="shell"/>
+    <mesh name="chassis__kit_lightgrey" file="motional_ioniq5__chassis__kit_lightgrey_787685573.obj" inertia="shell"/>
+    <mesh name="chassis__kit_silver" file="motional_ioniq5__chassis__kit_silver_787685573.obj" inertia="shell"/>
+    <mesh name="chassis__kit_white" file="motional_ioniq5__chassis__kit_white_787685573.obj" inertia="shell"/>
+    <mesh name="chassis__kit_window" file="motional_ioniq5__chassis__kit_window_787685573.obj" inertia="shell"/>
+    <mesh name="chassis__material" file="motional_ioniq5__chassis__material_787685573.obj" inertia="shell"/>
+    <mesh name="chassis__material_inMaa" file="motional_ioniq5__chassis__material_inMaa_787685573.obj" inertia="shell"/>
+    <mesh name="wheel_fl__BlackPlasticExterior_1" file="motional_ioniq5__wheel_fl__BlackPlasticExterior_1_787685573.obj" inertia="shell"/>
+    <mesh name="wheel_fl__ChromeTrimExterior_0" file="motional_ioniq5__wheel_fl__ChromeTrimExterior_0_787685573.obj" inertia="shell"/>
+    <mesh name="wheel_fl__Darkgrey_0" file="motional_ioniq5__wheel_fl__Darkgrey_0_787685573.obj" inertia="shell"/>
+    <mesh name="wheel_fl__LightGrey_0" file="motional_ioniq5__wheel_fl__LightGrey_0_787685573.obj" inertia="shell"/>
+    <mesh name="wheel_fl__Matte_Black_0" file="motional_ioniq5__wheel_fl__Matte_Black_0_787685573.obj" inertia="shell"/>
+    <mesh name="wheel_fl__NLineTyre" file="motional_ioniq5__wheel_fl__NLineTyre_787685573.obj" inertia="shell"/>
+    <mesh name="wheel_fl__RadiatorDark" file="motional_ioniq5__wheel_fl__RadiatorDark_787685573.obj" inertia="shell"/>
+    <mesh name="wheel_fl__Red_0" file="motional_ioniq5__wheel_fl__Red_0_787685573.obj" inertia="shell"/>
+    <mesh name="wheel_fr__BlackPlasticExterior_1" file="motional_ioniq5__wheel_fr__BlackPlasticExterior_1_787685573.obj" inertia="shell"/>
+    <mesh name="wheel_fr__ChromeTrimExterior_0" file="motional_ioniq5__wheel_fr__ChromeTrimExterior_0_787685573.obj" inertia="shell"/>
+    <mesh name="wheel_fr__Darkgrey_0" file="motional_ioniq5__wheel_fr__Darkgrey_0_787685573.obj" inertia="shell"/>
+    <mesh name="wheel_fr__LightGrey_0" file="motional_ioniq5__wheel_fr__LightGrey_0_787685573.obj" inertia="shell"/>
+    <mesh name="wheel_fr__Matte_Black_0" file="motional_ioniq5__wheel_fr__Matte_Black_0_787685573.obj" inertia="shell"/>
+    <mesh name="wheel_fr__NLineTyre" file="motional_ioniq5__wheel_fr__NLineTyre_787685573.obj" inertia="shell"/>
+    <mesh name="wheel_fr__RadiatorDark" file="motional_ioniq5__wheel_fr__RadiatorDark_787685573.obj" inertia="shell"/>
+    <mesh name="wheel_fr__Red_0" file="motional_ioniq5__wheel_fr__Red_0_787685573.obj" inertia="shell"/>
+    <mesh name="wheel_rl__BlackPlasticExterior_1" file="motional_ioniq5__wheel_rl__BlackPlasticExterior_1_787685573.obj" inertia="shell"/>
+    <mesh name="wheel_rl__ChromeTrimExterior_0" file="motional_ioniq5__wheel_rl__ChromeTrimExterior_0_787685573.obj" inertia="shell"/>
+    <mesh name="wheel_rl__Darkgrey_0" file="motional_ioniq5__wheel_rl__Darkgrey_0_787685573.obj" inertia="shell"/>
+    <mesh name="wheel_rl__LightGrey_0" file="motional_ioniq5__wheel_rl__LightGrey_0_787685573.obj" inertia="shell"/>
+    <mesh name="wheel_rl__Matte_Black_0" file="motional_ioniq5__wheel_rl__Matte_Black_0_787685573.obj" inertia="shell"/>
+    <mesh name="wheel_rl__NLineTyre" file="motional_ioniq5__wheel_rl__NLineTyre_787685573.obj" inertia="shell"/>
+    <mesh name="wheel_rl__RadiatorDark" file="motional_ioniq5__wheel_rl__RadiatorDark_787685573.obj" inertia="shell"/>
+    <mesh name="wheel_rl__Red_0" file="motional_ioniq5__wheel_rl__Red_0_787685573.obj" inertia="shell"/>
+    <mesh name="wheel_rr__BlackPlasticExterior_1" file="motional_ioniq5__wheel_rr__BlackPlasticExterior_1_787685573.obj" inertia="shell"/>
+    <mesh name="wheel_rr__ChromeTrimExterior_0" file="motional_ioniq5__wheel_rr__ChromeTrimExterior_0_787685573.obj" inertia="shell"/>
+    <mesh name="wheel_rr__Darkgrey_0" file="motional_ioniq5__wheel_rr__Darkgrey_0_787685573.obj" inertia="shell"/>
+    <mesh name="wheel_rr__LightGrey_0" file="motional_ioniq5__wheel_rr__LightGrey_0_787685573.obj" inertia="shell"/>
+    <mesh name="wheel_rr__Matte_Black_0" file="motional_ioniq5__wheel_rr__Matte_Black_0_787685573.obj" inertia="shell"/>
+    <mesh name="wheel_rr__NLineTyre" file="motional_ioniq5__wheel_rr__NLineTyre_787685573.obj" inertia="shell"/>
+    <mesh name="wheel_rr__RadiatorDark" file="motional_ioniq5__wheel_rr__RadiatorDark_787685573.obj" inertia="shell"/>
+    <mesh name="wheel_rr__Red_0" file="motional_ioniq5__wheel_rr__Red_0_787685573.obj" inertia="shell"/>
+    <mesh name="logo_left" file="motional_ioniq5__chassis__logo_left_787685573.obj" inertia="shell"/>
+    <mesh name="logo_right" file="motional_ioniq5__chassis__logo_right_787685573.obj" inertia="shell"/>
+  </asset>
+  <worldbody>
+  <body name="chassis" pos="0 0 0">
+    <freejoint name="root"/>
+    <inertial pos="-0.05 0.0 0.56" mass="2000.0" diaginertia="780.0 3400.0 3650.0"/>
+    <geom class="visual" mesh="chassis__BlackPlasticExterior" material="m_BlackPlasticExterior"/>
+    <geom class="visual" mesh="chassis__BlackPlasticExterior_0" material="m_BlackPlasticExterior_0"/>
+    <geom class="visual" mesh="chassis__BlackPlasticGlossyExterior" material="m_BlackPlasticGlossyExterior"/>
+    <geom class="visual" mesh="chassis__BlackPlasticGlossyExterior_0" material="m_BlackPlasticGlossyExterior_0"/>
+    <geom class="visual" mesh="chassis__BlackPlasticInterior" material="m_BlackPlasticInterior"/>
+    <geom class="visual" mesh="chassis__BlackPlasticInterior_0" material="m_BlackPlasticInterior_0"/>
+    <geom class="visual" mesh="chassis__BlackSpeaker" material="m_BlackSpeaker"/>
+    <geom class="visual" mesh="chassis__Blue" material="m_Blue"/>
+    <geom class="visual" mesh="chassis__BrakeDisc" material="m_BrakeDisc"/>
+    <geom class="visual" mesh="chassis__CaliperRed" material="m_CaliperRed"/>
+    <geom class="visual" mesh="chassis__Chrome" material="m_Chrome"/>
+    <geom class="visual" mesh="chassis__ChromeTrimExterior" material="m_ChromeTrimExterior"/>
+    <geom class="visual" mesh="chassis__Chrome_0" material="m_Chrome_0"/>
+    <geom class="visual" mesh="chassis__Chrome_1" material="m_Chrome_1"/>
+    <geom class="visual" mesh="chassis__Chrome_interior_matte" material="m_Chrome_interior_matte"/>
+    <geom class="visual" mesh="chassis__ClearCoatPaintStandard_BLACK" material="m_ClearCoatPaintStandard_BLACK"/>
+    <geom class="visual" mesh="chassis__ClearCoatPaintStandard_BLACK_0" material="m_ClearCoatPaintStandard_BLACK_0"/>
+    <geom class="visual" mesh="chassis__Darkgrey" material="m_Darkgrey"/>
+    <geom class="visual" mesh="chassis__DoorSeal" material="m_DoorSeal"/>
+    <geom class="visual" mesh="chassis__DullChrome" material="m_DullChrome"/>
+    <geom class="visual" mesh="chassis__DullChromeInterior" material="m_DullChromeInterior"/>
+    <geom class="visual" mesh="chassis__DullChromeInterior_0" material="m_DullChromeInterior_0"/>
+    <geom class="visual" mesh="chassis__GreyTrim" material="m_GreyTrim"/>
+    <geom class="visual" mesh="chassis__Leather" material="m_Leather"/>
+    <geom class="visual" mesh="chassis__LightGrey" material="m_LightGrey"/>
+    <geom class="visual" mesh="chassis__Matte_Black" material="m_Matte_Black"/>
+    <geom class="visual" mesh="chassis__Mirror" material="m_Mirror"/>
+    <geom class="visual" mesh="chassis__NlineRed" material="m_NlineRed"/>
+    <geom class="visual" mesh="chassis__NlineRed_0" material="m_NlineRed_0"/>
+    <geom class="visual" mesh="chassis__OrangeBumpPlasticLightCase" material="m_OrangeBumpPlasticLightCase"/>
+    <geom class="visual" mesh="chassis__RedBumpPlasticLightCase" material="m_RedBumpPlasticLightCase"/>
+    <geom class="visual" mesh="chassis__Silver" material="m_Silver"/>
+    <geom class="visual" mesh="chassis__SmoothLeather" material="m_SmoothLeather"/>
+    <geom class="visual" mesh="chassis__TintedRoofGlass" material="m_TintedRoofGlass"/>
+    <geom class="visual" mesh="chassis__TintedRoofGlass_0" material="m_TintedRoofGlass_0"/>
+    <geom class="visual" mesh="chassis__kit_black" material="m_kit_black"/>
+    <geom class="visual" mesh="chassis__kit_blue" material="m_kit_blue"/>
+    <geom class="visual" mesh="chassis__kit_gloss" material="m_kit_gloss"/>
+    <geom class="visual" mesh="chassis__kit_grey" material="m_kit_grey"/>
+    <geom class="visual" mesh="chassis__kit_lens" material="m_kit_lens"/>
+    <geom class="visual" mesh="chassis__kit_lightgrey" material="m_kit_lightgrey"/>
+    <geom class="visual" mesh="chassis__kit_silver" material="m_kit_silver"/>
+    <geom class="visual" mesh="chassis__kit_white" material="m_kit_white"/>
+    <geom class="visual" mesh="chassis__kit_window" material="m_kit_window"/>
+    <geom class="visual" mesh="chassis__material" material="m_material"/>
+    <geom class="visual" mesh="chassis__material_inMaa" material="m_material_inMaa"/>
+    <geom class="visual" mesh="logo_left" material="m_logo"/>
+    <geom class="visual" mesh="logo_right" material="m_logo"/>
+    <!-- what the body collides with: the cabin, the bumpers (wheels touch the road, the body only in a crash) -->
+    <geom name="hull_body" class="hull" pos="0 0 0.95" size="2.25 0.92 0.42"/>
+    <geom name="hull_roof" class="hull" pos="-0.25 0 1.45" size="1.05 0.62 0.13"/>
+    <site name="cam_front_narrow" pos="0.5100 0.0000 1.6970" quat="0.999950 0.000000 0.009999 0.000000" size="0.02" rgba="1 0.5 0 1" group="4"/>
+    <site name="cam_front_mid" pos="0.5100 0.2400 1.6970" quat="0.999888 0.000000 0.014995 0.000000" size="0.02" rgba="1 0.5 0 1" group="4"/>
+    <site name="cam_left_front" pos="0.4700 0.5650 1.6970" quat="0.905217 -0.006361 0.013558 0.424687" size="0.02" rgba="1 0.5 0 1" group="4"/>
+    <site name="radar_roof_left" pos="0.2600 0.5720 1.6920" quat="0.707107 0.000000 0.000000 0.707107" size="0.02" rgba="1 0.5 0 1" group="4"/>
+    <site name="cam_left_rear" pos="-0.1350 0.5410 1.5970" quat="0.446658 -0.044555 0.022277 0.893317" size="0.02" rgba="1 0.5 0 1" group="4"/>
+    <site name="cam_front_wide" pos="0.5100 -0.2400 1.6970" quat="0.999888 0.000000 0.014995 0.000000" size="0.02" rgba="1 0.5 0 1" group="4"/>
+    <site name="cam_right_front" pos="0.4700 -0.5650 1.6970" quat="0.905217 0.006361 0.013558 -0.424687" size="0.02" rgba="1 0.5 0 1" group="4"/>
+    <site name="radar_roof_right" pos="0.2600 -0.5720 1.6920" quat="0.707107 -0.000000 0.000000 -0.707107" size="0.02" rgba="1 0.5 0 1" group="4"/>
+    <site name="cam_right_rear" pos="-0.1350 -0.5410 1.5970" quat="0.446658 0.044555 0.022277 -0.893317" size="0.02" rgba="1 0.5 0 1" group="4"/>
+    <site name="lidar_roof" pos="0.2900 0.0000 1.8990" quat="1.000000 0.000000 0.000000 0.000000" size="0.02" rgba="1 0.5 0 1" group="4"/>
+    <site name="cam_rear_left" pos="-1.0250 0.2200 1.6820" quat="0.000000 -0.049814 0.000000 0.998759" size="0.02" rgba="1 0.5 0 1" group="4"/>
+    <site name="cam_rear_right" pos="-1.0250 -0.2200 1.6820" quat="0.000000 -0.049814 0.000000 0.998759" size="0.02" rgba="1 0.5 0 1" group="4"/>
+    <site name="radar_roof_rear" pos="-1.0300 0.0000 1.6820" quat="0.000000 0.000000 0.000000 1.000000" size="0.02" rgba="1 0.5 0 1" group="4"/>
+    <site name="gnss" pos="-0.5500 0.0000 1.7070" quat="1.000000 0.000000 0.000000 0.000000" size="0.02" rgba="1 0.5 0 1" group="4"/>
+    <site name="imu" pos="0.0000 0.0000 0.4500" quat="1.000000 0.000000 0.000000 0.000000" size="0.02" rgba="1 0.5 0 1" group="4"/>
+    <site name="cam_fender_left" pos="1.1100 1.0060 0.9500" quat="0.866029 0.000000 0.000000 0.499994" size="0.02" rgba="1 0.5 0 1" group="4"/>
+    <site name="radar_fender_left" pos="1.1100 1.0060 0.8100" quat="0.806577 0.000000 0.000000 0.591130" size="0.02" rgba="1 0.5 0 1" group="4"/>
+    <site name="lidar_fender_left" pos="1.1400 1.0100 1.1280" quat="0.953220 -0.302276 0.000000 0.000000" size="0.02" rgba="1 0.5 0 1" group="4"/>
+    <site name="cam_fender_right" pos="1.1100 -1.0060 0.9500" quat="0.866029 -0.000000 0.000000 -0.499994" size="0.02" rgba="1 0.5 0 1" group="4"/>
+    <site name="radar_fender_right" pos="1.1100 -1.0060 0.8100" quat="0.806577 -0.000000 0.000000 -0.591130" size="0.02" rgba="1 0.5 0 1" group="4"/>
+    <site name="lidar_fender_right" pos="1.1400 -1.0100 1.1280" quat="0.953220 0.302276 0.000000 0.000000" size="0.02" rgba="1 0.5 0 1" group="4"/>
+    <site name="radar_front" pos="2.3600 0.0000 0.6000" quat="1.000000 0.000000 0.000000 0.000000" size="0.02" rgba="1 0.5 0 1" group="4"/>
+    <site name="cam_bumper_left" pos="2.3450 0.3000 0.6000" quat="0.996019 -0.003664 0.049130 0.074286" size="0.02" rgba="1 0.5 0 1" group="4"/>
+    <site name="radar_front_left" pos="2.2400 0.7400 0.4600" quat="0.923880 0.000000 0.000000 0.382683" size="0.02" rgba="1 0.5 0 1" group="4"/>
+    <site name="cam_bumper_right" pos="2.3450 -0.3000 0.6000" quat="0.996019 0.003664 0.049130 -0.074286" size="0.02" rgba="1 0.5 0 1" group="4"/>
+    <site name="radar_front_right" pos="2.2400 -0.7400 0.4600" quat="0.923880 -0.000000 0.000000 -0.382683" size="0.02" rgba="1 0.5 0 1" group="4"/>
+    <site name="radar_rear" pos="-2.2700 0.0000 0.4200" quat="0.000000 0.000000 0.000000 1.000000" size="0.02" rgba="1 0.5 0 1" group="4"/>
+    <site name="radar_rear_left" pos="-2.1700 0.7900 0.4700" quat="0.382683 0.000000 0.000000 0.923880" size="0.02" rgba="1 0.5 0 1" group="4"/>
+    <site name="radar_rear_right" pos="-2.1700 -0.7900 0.4700" quat="0.382683 -0.000000 -0.000000 -0.923880" size="0.02" rgba="1 0.5 0 1" group="4"/>
+    <camera name="cam_front_narrow" pos="0.5100 0.0000 1.6970" xyaxes="-0.00000 -1.00000 -0.00000 0.02000 0.00000 0.99980" fovy="17.1"/>
+    <camera name="cam_front_mid" pos="0.5100 0.2400 1.6970" xyaxes="-0.00000 -1.00000 -0.00000 0.02999 0.00000 0.99955" fovy="36.0"/>
+    <camera name="cam_left_front" pos="0.4700 0.5650 1.6970" xyaxes="0.76904 -0.63920 0.00000 0.01914 0.02303 0.99955" fovy="67.7"/>
+    <camera name="cam_left_rear" pos="-0.1350 0.5410 1.5970" xyaxes="0.80000 0.60000 0.00000 -0.05970 0.07960 0.99504" fovy="67.7"/>
+    <camera name="cam_front_wide" pos="0.5100 -0.2400 1.6970" xyaxes="-0.00000 -1.00000 -0.00000 0.02999 0.00000 0.99955" fovy="88.5"/>
+    <camera name="cam_right_front" pos="0.4700 -0.5650 1.6970" xyaxes="-0.76904 -0.63920 -0.00000 0.01914 -0.02303 0.99955" fovy="67.7"/>
+    <camera name="cam_right_rear" pos="-0.1350 -0.5410 1.5970" xyaxes="-0.80000 0.60000 -0.00000 -0.05970 -0.07960 0.99504" fovy="67.7"/>
+    <camera name="cam_rear_left" pos="-1.0250 0.2200 1.6820" xyaxes="0.00000 1.00000 -0.00000 -0.09950 0.00000 0.99504" fovy="36.0"/>
+    <camera name="cam_rear_right" pos="-1.0250 -0.2200 1.6820" xyaxes="0.00000 1.00000 -0.00000 -0.09950 0.00000 0.99504" fovy="36.0"/>
+    <camera name="cam_fender_left" pos="1.1100 1.0060 0.9500" xyaxes="0.86602 -0.50001 -0.00000 0.00000 0.00000 1.00000" fovy="88.5"/>
+    <camera name="cam_fender_right" pos="1.1100 -1.0060 0.9500" xyaxes="-0.86602 -0.50001 0.00000 0.00000 0.00000 1.00000" fovy="88.5"/>
+    <camera name="cam_bumper_left" pos="2.3450 0.3000 0.6000" xyaxes="0.14834 -0.98894 -0.00000 0.09732 0.01460 0.99515" fovy="162.3"/>
+    <camera name="cam_bumper_right" pos="2.3450 -0.3000 0.6000" xyaxes="-0.14834 -0.98894 0.00000 0.09732 -0.01460 0.99515" fovy="162.3"/>
+    <body name="corner_fl" pos="1.4959 0.8792 0.3720">
+      <joint name="susp_fl" type="slide" axis="0 0 1" range="-0.09 0.09" stiffness="34771" springref="-0.1363" damping="2623" armature="1"/>
+      <inertial pos="0 0 0" mass="10.0" diaginertia="0.6 0.6 0.6"/>
+      <body name="knuckle_fl">
+        <joint name="steer_fl" type="hinge" axis="0 0 1" range="-0.7330 0.7330" damping="60" armature="0.4"/>
+        <inertial pos="0 0 0" mass="9" diaginertia="0.1 0.1 0.1"/>
+          <body name="wheel_fl">
+            <joint name="wheel_fl" type="hinge" axis="0 1 0" damping="0.4" armature="1.7"/>
+            <inertial pos="0 0 0" mass="26.0" diaginertia="0.847 1.599 0.847"/>
+            <geom name="tyre_fl" class="tyre" type="cylinder" size="0.372 0.125" quat="0.7071068 0.7071068 0 0"/>
+            <geom class="visual" mesh="wheel_fl__BlackPlasticExterior_1" material="m_BlackPlasticExterior_1"/>
+            <geom class="visual" mesh="wheel_fl__ChromeTrimExterior_0" material="m_ChromeTrimExterior_0"/>
+            <geom class="visual" mesh="wheel_fl__Darkgrey_0" material="m_Darkgrey_0"/>
+            <geom class="visual" mesh="wheel_fl__LightGrey_0" material="m_LightGrey_0"/>
+            <geom class="visual" mesh="wheel_fl__Matte_Black_0" material="m_Matte_Black_0"/>
+            <geom class="visual" mesh="wheel_fl__NLineTyre" material="m_NLineTyre"/>
+            <geom class="visual" mesh="wheel_fl__RadiatorDark" material="m_RadiatorDark"/>
+            <geom class="visual" mesh="wheel_fl__Red_0" material="m_Red_0"/>
+          </body>
+      </body>
+    </body>
+    <body name="corner_fr" pos="1.4930 -0.8823 0.3720">
+      <joint name="susp_fr" type="slide" axis="0 0 1" range="-0.09 0.09" stiffness="34771" springref="-0.1363" damping="2623" armature="1"/>
+      <inertial pos="0 0 0" mass="10.0" diaginertia="0.6 0.6 0.6"/>
+      <body name="knuckle_fr">
+        <joint name="steer_fr" type="hinge" axis="0 0 1" range="-0.7330 0.7330" damping="60" armature="0.4"/>
+        <inertial pos="0 0 0" mass="9" diaginertia="0.1 0.1 0.1"/>
+          <body name="wheel_fr">
+            <joint name="wheel_fr" type="hinge" axis="0 1 0" damping="0.4" armature="1.7"/>
+            <inertial pos="0 0 0" mass="26.0" diaginertia="0.847 1.599 0.847"/>
+            <geom name="tyre_fr" class="tyre" type="cylinder" size="0.372 0.125" quat="0.7071068 0.7071068 0 0"/>
+            <geom class="visual" mesh="wheel_fr__BlackPlasticExterior_1" material="m_BlackPlasticExterior_1"/>
+            <geom class="visual" mesh="wheel_fr__ChromeTrimExterior_0" material="m_ChromeTrimExterior_0"/>
+            <geom class="visual" mesh="wheel_fr__Darkgrey_0" material="m_Darkgrey_0"/>
+            <geom class="visual" mesh="wheel_fr__LightGrey_0" material="m_LightGrey_0"/>
+            <geom class="visual" mesh="wheel_fr__Matte_Black_0" material="m_Matte_Black_0"/>
+            <geom class="visual" mesh="wheel_fr__NLineTyre" material="m_NLineTyre"/>
+            <geom class="visual" mesh="wheel_fr__RadiatorDark" material="m_RadiatorDark"/>
+            <geom class="visual" mesh="wheel_fr__Red_0" material="m_Red_0"/>
+          </body>
+      </body>
+    </body>
+    <body name="corner_rl" pos="-1.4938 0.8634 0.3720">
+      <joint name="susp_rl" type="slide" axis="0 0 1" range="-0.09 0.09" stiffness="45900" springref="-0.1104" damping="3117" armature="1"/>
+      <inertial pos="0 0 0" mass="19.0" diaginertia="0.6 0.6 0.6"/>
+        <body name="wheel_rl">
+          <joint name="wheel_rl" type="hinge" axis="0 1 0" damping="0.4" armature="2.8"/>
+          <inertial pos="0 0 0" mass="26.0" diaginertia="0.847 1.599 0.847"/>
+          <geom name="tyre_rl" class="tyre" type="cylinder" size="0.372 0.125" quat="0.7071068 0.7071068 0 0"/>
+          <geom class="visual" mesh="wheel_rl__BlackPlasticExterior_1" material="m_BlackPlasticExterior_1"/>
+          <geom class="visual" mesh="wheel_rl__ChromeTrimExterior_0" material="m_ChromeTrimExterior_0"/>
+          <geom class="visual" mesh="wheel_rl__Darkgrey_0" material="m_Darkgrey_0"/>
+          <geom class="visual" mesh="wheel_rl__LightGrey_0" material="m_LightGrey_0"/>
+          <geom class="visual" mesh="wheel_rl__Matte_Black_0" material="m_Matte_Black_0"/>
+          <geom class="visual" mesh="wheel_rl__NLineTyre" material="m_NLineTyre"/>
+          <geom class="visual" mesh="wheel_rl__RadiatorDark" material="m_RadiatorDark"/>
+          <geom class="visual" mesh="wheel_rl__Red_0" material="m_Red_0"/>
+        </body>
+    </body>
+    <body name="corner_rr" pos="-1.4951 -0.8641 0.3720">
+      <joint name="susp_rr" type="slide" axis="0 0 1" range="-0.09 0.09" stiffness="45900" springref="-0.1104" damping="3117" armature="1"/>
+      <inertial pos="0 0 0" mass="19.0" diaginertia="0.6 0.6 0.6"/>
+        <body name="wheel_rr">
+          <joint name="wheel_rr" type="hinge" axis="0 1 0" damping="0.4" armature="2.8"/>
+          <inertial pos="0 0 0" mass="26.0" diaginertia="0.847 1.599 0.847"/>
+          <geom name="tyre_rr" class="tyre" type="cylinder" size="0.372 0.125" quat="0.7071068 0.7071068 0 0"/>
+          <geom class="visual" mesh="wheel_rr__BlackPlasticExterior_1" material="m_BlackPlasticExterior_1"/>
+          <geom class="visual" mesh="wheel_rr__ChromeTrimExterior_0" material="m_ChromeTrimExterior_0"/>
+          <geom class="visual" mesh="wheel_rr__Darkgrey_0" material="m_Darkgrey_0"/>
+          <geom class="visual" mesh="wheel_rr__LightGrey_0" material="m_LightGrey_0"/>
+          <geom class="visual" mesh="wheel_rr__Matte_Black_0" material="m_Matte_Black_0"/>
+          <geom class="visual" mesh="wheel_rr__NLineTyre" material="m_NLineTyre"/>
+          <geom class="visual" mesh="wheel_rr__RadiatorDark" material="m_RadiatorDark"/>
+          <geom class="visual" mesh="wheel_rr__Red_0" material="m_Red_0"/>
+        </body>
+    </body>
+  </body>
+  </worldbody>
+  <tendon>
+    <fixed name="front_axle"><joint joint="wheel_fl" coef="0.5"/><joint joint="wheel_fr" coef="0.5"/></fixed>
+    <fixed name="rear_axle"><joint joint="wheel_rl" coef="0.5"/><joint joint="wheel_rr" coef="0.5"/></fixed>
+  </tendon>
+  <actuator>
+    <!-- wheel torques (N m at the wheel): the drive units and the brakes act through these (the parts compute them) -->
+    <motor name="wheel_fl" joint="wheel_fl" ctrlrange="-6000 6000"/>
+    <motor name="wheel_fr" joint="wheel_fr" ctrlrange="-6000 6000"/>
+    <motor name="wheel_rl" joint="wheel_rl" ctrlrange="-6000 6000"/>
+    <motor name="wheel_rr" joint="wheel_rr" ctrlrange="-6000 6000"/>
+    <!-- steering: the rack (R-MDPS) sets each front wheel's angle (Ackermann from the controller) -->
+    <position name="steer_fl" joint="steer_fl" kp="60000" kv="1500" ctrlrange="-0.7330 0.7330"/>
+    <position name="steer_fr" joint="steer_fr" kp="60000" kv="1500" ctrlrange="-0.7330 0.7330"/>
+  </actuator>
+  <sensor>
+    <accelerometer name="imu_acc" site="imu"/>
+    <gyro name="imu_gyro" site="imu"/>
+    <framepos name="gnss_pos" objtype="site" objname="gnss"/>
+    <velocimeter name="gnss_vel" site="gnss"/>
+    <jointvel name="wheel_speed_fl" joint="wheel_fl"/>
+    <jointvel name="wheel_speed_fr" joint="wheel_fr"/>
+    <jointvel name="wheel_speed_rl" joint="wheel_rl"/>
+    <jointvel name="wheel_speed_rr" joint="wheel_rr"/>
+    <jointpos name="steer_angle_fl" joint="steer_fl"/>
+    <jointpos name="steer_angle_fr" joint="steer_fr"/>
+    <jointpos name="susp_fl" joint="susp_fl"/>
+    <jointpos name="susp_fr" joint="susp_fr"/>
+    <jointpos name="susp_rl" joint="susp_rl"/>
+    <jointpos name="susp_rr" joint="susp_rr"/>
+  </sensor>
+  <keyframe>
+    <key name="parked" qpos="0 0 0.003 1 0 0 0 0 0 0 0 0 0 0 0 0 0"/>
+  </keyframe>
+</mujoco>

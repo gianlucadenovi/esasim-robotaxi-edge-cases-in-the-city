@@ -1,0 +1,45 @@
+{
+    "id": "ws-city-probe-meshes-and-rays",
+    "version": "1",
+    "name": "City probe (meshes and rays)",
+    "category": "My blocks",
+    "icon": "code",
+    "side": "backend",
+    "customizable": true,
+    "summary": "Test: loads the city pieces, counts their triangles by material and times lidar rays against them.",
+    "help": "",
+    "inputs": [
+        {
+            "id": "city",
+            "label": "City",
+            "type": "files",
+            "many": true,
+            "formats": [
+                "glb"
+            ]
+        }
+    ],
+    "outputs": [
+        {
+            "id": "result",
+            "label": "Result",
+            "type": "metrics",
+            "formats": [
+                "json"
+            ]
+        }
+    ],
+    "params": [],
+    "hardware": [
+        "cpu"
+    ],
+    "packages": [
+        "trimesh",
+        "open3d",
+        "numpy",
+        "scipy"
+    ],
+    "esasim": {
+        "version": 2
+    }
+}

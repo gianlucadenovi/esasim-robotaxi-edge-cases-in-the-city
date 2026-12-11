@@ -1,0 +1,94 @@
+{
+  "format": "esasim.component/1",
+  "id": "steering-hyundai-r-mdps",
+  "role": "actuator",
+  "kind": "steering",
+  "make": "Hyundai (Mando)",
+  "product": "Rack-mounted motor-driven power steering",
+  "name": "Steering (R-MDPS)",
+  "module": "cmp_steering_hyundai_r_mdps",
+  "summary": "Rack-mounted electric power steering: road-wheel angle in, Ackermann front wheel angles out, rate-limited.",
+  "gives": [
+    "road_wheel_rad",
+    "rate_limited"
+  ],
+  "needs": [
+    "steer_cmd"
+  ],
+  "settings": {
+    "ackermann_pct": {
+      "value": 100,
+      "unit": "%",
+      "source": {
+        "kind": "assumed"
+      },
+      "label": "Ackermann"
+    },
+    "command_delay_ms": {
+      "value": 40,
+      "unit": "ms",
+      "source": {
+        "kind": "assumed"
+      },
+      "label": "Command delay"
+    },
+    "max_rate_deg_s": {
+      "value": 40,
+      "unit": "deg/s",
+      "source": {
+        "kind": "assumed",
+        "note": "~540\u00b0/s at the steering wheel / ~13.5 ratio"
+      },
+      "label": "Most rate (road wheel)"
+    },
+    "max_road_wheel_deg": {
+      "value": 41,
+      "unit": "deg",
+      "source": {
+        "kind": "derived",
+        "note": "from Hyundai's 11.98 m kerb-to-kerb turning circle, 3,000 mm wheelbase and the track: inner 41\u00b0, outer 31\u00b0"
+      },
+      "label": "Most road-wheel angle (inner)"
+    },
+    "play_deg": {
+      "value": 0.1,
+      "unit": "deg",
+      "source": {
+        "kind": "assumed"
+      },
+      "label": "Play"
+    },
+    "rack_time_constant_s": {
+      "value": 0.06,
+      "unit": "s",
+      "source": {
+        "kind": "assumed"
+      },
+      "label": "Rack response"
+    },
+    "track_m": {
+      "value": 1.62,
+      "unit": "m",
+      "source": {
+        "kind": "derived",
+        "note": "front track less the scrub radius"
+      },
+      "label": "Kingpin track"
+    },
+    "wheelbase_m": {
+      "value": 2.988,
+      "unit": "m",
+      "source": {
+        "kind": "datasheet",
+        "note": "3,000 mm; the model's 2,988 mm",
+        "ref": "Hyundai IONIQ 5 specifications (hyundai.com spec sheets 2021-2026; Kia EV6 owner's manual for the shared E-GMP data)"
+      },
+      "label": "Wheelbase"
+    }
+  },
+  "block": {
+    "id": "ws-steering-hyundai-r-mdps",
+    "version": 1,
+    "part": "steering"
+  }
+}

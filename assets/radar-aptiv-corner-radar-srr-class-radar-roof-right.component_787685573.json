@@ -1,0 +1,158 @@
+{
+  "format": "esasim.component/1",
+  "id": "radar-aptiv-corner-radar-srr-class--radar-roof-right",
+  "role": "sensor",
+  "kind": "radar",
+  "make": "Aptiv",
+  "product": "77 GHz short-range corner radar",
+  "name": "Radar roof right (corner)",
+  "module": "cmp_radar_aptiv_corner_radar_srr_class__radar_roof_right",
+  "summary": "Wide corner radar: ~150\u00b0 field of view, range and Doppler, 20 Hz. The robotaxi's corner, side and rear radars.",
+  "gives": [
+    "detected",
+    "range_m",
+    "range_rate_mps",
+    "azimuth_deg",
+    "targets"
+  ],
+  "needs": [
+    "scans",
+    "scan_rates"
+  ],
+  "settings": {
+    "azimuth_accuracy_deg": {
+      "value": 2,
+      "unit": "deg",
+      "source": {
+        "kind": "assumed",
+        "note": "\u00b12\u00b0 near boresight, worse at the edges"
+      },
+      "label": "Azimuth accuracy"
+    },
+    "cluster_m": {
+      "value": 1.5,
+      "unit": "m",
+      "source": {
+        "kind": "derived"
+      },
+      "label": "One object within"
+    },
+    "hfov_deg": {
+      "value": 150,
+      "unit": "deg",
+      "source": {
+        "kind": "datasheet",
+        "note": "'up to approximately 150 degrees'",
+        "ref": "Aptiv, 'What is a corner radar' (aptiv.com)"
+      },
+      "label": "Azimuth field of view"
+    },
+    "latency_ms": {
+      "value": 60,
+      "unit": "ms",
+      "source": {
+        "kind": "assumed"
+      },
+      "label": "Latency"
+    },
+    "max_targets": {
+      "value": 6,
+      "unit": "",
+      "source": {
+        "kind": "derived"
+      },
+      "label": "Detections reported"
+    },
+    "min_range_m": {
+      "value": 0.2,
+      "unit": "m",
+      "source": {
+        "kind": "assumed"
+      },
+      "label": "Blind below"
+    },
+    "ped_rays_max": {
+      "value": 3,
+      "unit": "",
+      "source": {
+        "kind": "derived"
+      },
+      "label": "Fewer hits than this: a small target"
+    },
+    "range_accuracy_m": {
+      "value": 0.2,
+      "unit": "m",
+      "source": {
+        "kind": "datasheet",
+        "note": "Gen 7 table: 0.2 m resolution",
+        "ref": "Aptiv radar pages (aptiv.com: FLR4+ '300 m', Gen 7 family table, 'What is a corner radar')"
+      },
+      "label": "Range accuracy"
+    },
+    "range_pedestrian_m": {
+      "value": 50,
+      "unit": "m",
+      "source": {
+        "kind": "assumed"
+      },
+      "label": "Range, pedestrian"
+    },
+    "range_vehicle_m": {
+      "value": 120,
+      "unit": "m",
+      "source": {
+        "kind": "assumed",
+        "note": "SRR class; Aptiv's Gen 7 corner radars ~160 m on a motorbike"
+      },
+      "label": "Range, vehicle"
+    },
+    "rate_accuracy_mps": {
+      "value": 0.1,
+      "unit": "m/s",
+      "source": {
+        "kind": "datasheet",
+        "note": "Gen 7 table: \u00b10.1 m/s",
+        "ref": "Aptiv radar pages (aptiv.com: FLR4+ '300 m', Gen 7 family table, 'What is a corner radar')"
+      },
+      "label": "Range-rate accuracy"
+    },
+    "sim_cols": {
+      "value": 38,
+      "unit": "",
+      "source": {
+        "kind": "derived",
+        "note": "4\u00b0 steps"
+      },
+      "label": "Simulated columns of rays"
+    },
+    "sim_rows": {
+      "value": 3,
+      "unit": "",
+      "source": {
+        "kind": "derived"
+      },
+      "label": "Simulated rows of rays"
+    },
+    "update_hz": {
+      "value": 20,
+      "unit": "Hz",
+      "source": {
+        "kind": "assumed"
+      },
+      "label": "Update rate"
+    },
+    "vfov_deg": {
+      "value": 15,
+      "unit": "deg",
+      "source": {
+        "kind": "assumed"
+      },
+      "label": "Elevation field of view"
+    }
+  },
+  "block": {
+    "id": "ws-radar-aptiv-corner-radar-srr-class",
+    "version": 1,
+    "part": "radar_roof_right"
+  }
+}

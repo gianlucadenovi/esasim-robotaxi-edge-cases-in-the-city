@@ -1,0 +1,149 @@
+{
+  "format": "esasim.component/1",
+  "id": "lidar-hesai-qt128--lidar-fender-left",
+  "role": "sensor",
+  "kind": "lidar",
+  "make": "Hesai",
+  "product": "QT128 short-range ultra-wide spinning lidar",
+  "name": "Fender lidar left (QT128)",
+  "module": "cmp_lidar_hesai_qt128__lidar_fender_left",
+  "summary": "Short-range 128-channel lidar: 360\u00b0 x 105.2\u00b0, 0.05-50 m (20 m at 10 %), \u00b13 cm, 10 Hz, 12 W. The robotaxi's fender-pod lidars.",
+  "gives": [
+    "points",
+    "valid",
+    "returns",
+    "nearest_m"
+  ],
+  "needs": [
+    "scans"
+  ],
+  "settings": {
+    "accuracy_m": {
+      "value": 0.03,
+      "unit": "m",
+      "source": {
+        "kind": "datasheet",
+        "note": "\u00b13 cm",
+        "ref": "Hesai QT128 product page (hesaitech.com/en/QT128, 2025)"
+      },
+      "label": "Accuracy (bias per unit)"
+    },
+    "frame_rate_hz": {
+      "value": 10,
+      "unit": "Hz",
+      "source": {
+        "kind": "datasheet",
+        "note": "0.4\u00b0 horizontal at 10 Hz",
+        "ref": "Hesai QT128 product page (hesaitech.com/en/QT128, 2025)"
+      },
+      "label": "Frame rate"
+    },
+    "hfov_deg": {
+      "value": 360,
+      "unit": "deg",
+      "source": {
+        "kind": "datasheet",
+        "ref": "Hesai QT128 product page (hesaitech.com/en/QT128, 2025)"
+      },
+      "label": "Horizontal field of view"
+    },
+    "latency_ms": {
+      "value": 60,
+      "unit": "ms",
+      "source": {
+        "kind": "assumed",
+        "note": "half a revolution plus the packet pipeline"
+      },
+      "label": "Latency"
+    },
+    "min_range_m": {
+      "value": 0.05,
+      "unit": "m",
+      "source": {
+        "kind": "datasheet",
+        "note": "0.05-50 m",
+        "ref": "Hesai QT128 product page (hesaitech.com/en/QT128, 2025)"
+      },
+      "label": "Blind below"
+    },
+    "precision_m": {
+      "value": 0.02,
+      "unit": "m",
+      "source": {
+        "kind": "datasheet",
+        "note": "precision 2 cm",
+        "ref": "Hesai QT128 product page (hesaitech.com/en/QT128, 2025)"
+      },
+      "label": "Range noise (1 sigma)"
+    },
+    "range_10pct_m": {
+      "value": 20,
+      "unit": "m",
+      "source": {
+        "kind": "datasheet",
+        "ref": "Hesai QT128 product page (hesaitech.com/en/QT128, 2025)"
+      },
+      "label": "Range at 10 % reflectivity"
+    },
+    "range_max_m": {
+      "value": 50,
+      "unit": "m",
+      "source": {
+        "kind": "datasheet",
+        "ref": "Hesai QT128 product page (hesaitech.com/en/QT128, 2025)"
+      },
+      "label": "Range on bright targets"
+    },
+    "sim_cols": {
+      "value": 180,
+      "unit": "",
+      "source": {
+        "kind": "derived",
+        "note": "spread over the same field of view"
+      },
+      "label": "Simulated columns of rays"
+    },
+    "sim_rows": {
+      "value": 24,
+      "unit": "",
+      "source": {
+        "kind": "derived",
+        "note": "the simulation's thinner grid: rays cast per frame = rows x columns"
+      },
+      "label": "Simulated rows of rays"
+    },
+    "target_reflectivity": {
+      "value": 0.3,
+      "unit": "",
+      "source": {
+        "kind": "assumed",
+        "note": "typical road users (clothing, car paint): 0.1 dark .. 0.9 white"
+      },
+      "label": "Target reflectivity"
+    },
+    "vfov_hi_deg": {
+      "value": 52.6,
+      "unit": "deg",
+      "source": {
+        "kind": "datasheet",
+        "ref": "Hesai QT128 product page (hesaitech.com/en/QT128, 2025)"
+      },
+      "label": "Highest beam"
+    },
+    "vfov_lo_deg": {
+      "value": -52.6,
+      "unit": "deg",
+      "source": {
+        "kind": "datasheet",
+        "note": "105.2\u00b0: -52.6\u00b0 .. +52.6\u00b0",
+        "ref": "Hesai QT128 product page (hesaitech.com/en/QT128, 2025)"
+      },
+      "label": "Lowest beam"
+    }
+  },
+  "block": {
+    "id": "ws-lidar-hesai-qt128",
+    "version": 1,
+    "part": "lidar_fender_left"
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "format": "esasim.component/1",
+  "id": "gnss-imu-aptiv-gvpm",
+  "role": "sensor",
+  "kind": "imu",
+  "make": "Aptiv",
+  "product": "Global Vehicle Positioning Module",
+  "name": "GNSS/IMU (Aptiv GVPM)",
+  "module": "cmp_gnss_imu_aptiv_gvpm",
+  "summary": "The robotaxi's positioning: RTK-class GNSS fused with an automotive IMU: position, velocity, heading, rates.",
+  "gives": [
+    "pos_w",
+    "vel_w",
+    "heading_rad",
+    "quat",
+    "gyro_b",
+    "accel_b",
+    "speed_mps"
+  ],
+  "needs": [
+    "base_pos_w",
+    "base_lin_vel_w",
+    "base_quat",
+    "base_ang_vel_b",
+    "base_lin_acc_b"
+  ],
+  "settings": {
+    "accel_bias_mg": {
+      "value": 5,
+      "unit": "mg",
+      "source": {
+        "kind": "assumed"
+      },
+      "label": "Accelerometer bias (per unit, up to)"
+    },
+    "accel_noise_ug_rthz": {
+      "value": 100,
+      "unit": "ug/rtHz",
+      "source": {
+        "kind": "assumed"
+      },
+      "label": "Accelerometer noise density"
+    },
+    "attitude_sigma_deg": {
+      "value": 0.05,
+      "unit": "deg",
+      "source": {
+        "kind": "assumed"
+      },
+      "label": "Roll and pitch (1 sigma)"
+    },
+    "gnss_h_sigma_m": {
+      "value": 0.03,
+      "unit": "m",
+      "source": {
+        "kind": "assumed",
+        "note": "RTK-corrected class; Aptiv does not publish the GVPM's"
+      },
+      "label": "Horizontal position (1 sigma)"
+    },
+    "gnss_latency_ms": {
+      "value": 50,
+      "unit": "ms",
+      "source": {
+        "kind": "assumed"
+      },
+      "label": "GNSS latency"
+    },
+    "gnss_rate_hz": {
+      "value": 10,
+      "unit": "Hz",
+      "source": {
+        "kind": "assumed"
+      },
+      "label": "GNSS rate"
+    },
+    "gnss_v_sigma_m": {
+      "value": 0.05,
+      "unit": "m",
+      "source": {
+        "kind": "assumed"
+      },
+      "label": "Vertical position (1 sigma)"
+    },
+    "gnss_vel_sigma_mps": {
+      "value": 0.03,
+      "unit": "m/s",
+      "source": {
+        "kind": "assumed"
+      },
+      "label": "Velocity (1 sigma)"
+    },
+    "gyro_bias_dps": {
+      "value": 0.05,
+      "unit": "deg/s",
+      "source": {
+        "kind": "assumed"
+      },
+      "label": "Gyro bias (per unit, up to)"
+    },
+    "gyro_noise_dps_rthz": {
+      "value": 0.005,
+      "unit": "deg/s/rtHz",
+      "source": {
+        "kind": "assumed",
+        "note": "automotive MEMS IMU"
+      },
+      "label": "Gyro noise density"
+    },
+    "heading_sigma_deg": {
+      "value": 0.1,
+      "unit": "deg",
+      "source": {
+        "kind": "assumed",
+        "note": "dual-antenna or fused"
+      },
+      "label": "Heading (1 sigma)"
+    },
+    "imu_latency_ms": {
+      "value": 5,
+      "unit": "ms",
+      "source": {
+        "kind": "assumed"
+      },
+      "label": "IMU latency"
+    },
+    "imu_rate_hz": {
+      "value": 100,
+      "unit": "Hz",
+      "source": {
+        "kind": "assumed"
+      },
+      "label": "IMU rate"
+    }
+  },
+  "block": {
+    "id": "ws-gnss-imu-aptiv-gvpm",
+    "version": 1,
+    "part": "gvpm"
+  }
+}

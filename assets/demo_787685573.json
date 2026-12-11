@@ -1,0 +1,8899 @@
+{
+  "format": "esasim.demo/1",
+  "title": "Motional IONIQ 5 robotaxi \u00b7 city drive",
+  "units": "deg",
+  "loop": true,
+  "ease": "linear",
+  "note": "From this block's MuJoCo drive with its parts in the loop: the controller follows the route from the GVPM's pose, changes lane round a parked van and stops for a pedestrian its lidars and radars see. The van and the pedestrian are not drawn here. Suspension travel in metres.",
+  "keyframes": [
+    {
+      "t": 0.1,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 0.9,
+        "susp_fl": -0.002,
+        "wheel_fr": 0.9,
+        "susp_fr": -0.002,
+        "wheel_rl": 0.9,
+        "susp_rl": 0.0022,
+        "wheel_rr": 0.9,
+        "susp_rr": 0.0021,
+        "steer_fl": -0.02,
+        "steer_fr": -0.02
+      },
+      "pos": [
+        0.006,
+        -0.0,
+        0.0001
+      ],
+      "quat": [
+        -0.0,
+        -0.0007,
+        0.0,
+        1.0
+      ],
+      "label": "Pulling away"
+    },
+    {
+      "t": 0.2,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 4.7,
+        "susp_fl": -0.0083,
+        "wheel_fr": 4.7,
+        "susp_fr": -0.0083,
+        "wheel_rl": 4.7,
+        "susp_rl": 0.0074,
+        "wheel_rr": 4.7,
+        "susp_rr": 0.0074,
+        "steer_fl": -0.03,
+        "steer_fr": -0.03
+      },
+      "pos": [
+        0.031,
+        -0.0,
+        0.0007
+      ],
+      "quat": [
+        -0.0,
+        -0.00263,
+        -0.0,
+        1.0
+      ]
+    },
+    {
+      "t": 0.3,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 11.3,
+        "susp_fl": -0.0132,
+        "wheel_fr": 11.3,
+        "susp_fr": -0.0132,
+        "wheel_rl": 11.3,
+        "susp_rl": 0.0106,
+        "wheel_rr": 11.3,
+        "susp_rr": 0.0106,
+        "steer_fl": -0.03,
+        "steer_fr": -0.03
+      },
+      "pos": [
+        0.073,
+        -0.0,
+        0.0015
+      ],
+      "quat": [
+        -0.0,
+        -0.00399,
+        -0.0,
+        0.99999
+      ]
+    },
+    {
+      "t": 0.4,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 20.3,
+        "susp_fl": -0.0145,
+        "wheel_fr": 20.3,
+        "susp_fr": -0.0145,
+        "wheel_rl": 20.3,
+        "susp_rl": 0.0105,
+        "wheel_rr": 20.3,
+        "susp_rr": 0.0104,
+        "steer_fl": -0.09,
+        "steer_fr": -0.09
+      },
+      "pos": [
+        0.132,
+        -0.0,
+        0.0022
+      ],
+      "quat": [
+        -2e-05,
+        -0.00418,
+        -1e-05,
+        0.99999
+      ]
+    },
+    {
+      "t": 0.5,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 32.0,
+        "susp_fl": -0.0133,
+        "wheel_fr": 32.0,
+        "susp_fr": -0.0133,
+        "wheel_rl": 32.0,
+        "susp_rl": 0.0088,
+        "wheel_rr": 32.0,
+        "susp_rr": 0.0088,
+        "steer_fl": -0.09,
+        "steer_fr": -0.09
+      },
+      "pos": [
+        0.207,
+        -0.0,
+        0.0025
+      ],
+      "quat": [
+        0.0,
+        -0.0037,
+        -3e-05,
+        0.99999
+      ]
+    },
+    {
+      "t": 0.6,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 46.5,
+        "susp_fl": -0.0116,
+        "wheel_fr": 46.4,
+        "susp_fr": -0.0116,
+        "wheel_rl": 46.4,
+        "susp_rl": 0.0076,
+        "wheel_rr": 46.4,
+        "susp_rr": 0.0076,
+        "steer_fl": 0.11,
+        "steer_fr": 0.11
+      },
+      "pos": [
+        0.301,
+        -0.0,
+        0.0022
+      ],
+      "quat": [
+        -0.0,
+        -0.00322,
+        -5e-05,
+        0.99999
+      ]
+    },
+    {
+      "t": 0.7,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 63.6,
+        "susp_fl": -0.0107,
+        "wheel_fr": 63.6,
+        "susp_fr": -0.0106,
+        "wheel_rl": 63.6,
+        "susp_rl": 0.0076,
+        "wheel_rr": 63.6,
+        "susp_rr": 0.0076,
+        "steer_fl": 0.15,
+        "steer_fr": 0.14
+      },
+      "pos": [
+        0.412,
+        0.0,
+        0.0018
+      ],
+      "quat": [
+        1e-05,
+        -0.00305,
+        1e-05,
+        1.0
+      ]
+    },
+    {
+      "t": 0.8,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 83.6,
+        "susp_fl": -0.0106,
+        "wheel_fr": 83.7,
+        "susp_fr": -0.011,
+        "wheel_rl": 83.5,
+        "susp_rl": 0.0081,
+        "wheel_rr": 83.5,
+        "susp_rr": 0.0082,
+        "steer_fl": 0.35,
+        "steer_fr": 0.33
+      },
+      "pos": [
+        0.542,
+        0.0,
+        0.0014
+      ],
+      "quat": [
+        2e-05,
+        -0.00312,
+        8e-05,
+        1.0
+      ]
+    },
+    {
+      "t": 0.9,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 106.5,
+        "susp_fl": -0.0111,
+        "wheel_fr": 106.6,
+        "susp_fr": -0.0113,
+        "wheel_rl": 106.2,
+        "susp_rl": 0.0087,
+        "wheel_rr": 106.3,
+        "susp_rr": 0.0087,
+        "steer_fl": 0.12,
+        "steer_fr": 0.06
+      },
+      "pos": [
+        0.689,
+        0.001,
+        0.0013
+      ],
+      "quat": [
+        -0.0,
+        -0.00325,
+        0.00019,
+        0.99999
+      ]
+    },
+    {
+      "t": 1.0,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 132.0,
+        "susp_fl": -0.0115,
+        "wheel_fr": 132.1,
+        "susp_fr": -0.0113,
+        "wheel_rl": 131.6,
+        "susp_rl": 0.0086,
+        "wheel_rr": 131.7,
+        "susp_rr": 0.0089,
+        "steer_fl": 0.02,
+        "steer_fr": 0.01
+      },
+      "pos": [
+        0.853,
+        0.001,
+        0.0013
+      ],
+      "quat": [
+        -1e-05,
+        -0.00332,
+        0.0002,
+        0.99999
+      ]
+    },
+    {
+      "t": 1.1,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 160.2,
+        "susp_fl": -0.0113,
+        "wheel_fr": 160.3,
+        "susp_fr": -0.0114,
+        "wheel_rl": 159.7,
+        "susp_rl": 0.0087,
+        "wheel_rr": 159.8,
+        "susp_rr": 0.0088,
+        "steer_fl": 0.19,
+        "steer_fr": 0.18
+      },
+      "pos": [
+        1.035,
+        0.001,
+        0.0014
+      ],
+      "quat": [
+        2e-05,
+        -0.00332,
+        0.00025,
+        0.99999
+      ]
+    },
+    {
+      "t": 1.2,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 191.0,
+        "susp_fl": -0.0115,
+        "wheel_fr": 191.2,
+        "susp_fr": -0.0112,
+        "wheel_rl": 190.6,
+        "susp_rl": 0.0078,
+        "wheel_rr": 190.7,
+        "susp_rr": 0.0085,
+        "steer_fl": 0.34,
+        "steer_fr": 0.35
+      },
+      "pos": [
+        1.235,
+        0.002,
+        0.0016
+      ],
+      "quat": [
+        -1e-05,
+        -0.00329,
+        0.0004,
+        0.99999
+      ]
+    },
+    {
+      "t": 1.3,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 224.6,
+        "susp_fl": -0.0111,
+        "wheel_fr": 225.0,
+        "susp_fr": -0.0113,
+        "wheel_rl": 224.1,
+        "susp_rl": 0.0083,
+        "wheel_rr": 224.4,
+        "susp_rr": 0.0079,
+        "steer_fl": 0.1,
+        "steer_fr": 0.07
+      },
+      "pos": [
+        1.452,
+        0.002,
+        0.0015
+      ],
+      "quat": [
+        -2e-05,
+        -0.00328,
+        0.00057,
+        0.99999
+      ]
+    },
+    {
+      "t": 1.4,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 261.0,
+        "susp_fl": -0.0112,
+        "wheel_fr": 261.4,
+        "susp_fr": -0.0114,
+        "wheel_rl": 260.5,
+        "susp_rl": 0.0086,
+        "wheel_rr": 260.8,
+        "susp_rr": 0.0085,
+        "steer_fl": -0.12,
+        "steer_fr": -0.14
+      },
+      "pos": [
+        1.687,
+        0.002,
+        0.0015
+      ],
+      "quat": [
+        -1e-05,
+        -0.00328,
+        0.00054,
+        0.99999
+      ]
+    },
+    {
+      "t": 1.5,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 300.1,
+        "susp_fl": -0.0111,
+        "wheel_fr": 300.4,
+        "susp_fr": -0.0115,
+        "wheel_rl": 299.6,
+        "susp_rl": 0.0085,
+        "wheel_rr": 299.8,
+        "susp_rr": 0.008,
+        "steer_fl": -0.32,
+        "steer_fr": -0.34
+      },
+      "pos": [
+        1.94,
+        0.002,
+        0.0014
+      ],
+      "quat": [
+        -3e-05,
+        -0.00329,
+        0.00038,
+        0.99999
+      ]
+    },
+    {
+      "t": 1.6,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 342.0,
+        "susp_fl": -0.0111,
+        "wheel_fr": 342.1,
+        "susp_fr": -0.0113,
+        "wheel_rl": 341.4,
+        "susp_rl": 0.008,
+        "wheel_rr": 341.5,
+        "susp_rr": 0.0087,
+        "steer_fl": -0.17,
+        "steer_fr": -0.16
+      },
+      "pos": [
+        2.21,
+        0.002,
+        0.0014
+      ],
+      "quat": [
+        1e-05,
+        -0.00329,
+        0.00016,
+        0.99999
+      ]
+    },
+    {
+      "t": 1.7,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 386.5,
+        "susp_fl": -0.011,
+        "wheel_fr": 386.6,
+        "susp_fr": -0.0112,
+        "wheel_rl": 385.9,
+        "susp_rl": 0.0081,
+        "wheel_rr": 385.9,
+        "susp_rr": 0.0086,
+        "steer_fl": -0.02,
+        "steer_fr": -0.0
+      },
+      "pos": [
+        2.497,
+        0.001,
+        0.0014
+      ],
+      "quat": [
+        0.0,
+        -0.00329,
+        9e-05,
+        0.99999
+      ]
+    },
+    {
+      "t": 1.8,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 433.7,
+        "susp_fl": -0.0115,
+        "wheel_fr": 433.8,
+        "susp_fr": -0.011,
+        "wheel_rl": 433.1,
+        "susp_rl": 0.0083,
+        "wheel_rr": 433.1,
+        "susp_rr": 0.0085,
+        "steer_fl": -0.07,
+        "steer_fr": -0.07
+      },
+      "pos": [
+        2.802,
+        0.001,
+        0.0014
+      ],
+      "quat": [
+        -2e-05,
+        -0.00328,
+        7e-05,
+        0.99999
+      ]
+    },
+    {
+      "t": 1.9,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 483.6,
+        "susp_fl": -0.0113,
+        "wheel_fr": 483.7,
+        "susp_fr": -0.0115,
+        "wheel_rl": 483.0,
+        "susp_rl": 0.0082,
+        "wheel_rr": 483.0,
+        "susp_rr": 0.0085,
+        "steer_fl": 0.01,
+        "steer_fr": 0.01
+      },
+      "pos": [
+        3.125,
+        0.001,
+        0.0014
+      ],
+      "quat": [
+        -0.0,
+        -0.00328,
+        3e-05,
+        0.99999
+      ]
+    },
+    {
+      "t": 2.0,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 536.2,
+        "susp_fl": -0.0116,
+        "wheel_fr": 536.4,
+        "susp_fr": -0.0109,
+        "wheel_rl": 535.6,
+        "susp_rl": 0.0079,
+        "wheel_rr": 535.7,
+        "susp_rr": 0.0087,
+        "steer_fl": 0.35,
+        "steer_fr": 0.33
+      },
+      "pos": [
+        3.465,
+        0.002,
+        0.0014
+      ],
+      "quat": [
+        6e-05,
+        -0.00328,
+        0.00016,
+        0.99999
+      ]
+    },
+    {
+      "t": 2.1,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 591.5,
+        "susp_fl": -0.0111,
+        "wheel_fr": 591.9,
+        "susp_fr": -0.0114,
+        "wheel_rl": 590.9,
+        "susp_rl": 0.008,
+        "wheel_rr": 591.1,
+        "susp_rr": 0.0086,
+        "steer_fl": 0.07,
+        "steer_fr": 0.06
+      },
+      "pos": [
+        3.823,
+        0.003,
+        0.0014
+      ],
+      "quat": [
+        -2e-05,
+        -0.00328,
+        0.00045,
+        0.99999
+      ]
+    },
+    {
+      "t": 2.2,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 649.7,
+        "susp_fl": -0.0112,
+        "wheel_fr": 649.9,
+        "susp_fr": -0.0116,
+        "wheel_rl": 648.9,
+        "susp_rl": 0.0085,
+        "wheel_rr": 649.1,
+        "susp_rr": 0.0079,
+        "steer_fl": -0.36,
+        "steer_fr": -0.34
+      },
+      "pos": [
+        4.198,
+        0.003,
+        0.0014
+      ],
+      "quat": [
+        -6e-05,
+        -0.00328,
+        0.00031,
+        0.99999
+      ]
+    },
+    {
+      "t": 2.3,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 710.5,
+        "susp_fl": -0.0114,
+        "wheel_fr": 710.5,
+        "susp_fr": -0.0113,
+        "wheel_rl": 709.7,
+        "susp_rl": 0.0087,
+        "wheel_rr": 709.7,
+        "susp_rr": 0.0083,
+        "steer_fl": -0.47,
+        "steer_fr": -0.46
+      },
+      "pos": [
+        4.591,
+        0.001,
+        0.0014
+      ],
+      "quat": [
+        -2e-05,
+        -0.00328,
+        -0.00017,
+        0.99999
+      ]
+    },
+    {
+      "t": 2.4,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 774.1,
+        "susp_fl": -0.0114,
+        "wheel_fr": 773.7,
+        "susp_fr": -0.011,
+        "wheel_rl": 773.3,
+        "susp_rl": 0.0081,
+        "wheel_rr": 772.9,
+        "susp_rr": 0.0082,
+        "steer_fl": -0.34,
+        "steer_fr": -0.35
+      },
+      "pos": [
+        5.001,
+        -0.0,
+        0.0014
+      ],
+      "quat": [
+        -1e-05,
+        -0.00328,
+        -0.00068,
+        0.99999
+      ]
+    },
+    {
+      "t": 2.5,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 840.3,
+        "susp_fl": -0.0115,
+        "wheel_fr": 839.8,
+        "susp_fr": -0.0109,
+        "wheel_rl": 839.5,
+        "susp_rl": 0.0086,
+        "wheel_rr": 839.0,
+        "susp_rr": 0.0084,
+        "steer_fl": -0.12,
+        "steer_fr": -0.13
+      },
+      "pos": [
+        5.429,
+        -0.002,
+        0.0014
+      ],
+      "quat": [
+        1e-05,
+        -0.00328,
+        -0.00098,
+        0.99999
+      ]
+    },
+    {
+      "t": 2.6,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 909.1,
+        "susp_fl": -0.0114,
+        "wheel_fr": 908.6,
+        "susp_fr": -0.0114,
+        "wheel_rl": 908.3,
+        "susp_rl": 0.0083,
+        "wheel_rr": 907.8,
+        "susp_rr": 0.008,
+        "steer_fl": 0.05,
+        "steer_fr": 0.04
+      },
+      "pos": [
+        5.874,
+        -0.003,
+        0.0014
+      ],
+      "quat": [
+        0.0,
+        -0.00327,
+        -0.00104,
+        0.99999
+      ]
+    },
+    {
+      "t": 2.7,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 980.6,
+        "susp_fl": -0.0112,
+        "wheel_fr": 980.1,
+        "susp_fr": -0.0114,
+        "wheel_rl": 979.8,
+        "susp_rl": 0.0081,
+        "wheel_rr": 979.3,
+        "susp_rr": 0.0082,
+        "steer_fl": 0.04,
+        "steer_fr": 0.04
+      },
+      "pos": [
+        6.336,
+        -0.004,
+        0.0014
+      ],
+      "quat": [
+        -1e-05,
+        -0.00327,
+        -0.00096,
+        0.99999
+      ]
+    },
+    {
+      "t": 2.8,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 1054.9,
+        "susp_fl": -0.011,
+        "wheel_fr": 1054.4,
+        "susp_fr": -0.0113,
+        "wheel_rl": 1054.0,
+        "susp_rl": 0.0081,
+        "wheel_rr": 1053.5,
+        "susp_rr": 0.0085,
+        "steer_fl": -0.2,
+        "steer_fr": -0.22
+      },
+      "pos": [
+        6.816,
+        -0.005,
+        0.0014
+      ],
+      "quat": [
+        -4e-05,
+        -0.00327,
+        -0.00102,
+        0.99999
+      ]
+    },
+    {
+      "t": 2.9,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 1131.9,
+        "susp_fl": -0.0114,
+        "wheel_fr": 1131.2,
+        "susp_fr": -0.011,
+        "wheel_rl": 1131.0,
+        "susp_rl": 0.0082,
+        "wheel_rr": 1130.3,
+        "susp_rr": 0.0085,
+        "steer_fl": -0.19,
+        "steer_fr": -0.19
+      },
+      "pos": [
+        7.314,
+        -0.007,
+        0.0014
+      ],
+      "quat": [
+        0.0,
+        -0.00327,
+        -0.00138,
+        0.99999
+      ]
+    },
+    {
+      "t": 3.0,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 1211.5,
+        "susp_fl": -0.0111,
+        "wheel_fr": 1210.7,
+        "susp_fr": -0.0113,
+        "wheel_rl": 1210.6,
+        "susp_rl": 0.0086,
+        "wheel_rr": 1209.8,
+        "susp_rr": 0.0084,
+        "steer_fl": 0.04,
+        "steer_fr": 0.04
+      },
+      "pos": [
+        7.828,
+        -0.009,
+        0.0014
+      ],
+      "quat": [
+        2e-05,
+        -0.00327,
+        -0.0015,
+        0.99999
+      ]
+    },
+    {
+      "t": 3.1,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 1293.8,
+        "susp_fl": -0.0115,
+        "wheel_fr": 1293.1,
+        "susp_fr": -0.0107,
+        "wheel_rl": 1292.8,
+        "susp_rl": 0.0084,
+        "wheel_rr": 1292.1,
+        "susp_rr": 0.0085,
+        "steer_fl": 0.46,
+        "steer_fr": 0.45
+      },
+      "pos": [
+        8.36,
+        -0.01,
+        0.0014
+      ],
+      "quat": [
+        7e-05,
+        -0.00326,
+        -0.00119,
+        0.99999
+      ]
+    },
+    {
+      "t": 3.2,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 1378.5,
+        "susp_fl": -0.0111,
+        "wheel_fr": 1378.4,
+        "susp_fr": -0.0111,
+        "wheel_rl": 1377.5,
+        "susp_rl": 0.0081,
+        "wheel_rr": 1377.3,
+        "susp_rr": 0.0086,
+        "steer_fl": 0.55,
+        "steer_fr": 0.56
+      },
+      "pos": [
+        8.91,
+        -0.008,
+        0.0014
+      ],
+      "quat": [
+        4e-05,
+        -0.00326,
+        -0.00035,
+        0.99999
+      ]
+    },
+    {
+      "t": 3.3,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 1466.0,
+        "susp_fl": -0.0112,
+        "wheel_fr": 1466.2,
+        "susp_fr": -0.0114,
+        "wheel_rl": 1464.9,
+        "susp_rl": 0.008,
+        "wheel_rr": 1465.1,
+        "susp_rr": 0.0086,
+        "steer_fl": 0.22,
+        "steer_fr": 0.22
+      },
+      "pos": [
+        9.477,
+        -0.006,
+        0.0014
+      ],
+      "quat": [
+        -3e-05,
+        -0.00326,
+        0.00037,
+        0.99999
+      ]
+    },
+    {
+      "t": 3.4,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 1556.2,
+        "susp_fl": -0.0112,
+        "wheel_fr": 1556.6,
+        "susp_fr": -0.0114,
+        "wheel_rl": 1555.2,
+        "susp_rl": 0.0081,
+        "wheel_rr": 1555.4,
+        "susp_rr": 0.008,
+        "steer_fl": -0.08,
+        "steer_fr": -0.07
+      },
+      "pos": [
+        10.061,
+        -0.005,
+        0.0014
+      ],
+      "quat": [
+        -4e-05,
+        -0.00326,
+        0.00053,
+        0.99999
+      ]
+    },
+    {
+      "t": 3.5,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 1649.3,
+        "susp_fl": -0.0112,
+        "wheel_fr": 1649.5,
+        "susp_fr": -0.0114,
+        "wheel_rl": 1648.2,
+        "susp_rl": 0.0084,
+        "wheel_rr": 1648.3,
+        "susp_rr": 0.008,
+        "steer_fl": -0.25,
+        "steer_fr": -0.25
+      },
+      "pos": [
+        10.662,
+        -0.005,
+        0.0014
+      ],
+      "quat": [
+        -3e-05,
+        -0.00326,
+        0.00023,
+        0.99999
+      ]
+    },
+    {
+      "t": 3.6,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 1745.0,
+        "susp_fl": -0.0114,
+        "wheel_fr": 1745.1,
+        "susp_fr": -0.0112,
+        "wheel_rl": 1743.9,
+        "susp_rl": 0.0079,
+        "wheel_rr": 1743.9,
+        "susp_rr": 0.0087,
+        "steer_fl": 0.2,
+        "steer_fr": 0.19
+      },
+      "pos": [
+        11.281,
+        -0.006,
+        0.0014
+      ],
+      "quat": [
+        9e-05,
+        -0.00326,
+        4e-05,
+        0.99999
+      ]
+    },
+    {
+      "t": 3.7,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 1843.2,
+        "susp_fl": -0.0113,
+        "wheel_fr": 1843.6,
+        "susp_fr": -0.0113,
+        "wheel_rl": 1842.1,
+        "susp_rl": 0.0084,
+        "wheel_rr": 1842.4,
+        "susp_rr": 0.0081,
+        "steer_fl": 0.26,
+        "steer_fr": 0.26
+      },
+      "pos": [
+        11.917,
+        -0.004,
+        0.0014
+      ],
+      "quat": [
+        1e-05,
+        -0.00326,
+        0.00054,
+        0.99999
+      ]
+    },
+    {
+      "t": 3.8,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 1944.3,
+        "susp_fl": -0.0112,
+        "wheel_fr": 1944.7,
+        "susp_fr": -0.0114,
+        "wheel_rl": 1943.0,
+        "susp_rl": 0.0081,
+        "wheel_rr": 1943.4,
+        "susp_rr": 0.0085,
+        "steer_fl": -0.11,
+        "steer_fr": -0.11
+      },
+      "pos": [
+        12.571,
+        -0.002,
+        0.0015
+      ],
+      "quat": [
+        -5e-05,
+        -0.00326,
+        0.00073,
+        0.99999
+      ]
+    },
+    {
+      "t": 3.9,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 2048.0,
+        "susp_fl": -0.0111,
+        "wheel_fr": 2048.3,
+        "susp_fr": -0.0111,
+        "wheel_rl": 2046.7,
+        "susp_rl": 0.0084,
+        "wheel_rr": 2047.0,
+        "susp_rr": 0.0082,
+        "steer_fl": -0.04,
+        "steer_fr": -0.05
+      },
+      "pos": [
+        13.242,
+        -0.002,
+        0.0015
+      ],
+      "quat": [
+        1e-05,
+        -0.00326,
+        0.00052,
+        0.99999
+      ]
+    },
+    {
+      "t": 4.0,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 2154.4,
+        "susp_fl": -0.0112,
+        "wheel_fr": 2154.6,
+        "susp_fr": -0.0114,
+        "wheel_rl": 2153.1,
+        "susp_rl": 0.0081,
+        "wheel_rr": 2153.2,
+        "susp_rr": 0.0081,
+        "steer_fl": -0.25,
+        "steer_fr": -0.25
+      },
+      "pos": [
+        13.93,
+        -0.002,
+        0.0015
+      ],
+      "quat": [
+        -6e-05,
+        -0.00325,
+        0.00028,
+        0.99999
+      ]
+    },
+    {
+      "t": 4.1,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 2263.5,
+        "susp_fl": -0.011,
+        "wheel_fr": 2263.5,
+        "susp_fr": -0.011,
+        "wheel_rl": 2262.2,
+        "susp_rl": 0.0079,
+        "wheel_rr": 2262.1,
+        "susp_rr": 0.0085,
+        "steer_fl": -0.08,
+        "steer_fr": -0.08
+      },
+      "pos": [
+        14.635,
+        -0.003,
+        0.0014
+      ],
+      "quat": [
+        2e-05,
+        -0.00325,
+        -0.0001,
+        0.99999
+      ]
+    },
+    {
+      "t": 4.2,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 2375.2,
+        "susp_fl": -0.0113,
+        "wheel_fr": 2375.1,
+        "susp_fr": -0.0112,
+        "wheel_rl": 2373.8,
+        "susp_rl": 0.008,
+        "wheel_rr": 2373.7,
+        "susp_rr": 0.0086,
+        "steer_fl": 0.06,
+        "steer_fr": 0.06
+      },
+      "pos": [
+        15.357,
+        -0.004,
+        0.0014
+      ],
+      "quat": [
+        2e-05,
+        -0.00325,
+        -0.00014,
+        0.99999
+      ]
+    },
+    {
+      "t": 4.3,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 2489.5,
+        "susp_fl": -0.0107,
+        "wheel_fr": 2489.4,
+        "susp_fr": -0.0111,
+        "wheel_rl": 2488.2,
+        "susp_rl": 0.0081,
+        "wheel_rr": 2488.0,
+        "susp_rr": 0.0084,
+        "steer_fl": -0.17,
+        "steer_fr": -0.16
+      },
+      "pos": [
+        16.097,
+        -0.004,
+        0.0014
+      ],
+      "quat": [
+        -8e-05,
+        -0.00326,
+        -0.00014,
+        0.99999
+      ]
+    },
+    {
+      "t": 4.4,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 2606.6,
+        "susp_fl": -0.0112,
+        "wheel_fr": 2606.3,
+        "susp_fr": -0.0112,
+        "wheel_rl": 2605.2,
+        "susp_rl": 0.008,
+        "wheel_rr": 2604.9,
+        "susp_rr": 0.0085,
+        "steer_fl": -0.06,
+        "steer_fr": -0.07
+      },
+      "pos": [
+        16.854,
+        -0.005,
+        0.0015
+      ],
+      "quat": [
+        1e-05,
+        -0.00325,
+        -0.00045,
+        0.99999
+      ]
+    },
+    {
+      "t": 4.5,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 2726.2,
+        "susp_fl": -0.0114,
+        "wheel_fr": 2726.0,
+        "susp_fr": -0.0112,
+        "wheel_rl": 2724.8,
+        "susp_rl": 0.0079,
+        "wheel_rr": 2724.5,
+        "susp_rr": 0.0086,
+        "steer_fl": 0.17,
+        "steer_fr": 0.17
+      },
+      "pos": [
+        17.628,
+        -0.006,
+        0.0015
+      ],
+      "quat": [
+        5e-05,
+        -0.00325,
+        -0.00035,
+        0.99999
+      ]
+    },
+    {
+      "t": 4.6,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 2848.4,
+        "susp_fl": -0.0112,
+        "wheel_fr": 2848.4,
+        "susp_fr": -0.0112,
+        "wheel_rl": 2846.9,
+        "susp_rl": 0.008,
+        "wheel_rr": 2846.8,
+        "susp_rr": 0.0084,
+        "steer_fl": -0.04,
+        "steer_fr": -0.04
+      },
+      "pos": [
+        18.419,
+        -0.005,
+        0.0015
+      ],
+      "quat": [
+        -3e-05,
+        -0.00324,
+        -9e-05,
+        0.99999
+      ]
+    },
+    {
+      "t": 4.7,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 2973.4,
+        "susp_fl": -0.0112,
+        "wheel_fr": 2973.2,
+        "susp_fr": -0.0113,
+        "wheel_rl": 2971.9,
+        "susp_rl": 0.008,
+        "wheel_rr": 2971.7,
+        "susp_rr": 0.0084,
+        "steer_fl": -0.2,
+        "steer_fr": -0.2
+      },
+      "pos": [
+        19.227,
+        -0.006,
+        0.0015
+      ],
+      "quat": [
+        -3e-05,
+        -0.00323,
+        -0.00038,
+        0.99999
+      ]
+    },
+    {
+      "t": 4.8,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 3101.1,
+        "susp_fl": -0.0111,
+        "wheel_fr": 3100.7,
+        "susp_fr": -0.0111,
+        "wheel_rl": 3099.6,
+        "susp_rl": 0.0083,
+        "wheel_rr": 3099.1,
+        "susp_rr": 0.008,
+        "steer_fl": -0.06,
+        "steer_fr": -0.06
+      },
+      "pos": [
+        20.053,
+        -0.008,
+        0.0014
+      ],
+      "quat": [
+        2e-05,
+        -0.00324,
+        -0.00074,
+        0.99999
+      ]
+    },
+    {
+      "t": 4.9,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 3231.3,
+        "susp_fl": -0.0108,
+        "wheel_fr": 3230.9,
+        "susp_fr": -0.011,
+        "wheel_rl": 3229.8,
+        "susp_rl": 0.0081,
+        "wheel_rr": 3229.3,
+        "susp_rr": 0.0084,
+        "steer_fl": -0.09,
+        "steer_fr": -0.09
+      },
+      "pos": [
+        20.896,
+        -0.01,
+        0.0014
+      ],
+      "quat": [
+        -4e-05,
+        -0.00324,
+        -0.00089,
+        0.99999
+      ]
+    },
+    {
+      "t": 5.0,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 3364.2,
+        "susp_fl": -0.0113,
+        "wheel_fr": 3363.7,
+        "susp_fr": -0.011,
+        "wheel_rl": 3362.7,
+        "susp_rl": 0.0083,
+        "wheel_rr": 3362.1,
+        "susp_rr": 0.0082,
+        "steer_fl": 0.11,
+        "steer_fr": 0.11
+      },
+      "pos": [
+        21.755,
+        -0.012,
+        0.0014
+      ],
+      "quat": [
+        8e-05,
+        -0.00325,
+        -0.00096,
+        0.99999
+      ]
+    },
+    {
+      "t": 5.1,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 3499.6,
+        "susp_fl": -0.0112,
+        "wheel_fr": 3499.2,
+        "susp_fr": -0.0113,
+        "wheel_rl": 3498.1,
+        "susp_rl": 0.0081,
+        "wheel_rr": 3497.7,
+        "susp_rr": 0.0085,
+        "steer_fl": 0.06,
+        "steer_fr": 0.06
+      },
+      "pos": [
+        22.632,
+        -0.013,
+        0.0015
+      ],
+      "quat": [
+        -4e-05,
+        -0.00324,
+        -0.00068,
+        0.99999
+      ]
+    },
+    {
+      "t": 5.2,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 3637.7,
+        "susp_fl": -0.0112,
+        "wheel_fr": 3637.4,
+        "susp_fr": -0.0111,
+        "wheel_rl": 3636.1,
+        "susp_rl": 0.0085,
+        "wheel_rr": 3635.8,
+        "susp_rr": 0.0082,
+        "steer_fl": 0.07,
+        "steer_fr": 0.07
+      },
+      "pos": [
+        23.526,
+        -0.013,
+        0.0015
+      ],
+      "quat": [
+        2e-05,
+        -0.00324,
+        -0.00055,
+        0.99999
+      ]
+    },
+    {
+      "t": 5.3,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 3778.4,
+        "susp_fl": -0.0109,
+        "wheel_fr": 3778.2,
+        "susp_fr": -0.0112,
+        "wheel_rl": 3776.8,
+        "susp_rl": 0.0081,
+        "wheel_rr": 3776.6,
+        "susp_rr": 0.0082,
+        "steer_fl": 0.12,
+        "steer_fr": 0.11
+      },
+      "pos": [
+        24.437,
+        -0.013,
+        0.0015
+      ],
+      "quat": [
+        1e-05,
+        -0.00323,
+        -0.0003,
+        0.99999
+      ]
+    },
+    {
+      "t": 5.4,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 3921.7,
+        "susp_fl": -0.0111,
+        "wheel_fr": 3921.7,
+        "susp_fr": -0.011,
+        "wheel_rl": 3920.1,
+        "susp_rl": 0.0081,
+        "wheel_rr": 3920.1,
+        "susp_rr": 0.0082,
+        "steer_fl": 0.06,
+        "steer_fr": 0.06
+      },
+      "pos": [
+        25.365,
+        -0.013,
+        0.0015
+      ],
+      "quat": [
+        0.0,
+        -0.00323,
+        -6e-05,
+        0.99999
+      ]
+    },
+    {
+      "t": 5.5,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 4067.7,
+        "susp_fl": -0.0113,
+        "wheel_fr": 4067.8,
+        "susp_fr": -0.0111,
+        "wheel_rl": 4066.1,
+        "susp_rl": 0.0083,
+        "wheel_rr": 4066.1,
+        "susp_rr": 0.008,
+        "steer_fl": 0.14,
+        "steer_fr": 0.15
+      },
+      "pos": [
+        26.31,
+        -0.012,
+        0.0015
+      ],
+      "quat": [
+        1e-05,
+        -0.00323,
+        0.00018,
+        0.99999
+      ]
+    },
+    {
+      "t": 5.6,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 4216.2,
+        "susp_fl": -0.0113,
+        "wheel_fr": 4216.5,
+        "susp_fr": -0.0112,
+        "wheel_rl": 4214.6,
+        "susp_rl": 0.0082,
+        "wheel_rr": 4214.9,
+        "susp_rr": 0.0081,
+        "steer_fl": 0.13,
+        "steer_fr": 0.14
+      },
+      "pos": [
+        27.272,
+        -0.01,
+        0.0015
+      ],
+      "quat": [
+        2e-05,
+        -0.00323,
+        0.00057,
+        0.99999
+      ]
+    },
+    {
+      "t": 5.7,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 4367.4,
+        "susp_fl": -0.0112,
+        "wheel_fr": 4367.9,
+        "susp_fr": -0.0111,
+        "wheel_rl": 4365.7,
+        "susp_rl": 0.0081,
+        "wheel_rr": 4366.3,
+        "susp_rr": 0.008,
+        "steer_fl": 0.17,
+        "steer_fr": 0.17
+      },
+      "pos": [
+        28.251,
+        -0.008,
+        0.0014
+      ],
+      "quat": [
+        3e-05,
+        -0.00323,
+        0.001,
+        0.99999
+      ]
+    },
+    {
+      "t": 5.8,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 4521.1,
+        "susp_fl": -0.0112,
+        "wheel_fr": 4522.0,
+        "susp_fr": -0.011,
+        "wheel_rl": 4519.5,
+        "susp_rl": 0.0082,
+        "wheel_rr": 4520.3,
+        "susp_rr": 0.0081,
+        "steer_fl": 0.17,
+        "steer_fr": 0.17
+      },
+      "pos": [
+        29.247,
+        -0.004,
+        0.0014
+      ],
+      "quat": [
+        4e-05,
+        -0.00323,
+        0.00149,
+        0.99999
+      ]
+    },
+    {
+      "t": 5.9,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 4677.5,
+        "susp_fl": -0.011,
+        "wheel_fr": 4678.6,
+        "susp_fr": -0.011,
+        "wheel_rl": 4675.9,
+        "susp_rl": 0.0085,
+        "wheel_rr": 4676.9,
+        "susp_rr": 0.0081,
+        "steer_fl": 0.06,
+        "steer_fr": 0.06
+      },
+      "pos": [
+        30.261,
+        0.001,
+        0.0014
+      ],
+      "quat": [
+        -1e-05,
+        -0.00323,
+        0.00184,
+        0.99999
+      ]
+    },
+    {
+      "t": 6.0,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 4836.7,
+        "susp_fl": -0.0107,
+        "wheel_fr": 4837.6,
+        "susp_fr": -0.011,
+        "wheel_rl": 4835.1,
+        "susp_rl": 0.0081,
+        "wheel_rr": 4836.0,
+        "susp_rr": 0.0082,
+        "steer_fl": -0.14,
+        "steer_fr": -0.14
+      },
+      "pos": [
+        31.29,
+        0.004,
+        0.0015
+      ],
+      "quat": [
+        -8e-05,
+        -0.00322,
+        0.00178,
+        0.99999
+      ]
+    },
+    {
+      "t": 6.1,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 4998.5,
+        "susp_fl": -0.0106,
+        "wheel_fr": 4999.2,
+        "susp_fr": -0.0108,
+        "wheel_rl": 4996.9,
+        "susp_rl": 0.0081,
+        "wheel_rr": 4997.5,
+        "susp_rr": 0.008,
+        "steer_fl": -0.2,
+        "steer_fr": -0.2
+      },
+      "pos": [
+        32.337,
+        0.006,
+        0.0015
+      ],
+      "quat": [
+        -5e-05,
+        -0.0032,
+        0.00125,
+        0.99999
+      ]
+    },
+    {
+      "t": 6.2,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 5162.9,
+        "susp_fl": -0.0108,
+        "wheel_fr": 5163.2,
+        "susp_fr": -0.0109,
+        "wheel_rl": 5161.3,
+        "susp_rl": 0.0081,
+        "wheel_rr": 5161.6,
+        "susp_rr": 0.0078,
+        "steer_fl": -0.16,
+        "steer_fr": -0.16
+      },
+      "pos": [
+        33.4,
+        0.006,
+        0.0015
+      ],
+      "quat": [
+        -3e-05,
+        -0.00317,
+        0.00064,
+        0.99999
+      ]
+    },
+    {
+      "t": 6.3,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 5329.8,
+        "susp_fl": -0.0109,
+        "wheel_fr": 5329.9,
+        "susp_fr": -0.0109,
+        "wheel_rl": 5328.2,
+        "susp_rl": 0.0083,
+        "wheel_rr": 5328.3,
+        "susp_rr": 0.0079,
+        "steer_fl": -0.12,
+        "steer_fr": -0.11
+      },
+      "pos": [
+        34.48,
+        0.006,
+        0.0015
+      ],
+      "quat": [
+        -2e-05,
+        -0.00314,
+        0.00018,
+        1.0
+      ]
+    },
+    {
+      "t": 6.4,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 5499.1,
+        "susp_fl": -0.0107,
+        "wheel_fr": 5499.1,
+        "susp_fr": -0.0107,
+        "wheel_rl": 5497.6,
+        "susp_rl": 0.0077,
+        "wheel_rr": 5497.5,
+        "susp_rr": 0.0081,
+        "steer_fl": -0.02,
+        "steer_fr": -0.02
+      },
+      "pos": [
+        35.576,
+        0.005,
+        0.0015
+      ],
+      "quat": [
+        -0.0,
+        -0.00311,
+        -5e-05,
+        1.0
+      ]
+    },
+    {
+      "t": 6.5,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 5670.9,
+        "susp_fl": -0.0106,
+        "wheel_fr": 5670.8,
+        "susp_fr": -0.0107,
+        "wheel_rl": 5669.4,
+        "susp_rl": 0.0079,
+        "wheel_rr": 5669.3,
+        "susp_rr": 0.0076,
+        "steer_fl": 0.02,
+        "steer_fr": 0.03
+      },
+      "pos": [
+        36.688,
+        0.005,
+        0.0014
+      ],
+      "quat": [
+        1e-05,
+        -0.00309,
+        -6e-05,
+        1.0
+      ]
+    },
+    {
+      "t": 6.6,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 5845.1,
+        "susp_fl": -0.0104,
+        "wheel_fr": 5845.1,
+        "susp_fr": -0.0104,
+        "wheel_rl": 5843.6,
+        "susp_rl": 0.0076,
+        "wheel_rr": 5843.6,
+        "susp_rr": 0.0079,
+        "steer_fl": 0.01,
+        "steer_fr": 0.02
+      },
+      "pos": [
+        37.816,
+        0.005,
+        0.0014
+      ],
+      "quat": [
+        0.0,
+        -0.00307,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "t": 6.7,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 6021.8,
+        "susp_fl": -0.0105,
+        "wheel_fr": 6021.8,
+        "susp_fr": -0.0105,
+        "wheel_rl": 6020.4,
+        "susp_rl": 0.008,
+        "wheel_rr": 6020.4,
+        "susp_rr": 0.0076,
+        "steer_fl": 0.0,
+        "steer_fr": 0.0
+      },
+      "pos": [
+        38.961,
+        0.005,
+        0.0014
+      ],
+      "quat": [
+        -0.0,
+        -0.00305,
+        3e-05,
+        1.0
+      ]
+    },
+    {
+      "t": 6.8,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 6200.9,
+        "susp_fl": -0.0105,
+        "wheel_fr": 6200.9,
+        "susp_fr": -0.0104,
+        "wheel_rl": 6199.6,
+        "susp_rl": 0.0077,
+        "wheel_rr": 6199.5,
+        "susp_rr": 0.0077,
+        "steer_fl": -0.04,
+        "steer_fr": -0.04
+      },
+      "pos": [
+        40.121,
+        0.005,
+        0.0014
+      ],
+      "quat": [
+        -2e-05,
+        -0.00304,
+        -2e-05,
+        1.0
+      ]
+    },
+    {
+      "t": 6.9,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 6382.5,
+        "susp_fl": -0.0104,
+        "wheel_fr": 6382.4,
+        "susp_fr": -0.0101,
+        "wheel_rl": 6381.3,
+        "susp_rl": 0.0075,
+        "wheel_rr": 6381.1,
+        "susp_rr": 0.0079,
+        "steer_fl": -0.01,
+        "steer_fr": -0.01
+      },
+      "pos": [
+        41.297,
+        0.005,
+        0.0014
+      ],
+      "quat": [
+        -0.0,
+        -0.00302,
+        -0.00012,
+        1.0
+      ]
+    },
+    {
+      "t": 7.0,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 6566.5,
+        "susp_fl": -0.0101,
+        "wheel_fr": 6566.4,
+        "susp_fr": -0.0101,
+        "wheel_rl": 6565.3,
+        "susp_rl": 0.0075,
+        "wheel_rr": 6565.2,
+        "susp_rr": 0.0079,
+        "steer_fl": -0.0,
+        "steer_fr": 0.0
+      },
+      "pos": [
+        42.488,
+        0.004,
+        0.0014
+      ],
+      "quat": [
+        0.0,
+        -0.00301,
+        -0.00014,
+        1.0
+      ]
+    },
+    {
+      "t": 7.1,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 6752.8,
+        "susp_fl": -0.0103,
+        "wheel_fr": 6752.8,
+        "susp_fr": -0.01,
+        "wheel_rl": 6751.8,
+        "susp_rl": 0.0076,
+        "wheel_rr": 6751.7,
+        "susp_rr": 0.0075,
+        "steer_fl": 0.03,
+        "steer_fr": 0.03
+      },
+      "pos": [
+        43.695,
+        0.004,
+        0.0014
+      ],
+      "quat": [
+        1e-05,
+        -0.00299,
+        -0.0001,
+        1.0
+      ]
+    },
+    {
+      "t": 7.2,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 6941.5,
+        "susp_fl": -0.0102,
+        "wheel_fr": 6941.5,
+        "susp_fr": -0.0103,
+        "wheel_rl": 6940.6,
+        "susp_rl": 0.0077,
+        "wheel_rr": 6940.5,
+        "susp_rr": 0.0074,
+        "steer_fl": -0.01,
+        "steer_fr": -0.01
+      },
+      "pos": [
+        44.917,
+        0.004,
+        0.0013
+      ],
+      "quat": [
+        -2e-05,
+        -0.00297,
+        -4e-05,
+        1.0
+      ]
+    },
+    {
+      "t": 7.3,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 7132.6,
+        "susp_fl": -0.01,
+        "wheel_fr": 7132.6,
+        "susp_fr": -0.01,
+        "wheel_rl": 7131.7,
+        "susp_rl": 0.0078,
+        "wheel_rr": 7131.7,
+        "susp_rr": 0.0074,
+        "steer_fl": 0.01,
+        "steer_fr": 0.01
+      },
+      "pos": [
+        46.155,
+        0.004,
+        0.0013
+      ],
+      "quat": [
+        1e-05,
+        -0.00294,
+        -6e-05,
+        1.0
+      ]
+    },
+    {
+      "t": 7.4,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 7325.9,
+        "susp_fl": -0.0099,
+        "wheel_fr": 7325.9,
+        "susp_fr": -0.0094,
+        "wheel_rl": 7325.1,
+        "susp_rl": 0.0071,
+        "wheel_rr": 7325.1,
+        "susp_rr": 0.0072,
+        "steer_fl": 0.09,
+        "steer_fr": 0.09
+      },
+      "pos": [
+        47.407,
+        0.004,
+        0.0013
+      ],
+      "quat": [
+        4e-05,
+        -0.00285,
+        7e-05,
+        1.0
+      ]
+    },
+    {
+      "t": 7.5,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 7521.1,
+        "susp_fl": -0.0092,
+        "wheel_fr": 7521.3,
+        "susp_fr": -0.0093,
+        "wheel_rl": 7520.4,
+        "susp_rl": 0.0065,
+        "wheel_rr": 7520.6,
+        "susp_rr": 0.0067,
+        "steer_fl": 0.04,
+        "steer_fr": 0.04
+      },
+      "pos": [
+        48.672,
+        0.006,
+        0.0013
+      ],
+      "quat": [
+        -1e-05,
+        -0.00264,
+        0.00033,
+        1.0
+      ]
+    },
+    {
+      "t": 7.6,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 7718.2,
+        "susp_fl": -0.0081,
+        "wheel_fr": 7718.4,
+        "susp_fr": -0.0083,
+        "wheel_rl": 7717.6,
+        "susp_rl": 0.0059,
+        "wheel_rr": 7717.8,
+        "susp_rr": 0.0062,
+        "steer_fl": -0.01,
+        "steer_fr": -0.01
+      },
+      "pos": [
+        49.95,
+        0.007,
+        0.0012
+      ],
+      "quat": [
+        -1e-05,
+        -0.00239,
+        0.0004,
+        1.0
+      ]
+    },
+    {
+      "t": 7.7,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 7917.1,
+        "susp_fl": -0.0075,
+        "wheel_fr": 7917.3,
+        "susp_fr": -0.0072,
+        "wheel_rl": 7916.6,
+        "susp_rl": 0.0054,
+        "wheel_rr": 7916.7,
+        "susp_rr": 0.0058,
+        "steer_fl": -0.01,
+        "steer_fr": -0.01
+      },
+      "pos": [
+        51.239,
+        0.008,
+        0.0011
+      ],
+      "quat": [
+        -0.0,
+        -0.00217,
+        0.00035,
+        1.0
+      ]
+    },
+    {
+      "t": 7.8,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 8117.5,
+        "susp_fl": -0.007,
+        "wheel_fr": 8117.7,
+        "susp_fr": -0.007,
+        "wheel_rl": 8117.1,
+        "susp_rl": 0.0052,
+        "wheel_rr": 8117.2,
+        "susp_rr": 0.0051,
+        "steer_fl": -0.01,
+        "steer_fr": -0.01
+      },
+      "pos": [
+        52.538,
+        0.008,
+        0.0009
+      ],
+      "quat": [
+        -1e-05,
+        -0.00202,
+        0.00033,
+        1.0
+      ]
+    },
+    {
+      "t": 7.9,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 8319.3,
+        "susp_fl": -0.0062,
+        "wheel_fr": 8319.5,
+        "susp_fr": -0.0063,
+        "wheel_rl": 8319.0,
+        "susp_rl": 0.0049,
+        "wheel_rr": 8319.1,
+        "susp_rr": 0.0046,
+        "steer_fl": -0.04,
+        "steer_fr": -0.04
+      },
+      "pos": [
+        53.846,
+        0.009,
+        0.0009
+      ],
+      "quat": [
+        -1e-05,
+        -0.00185,
+        0.00024,
+        1.0
+      ]
+    },
+    {
+      "t": 8.0,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 8522.5,
+        "susp_fl": -0.0059,
+        "wheel_fr": 8522.5,
+        "susp_fr": -0.0056,
+        "wheel_rl": 8522.2,
+        "susp_rl": 0.0047,
+        "wheel_rr": 8522.2,
+        "susp_rr": 0.0043,
+        "steer_fl": -0.03,
+        "steer_fr": -0.03
+      },
+      "pos": [
+        55.163,
+        0.009,
+        0.0008
+      ],
+      "quat": [
+        -1e-05,
+        -0.00171,
+        0.0001,
+        1.0
+      ]
+    },
+    {
+      "t": 8.1,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 8726.8,
+        "susp_fl": -0.0056,
+        "wheel_fr": 8726.8,
+        "susp_fr": -0.0056,
+        "wheel_rl": 8726.6,
+        "susp_rl": 0.004,
+        "wheel_rr": 8726.6,
+        "susp_rr": 0.0044,
+        "steer_fl": -0.0,
+        "steer_fr": -0.0
+      },
+      "pos": [
+        56.488,
+        0.009,
+        0.0007
+      ],
+      "quat": [
+        -0.0,
+        -0.00161,
+        4e-05,
+        1.0
+      ]
+    },
+    {
+      "t": 8.2,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 8932.1,
+        "susp_fl": -0.005,
+        "wheel_fr": 8932.1,
+        "susp_fr": -0.0051,
+        "wheel_rl": 8932.0,
+        "susp_rl": 0.0042,
+        "wheel_rr": 8932.0,
+        "susp_rr": 0.0038,
+        "steer_fl": -0.0,
+        "steer_fr": -0.0
+      },
+      "pos": [
+        57.819,
+        0.009,
+        0.0007
+      ],
+      "quat": [
+        -0.0,
+        -0.00151,
+        3e-05,
+        1.0
+      ]
+    },
+    {
+      "t": 8.3,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 9138.4,
+        "susp_fl": -0.0047,
+        "wheel_fr": 9138.4,
+        "susp_fr": -0.0045,
+        "wheel_rl": 9138.4,
+        "susp_rl": 0.0036,
+        "wheel_rr": 9138.4,
+        "susp_rr": 0.0035,
+        "steer_fl": -0.0,
+        "steer_fr": -0.0
+      },
+      "pos": [
+        59.157,
+        0.009,
+        0.0006
+      ],
+      "quat": [
+        -0.0,
+        -0.00138,
+        2e-05,
+        1.0
+      ]
+    },
+    {
+      "t": 8.4,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 9345.5,
+        "susp_fl": -0.0044,
+        "wheel_fr": 9345.5,
+        "susp_fr": -0.0044,
+        "wheel_rl": 9345.6,
+        "susp_rl": 0.0031,
+        "wheel_rr": 9345.6,
+        "susp_rr": 0.0034,
+        "steer_fl": -0.0,
+        "steer_fr": -0.0
+      },
+      "pos": [
+        60.5,
+        0.009,
+        0.0006
+      ],
+      "quat": [
+        -1e-05,
+        -0.00127,
+        2e-05,
+        1.0
+      ],
+      "label": "50 km/h, lane kept"
+    },
+    {
+      "t": 8.5,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 9553.4,
+        "susp_fl": -0.0039,
+        "wheel_fr": 9553.4,
+        "susp_fr": -0.004,
+        "wheel_rl": 9553.6,
+        "susp_rl": 0.003,
+        "wheel_rr": 9553.6,
+        "susp_rr": 0.003,
+        "steer_fl": -0.0,
+        "steer_fr": -0.0
+      },
+      "pos": [
+        61.849,
+        0.009,
+        0.0005
+      ],
+      "quat": [
+        -0.0,
+        -0.00119,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "t": 8.6,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 9762.1,
+        "susp_fl": -0.0038,
+        "wheel_fr": 9762.1,
+        "susp_fr": -0.0036,
+        "wheel_rl": 9762.4,
+        "susp_rl": 0.003,
+        "wheel_rr": 9762.4,
+        "susp_rr": 0.0027,
+        "steer_fl": -0.01,
+        "steer_fr": -0.01
+      },
+      "pos": [
+        63.202,
+        0.009,
+        0.0005
+      ],
+      "quat": [
+        -1e-05,
+        -0.00113,
+        -1e-05,
+        1.0
+      ]
+    },
+    {
+      "t": 8.7,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 9971.4,
+        "susp_fl": -0.0037,
+        "wheel_fr": 9971.4,
+        "susp_fr": -0.0036,
+        "wheel_rl": 9971.8,
+        "susp_rl": 0.0026,
+        "wheel_rr": 9971.7,
+        "susp_rr": 0.0029,
+        "steer_fl": 0.02,
+        "steer_fr": 0.02
+      },
+      "pos": [
+        64.56,
+        0.009,
+        0.0005
+      ],
+      "quat": [
+        1e-05,
+        -0.00105,
+        -0.0,
+        1.0
+      ]
+    },
+    {
+      "t": 8.8,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 10181.3,
+        "susp_fl": -0.0033,
+        "wheel_fr": 10181.4,
+        "susp_fr": -0.0033,
+        "wheel_rl": 10181.7,
+        "susp_rl": 0.0025,
+        "wheel_rr": 10181.8,
+        "susp_rr": 0.0026,
+        "steer_fl": 0.05,
+        "steer_fr": 0.05
+      },
+      "pos": [
+        65.922,
+        0.01,
+        0.0005
+      ],
+      "quat": [
+        2e-05,
+        -0.00099,
+        0.00014,
+        1.0
+      ]
+    },
+    {
+      "t": 8.9,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 10391.7,
+        "susp_fl": -0.0033,
+        "wheel_fr": 10391.9,
+        "susp_fr": -0.003,
+        "wheel_rl": 10392.3,
+        "susp_rl": 0.0027,
+        "wheel_rr": 10392.4,
+        "susp_rr": 0.0024,
+        "steer_fl": 0.02,
+        "steer_fr": 0.02
+      },
+      "pos": [
+        67.288,
+        0.011,
+        0.0005
+      ],
+      "quat": [
+        -0.0,
+        -0.00098,
+        0.0003,
+        1.0
+      ]
+    },
+    {
+      "t": 9.0,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 10602.7,
+        "susp_fl": -0.0032,
+        "wheel_fr": 10602.9,
+        "susp_fr": -0.0031,
+        "wheel_rl": 10603.3,
+        "susp_rl": 0.0022,
+        "wheel_rr": 10603.5,
+        "susp_rr": 0.0026,
+        "steer_fl": 0.07,
+        "steer_fr": 0.07
+      },
+      "pos": [
+        68.656,
+        0.012,
+        0.0004
+      ],
+      "quat": [
+        2e-05,
+        -0.00089,
+        0.00042,
+        1.0
+      ]
+    },
+    {
+      "t": 9.1,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 10813.8,
+        "susp_fl": -0.0029,
+        "wheel_fr": 10814.5,
+        "susp_fr": -0.0024,
+        "wheel_rl": 10814.5,
+        "susp_rl": 0.0018,
+        "wheel_rr": 10815.1,
+        "susp_rr": 0.0023,
+        "steer_fl": 0.37,
+        "steer_fr": 0.38
+      },
+      "pos": [
+        70.028,
+        0.016,
+        0.0004
+      ],
+      "quat": [
+        0.00017,
+        -0.00079,
+        0.00119,
+        1.0
+      ]
+    },
+    {
+      "t": 9.2,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 11025.2,
+        "susp_fl": -0.0031,
+        "wheel_fr": 11027.1,
+        "susp_fr": -0.0019,
+        "wheel_rl": 11025.9,
+        "susp_rl": 0.0016,
+        "wheel_rr": 11027.6,
+        "susp_rr": 0.0028,
+        "steer_fl": 0.75,
+        "steer_fr": 0.74
+      },
+      "pos": [
+        71.402,
+        0.028,
+        0.0004
+      ],
+      "quat": [
+        0.00026,
+        -0.00077,
+        0.00334,
+        0.99999
+      ]
+    },
+    {
+      "t": 9.3,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 11236.7,
+        "susp_fl": -0.0032,
+        "wheel_fr": 11240.4,
+        "susp_fr": -0.0022,
+        "wheel_rl": 11237.4,
+        "susp_rl": 0.0015,
+        "wheel_rr": 11240.9,
+        "susp_rr": 0.0024,
+        "steer_fl": 0.97,
+        "steer_fr": 0.96
+      },
+      "pos": [
+        72.779,
+        0.051,
+        0.0004
+      ],
+      "quat": [
+        0.0003,
+        -0.00076,
+        0.00675,
+        0.99998
+      ]
+    },
+    {
+      "t": 9.4,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 11448.4,
+        "susp_fl": -0.0033,
+        "wheel_fr": 11454.5,
+        "susp_fr": -0.0015,
+        "wheel_rl": 11448.9,
+        "susp_rl": 0.0009,
+        "wheel_rr": 11454.8,
+        "susp_rr": 0.0029,
+        "steer_fl": 1.34,
+        "steer_fr": 1.32
+      },
+      "pos": [
+        74.158,
+        0.088,
+        0.0004
+      ],
+      "quat": [
+        0.00054,
+        -0.00072,
+        0.01124,
+        0.99994
+      ]
+    },
+    {
+      "t": 9.5,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 11660.1,
+        "susp_fl": -0.0034,
+        "wheel_fr": 11669.3,
+        "susp_fr": -0.0012,
+        "wheel_rl": 11660.5,
+        "susp_rl": 0.0008,
+        "wheel_rr": 11669.5,
+        "susp_rr": 0.0029,
+        "steer_fl": 1.61,
+        "steer_fr": 1.58
+      },
+      "pos": [
+        75.538,
+        0.143,
+        0.0005
+      ],
+      "quat": [
+        0.00055,
+        -0.00068,
+        0.01711,
+        0.99985
+      ]
+    },
+    {
+      "t": 9.6,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 11871.8,
+        "susp_fl": -0.0035,
+        "wheel_fr": 11884.7,
+        "susp_fr": -0.0012,
+        "wheel_rl": 11872.1,
+        "susp_rl": 0.0006,
+        "wheel_rr": 11884.8,
+        "susp_rr": 0.003,
+        "steer_fl": 1.74,
+        "steer_fr": 1.72
+      },
+      "pos": [
+        76.919,
+        0.218,
+        0.0005
+      ],
+      "quat": [
+        0.00062,
+        -0.00063,
+        0.02385,
+        0.99972
+      ]
+    },
+    {
+      "t": 9.7,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 12083.7,
+        "susp_fl": -0.0037,
+        "wheel_fr": 12100.7,
+        "susp_fr": -0.0008,
+        "wheel_rl": 12083.9,
+        "susp_rl": 0.0004,
+        "wheel_rr": 12100.5,
+        "susp_rr": 0.0029,
+        "steer_fl": 1.99,
+        "steer_fr": 1.95
+      },
+      "pos": [
+        78.301,
+        0.314,
+        0.0005
+      ],
+      "quat": [
+        0.00082,
+        -0.00059,
+        0.03124,
+        0.99951
+      ]
+    },
+    {
+      "t": 9.8,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 12295.7,
+        "susp_fl": -0.0041,
+        "wheel_fr": 12317.1,
+        "susp_fr": -0.0002,
+        "wheel_rl": 12295.8,
+        "susp_rl": -0.0001,
+        "wheel_rr": 12316.8,
+        "susp_rr": 0.0035,
+        "steer_fl": 2.1,
+        "steer_fr": 2.05
+      },
+      "pos": [
+        79.683,
+        0.434,
+        0.0006
+      ],
+      "quat": [
+        0.0012,
+        -0.00058,
+        0.03952,
+        0.99922
+      ]
+    },
+    {
+      "t": 9.9,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 12507.9,
+        "susp_fl": -0.004,
+        "wheel_fr": 12533.8,
+        "susp_fr": -0.0004,
+        "wheel_rl": 12507.9,
+        "susp_rl": -0.0004,
+        "wheel_rr": 12533.4,
+        "susp_rr": 0.0033,
+        "steer_fl": 2.02,
+        "steer_fr": 1.99
+      },
+      "pos": [
+        81.064,
+        0.578,
+        0.0007
+      ],
+      "quat": [
+        0.00112,
+        -0.00056,
+        0.04791,
+        0.99885
+      ]
+    },
+    {
+      "t": 10.0,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 12720.3,
+        "susp_fl": -0.0029,
+        "wheel_fr": 12750.5,
+        "susp_fr": -0.0016,
+        "wheel_rl": 12720.3,
+        "susp_rl": 0.0005,
+        "wheel_rr": 12750.0,
+        "susp_rr": 0.0021,
+        "steer_fl": 1.83,
+        "steer_fr": 1.8
+      },
+      "pos": [
+        82.444,
+        0.744,
+        0.0006
+      ],
+      "quat": [
+        0.00042,
+        -0.00056,
+        0.05578,
+        0.99844
+      ]
+    },
+    {
+      "t": 10.1,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 12933.0,
+        "susp_fl": -0.0027,
+        "wheel_fr": 12967.1,
+        "susp_fr": -0.0009,
+        "wheel_rl": 12933.1,
+        "susp_rl": 0.0008,
+        "wheel_rr": 12966.4,
+        "susp_rr": 0.002,
+        "steer_fl": 1.61,
+        "steer_fr": 1.59
+      },
+      "pos": [
+        83.823,
+        0.928,
+        0.0004
+      ],
+      "quat": [
+        0.00054,
+        -0.00051,
+        0.06277,
+        0.99803
+      ]
+    },
+    {
+      "t": 10.2,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 13146.1,
+        "susp_fl": -0.002,
+        "wheel_fr": 13183.4,
+        "susp_fr": -0.0013,
+        "wheel_rl": 13146.2,
+        "susp_rl": 0.0009,
+        "wheel_rr": 13182.7,
+        "susp_rr": 0.0018,
+        "steer_fl": 1.29,
+        "steer_fr": 1.27
+      },
+      "pos": [
+        85.201,
+        1.127,
+        0.0003
+      ],
+      "quat": [
+        0.00031,
+        -0.00049,
+        0.06872,
+        0.99764
+      ]
+    },
+    {
+      "t": 10.3,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 13359.7,
+        "susp_fl": -0.002,
+        "wheel_fr": 13399.5,
+        "susp_fr": -0.0014,
+        "wheel_rl": 13359.9,
+        "susp_rl": 0.001,
+        "wheel_rr": 13398.8,
+        "susp_rr": 0.0018,
+        "steer_fl": 0.93,
+        "steer_fr": 0.93
+      },
+      "pos": [
+        86.579,
+        1.337,
+        0.0002
+      ],
+      "quat": [
+        0.00021,
+        -0.00049,
+        0.07326,
+        0.99731
+      ]
+    },
+    {
+      "t": 10.4,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 13573.7,
+        "susp_fl": -0.0019,
+        "wheel_fr": 13615.3,
+        "susp_fr": -0.0011,
+        "wheel_rl": 13573.9,
+        "susp_rl": 0.0014,
+        "wheel_rr": 13614.7,
+        "susp_rr": 0.0016,
+        "steer_fl": 0.75,
+        "steer_fr": 0.75
+      },
+      "pos": [
+        87.956,
+        1.555,
+        0.0002
+      ],
+      "quat": [
+        0.00021,
+        -0.00047,
+        0.07669,
+        0.99705
+      ],
+      "label": "Lane change round the parked van"
+    },
+    {
+      "t": 10.5,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 13788.0,
+        "susp_fl": -0.0015,
+        "wheel_fr": 13831.1,
+        "susp_fr": -0.0016,
+        "wheel_rl": 13788.3,
+        "susp_rl": 0.0013,
+        "wheel_rr": 13830.5,
+        "susp_rr": 0.0012,
+        "steer_fl": 0.47,
+        "steer_fr": 0.47
+      },
+      "pos": [
+        89.333,
+        1.779,
+        0.0002
+      ],
+      "quat": [
+        9e-05,
+        -0.00049,
+        0.07924,
+        0.99686
+      ]
+    },
+    {
+      "t": 10.6,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 14002.9,
+        "susp_fl": -0.0015,
+        "wheel_fr": 14046.5,
+        "susp_fr": -0.0019,
+        "wheel_rl": 14003.2,
+        "susp_rl": 0.0013,
+        "wheel_rr": 14045.9,
+        "susp_rr": 0.0013,
+        "steer_fl": -0.06,
+        "steer_fr": -0.06
+      },
+      "pos": [
+        90.711,
+        2.004,
+        0.0003
+      ],
+      "quat": [
+        -8e-05,
+        -0.00048,
+        0.08027,
+        0.99677
+      ]
+    },
+    {
+      "t": 10.7,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 14218.3,
+        "susp_fl": -0.0011,
+        "wheel_fr": 14261.5,
+        "susp_fr": -0.0015,
+        "wheel_rl": 14218.7,
+        "susp_rl": 0.0013,
+        "wheel_rr": 14260.9,
+        "susp_rr": 0.0008,
+        "steer_fl": -0.42,
+        "steer_fr": -0.43
+      },
+      "pos": [
+        92.09,
+        2.224,
+        0.0003
+      ],
+      "quat": [
+        -0.00013,
+        -0.00041,
+        0.07931,
+        0.99685
+      ]
+    },
+    {
+      "t": 10.8,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 14434.4,
+        "susp_fl": -0.0004,
+        "wheel_fr": 14476.2,
+        "susp_fr": -0.0019,
+        "wheel_rl": 14434.7,
+        "susp_rl": 0.0016,
+        "wheel_rr": 14475.6,
+        "susp_rr": 0.0002,
+        "steer_fl": -0.85,
+        "steer_fr": -0.86
+      },
+      "pos": [
+        93.471,
+        2.435,
+        0.0003
+      ],
+      "quat": [
+        -0.00031,
+        -0.00039,
+        0.07687,
+        0.99704
+      ]
+    },
+    {
+      "t": 10.9,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 14651.2,
+        "susp_fl": -0.0003,
+        "wheel_fr": 14690.6,
+        "susp_fr": -0.0023,
+        "wheel_rl": 14651.3,
+        "susp_rl": 0.002,
+        "wheel_rr": 14689.9,
+        "susp_rr": 0.0001,
+        "steer_fl": -1.34,
+        "steer_fr": -1.36
+      },
+      "pos": [
+        94.854,
+        2.632,
+        0.0003
+      ],
+      "quat": [
+        -0.00054,
+        -0.0004,
+        0.07248,
+        0.99737
+      ]
+    },
+    {
+      "t": 11.0,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 14868.4,
+        "susp_fl": -0.0004,
+        "wheel_fr": 14904.7,
+        "susp_fr": -0.002,
+        "wheel_rl": 14868.3,
+        "susp_rl": 0.0016,
+        "wheel_rr": 14903.8,
+        "susp_rr": -0.0,
+        "steer_fl": -1.48,
+        "steer_fr": -1.5
+      },
+      "pos": [
+        96.24,
+        2.81,
+        0.0003
+      ],
+      "quat": [
+        -0.00045,
+        -0.00039,
+        0.06664,
+        0.99778
+      ]
+    },
+    {
+      "t": 11.1,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 15085.8,
+        "susp_fl": 0.0001,
+        "wheel_fr": 15118.6,
+        "susp_fr": -0.0021,
+        "wheel_rl": 15085.6,
+        "susp_rl": 0.0023,
+        "wheel_rr": 15117.7,
+        "susp_rr": -0.0002,
+        "steer_fl": -1.65,
+        "steer_fr": -1.68
+      },
+      "pos": [
+        97.628,
+        2.97,
+        0.0003
+      ],
+      "quat": [
+        -0.00063,
+        -0.00041,
+        0.06025,
+        0.99818
+      ]
+    },
+    {
+      "t": 11.2,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 15303.5,
+        "susp_fl": -0.0002,
+        "wheel_fr": 15332.5,
+        "susp_fr": -0.0021,
+        "wheel_rl": 15303.2,
+        "susp_rl": 0.0018,
+        "wheel_rr": 15331.5,
+        "susp_rr": 0.0003,
+        "steer_fl": -1.69,
+        "steer_fr": -1.72
+      },
+      "pos": [
+        99.019,
+        3.11,
+        0.0004
+      ],
+      "quat": [
+        -0.00053,
+        -0.00045,
+        0.05329,
+        0.99858
+      ]
+    },
+    {
+      "t": 11.3,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 15521.2,
+        "susp_fl": -0.0008,
+        "wheel_fr": 15546.5,
+        "susp_fr": -0.0026,
+        "wheel_rl": 15520.8,
+        "susp_rl": 0.0022,
+        "wheel_rr": 15545.4,
+        "susp_rr": 0.0001,
+        "steer_fl": -1.66,
+        "steer_fr": -1.69
+      },
+      "pos": [
+        100.413,
+        3.23,
+        0.0004
+      ],
+      "quat": [
+        -0.00051,
+        -0.00048,
+        0.04639,
+        0.99892
+      ]
+    },
+    {
+      "t": 11.4,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 15739.0,
+        "susp_fl": -0.0002,
+        "wheel_fr": 15760.5,
+        "susp_fr": -0.0025,
+        "wheel_rl": 15738.4,
+        "susp_rl": 0.0025,
+        "wheel_rr": 15759.4,
+        "susp_rr": 0.0001,
+        "steer_fl": -1.74,
+        "steer_fr": -1.77
+      },
+      "pos": [
+        101.808,
+        3.331,
+        0.0004
+      ],
+      "quat": [
+        -0.00063,
+        -0.00042,
+        0.03943,
+        0.99922
+      ]
+    },
+    {
+      "t": 11.5,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 15956.7,
+        "susp_fl": -0.0004,
+        "wheel_fr": 15974.4,
+        "susp_fr": -0.0022,
+        "wheel_rl": 15956.0,
+        "susp_rl": 0.0016,
+        "wheel_rr": 15973.2,
+        "susp_rr": -0.0001,
+        "steer_fl": -1.65,
+        "steer_fr": -1.68
+      },
+      "pos": [
+        103.204,
+        3.412,
+        0.0003
+      ],
+      "quat": [
+        -0.00048,
+        -0.00035,
+        0.03237,
+        0.99948
+      ]
+    },
+    {
+      "t": 11.6,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 16174.2,
+        "susp_fl": -0.0004,
+        "wheel_fr": 16188.4,
+        "susp_fr": -0.0017,
+        "wheel_rl": 16173.4,
+        "susp_rl": 0.0012,
+        "wheel_rr": 16187.3,
+        "susp_rr": 0.0006,
+        "steer_fl": -1.32,
+        "steer_fr": -1.34
+      },
+      "pos": [
+        104.602,
+        3.477,
+        0.0003
+      ],
+      "quat": [
+        -0.00029,
+        -0.00033,
+        0.02617,
+        0.99966
+      ]
+    },
+    {
+      "t": 11.7,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 16391.4,
+        "susp_fl": -0.0007,
+        "wheel_fr": 16402.8,
+        "susp_fr": -0.0017,
+        "wheel_rl": 16390.6,
+        "susp_rl": 0.002,
+        "wheel_rr": 16401.7,
+        "susp_rr": 0.0004,
+        "steer_fl": -1.23,
+        "steer_fr": -1.25
+      },
+      "pos": [
+        106.0,
+        3.528,
+        0.0002
+      ],
+      "quat": [
+        -0.00038,
+        -0.00038,
+        0.02096,
+        0.99978
+      ]
+    },
+    {
+      "t": 11.8,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 16608.6,
+        "susp_fl": -0.0009,
+        "wheel_fr": 16617.4,
+        "susp_fr": -0.002,
+        "wheel_rl": 16607.7,
+        "susp_rl": 0.0017,
+        "wheel_rr": 16616.3,
+        "susp_rr": 0.0006,
+        "steer_fl": -1.09,
+        "steer_fr": -1.1
+      },
+      "pos": [
+        107.399,
+        3.567,
+        0.0002
+      ],
+      "quat": [
+        -0.00026,
+        -0.00043,
+        0.01617,
+        0.99987
+      ]
+    },
+    {
+      "t": 11.9,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 16825.6,
+        "susp_fl": -0.0009,
+        "wheel_fr": 16832.1,
+        "susp_fr": -0.0018,
+        "wheel_rl": 16824.7,
+        "susp_rl": 0.0013,
+        "wheel_rr": 16831.1,
+        "susp_rr": 0.0008,
+        "steer_fl": -0.91,
+        "steer_fr": -0.92
+      },
+      "pos": [
+        108.799,
+        3.595,
+        0.0002
+      ],
+      "quat": [
+        -0.00018,
+        -0.00044,
+        0.01202,
+        0.99993
+      ]
+    },
+    {
+      "t": 12.0,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 17042.4,
+        "susp_fl": -0.0012,
+        "wheel_fr": 17047.1,
+        "susp_fr": -0.0014,
+        "wheel_rl": 17041.5,
+        "susp_rl": 0.0013,
+        "wheel_rr": 17046.0,
+        "susp_rr": 0.0009,
+        "steer_fl": -0.76,
+        "steer_fr": -0.77
+      },
+      "pos": [
+        110.2,
+        3.614,
+        0.0002
+      ],
+      "quat": [
+        -0.00017,
+        -0.0004,
+        0.00854,
+        0.99996
+      ]
+    },
+    {
+      "t": 12.1,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 17259.1,
+        "susp_fl": -0.001,
+        "wheel_fr": 17262.2,
+        "susp_fr": -0.0017,
+        "wheel_rl": 17258.3,
+        "susp_rl": 0.0014,
+        "wheel_rr": 17261.2,
+        "susp_rr": 0.0006,
+        "steer_fl": -0.65,
+        "steer_fr": -0.66
+      },
+      "pos": [
+        111.601,
+        3.626,
+        0.0003
+      ],
+      "quat": [
+        -0.00015,
+        -0.00038,
+        0.00561,
+        0.99998
+      ]
+    },
+    {
+      "t": 12.2,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 17475.7,
+        "susp_fl": -0.0009,
+        "wheel_fr": 17477.5,
+        "susp_fr": -0.0015,
+        "wheel_rl": 17474.9,
+        "susp_rl": 0.0011,
+        "wheel_rr": 17476.6,
+        "susp_rr": 0.0009,
+        "steer_fl": -0.48,
+        "steer_fr": -0.48
+      },
+      "pos": [
+        113.002,
+        3.632,
+        0.0002
+      ],
+      "quat": [
+        -8e-05,
+        -0.00039,
+        0.00325,
+        0.99999
+      ]
+    },
+    {
+      "t": 12.3,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 17692.1,
+        "susp_fl": -0.0012,
+        "wheel_fr": 17692.9,
+        "susp_fr": -0.0011,
+        "wheel_rl": 17691.4,
+        "susp_rl": 0.0009,
+        "wheel_rr": 17692.0,
+        "susp_rr": 0.001,
+        "steer_fl": -0.4,
+        "steer_fr": -0.4
+      },
+      "pos": [
+        114.403,
+        3.633,
+        0.0002
+      ],
+      "quat": [
+        -0.0001,
+        -0.00036,
+        0.00142,
+        1.0
+      ]
+    },
+    {
+      "t": 12.4,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 17908.4,
+        "susp_fl": -0.0009,
+        "wheel_fr": 17908.4,
+        "susp_fr": -0.0013,
+        "wheel_rl": 17907.7,
+        "susp_rl": 0.0008,
+        "wheel_rr": 17907.6,
+        "susp_rr": 0.0006,
+        "steer_fl": -0.33,
+        "steer_fr": -0.33
+      },
+      "pos": [
+        115.804,
+        3.631,
+        0.0002
+      ],
+      "quat": [
+        -6e-05,
+        -0.00031,
+        -0.0001,
+        1.0
+      ]
+    },
+    {
+      "t": 12.5,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 18124.6,
+        "susp_fl": -0.0007,
+        "wheel_fr": 18124.0,
+        "susp_fr": -0.001,
+        "wheel_rl": 18124.0,
+        "susp_rl": 0.0012,
+        "wheel_rr": 18123.2,
+        "susp_rr": 0.0007,
+        "steer_fl": -0.2,
+        "steer_fr": -0.2
+      },
+      "pos": [
+        117.206,
+        3.626,
+        0.0002
+      ],
+      "quat": [
+        -2e-05,
+        -0.00031,
+        -0.00125,
+        1.0
+      ]
+    },
+    {
+      "t": 12.6,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 18340.8,
+        "susp_fl": -0.0012,
+        "wheel_fr": 18339.7,
+        "susp_fr": -0.0009,
+        "wheel_rl": 18340.1,
+        "susp_rl": 0.0012,
+        "wheel_rr": 18339.0,
+        "susp_rr": 0.0007,
+        "steer_fl": -0.12,
+        "steer_fr": -0.12
+      },
+      "pos": [
+        118.607,
+        3.619,
+        0.0002
+      ],
+      "quat": [
+        -2e-05,
+        -0.00035,
+        -0.0019,
+        1.0
+      ]
+    },
+    {
+      "t": 12.7,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 18556.8,
+        "susp_fl": -0.0011,
+        "wheel_fr": 18555.5,
+        "susp_fr": -0.0014,
+        "wheel_rl": 18556.3,
+        "susp_rl": 0.0012,
+        "wheel_rr": 18554.9,
+        "susp_rr": 0.0007,
+        "steer_fl": -0.16,
+        "steer_fr": -0.16
+      },
+      "pos": [
+        120.008,
+        3.612,
+        0.0002
+      ],
+      "quat": [
+        -6e-05,
+        -0.00037,
+        -0.00244,
+        1.0
+      ]
+    },
+    {
+      "t": 12.8,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 18772.9,
+        "susp_fl": -0.0008,
+        "wheel_fr": 18771.2,
+        "susp_fr": -0.0012,
+        "wheel_rl": 18772.4,
+        "susp_rl": 0.001,
+        "wheel_rr": 18770.6,
+        "susp_rr": 0.0008,
+        "steer_fl": -0.2,
+        "steer_fr": -0.2
+      },
+      "pos": [
+        121.41,
+        3.602,
+        0.0002
+      ],
+      "quat": [
+        -6e-05,
+        -0.00034,
+        -0.00318,
+        0.99999
+      ]
+    },
+    {
+      "t": 12.9,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 18989.0,
+        "susp_fl": -0.0009,
+        "wheel_fr": 18986.8,
+        "susp_fr": -0.0007,
+        "wheel_rl": 18988.5,
+        "susp_rl": 0.0007,
+        "wheel_rr": 18986.3,
+        "susp_rr": 0.0005,
+        "steer_fl": -0.21,
+        "steer_fr": -0.21
+      },
+      "pos": [
+        122.81,
+        3.59,
+        0.0002
+      ],
+      "quat": [
+        -5e-05,
+        -0.00027,
+        -0.004,
+        0.99999
+      ]
+    },
+    {
+      "t": 13.0,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 19205.0,
+        "susp_fl": -0.0006,
+        "wheel_fr": 19202.3,
+        "susp_fr": -0.0011,
+        "wheel_rl": 19204.5,
+        "susp_rl": 0.0006,
+        "wheel_rr": 19201.8,
+        "susp_rr": 0.0006,
+        "steer_fl": -0.31,
+        "steer_fr": -0.31
+      },
+      "pos": [
+        124.21,
+        3.574,
+        0.0002
+      ],
+      "quat": [
+        -0.0001,
+        -0.00023,
+        -0.00501,
+        0.99999
+      ]
+    },
+    {
+      "t": 13.1,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 19421.1,
+        "susp_fl": -0.0002,
+        "wheel_fr": 19417.6,
+        "susp_fr": -0.001,
+        "wheel_rl": 19420.7,
+        "susp_rl": 0.0008,
+        "wheel_rr": 19417.1,
+        "susp_rr": 0.0003,
+        "steer_fl": -0.46,
+        "steer_fr": -0.47
+      },
+      "pos": [
+        125.61,
+        3.554,
+        0.0002
+      ],
+      "quat": [
+        -0.00016,
+        -0.00023,
+        -0.00652,
+        0.99998
+      ]
+    },
+    {
+      "t": 13.2,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 19637.5,
+        "susp_fl": -0.0007,
+        "wheel_fr": 19632.7,
+        "susp_fr": -0.001,
+        "wheel_rl": 19637.0,
+        "susp_rl": 0.0012,
+        "wheel_rr": 19632.3,
+        "susp_rr": 0.0002,
+        "steer_fl": -0.67,
+        "steer_fr": -0.67
+      },
+      "pos": [
+        127.009,
+        3.527,
+        0.0002
+      ],
+      "quat": [
+        -0.0002,
+        -0.00027,
+        -0.00881,
+        0.99996
+      ]
+    },
+    {
+      "t": 13.3,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 19854.1,
+        "susp_fl": -0.0005,
+        "wheel_fr": 19847.7,
+        "susp_fr": -0.0017,
+        "wheel_rl": 19853.6,
+        "susp_rl": 0.0013,
+        "wheel_rr": 19847.2,
+        "susp_rr": 0.0006,
+        "steer_fl": -0.9,
+        "steer_fr": -0.91
+      },
+      "pos": [
+        128.408,
+        3.489,
+        0.0002
+      ],
+      "quat": [
+        -0.00031,
+        -0.00032,
+        -0.01197,
+        0.99993
+      ]
+    },
+    {
+      "t": 13.4,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 20071.1,
+        "susp_fl": -0.0002,
+        "wheel_fr": 20062.4,
+        "susp_fr": -0.0019,
+        "wheel_rl": 20070.5,
+        "susp_rl": 0.0015,
+        "wheel_rr": 20061.8,
+        "susp_rr": 0.0002,
+        "steer_fl": -1.14,
+        "steer_fr": -1.15
+      },
+      "pos": [
+        129.807,
+        3.439,
+        0.0002
+      ],
+      "quat": [
+        -0.0004,
+        -0.00034,
+        -0.01613,
+        0.99987
+      ]
+    },
+    {
+      "t": 13.5,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 20288.3,
+        "susp_fl": -0.0004,
+        "wheel_fr": 20276.9,
+        "susp_fr": -0.0017,
+        "wheel_rl": 20287.6,
+        "susp_rl": 0.0017,
+        "wheel_rr": 20276.3,
+        "susp_rr": 0.0001,
+        "steer_fl": -1.32,
+        "steer_fr": -1.34
+      },
+      "pos": [
+        131.205,
+        3.373,
+        0.0003
+      ],
+      "quat": [
+        -0.00048,
+        -0.00032,
+        -0.02114,
+        0.99978
+      ]
+    },
+    {
+      "t": 13.6,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 20504.4,
+        "susp_fl": 0.0014,
+        "wheel_fr": 20490.0,
+        "susp_fr": 0.0006,
+        "wheel_rl": 20503.7,
+        "susp_rl": -0.0006,
+        "wheel_rr": 20489.4,
+        "susp_rr": -0.0014,
+        "steer_fl": -1.38,
+        "steer_fr": -1.4
+      },
+      "pos": [
+        132.596,
+        3.291,
+        0.0002
+      ],
+      "quat": [
+        -0.00033,
+        0.00034,
+        -0.02669,
+        0.99964
+      ]
+    },
+    {
+      "t": 13.7,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 20718.7,
+        "susp_fl": 0.0053,
+        "wheel_fr": 20701.1,
+        "susp_fr": 0.0041,
+        "wheel_rl": 20717.9,
+        "susp_rl": -0.0036,
+        "wheel_rr": 20700.6,
+        "susp_rr": -0.0049,
+        "steer_fl": -1.45,
+        "steer_fr": -1.47
+      },
+      "pos": [
+        133.974,
+        3.194,
+        -0.0001
+      ],
+      "quat": [
+        -0.00032,
+        0.00152,
+        -0.03247,
+        0.99947
+      ]
+    },
+    {
+      "t": 13.8,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 20931.4,
+        "susp_fl": 0.008,
+        "wheel_fr": 20910.5,
+        "susp_fr": 0.0064,
+        "wheel_rl": 20930.6,
+        "susp_rl": -0.0049,
+        "wheel_rr": 20910.0,
+        "susp_rr": -0.0066,
+        "steer_fl": -1.57,
+        "steer_fr": -1.6
+      },
+      "pos": [
+        135.339,
+        3.08,
+        -0.0005
+      ],
+      "quat": [
+        -0.00033,
+        0.0022,
+        -0.0386,
+        0.99925
+      ]
+    },
+    {
+      "t": 13.9,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 21142.4,
+        "susp_fl": 0.0081,
+        "wheel_fr": 21118.1,
+        "susp_fr": 0.0069,
+        "wheel_rl": 21141.6,
+        "susp_rl": -0.0049,
+        "wheel_rr": 21117.6,
+        "susp_rr": -0.0061,
+        "steer_fl": -1.52,
+        "steer_fr": -1.55
+      },
+      "pos": [
+        136.692,
+        2.949,
+        -0.0008
+      ],
+      "quat": [
+        -0.00021,
+        0.00219,
+        -0.04489,
+        0.99899
+      ]
+    },
+    {
+      "t": 14.0,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 21351.5,
+        "susp_fl": 0.0072,
+        "wheel_fr": 21324.0,
+        "susp_fr": 0.006,
+        "wheel_rl": 21350.6,
+        "susp_rl": -0.0042,
+        "wheel_rr": 21323.6,
+        "susp_rr": -0.0048,
+        "steer_fl": -1.4,
+        "steer_fr": -1.43
+      },
+      "pos": [
+        138.033,
+        2.805,
+        -0.0009
+      ],
+      "quat": [
+        -0.00018,
+        0.00186,
+        -0.05071,
+        0.99871
+      ]
+    },
+    {
+      "t": 14.1,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 21558.7,
+        "susp_fl": 0.006,
+        "wheel_fr": 21528.2,
+        "susp_fr": 0.005,
+        "wheel_rl": 21557.8,
+        "susp_rl": -0.0034,
+        "wheel_rr": 21527.9,
+        "susp_rr": -0.0044,
+        "steer_fl": -1.38,
+        "steer_fr": -1.4
+      },
+      "pos": [
+        139.359,
+        2.647,
+        -0.0007
+      ],
+      "quat": [
+        -0.00021,
+        0.00158,
+        -0.05621,
+        0.99842
+      ]
+    },
+    {
+      "t": 14.2,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 21764.0,
+        "susp_fl": 0.0054,
+        "wheel_fr": 21730.7,
+        "susp_fr": 0.0047,
+        "wheel_rl": 21763.1,
+        "susp_rl": -0.0034,
+        "wheel_rr": 21730.4,
+        "susp_rr": -0.0044,
+        "steer_fl": -1.28,
+        "steer_fr": -1.3
+      },
+      "pos": [
+        140.673,
+        2.477,
+        -0.0005
+      ],
+      "quat": [
+        -0.00011,
+        0.00151,
+        -0.06139,
+        0.99811
+      ]
+    },
+    {
+      "t": 14.3,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 21967.3,
+        "susp_fl": 0.0055,
+        "wheel_fr": 21931.4,
+        "susp_fr": 0.0048,
+        "wheel_rl": 21966.5,
+        "susp_rl": -0.004,
+        "wheel_rr": 21931.2,
+        "susp_rr": -0.0043,
+        "steer_fl": -1.13,
+        "steer_fr": -1.15
+      },
+      "pos": [
+        141.973,
+        2.297,
+        -0.0004
+      ],
+      "quat": [
+        -7e-05,
+        0.00158,
+        -0.0661,
+        0.99781
+      ]
+    },
+    {
+      "t": 14.4,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 22168.6,
+        "susp_fl": 0.0055,
+        "wheel_fr": 22130.5,
+        "susp_fr": 0.0052,
+        "wheel_rl": 22167.8,
+        "susp_rl": -0.0043,
+        "wheel_rr": 22130.4,
+        "susp_rr": -0.0046,
+        "steer_fl": -0.91,
+        "steer_fr": -0.92
+      },
+      "pos": [
+        143.261,
+        2.109,
+        -0.0004
+      ],
+      "quat": [
+        2e-05,
+        0.00166,
+        -0.07008,
+        0.99754
+      ]
+    },
+    {
+      "t": 14.5,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 22367.8,
+        "susp_fl": 0.006,
+        "wheel_fr": 22328.1,
+        "susp_fr": 0.0056,
+        "wheel_rl": 22367.1,
+        "susp_rl": -0.0041,
+        "wheel_rr": 22328.1,
+        "susp_rr": -0.0047,
+        "steer_fl": -0.67,
+        "steer_fr": -0.68
+      },
+      "pos": [
+        144.536,
+        1.917,
+        -0.0006
+      ],
+      "quat": [
+        5e-05,
+        0.0017,
+        -0.07309,
+        0.99732
+      ]
+    },
+    {
+      "t": 14.6,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 22565.1,
+        "susp_fl": 0.0058,
+        "wheel_fr": 22524.2,
+        "susp_fr": 0.0056,
+        "wheel_rl": 22564.4,
+        "susp_rl": -0.0042,
+        "wheel_rr": 22524.3,
+        "susp_rr": -0.0041,
+        "steer_fl": -0.5,
+        "steer_fr": -0.5
+      },
+      "pos": [
+        145.799,
+        1.721,
+        -0.0007
+      ],
+      "quat": [
+        6e-05,
+        0.00167,
+        -0.07529,
+        0.99716
+      ]
+    },
+    {
+      "t": 14.7,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 22760.4,
+        "susp_fl": 0.0054,
+        "wheel_fr": 22718.8,
+        "susp_fr": 0.0057,
+        "wheel_rl": 22759.8,
+        "susp_rl": -0.0043,
+        "wheel_rr": 22718.9,
+        "susp_rr": -0.004,
+        "steer_fl": -0.2,
+        "steer_fr": -0.2
+      },
+      "pos": [
+        147.051,
+        1.525,
+        -0.0007
+      ],
+      "quat": [
+        0.00015,
+        0.00162,
+        -0.07666,
+        0.99706
+      ]
+    },
+    {
+      "t": 14.8,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 22953.7,
+        "susp_fl": 0.0057,
+        "wheel_fr": 22911.9,
+        "susp_fr": 0.0055,
+        "wheel_rl": 22953.1,
+        "susp_rl": -0.0041,
+        "wheel_rr": 22912.0,
+        "susp_rr": -0.0041,
+        "steer_fl": 0.07,
+        "steer_fr": 0.07
+      },
+      "pos": [
+        148.292,
+        1.332,
+        -0.0007
+      ],
+      "quat": [
+        0.00015,
+        0.0016,
+        -0.07695,
+        0.99703
+      ]
+    },
+    {
+      "t": 14.9,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 23144.9,
+        "susp_fl": 0.0054,
+        "wheel_fr": 23103.6,
+        "susp_fr": 0.0056,
+        "wheel_rl": 23144.4,
+        "susp_rl": -0.0042,
+        "wheel_rr": 23103.8,
+        "susp_rr": -0.0042,
+        "steer_fl": 0.47,
+        "steer_fr": 0.46
+      },
+      "pos": [
+        149.522,
+        1.144,
+        -0.0006
+      ],
+      "quat": [
+        0.00021,
+        0.00162,
+        -0.07608,
+        0.9971
+      ],
+      "label": "Back into the lane"
+    },
+    {
+      "t": 15.0,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 23334.1,
+        "susp_fl": 0.0051,
+        "wheel_fr": 23294.0,
+        "susp_fr": 0.0059,
+        "wheel_rl": 23333.5,
+        "susp_rl": -0.0043,
+        "wheel_rr": 23294.2,
+        "susp_rr": -0.0041,
+        "steer_fl": 0.88,
+        "steer_fr": 0.87
+      },
+      "pos": [
+        150.742,
+        0.966,
+        -0.0005
+      ],
+      "quat": [
+        0.0003,
+        0.00162,
+        -0.07376,
+        0.99727
+      ]
+    },
+    {
+      "t": 15.1,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 23521.2,
+        "susp_fl": 0.0049,
+        "wheel_fr": 23483.1,
+        "susp_fr": 0.0061,
+        "wheel_rl": 23520.6,
+        "susp_rl": -0.0047,
+        "wheel_rr": 23483.2,
+        "susp_rr": -0.0039,
+        "steer_fl": 1.23,
+        "steer_fr": 1.21
+      },
+      "pos": [
+        151.953,
+        0.801,
+        -0.0005
+      ],
+      "quat": [
+        0.00036,
+        0.00161,
+        -0.07009,
+        0.99754
+      ]
+    },
+    {
+      "t": 15.2,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 23706.3,
+        "susp_fl": 0.0049,
+        "wheel_fr": 23670.8,
+        "susp_fr": 0.0062,
+        "wheel_rl": 23705.7,
+        "susp_rl": -0.0048,
+        "wheel_rr": 23670.8,
+        "susp_rr": -0.0037,
+        "steer_fl": 1.45,
+        "steer_fr": 1.42
+      },
+      "pos": [
+        153.154,
+        0.65,
+        -0.0005
+      ],
+      "quat": [
+        0.00037,
+        0.0016,
+        -0.0654,
+        0.99786
+      ]
+    },
+    {
+      "t": 15.3,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 23889.6,
+        "susp_fl": 0.005,
+        "wheel_fr": 23856.9,
+        "susp_fr": 0.006,
+        "wheel_rl": 23888.9,
+        "susp_rl": -0.0049,
+        "wheel_rr": 23856.8,
+        "susp_rr": -0.0035,
+        "steer_fl": 1.61,
+        "steer_fr": 1.58
+      },
+      "pos": [
+        154.345,
+        0.514,
+        -0.0006
+      ],
+      "quat": [
+        0.00039,
+        0.0016,
+        -0.06013,
+        0.99819
+      ]
+    },
+    {
+      "t": 15.4,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 24071.0,
+        "susp_fl": 0.0051,
+        "wheel_fr": 24041.4,
+        "susp_fr": 0.0059,
+        "wheel_rl": 24070.3,
+        "susp_rl": -0.0048,
+        "wheel_rr": 24041.3,
+        "susp_rr": -0.0034,
+        "steer_fl": 1.72,
+        "steer_fr": 1.69
+      },
+      "pos": [
+        155.527,
+        0.394,
+        -0.0006
+      ],
+      "quat": [
+        0.0004,
+        0.00161,
+        -0.05443,
+        0.99852
+      ]
+    },
+    {
+      "t": 15.5,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 24250.6,
+        "susp_fl": 0.005,
+        "wheel_fr": 24224.2,
+        "susp_fr": 0.0058,
+        "wheel_rl": 24249.9,
+        "susp_rl": -0.0046,
+        "wheel_rr": 24224.0,
+        "susp_rr": -0.0037,
+        "steer_fl": 1.76,
+        "steer_fr": 1.73
+      },
+      "pos": [
+        156.699,
+        0.29,
+        -0.0006
+      ],
+      "quat": [
+        0.00037,
+        0.0016,
+        -0.04851,
+        0.99882
+      ]
+    },
+    {
+      "t": 15.6,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 24428.5,
+        "susp_fl": 0.0048,
+        "wheel_fr": 24405.4,
+        "susp_fr": 0.0058,
+        "wheel_rl": 24427.8,
+        "susp_rl": -0.0045,
+        "wheel_rr": 24405.1,
+        "susp_rr": -0.0038,
+        "steer_fl": 1.79,
+        "steer_fr": 1.76
+      },
+      "pos": [
+        157.861,
+        0.2,
+        -0.0006
+      ],
+      "quat": [
+        0.00035,
+        0.00158,
+        -0.04253,
+        0.99909
+      ]
+    },
+    {
+      "t": 15.7,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 24604.7,
+        "susp_fl": 0.0049,
+        "wheel_fr": 24584.8,
+        "susp_fr": 0.0056,
+        "wheel_rl": 24604.0,
+        "susp_rl": -0.0042,
+        "wheel_rr": 24584.4,
+        "susp_rr": -0.0038,
+        "steer_fl": 1.73,
+        "steer_fr": 1.7
+      },
+      "pos": [
+        159.013,
+        0.126,
+        -0.0006
+      ],
+      "quat": [
+        0.00029,
+        0.00156,
+        -0.03661,
+        0.99933
+      ]
+    },
+    {
+      "t": 15.8,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 24779.3,
+        "susp_fl": 0.005,
+        "wheel_fr": 24762.4,
+        "susp_fr": 0.0059,
+        "wheel_rl": 24778.6,
+        "susp_rl": -0.0045,
+        "wheel_rr": 24762.0,
+        "susp_rr": -0.0038,
+        "steer_fl": 1.66,
+        "steer_fr": 1.63
+      },
+      "pos": [
+        160.155,
+        0.064,
+        -0.0006
+      ],
+      "quat": [
+        0.00026,
+        0.00155,
+        -0.03097,
+        0.99952
+      ],
+      "label": "Pedestrian seen by the lidars and radars"
+    },
+    {
+      "t": 15.9,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 24952.2,
+        "susp_fl": 0.0048,
+        "wheel_fr": 24938.3,
+        "susp_fr": 0.0057,
+        "wheel_rl": 24951.5,
+        "susp_rl": -0.0044,
+        "wheel_rr": 24937.8,
+        "susp_rr": -0.0037,
+        "steer_fl": 1.64,
+        "steer_fr": 1.61
+      },
+      "pos": [
+        161.286,
+        0.016,
+        -0.0006
+      ],
+      "quat": [
+        0.00026,
+        0.00156,
+        -0.02551,
+        0.99967
+      ]
+    },
+    {
+      "t": 16.0,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 25123.4,
+        "susp_fl": 0.005,
+        "wheel_fr": 25112.3,
+        "susp_fr": 0.0054,
+        "wheel_rl": 25122.8,
+        "susp_rl": -0.0045,
+        "wheel_rr": 25111.8,
+        "susp_rr": -0.0037,
+        "steer_fl": 1.42,
+        "steer_fr": 1.4
+      },
+      "pos": [
+        162.407,
+        -0.022,
+        -0.0006
+      ],
+      "quat": [
+        0.00017,
+        0.00156,
+        -0.02048,
+        0.99979
+      ]
+    },
+    {
+      "t": 16.1,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 25293.2,
+        "susp_fl": 0.0052,
+        "wheel_fr": 25284.5,
+        "susp_fr": 0.0058,
+        "wheel_rl": 25292.5,
+        "susp_rl": -0.0043,
+        "wheel_rr": 25283.9,
+        "susp_rr": -0.0035,
+        "steer_fl": 1.34,
+        "steer_fr": 1.32
+      },
+      "pos": [
+        163.517,
+        -0.05,
+        -0.0006
+      ],
+      "quat": [
+        0.00018,
+        0.00156,
+        -0.01602,
+        0.99987
+      ]
+    },
+    {
+      "t": 16.2,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 25461.3,
+        "susp_fl": 0.005,
+        "wheel_fr": 25454.9,
+        "susp_fr": 0.0055,
+        "wheel_rl": 25460.7,
+        "susp_rl": -0.004,
+        "wheel_rr": 25454.3,
+        "susp_rr": -0.0036,
+        "steer_fl": 1.23,
+        "steer_fr": 1.21
+      },
+      "pos": [
+        164.617,
+        -0.069,
+        -0.0006
+      ],
+      "quat": [
+        0.00013,
+        0.00156,
+        -0.01189,
+        0.99993
+      ]
+    },
+    {
+      "t": 16.3,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 25627.9,
+        "susp_fl": 0.0051,
+        "wheel_fr": 25623.4,
+        "susp_fr": 0.0052,
+        "wheel_rl": 25627.4,
+        "susp_rl": -0.0042,
+        "wheel_rr": 25622.9,
+        "susp_rr": -0.0039,
+        "steer_fl": 1.02,
+        "steer_fr": 1.01
+      },
+      "pos": [
+        165.706,
+        -0.08,
+        -0.0006
+      ],
+      "quat": [
+        7e-05,
+        0.00155,
+        -0.00827,
+        0.99996
+      ]
+    },
+    {
+      "t": 16.4,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 25793.0,
+        "susp_fl": 0.0053,
+        "wheel_fr": 25790.2,
+        "susp_fr": 0.0056,
+        "wheel_rl": 25792.5,
+        "susp_rl": -0.0043,
+        "wheel_rr": 25789.6,
+        "susp_rr": -0.004,
+        "steer_fl": 0.88,
+        "steer_fr": 0.87
+      },
+      "pos": [
+        166.784,
+        -0.086,
+        -0.0006
+      ],
+      "quat": [
+        6e-05,
+        0.00155,
+        -0.00526,
+        0.99998
+      ]
+    },
+    {
+      "t": 16.5,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 25956.6,
+        "susp_fl": 0.0051,
+        "wheel_fr": 25955.0,
+        "susp_fr": 0.0053,
+        "wheel_rl": 25956.2,
+        "susp_rl": -0.0038,
+        "wheel_rr": 25954.6,
+        "susp_rr": -0.004,
+        "steer_fl": 0.67,
+        "steer_fr": 0.65
+      },
+      "pos": [
+        167.851,
+        -0.088,
+        -0.0006
+      ],
+      "quat": [
+        2e-05,
+        0.00156,
+        -0.00283,
+        0.99999
+      ]
+    },
+    {
+      "t": 16.6,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 26118.7,
+        "susp_fl": 0.0052,
+        "wheel_fr": 26118.0,
+        "susp_fr": 0.0052,
+        "wheel_rl": 26118.3,
+        "susp_rl": -0.0041,
+        "wheel_rr": 26117.6,
+        "susp_rr": -0.0039,
+        "steer_fl": 0.44,
+        "steer_fr": 0.44
+      },
+      "pos": [
+        168.908,
+        -0.087,
+        -0.0006
+      ],
+      "quat": [
+        1e-05,
+        0.00156,
+        -0.00114,
+        1.0
+      ]
+    },
+    {
+      "t": 16.7,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 26279.3,
+        "susp_fl": 0.0053,
+        "wheel_fr": 26279.3,
+        "susp_fr": 0.0056,
+        "wheel_rl": 26278.9,
+        "susp_rl": -0.004,
+        "wheel_rr": 26278.9,
+        "susp_rr": -0.0041,
+        "steer_fl": 0.4,
+        "steer_fr": 0.4
+      },
+      "pos": [
+        169.954,
+        -0.085,
+        -0.0006
+      ],
+      "quat": [
+        3e-05,
+        0.00155,
+        0.00011,
+        1.0
+      ]
+    },
+    {
+      "t": 16.8,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 26438.2,
+        "susp_fl": 0.0055,
+        "wheel_fr": 26438.9,
+        "susp_fr": 0.0051,
+        "wheel_rl": 26438.0,
+        "susp_rl": -0.004,
+        "wheel_rr": 26438.5,
+        "susp_rr": -0.0036,
+        "steer_fl": 0.33,
+        "steer_fr": 0.33
+      },
+      "pos": [
+        170.989,
+        -0.08,
+        -0.0006
+      ],
+      "quat": [
+        0.0,
+        0.00152,
+        0.00122,
+        1.0
+      ]
+    },
+    {
+      "t": 16.9,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 26595.7,
+        "susp_fl": 0.005,
+        "wheel_fr": 26596.8,
+        "susp_fr": 0.0054,
+        "wheel_rl": 26595.5,
+        "susp_rl": -0.0036,
+        "wheel_rr": 26596.5,
+        "susp_rr": -0.0039,
+        "steer_fl": 0.24,
+        "steer_fr": 0.24
+      },
+      "pos": [
+        172.014,
+        -0.074,
+        -0.0006
+      ],
+      "quat": [
+        -0.0,
+        0.0015,
+        0.00208,
+        1.0
+      ]
+    },
+    {
+      "t": 17.0,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 26751.6,
+        "susp_fl": 0.0051,
+        "wheel_fr": 26753.0,
+        "susp_fr": 0.0049,
+        "wheel_rl": 26751.5,
+        "susp_rl": -0.0039,
+        "wheel_rr": 26752.7,
+        "susp_rr": -0.0038,
+        "steer_fl": 0.07,
+        "steer_fr": 0.07
+      },
+      "pos": [
+        173.028,
+        -0.068,
+        -0.0006
+      ],
+      "quat": [
+        -2e-05,
+        0.0015,
+        0.00255,
+        1.0
+      ]
+    },
+    {
+      "t": 17.1,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 26906.0,
+        "susp_fl": 0.0053,
+        "wheel_fr": 26907.5,
+        "susp_fr": 0.0051,
+        "wheel_rl": 26905.9,
+        "susp_rl": -0.0042,
+        "wheel_rr": 26907.2,
+        "susp_rr": -0.0036,
+        "steer_fl": 0.1,
+        "steer_fr": 0.1
+      },
+      "pos": [
+        174.032,
+        -0.062,
+        -0.0005
+      ],
+      "quat": [
+        1e-05,
+        0.00152,
+        0.00274,
+        1.0
+      ]
+    },
+    {
+      "t": 17.2,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 27058.6,
+        "susp_fl": 0.0052,
+        "wheel_fr": 27060.4,
+        "susp_fr": 0.0054,
+        "wheel_rl": 27058.6,
+        "susp_rl": -0.0041,
+        "wheel_rr": 27060.1,
+        "susp_rr": -0.0041,
+        "steer_fl": 0.2,
+        "steer_fr": 0.2
+      },
+      "pos": [
+        175.025,
+        -0.055,
+        -0.0006
+      ],
+      "quat": [
+        2e-05,
+        0.00155,
+        0.00316,
+        0.99999
+      ]
+    },
+    {
+      "t": 17.3,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 27209.6,
+        "susp_fl": 0.0051,
+        "wheel_fr": 27211.6,
+        "susp_fr": 0.0055,
+        "wheel_rl": 27209.6,
+        "susp_rl": -0.0038,
+        "wheel_rr": 27211.5,
+        "susp_rr": -0.0041,
+        "steer_fl": 0.16,
+        "steer_fr": 0.16
+      },
+      "pos": [
+        176.007,
+        -0.047,
+        -0.0006
+      ],
+      "quat": [
+        -1e-05,
+        0.00155,
+        0.0037,
+        0.99999
+      ]
+    },
+    {
+      "t": 17.4,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 27359.0,
+        "susp_fl": 0.0052,
+        "wheel_fr": 27361.3,
+        "susp_fr": 0.005,
+        "wheel_rl": 27359.1,
+        "susp_rl": -0.0039,
+        "wheel_rr": 27361.1,
+        "susp_rr": -0.0039,
+        "steer_fl": 0.07,
+        "steer_fr": 0.06
+      },
+      "pos": [
+        176.979,
+        -0.038,
+        -0.0006
+      ],
+      "quat": [
+        -2e-05,
+        0.00153,
+        0.00404,
+        0.99999
+      ]
+    },
+    {
+      "t": 17.5,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 27507.0,
+        "susp_fl": 0.0054,
+        "wheel_fr": 27509.2,
+        "susp_fr": 0.005,
+        "wheel_rl": 27507.1,
+        "susp_rl": -0.004,
+        "wheel_rr": 27509.1,
+        "susp_rr": -0.0036,
+        "steer_fl": -0.11,
+        "steer_fr": -0.11
+      },
+      "pos": [
+        177.941,
+        -0.031,
+        -0.0006
+      ],
+      "quat": [
+        -4e-05,
+        0.0015,
+        0.00403,
+        0.99999
+      ]
+    },
+    {
+      "t": 17.6,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 27653.4,
+        "susp_fl": 0.0051,
+        "wheel_fr": 27655.4,
+        "susp_fr": 0.0051,
+        "wheel_rl": 27653.5,
+        "susp_rl": -0.0038,
+        "wheel_rr": 27655.3,
+        "susp_rr": -0.004,
+        "steer_fl": -0.16,
+        "steer_fr": -0.16
+      },
+      "pos": [
+        178.892,
+        -0.024,
+        -0.0006
+      ],
+      "quat": [
+        -2e-05,
+        0.00149,
+        0.00363,
+        0.99999
+      ]
+    },
+    {
+      "t": 17.7,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 27798.2,
+        "susp_fl": 0.0049,
+        "wheel_fr": 27800.0,
+        "susp_fr": 0.0053,
+        "wheel_rl": 27798.4,
+        "susp_rl": -0.0036,
+        "wheel_rr": 27800.0,
+        "susp_rr": -0.004,
+        "steer_fl": -0.18,
+        "steer_fr": -0.18
+      },
+      "pos": [
+        179.832,
+        -0.019,
+        -0.0006
+      ],
+      "quat": [
+        -2e-05,
+        0.00148,
+        0.0032,
+        0.99999
+      ]
+    },
+    {
+      "t": 17.8,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 27941.5,
+        "susp_fl": 0.005,
+        "wheel_fr": 27943.0,
+        "susp_fr": 0.0048,
+        "wheel_rl": 27941.7,
+        "susp_rl": -0.0038,
+        "wheel_rr": 27943.1,
+        "susp_rr": -0.0038,
+        "steer_fl": -0.19,
+        "steer_fr": -0.19
+      },
+      "pos": [
+        180.763,
+        -0.015,
+        -0.0006
+      ],
+      "quat": [
+        -2e-05,
+        0.00148,
+        0.00269,
+        1.0
+      ]
+    },
+    {
+      "t": 17.9,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 28083.2,
+        "susp_fl": 0.0052,
+        "wheel_fr": 28084.5,
+        "susp_fr": 0.005,
+        "wheel_rl": 28083.4,
+        "susp_rl": -0.004,
+        "wheel_rr": 28084.5,
+        "susp_rr": -0.0035,
+        "steer_fl": -0.08,
+        "steer_fr": -0.07
+      },
+      "pos": [
+        181.683,
+        -0.012,
+        -0.0006
+      ],
+      "quat": [
+        1e-05,
+        0.00149,
+        0.00229,
+        1.0
+      ]
+    },
+    {
+      "t": 18.0,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 28223.2,
+        "susp_fl": 0.0051,
+        "wheel_fr": 28224.4,
+        "susp_fr": 0.0052,
+        "wheel_rl": 28223.5,
+        "susp_rl": -0.0039,
+        "wheel_rr": 28224.5,
+        "susp_rr": -0.004,
+        "steer_fl": -0.02,
+        "steer_fr": -0.02
+      },
+      "pos": [
+        182.592,
+        -0.008,
+        -0.0006
+      ],
+      "quat": [
+        -0.0,
+        0.0015,
+        0.00218,
+        1.0
+      ]
+    },
+    {
+      "t": 18.1,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 28361.6,
+        "susp_fl": 0.0051,
+        "wheel_fr": 28362.7,
+        "susp_fr": 0.0052,
+        "wheel_rl": 28361.9,
+        "susp_rl": -0.0039,
+        "wheel_rr": 28362.9,
+        "susp_rr": -0.0038,
+        "steer_fl": -0.08,
+        "steer_fr": -0.08
+      },
+      "pos": [
+        183.492,
+        -0.005,
+        -0.0006
+      ],
+      "quat": [
+        -0.0,
+        0.00149,
+        0.00203,
+        1.0
+      ]
+    },
+    {
+      "t": 18.2,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 28498.4,
+        "susp_fl": 0.0055,
+        "wheel_fr": 28499.4,
+        "susp_fr": 0.005,
+        "wheel_rl": 28498.8,
+        "susp_rl": -0.004,
+        "wheel_rr": 28499.6,
+        "susp_rr": -0.0035,
+        "steer_fl": -0.16,
+        "steer_fr": -0.16
+      },
+      "pos": [
+        184.381,
+        -0.002,
+        -0.0006
+      ],
+      "quat": [
+        -2e-05,
+        0.00149,
+        0.00176,
+        1.0
+      ]
+    },
+    {
+      "t": 18.3,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 28633.8,
+        "susp_fl": 0.0053,
+        "wheel_fr": 28634.5,
+        "susp_fr": 0.0049,
+        "wheel_rl": 28634.2,
+        "susp_rl": -0.004,
+        "wheel_rr": 28634.8,
+        "susp_rr": -0.0036,
+        "steer_fl": -0.13,
+        "steer_fr": -0.14
+      },
+      "pos": [
+        185.259,
+        -0.0,
+        -0.0006
+      ],
+      "quat": [
+        -1e-05,
+        0.00148,
+        0.00137,
+        1.0
+      ]
+    },
+    {
+      "t": 18.4,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 28767.4,
+        "susp_fl": 0.005,
+        "wheel_fr": 28768.1,
+        "susp_fr": 0.0048,
+        "wheel_rl": 28767.9,
+        "susp_rl": -0.0038,
+        "wheel_rr": 28768.4,
+        "susp_rr": -0.0037,
+        "steer_fl": 0.02,
+        "steer_fr": 0.02
+      },
+      "pos": [
+        186.128,
+        0.001,
+        -0.0006
+      ],
+      "quat": [
+        1e-05,
+        0.00147,
+        0.00119,
+        1.0
+      ]
+    },
+    {
+      "t": 18.5,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 28899.5,
+        "susp_fl": 0.0048,
+        "wheel_fr": 28900.2,
+        "susp_fr": 0.0053,
+        "wheel_rl": 28900.0,
+        "susp_rl": -0.0037,
+        "wheel_rr": 28900.5,
+        "susp_rr": -0.0039,
+        "steer_fl": -0.03,
+        "steer_fr": -0.03
+      },
+      "pos": [
+        186.986,
+        0.003,
+        -0.0006
+      ],
+      "quat": [
+        -0.0,
+        0.00146,
+        0.00121,
+        1.0
+      ]
+    },
+    {
+      "t": 18.6,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 29030.1,
+        "susp_fl": 0.0052,
+        "wheel_fr": 29030.7,
+        "susp_fr": 0.0049,
+        "wheel_rl": 29030.6,
+        "susp_rl": -0.0039,
+        "wheel_rr": 29031.0,
+        "susp_rr": -0.0036,
+        "steer_fl": -0.03,
+        "steer_fr": -0.03
+      },
+      "pos": [
+        187.835,
+        0.005,
+        -0.0006
+      ],
+      "quat": [
+        -0.0,
+        0.00146,
+        0.0011,
+        1.0
+      ]
+    },
+    {
+      "t": 18.7,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 29159.1,
+        "susp_fl": 0.0048,
+        "wheel_fr": 29159.6,
+        "susp_fr": 0.0048,
+        "wheel_rl": 29159.6,
+        "susp_rl": -0.0035,
+        "wheel_rr": 29160.0,
+        "susp_rr": -0.004,
+        "steer_fl": -0.21,
+        "steer_fr": -0.22
+      },
+      "pos": [
+        188.673,
+        0.006,
+        -0.0006
+      ],
+      "quat": [
+        -5e-05,
+        0.00144,
+        0.00089,
+        1.0
+      ]
+    },
+    {
+      "t": 18.8,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 29286.6,
+        "susp_fl": 0.0051,
+        "wheel_fr": 29287.0,
+        "susp_fr": 0.005,
+        "wheel_rl": 29287.2,
+        "susp_rl": -0.004,
+        "wheel_rr": 29287.4,
+        "susp_rr": -0.0034,
+        "steer_fl": 0.04,
+        "steer_fr": 0.03
+      },
+      "pos": [
+        189.501,
+        0.006,
+        -0.0006
+      ],
+      "quat": [
+        5e-05,
+        0.00144,
+        0.00055,
+        1.0
+      ]
+    },
+    {
+      "t": 18.9,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 29412.5,
+        "susp_fl": 0.0049,
+        "wheel_fr": 29412.9,
+        "susp_fr": 0.0047,
+        "wheel_rl": 29413.1,
+        "susp_rl": -0.0034,
+        "wheel_rr": 29413.3,
+        "susp_rr": -0.0039,
+        "steer_fl": 0.02,
+        "steer_fr": 0.01
+      },
+      "pos": [
+        190.32,
+        0.008,
+        -0.0006
+      ],
+      "quat": [
+        -3e-05,
+        0.00144,
+        0.00067,
+        1.0
+      ]
+    },
+    {
+      "t": 19.0,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 29536.8,
+        "susp_fl": 0.0049,
+        "wheel_fr": 29537.3,
+        "susp_fr": 0.005,
+        "wheel_rl": 29537.5,
+        "susp_rl": -0.0038,
+        "wheel_rr": 29537.7,
+        "susp_rr": -0.0034,
+        "steer_fl": 0.01,
+        "steer_fr": 0.01
+      },
+      "pos": [
+        191.128,
+        0.009,
+        -0.0006
+      ],
+      "quat": [
+        0.0,
+        0.00144,
+        0.00069,
+        1.0
+      ]
+    },
+    {
+      "t": 19.1,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 29659.7,
+        "susp_fl": 0.0049,
+        "wheel_fr": 29660.1,
+        "susp_fr": 0.0047,
+        "wheel_rl": 29660.4,
+        "susp_rl": -0.0034,
+        "wheel_rr": 29660.6,
+        "susp_rr": -0.0038,
+        "steer_fl": -0.06,
+        "steer_fr": -0.06
+      },
+      "pos": [
+        191.926,
+        0.01,
+        -0.0006
+      ],
+      "quat": [
+        -2e-05,
+        0.00143,
+        0.00067,
+        1.0
+      ]
+    },
+    {
+      "t": 19.2,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 29781.0,
+        "susp_fl": 0.0047,
+        "wheel_fr": 29781.4,
+        "susp_fr": 0.0051,
+        "wheel_rl": 29781.8,
+        "susp_rl": -0.0037,
+        "wheel_rr": 29781.9,
+        "susp_rr": -0.0037,
+        "steer_fl": -0.06,
+        "steer_fr": -0.06
+      },
+      "pos": [
+        192.715,
+        0.01,
+        -0.0006
+      ],
+      "quat": [
+        -0.0,
+        0.00143,
+        0.00051,
+        1.0
+      ]
+    },
+    {
+      "t": 19.3,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 29900.9,
+        "susp_fl": 0.005,
+        "wheel_fr": 29901.1,
+        "susp_fr": 0.0046,
+        "wheel_rl": 29901.7,
+        "susp_rl": -0.0036,
+        "wheel_rr": 29901.7,
+        "susp_rr": -0.0037,
+        "steer_fl": -0.25,
+        "steer_fr": -0.25
+      },
+      "pos": [
+        193.493,
+        0.01,
+        -0.0006
+      ],
+      "quat": [
+        -4e-05,
+        0.00142,
+        0.00021,
+        1.0
+      ]
+    },
+    {
+      "t": 19.4,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 30019.3,
+        "susp_fl": 0.0045,
+        "wheel_fr": 30019.3,
+        "susp_fr": 0.0052,
+        "wheel_rl": 30020.1,
+        "susp_rl": -0.0038,
+        "wheel_rr": 30019.9,
+        "susp_rr": -0.0036,
+        "steer_fl": 0.14,
+        "steer_fr": 0.14
+      },
+      "pos": [
+        194.262,
+        0.009,
+        -0.0006
+      ],
+      "quat": [
+        6e-05,
+        0.00142,
+        -7e-05,
+        1.0
+      ]
+    },
+    {
+      "t": 19.5,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 30135.9,
+        "susp_fl": 0.0049,
+        "wheel_fr": 30136.1,
+        "susp_fr": 0.0046,
+        "wheel_rl": 30136.7,
+        "susp_rl": -0.0034,
+        "wheel_rr": 30136.8,
+        "susp_rr": -0.0038,
+        "steer_fl": 0.13,
+        "steer_fr": 0.13
+      },
+      "pos": [
+        195.021,
+        0.011,
+        -0.0006
+      ],
+      "quat": [
+        -1e-05,
+        0.00142,
+        0.00033,
+        1.0
+      ]
+    },
+    {
+      "t": 19.6,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 30251.1,
+        "susp_fl": 0.0051,
+        "wheel_fr": 30251.4,
+        "susp_fr": 0.0048,
+        "wheel_rl": 30252.0,
+        "susp_rl": -0.0037,
+        "wheel_rr": 30252.1,
+        "susp_rr": -0.0036,
+        "steer_fl": 0.03,
+        "steer_fr": 0.04
+      },
+      "pos": [
+        195.77,
+        0.012,
+        -0.0006
+      ],
+      "quat": [
+        -1e-05,
+        0.00141,
+        0.0005,
+        1.0
+      ]
+    },
+    {
+      "t": 19.7,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 30364.9,
+        "susp_fl": 0.0046,
+        "wheel_fr": 30365.2,
+        "susp_fr": 0.005,
+        "wheel_rl": 30365.8,
+        "susp_rl": -0.0037,
+        "wheel_rr": 30365.9,
+        "susp_rr": -0.0034,
+        "steer_fl": -0.07,
+        "steer_fr": -0.08
+      },
+      "pos": [
+        196.509,
+        0.012,
+        -0.0006
+      ],
+      "quat": [
+        -1e-05,
+        0.0014,
+        0.00048,
+        1.0
+      ]
+    },
+    {
+      "t": 19.8,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 30477.2,
+        "susp_fl": 0.0045,
+        "wheel_fr": 30477.4,
+        "susp_fr": 0.0047,
+        "wheel_rl": 30478.1,
+        "susp_rl": -0.0037,
+        "wheel_rr": 30478.2,
+        "susp_rr": -0.0034,
+        "steer_fl": -0.03,
+        "steer_fr": -0.03
+      },
+      "pos": [
+        197.239,
+        0.013,
+        -0.0006
+      ],
+      "quat": [
+        -0.0,
+        0.00138,
+        0.00035,
+        1.0
+      ]
+    },
+    {
+      "t": 19.9,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 30588.0,
+        "susp_fl": 0.0045,
+        "wheel_fr": 30588.2,
+        "susp_fr": 0.0046,
+        "wheel_rl": 30589.0,
+        "susp_rl": -0.0037,
+        "wheel_rr": 30589.0,
+        "susp_rr": -0.0034,
+        "steer_fl": -0.05,
+        "steer_fr": -0.05
+      },
+      "pos": [
+        197.959,
+        0.013,
+        -0.0006
+      ],
+      "quat": [
+        -1e-05,
+        0.00138,
+        0.00028,
+        1.0
+      ]
+    },
+    {
+      "t": 20.0,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 30697.4,
+        "susp_fl": 0.0045,
+        "wheel_fr": 30697.5,
+        "susp_fr": 0.0046,
+        "wheel_rl": 30698.3,
+        "susp_rl": -0.0037,
+        "wheel_rr": 30698.3,
+        "susp_rr": -0.0034,
+        "steer_fl": 0.01,
+        "steer_fr": 0.0
+      },
+      "pos": [
+        198.67,
+        0.013,
+        -0.0006
+      ],
+      "quat": [
+        0.0,
+        0.00138,
+        0.0002,
+        1.0
+      ]
+    },
+    {
+      "t": 20.1,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 30805.2,
+        "susp_fl": 0.0045,
+        "wheel_fr": 30805.4,
+        "susp_fr": 0.0046,
+        "wheel_rl": 30806.2,
+        "susp_rl": -0.0037,
+        "wheel_rr": 30806.2,
+        "susp_rr": -0.0034,
+        "steer_fl": 0.03,
+        "steer_fr": 0.03
+      },
+      "pos": [
+        199.37,
+        0.013,
+        -0.0006
+      ],
+      "quat": [
+        -1e-05,
+        0.00138,
+        0.00026,
+        1.0
+      ]
+    },
+    {
+      "t": 20.2,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 30911.6,
+        "susp_fl": 0.0046,
+        "wheel_fr": 30911.7,
+        "susp_fr": 0.0046,
+        "wheel_rl": 30912.6,
+        "susp_rl": -0.0037,
+        "wheel_rr": 30912.6,
+        "susp_rr": -0.0035,
+        "steer_fl": -0.22,
+        "steer_fr": -0.22
+      },
+      "pos": [
+        200.062,
+        0.013,
+        -0.0006
+      ],
+      "quat": [
+        -4e-05,
+        0.00139,
+        0.00013,
+        1.0
+      ]
+    },
+    {
+      "t": 20.3,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 31016.5,
+        "susp_fl": 0.0044,
+        "wheel_fr": 31016.5,
+        "susp_fr": 0.0047,
+        "wheel_rl": 31017.6,
+        "susp_rl": -0.0038,
+        "wheel_rr": 31017.4,
+        "susp_rr": -0.0033,
+        "steer_fl": -0.03,
+        "steer_fr": -0.04
+      },
+      "pos": [
+        200.743,
+        0.012,
+        -0.0006
+      ],
+      "quat": [
+        3e-05,
+        0.00138,
+        -0.00021,
+        1.0
+      ]
+    },
+    {
+      "t": 20.4,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 31120.0,
+        "susp_fl": 0.0045,
+        "wheel_fr": 31119.9,
+        "susp_fr": 0.0046,
+        "wheel_rl": 31121.1,
+        "susp_rl": -0.0037,
+        "wheel_rr": 31120.8,
+        "susp_rr": -0.0034,
+        "steer_fl": -0.03,
+        "steer_fr": -0.02
+      },
+      "pos": [
+        201.415,
+        0.012,
+        -0.0006
+      ],
+      "quat": [
+        -1e-05,
+        0.00137,
+        -0.00021,
+        1.0
+      ]
+    },
+    {
+      "t": 20.5,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 31222.0,
+        "susp_fl": 0.0045,
+        "wheel_fr": 31221.8,
+        "susp_fr": 0.0045,
+        "wheel_rl": 31223.1,
+        "susp_rl": -0.0036,
+        "wheel_rr": 31222.7,
+        "susp_rr": -0.0034,
+        "steer_fl": -0.29,
+        "steer_fr": -0.29
+      },
+      "pos": [
+        202.078,
+        0.011,
+        -0.0006
+      ],
+      "quat": [
+        -4e-05,
+        0.00136,
+        -0.0005,
+        1.0
+      ]
+    },
+    {
+      "t": 20.6,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 31322.6,
+        "susp_fl": 0.0044,
+        "wheel_fr": 31322.1,
+        "susp_fr": 0.0046,
+        "wheel_rl": 31323.8,
+        "susp_rl": -0.0035,
+        "wheel_rr": 31323.1,
+        "susp_rr": -0.0033,
+        "steer_fl": -0.16,
+        "steer_fr": -0.16
+      },
+      "pos": [
+        202.731,
+        0.008,
+        -0.0006
+      ],
+      "quat": [
+        2e-05,
+        0.00136,
+        -0.00098,
+        1.0
+      ]
+    },
+    {
+      "t": 20.7,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 31421.7,
+        "susp_fl": 0.0044,
+        "wheel_fr": 31421.1,
+        "susp_fr": 0.0049,
+        "wheel_rl": 31422.9,
+        "susp_rl": -0.0033,
+        "wheel_rr": 31422.1,
+        "susp_rr": -0.0036,
+        "steer_fl": 0.04,
+        "steer_fr": 0.04
+      },
+      "pos": [
+        203.375,
+        0.006,
+        -0.0006
+      ],
+      "quat": [
+        1e-05,
+        0.00136,
+        -0.00113,
+        1.0
+      ]
+    },
+    {
+      "t": 20.8,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 31519.2,
+        "susp_fl": 0.005,
+        "wheel_fr": 31518.7,
+        "susp_fr": 0.0047,
+        "wheel_rl": 31520.5,
+        "susp_rl": -0.0036,
+        "wheel_rr": 31519.8,
+        "susp_rr": -0.0037,
+        "steer_fl": 0.04,
+        "steer_fr": 0.03
+      },
+      "pos": [
+        204.009,
+        0.005,
+        -0.0006
+      ],
+      "quat": [
+        -0.0,
+        0.00136,
+        -0.00104,
+        1.0
+      ]
+    },
+    {
+      "t": 20.9,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 31615.4,
+        "susp_fl": 0.0046,
+        "wheel_fr": 31614.9,
+        "susp_fr": 0.0045,
+        "wheel_rl": 31616.6,
+        "susp_rl": -0.0031,
+        "wheel_rr": 31616.0,
+        "susp_rr": -0.0033,
+        "steer_fl": 0.14,
+        "steer_fr": 0.14
+      },
+      "pos": [
+        204.634,
+        0.005,
+        -0.0006
+      ],
+      "quat": [
+        1e-05,
+        0.00135,
+        -0.0009,
+        1.0
+      ]
+    },
+    {
+      "t": 21.0,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 31710.0,
+        "susp_fl": 0.0043,
+        "wheel_fr": 31709.7,
+        "susp_fr": 0.0048,
+        "wheel_rl": 31711.3,
+        "susp_rl": -0.0035,
+        "wheel_rr": 31710.8,
+        "susp_rr": -0.0036,
+        "steer_fl": 0.16,
+        "steer_fr": 0.16
+      },
+      "pos": [
+        205.25,
+        0.004,
+        -0.0006
+      ],
+      "quat": [
+        -0.0,
+        0.00132,
+        -0.00063,
+        1.0
+      ]
+    },
+    {
+      "t": 21.1,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 31803.3,
+        "susp_fl": 0.0046,
+        "wheel_fr": 31803.1,
+        "susp_fr": 0.0044,
+        "wheel_rl": 31804.6,
+        "susp_rl": -0.0034,
+        "wheel_rr": 31804.2,
+        "susp_rr": -0.0032,
+        "steer_fl": -0.01,
+        "steer_fr": -0.02
+      },
+      "pos": [
+        205.856,
+        0.004,
+        -0.0006
+      ],
+      "quat": [
+        -2e-05,
+        0.00131,
+        -0.00047,
+        1.0
+      ]
+    },
+    {
+      "t": 21.2,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 31895.2,
+        "susp_fl": 0.0042,
+        "wheel_fr": 31895.0,
+        "susp_fr": 0.0044,
+        "wheel_rl": 31896.5,
+        "susp_rl": -0.0034,
+        "wheel_rr": 31896.1,
+        "susp_rr": -0.0036,
+        "steer_fl": 0.09,
+        "steer_fr": 0.09
+      },
+      "pos": [
+        206.453,
+        0.004,
+        -0.0006
+      ],
+      "quat": [
+        1e-05,
+        0.00131,
+        -0.00046,
+        1.0
+      ]
+    },
+    {
+      "t": 21.3,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 31985.6,
+        "susp_fl": 0.0047,
+        "wheel_fr": 31985.5,
+        "susp_fr": 0.0045,
+        "wheel_rl": 31986.9,
+        "susp_rl": -0.0036,
+        "wheel_rr": 31986.7,
+        "susp_rr": -0.0031,
+        "steer_fl": 0.18,
+        "steer_fr": 0.18
+      },
+      "pos": [
+        207.041,
+        0.004,
+        -0.0006
+      ],
+      "quat": [
+        0.0,
+        0.00132,
+        -0.00021,
+        1.0
+      ]
+    },
+    {
+      "t": 21.4,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 32074.6,
+        "susp_fl": 0.0043,
+        "wheel_fr": 32074.6,
+        "susp_fr": 0.0042,
+        "wheel_rl": 32076.0,
+        "susp_rl": -0.0032,
+        "wheel_rr": 32075.8,
+        "susp_rr": -0.0036,
+        "steer_fl": -0.1,
+        "steer_fr": -0.1
+      },
+      "pos": [
+        207.62,
+        0.004,
+        -0.0006
+      ],
+      "quat": [
+        -3e-05,
+        0.00131,
+        -8e-05,
+        1.0
+      ]
+    },
+    {
+      "t": 21.5,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 32162.4,
+        "susp_fl": 0.0047,
+        "wheel_fr": 32162.2,
+        "susp_fr": 0.0046,
+        "wheel_rl": 32163.8,
+        "susp_rl": -0.0036,
+        "wheel_rr": 32163.5,
+        "susp_rr": -0.003,
+        "steer_fl": -0.13,
+        "steer_fr": -0.12
+      },
+      "pos": [
+        208.19,
+        0.003,
+        -0.0006
+      ],
+      "quat": [
+        0.0,
+        0.0013,
+        -0.00032,
+        1.0
+      ]
+    },
+    {
+      "t": 21.6,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 32248.7,
+        "susp_fl": 0.0043,
+        "wheel_fr": 32248.4,
+        "susp_fr": 0.0042,
+        "wheel_rl": 32250.1,
+        "susp_rl": -0.0031,
+        "wheel_rr": 32249.7,
+        "susp_rr": -0.0035,
+        "steer_fl": -0.14,
+        "steer_fr": -0.14
+      },
+      "pos": [
+        208.75,
+        0.002,
+        -0.0006
+      ],
+      "quat": [
+        -0.0,
+        0.0013,
+        -0.00052,
+        1.0
+      ]
+    },
+    {
+      "t": 21.7,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 32333.6,
+        "susp_fl": 0.0047,
+        "wheel_fr": 32333.3,
+        "susp_fr": 0.0046,
+        "wheel_rl": 32335.0,
+        "susp_rl": -0.003,
+        "wheel_rr": 32334.6,
+        "susp_rr": -0.0032,
+        "steer_fl": 0.14,
+        "steer_fr": 0.14
+      },
+      "pos": [
+        209.302,
+        0.001,
+        -0.0006
+      ],
+      "quat": [
+        1e-05,
+        0.00131,
+        -0.00058,
+        1.0
+      ]
+    },
+    {
+      "t": 21.8,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 32416.9,
+        "susp_fl": 0.0042,
+        "wheel_fr": 32416.8,
+        "susp_fr": 0.0044,
+        "wheel_rl": 32418.4,
+        "susp_rl": -0.0035,
+        "wheel_rr": 32418.2,
+        "susp_rr": -0.003,
+        "steer_fl": 0.22,
+        "steer_fr": 0.22
+      },
+      "pos": [
+        209.844,
+        0.002,
+        -0.0006
+      ],
+      "quat": [
+        -0.0,
+        0.0013,
+        -0.00025,
+        1.0
+      ]
+    },
+    {
+      "t": 21.9,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 32499.0,
+        "susp_fl": 0.0042,
+        "wheel_fr": 32499.0,
+        "susp_fr": 0.0041,
+        "wheel_rl": 32500.5,
+        "susp_rl": -0.0035,
+        "wheel_rr": 32500.3,
+        "susp_rr": -0.0036,
+        "steer_fl": -0.14,
+        "steer_fr": -0.14
+      },
+      "pos": [
+        210.378,
+        0.002,
+        -0.0006
+      ],
+      "quat": [
+        -3e-05,
+        0.00129,
+        -0.00014,
+        1.0
+      ]
+    },
+    {
+      "t": 22.0,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 32579.8,
+        "susp_fl": 0.0042,
+        "wheel_fr": 32579.6,
+        "susp_fr": 0.0041,
+        "wheel_rl": 32581.3,
+        "susp_rl": -0.0034,
+        "wheel_rr": 32581.0,
+        "susp_rr": -0.0035,
+        "steer_fl": -0.14,
+        "steer_fr": -0.14
+      },
+      "pos": [
+        210.903,
+        0.001,
+        -0.0006
+      ],
+      "quat": [
+        0.0,
+        0.00127,
+        -0.00041,
+        1.0
+      ]
+    },
+    {
+      "t": 22.1,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 32659.3,
+        "susp_fl": 0.0044,
+        "wheel_fr": 32658.9,
+        "susp_fr": 0.0042,
+        "wheel_rl": 32660.8,
+        "susp_rl": -0.0031,
+        "wheel_rr": 32660.3,
+        "susp_rr": -0.0034,
+        "steer_fl": -0.32,
+        "steer_fr": -0.32
+      },
+      "pos": [
+        211.418,
+        -0.0,
+        -0.0006
+      ],
+      "quat": [
+        -3e-05,
+        0.00126,
+        -0.0007,
+        1.0
+      ]
+    },
+    {
+      "t": 22.2,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 32737.4,
+        "susp_fl": 0.0044,
+        "wheel_fr": 32736.8,
+        "susp_fr": 0.0044,
+        "wheel_rl": 32738.9,
+        "susp_rl": -0.003,
+        "wheel_rr": 32738.2,
+        "susp_rr": -0.0031,
+        "steer_fl": -0.07,
+        "steer_fr": -0.07
+      },
+      "pos": [
+        211.925,
+        -0.002,
+        -0.0006
+      ],
+      "quat": [
+        3e-05,
+        0.00124,
+        -0.00107,
+        1.0
+      ]
+    },
+    {
+      "t": 22.3,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 32814.1,
+        "susp_fl": 0.0046,
+        "wheel_fr": 32813.5,
+        "susp_fr": 0.0044,
+        "wheel_rl": 32815.6,
+        "susp_rl": -0.0028,
+        "wheel_rr": 32814.9,
+        "susp_rr": -0.003,
+        "steer_fl": -0.13,
+        "steer_fr": -0.13
+      },
+      "pos": [
+        212.424,
+        -0.004,
+        -0.0006
+      ],
+      "quat": [
+        -2e-05,
+        0.00123,
+        -0.00118,
+        1.0
+      ]
+    },
+    {
+      "t": 22.4,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 32889.4,
+        "susp_fl": 0.004,
+        "wheel_fr": 32888.8,
+        "susp_fr": 0.0042,
+        "wheel_rl": 32891.0,
+        "susp_rl": -0.0034,
+        "wheel_rr": 32890.2,
+        "susp_rr": -0.0028,
+        "steer_fl": -0.0,
+        "steer_fr": -0.01
+      },
+      "pos": [
+        212.913,
+        -0.005,
+        -0.0006
+      ],
+      "quat": [
+        1e-05,
+        0.00123,
+        -0.00131,
+        1.0
+      ]
+    },
+    {
+      "t": 22.5,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 32963.4,
+        "susp_fl": 0.004,
+        "wheel_fr": 32962.7,
+        "susp_fr": 0.004,
+        "wheel_rl": 32965.0,
+        "susp_rl": -0.0034,
+        "wheel_rr": 32964.2,
+        "susp_rr": -0.0029,
+        "steer_fl": 0.21,
+        "steer_fr": 0.21
+      },
+      "pos": [
+        213.394,
+        -0.006,
+        -0.0006
+      ],
+      "quat": [
+        0.0,
+        0.00125,
+        -0.00119,
+        1.0
+      ]
+    },
+    {
+      "t": 22.6,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 33035.9,
+        "susp_fl": 0.0041,
+        "wheel_fr": 33035.5,
+        "susp_fr": 0.0041,
+        "wheel_rl": 33037.5,
+        "susp_rl": -0.0029,
+        "wheel_rr": 33036.9,
+        "susp_rr": -0.003,
+        "steer_fl": 0.33,
+        "steer_fr": 0.32
+      },
+      "pos": [
+        213.866,
+        -0.006,
+        -0.0006
+      ],
+      "quat": [
+        -0.0,
+        0.00127,
+        -0.00081,
+        1.0
+      ]
+    },
+    {
+      "t": 22.7,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 33107.0,
+        "susp_fl": 0.0047,
+        "wheel_fr": 33106.8,
+        "susp_fr": 0.0046,
+        "wheel_rl": 33108.7,
+        "susp_rl": -0.003,
+        "wheel_rr": 33108.3,
+        "susp_rr": -0.0031,
+        "steer_fl": 0.26,
+        "steer_fr": 0.26
+      },
+      "pos": [
+        214.329,
+        -0.006,
+        -0.0006
+      ],
+      "quat": [
+        -1e-05,
+        0.00127,
+        -0.00041,
+        1.0
+      ]
+    },
+    {
+      "t": 22.8,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 33176.9,
+        "susp_fl": 0.0045,
+        "wheel_fr": 33176.8,
+        "susp_fr": 0.0044,
+        "wheel_rl": 33178.5,
+        "susp_rl": -0.003,
+        "wheel_rr": 33178.3,
+        "susp_rr": -0.0032,
+        "steer_fl": -0.04,
+        "steer_fr": -0.04
+      },
+      "pos": [
+        214.783,
+        -0.005,
+        -0.0006
+      ],
+      "quat": [
+        -3e-05,
+        0.00124,
+        -0.00021,
+        1.0
+      ]
+    },
+    {
+      "t": 22.9,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 33245.5,
+        "susp_fl": 0.0043,
+        "wheel_fr": 33245.4,
+        "susp_fr": 0.0043,
+        "wheel_rl": 33247.2,
+        "susp_rl": -0.0032,
+        "wheel_rr": 33246.9,
+        "susp_rr": -0.0033,
+        "steer_fl": 0.07,
+        "steer_fr": 0.07
+      },
+      "pos": [
+        215.229,
+        -0.006,
+        -0.0006
+      ],
+      "quat": [
+        1e-05,
+        0.00123,
+        -0.00026,
+        1.0
+      ]
+    },
+    {
+      "t": 23.0,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 33312.7,
+        "susp_fl": 0.0042,
+        "wheel_fr": 33312.6,
+        "susp_fr": 0.0041,
+        "wheel_rl": 33314.4,
+        "susp_rl": -0.0033,
+        "wheel_rr": 33314.2,
+        "susp_rr": -0.0035,
+        "steer_fl": -0.0,
+        "steer_fr": -0.0
+      },
+      "pos": [
+        215.666,
+        -0.006,
+        -0.0006
+      ],
+      "quat": [
+        -2e-05,
+        0.00124,
+        -0.00018,
+        1.0
+      ]
+    },
+    {
+      "t": 23.1,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 33378.6,
+        "susp_fl": 0.004,
+        "wheel_fr": 33378.5,
+        "susp_fr": 0.004,
+        "wheel_rl": 33380.3,
+        "susp_rl": -0.0034,
+        "wheel_rr": 33380.1,
+        "susp_rr": -0.0034,
+        "steer_fl": -0.12,
+        "steer_fr": -0.12
+      },
+      "pos": [
+        216.094,
+        -0.006,
+        -0.0006
+      ],
+      "quat": [
+        -1e-05,
+        0.00123,
+        -0.00023,
+        1.0
+      ]
+    },
+    {
+      "t": 23.2,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 33443.2,
+        "susp_fl": 0.0039,
+        "wheel_fr": 33443.0,
+        "susp_fr": 0.0039,
+        "wheel_rl": 33444.9,
+        "susp_rl": -0.0029,
+        "wheel_rr": 33444.6,
+        "susp_rr": -0.0029,
+        "steer_fl": -0.03,
+        "steer_fr": -0.03
+      },
+      "pos": [
+        216.514,
+        -0.006,
+        -0.0006
+      ],
+      "quat": [
+        -0.0,
+        0.00122,
+        -0.00035,
+        1.0
+      ]
+    },
+    {
+      "t": 23.3,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 33506.4,
+        "susp_fl": 0.0043,
+        "wheel_fr": 33506.3,
+        "susp_fr": 0.0043,
+        "wheel_rl": 33508.2,
+        "susp_rl": -0.0033,
+        "wheel_rr": 33507.9,
+        "susp_rr": -0.0033,
+        "steer_fl": 0.08,
+        "steer_fr": 0.08
+      },
+      "pos": [
+        216.925,
+        -0.007,
+        -0.0006
+      ],
+      "quat": [
+        -1e-05,
+        0.00121,
+        -0.00032,
+        1.0
+      ]
+    },
+    {
+      "t": 23.4,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 33568.4,
+        "susp_fl": 0.0038,
+        "wheel_fr": 33568.3,
+        "susp_fr": 0.0038,
+        "wheel_rl": 33570.2,
+        "susp_rl": -0.0027,
+        "wheel_rr": 33569.9,
+        "susp_rr": -0.0028,
+        "steer_fl": -0.1,
+        "steer_fr": -0.1
+      },
+      "pos": [
+        217.328,
+        -0.007,
+        -0.0006
+      ],
+      "quat": [
+        -1e-05,
+        0.00119,
+        -0.00028,
+        1.0
+      ]
+    },
+    {
+      "t": 23.5,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 33629.1,
+        "susp_fl": 0.0042,
+        "wheel_fr": 33628.9,
+        "susp_fr": 0.0043,
+        "wheel_rl": 33630.9,
+        "susp_rl": -0.0031,
+        "wheel_rr": 33630.6,
+        "susp_rr": -0.0031,
+        "steer_fl": 0.02,
+        "steer_fr": 0.02
+      },
+      "pos": [
+        217.722,
+        -0.007,
+        -0.0006
+      ],
+      "quat": [
+        1e-05,
+        0.00117,
+        -0.00035,
+        1.0
+      ]
+    },
+    {
+      "t": 23.6,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 33688.5,
+        "susp_fl": 0.0038,
+        "wheel_fr": 33688.4,
+        "susp_fr": 0.0038,
+        "wheel_rl": 33690.3,
+        "susp_rl": -0.003,
+        "wheel_rr": 33690.1,
+        "susp_rr": -0.0031,
+        "steer_fl": 0.06,
+        "steer_fr": 0.06
+      },
+      "pos": [
+        218.108,
+        -0.007,
+        -0.0006
+      ],
+      "quat": [
+        -0.0,
+        0.00116,
+        -0.00031,
+        1.0
+      ]
+    },
+    {
+      "t": 23.7,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 33746.7,
+        "susp_fl": 0.0043,
+        "wheel_fr": 33746.5,
+        "susp_fr": 0.0042,
+        "wheel_rl": 33748.5,
+        "susp_rl": -0.0028,
+        "wheel_rr": 33748.2,
+        "susp_rr": -0.0029,
+        "steer_fl": -0.14,
+        "steer_fr": -0.14
+      },
+      "pos": [
+        218.486,
+        -0.008,
+        -0.0006
+      ],
+      "quat": [
+        -2e-05,
+        0.00115,
+        -0.00031,
+        1.0
+      ]
+    },
+    {
+      "t": 23.8,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 33803.6,
+        "susp_fl": 0.0039,
+        "wheel_fr": 33803.3,
+        "susp_fr": 0.0039,
+        "wheel_rl": 33805.5,
+        "susp_rl": -0.0027,
+        "wheel_rr": 33805.1,
+        "susp_rr": -0.0026,
+        "steer_fl": -0.19,
+        "steer_fr": -0.19
+      },
+      "pos": [
+        218.856,
+        -0.009,
+        -0.0006
+      ],
+      "quat": [
+        1e-05,
+        0.00116,
+        -0.00053,
+        1.0
+      ]
+    },
+    {
+      "t": 23.9,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 33859.3,
+        "susp_fl": 0.0042,
+        "wheel_fr": 33858.9,
+        "susp_fr": 0.0041,
+        "wheel_rl": 33861.2,
+        "susp_rl": -0.0032,
+        "wheel_rr": 33860.7,
+        "susp_rr": -0.0032,
+        "steer_fl": -0.12,
+        "steer_fr": -0.12
+      },
+      "pos": [
+        219.218,
+        -0.009,
+        -0.0005
+      ],
+      "quat": [
+        -0.0,
+        0.00115,
+        -0.00069,
+        1.0
+      ]
+    },
+    {
+      "t": 24.0,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 33913.7,
+        "susp_fl": 0.0036,
+        "wheel_fr": 33913.3,
+        "susp_fr": 0.0036,
+        "wheel_rl": 33915.6,
+        "susp_rl": -0.0029,
+        "wheel_rr": 33915.1,
+        "susp_rr": -0.0028,
+        "steer_fl": 0.33,
+        "steer_fr": 0.32
+      },
+      "pos": [
+        219.571,
+        -0.01,
+        -0.0005
+      ],
+      "quat": [
+        2e-05,
+        0.00114,
+        -0.00065,
+        1.0
+      ]
+    },
+    {
+      "t": 24.1,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 33966.7,
+        "susp_fl": 0.004,
+        "wheel_fr": 33966.6,
+        "susp_fr": 0.0039,
+        "wheel_rl": 33968.6,
+        "susp_rl": -0.0026,
+        "wheel_rr": 33968.3,
+        "susp_rr": -0.0027,
+        "steer_fl": 0.25,
+        "steer_fr": 0.25
+      },
+      "pos": [
+        219.916,
+        -0.009,
+        -0.0005
+      ],
+      "quat": [
+        -2e-05,
+        0.00114,
+        -0.0003,
+        1.0
+      ]
+    },
+    {
+      "t": 24.2,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 34018.6,
+        "susp_fl": 0.0043,
+        "wheel_fr": 34018.5,
+        "susp_fr": 0.0042,
+        "wheel_rl": 34020.5,
+        "susp_rl": -0.0032,
+        "wheel_rr": 34020.2,
+        "susp_rr": -0.0033,
+        "steer_fl": -0.08,
+        "steer_fr": -0.07
+      },
+      "pos": [
+        220.253,
+        -0.009,
+        -0.0005
+      ],
+      "quat": [
+        -1e-05,
+        0.00114,
+        -0.00019,
+        1.0
+      ]
+    },
+    {
+      "t": 24.3,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 34069.2,
+        "susp_fl": 0.0036,
+        "wheel_fr": 34069.1,
+        "susp_fr": 0.0036,
+        "wheel_rl": 34071.1,
+        "susp_rl": -0.0032,
+        "wheel_rr": 34070.8,
+        "susp_rr": -0.0032,
+        "steer_fl": -0.11,
+        "steer_fr": -0.12
+      },
+      "pos": [
+        220.582,
+        -0.009,
+        -0.0006
+      ],
+      "quat": [
+        -0.0,
+        0.00115,
+        -0.00031,
+        1.0
+      ]
+    },
+    {
+      "t": 24.4,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 34118.6,
+        "susp_fl": 0.0037,
+        "wheel_fr": 34118.4,
+        "susp_fr": 0.0036,
+        "wheel_rl": 34120.6,
+        "susp_rl": -0.003,
+        "wheel_rr": 34120.3,
+        "susp_rr": -0.003,
+        "steer_fl": -0.04,
+        "steer_fr": -0.04
+      },
+      "pos": [
+        220.904,
+        -0.01,
+        -0.0006
+      ],
+      "quat": [
+        0.0,
+        0.00112,
+        -0.0004,
+        1.0
+      ]
+    },
+    {
+      "t": 24.5,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 34166.8,
+        "susp_fl": 0.0037,
+        "wheel_fr": 34166.6,
+        "susp_fr": 0.0036,
+        "wheel_rl": 34168.8,
+        "susp_rl": -0.0028,
+        "wheel_rr": 34168.5,
+        "susp_rr": -0.0028,
+        "steer_fl": -0.04,
+        "steer_fr": -0.04
+      },
+      "pos": [
+        221.217,
+        -0.01,
+        -0.0005
+      ],
+      "quat": [
+        -0.0,
+        0.00109,
+        -0.00042,
+        1.0
+      ]
+    },
+    {
+      "t": 24.6,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 34213.8,
+        "susp_fl": 0.0038,
+        "wheel_fr": 34213.6,
+        "susp_fr": 0.0038,
+        "wheel_rl": 34215.8,
+        "susp_rl": -0.0027,
+        "wheel_rr": 34215.5,
+        "susp_rr": -0.0026,
+        "steer_fl": 0.22,
+        "steer_fr": 0.21
+      },
+      "pos": [
+        221.522,
+        -0.01,
+        -0.0005
+      ],
+      "quat": [
+        1e-05,
+        0.00108,
+        -0.00039,
+        1.0
+      ]
+    },
+    {
+      "t": 24.7,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 34259.6,
+        "susp_fl": 0.0039,
+        "wheel_fr": 34259.5,
+        "susp_fr": 0.0038,
+        "wheel_rl": 34261.6,
+        "susp_rl": -0.0027,
+        "wheel_rr": 34261.3,
+        "susp_rr": -0.0027,
+        "steer_fl": 0.06,
+        "steer_fr": 0.06
+      },
+      "pos": [
+        221.82,
+        -0.01,
+        -0.0005
+      ],
+      "quat": [
+        -1e-05,
+        0.00107,
+        -0.00022,
+        1.0
+      ]
+    },
+    {
+      "t": 24.8,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 34304.2,
+        "susp_fl": 0.0038,
+        "wheel_fr": 34304.1,
+        "susp_fr": 0.0037,
+        "wheel_rl": 34306.2,
+        "susp_rl": -0.0027,
+        "wheel_rr": 34306.0,
+        "susp_rr": -0.0027,
+        "steer_fl": 0.0,
+        "steer_fr": 0.01
+      },
+      "pos": [
+        222.11,
+        -0.01,
+        -0.0005
+      ],
+      "quat": [
+        -0.0,
+        0.00106,
+        -0.00021,
+        1.0
+      ]
+    },
+    {
+      "t": 24.9,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 34347.6,
+        "susp_fl": 0.0038,
+        "wheel_fr": 34347.5,
+        "susp_fr": 0.0036,
+        "wheel_rl": 34349.7,
+        "susp_rl": -0.0028,
+        "wheel_rr": 34349.4,
+        "susp_rr": -0.0028,
+        "steer_fl": -0.06,
+        "steer_fr": -0.05
+      },
+      "pos": [
+        222.392,
+        -0.01,
+        -0.0005
+      ],
+      "quat": [
+        -1e-05,
+        0.00106,
+        -0.00022,
+        1.0
+      ]
+    },
+    {
+      "t": 25.0,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 34389.9,
+        "susp_fl": 0.0037,
+        "wheel_fr": 34389.8,
+        "susp_fr": 0.0036,
+        "wheel_rl": 34391.9,
+        "susp_rl": -0.0029,
+        "wheel_rr": 34391.7,
+        "susp_rr": -0.0029,
+        "steer_fl": -0.14,
+        "steer_fr": -0.13
+      },
+      "pos": [
+        222.667,
+        -0.011,
+        -0.0005
+      ],
+      "quat": [
+        -0.0,
+        0.00106,
+        -0.00028,
+        1.0
+      ]
+    },
+    {
+      "t": 25.1,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 34431.0,
+        "susp_fl": 0.0035,
+        "wheel_fr": 34430.8,
+        "susp_fr": 0.0033,
+        "wheel_rl": 34433.1,
+        "susp_rl": -0.003,
+        "wheel_rr": 34432.7,
+        "susp_rr": -0.0031,
+        "steer_fl": -0.04,
+        "steer_fr": -0.04
+      },
+      "pos": [
+        222.934,
+        -0.011,
+        -0.0005
+      ],
+      "quat": [
+        -1e-05,
+        0.00106,
+        -0.00037,
+        1.0
+      ]
+    },
+    {
+      "t": 25.2,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 34470.9,
+        "susp_fl": 0.0032,
+        "wheel_fr": 34470.8,
+        "susp_fr": 0.0039,
+        "wheel_rl": 34473.0,
+        "susp_rl": -0.0024,
+        "wheel_rr": 34472.7,
+        "susp_rr": -0.0024,
+        "steer_fl": 0.02,
+        "steer_fr": 0.02
+      },
+      "pos": [
+        223.193,
+        -0.011,
+        -0.0005
+      ],
+      "quat": [
+        -0.0,
+        0.00105,
+        -0.00038,
+        1.0
+      ]
+    },
+    {
+      "t": 25.3,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 34509.7,
+        "susp_fl": 0.0038,
+        "wheel_fr": 34509.6,
+        "susp_fr": 0.0037,
+        "wheel_rl": 34511.8,
+        "susp_rl": -0.0024,
+        "wheel_rr": 34511.5,
+        "susp_rr": -0.0024,
+        "steer_fl": 0.05,
+        "steer_fr": 0.05
+      },
+      "pos": [
+        223.445,
+        -0.011,
+        -0.0005
+      ],
+      "quat": [
+        -0.0,
+        0.00103,
+        -0.00035,
+        1.0
+      ]
+    },
+    {
+      "t": 25.4,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 34547.3,
+        "susp_fl": 0.0036,
+        "wheel_fr": 34547.2,
+        "susp_fr": 0.0035,
+        "wheel_rl": 34549.4,
+        "susp_rl": -0.0029,
+        "wheel_rr": 34549.1,
+        "susp_rr": -0.0029,
+        "steer_fl": 0.14,
+        "steer_fr": 0.16
+      },
+      "pos": [
+        223.69,
+        -0.011,
+        -0.0005
+      ],
+      "quat": [
+        0.0,
+        0.00103,
+        -0.0003,
+        1.0
+      ]
+    },
+    {
+      "t": 25.5,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 34583.8,
+        "susp_fl": 0.0031,
+        "wheel_fr": 34583.7,
+        "susp_fr": 0.0032,
+        "wheel_rl": 34585.9,
+        "susp_rl": -0.0023,
+        "wheel_rr": 34585.7,
+        "susp_rr": -0.0023,
+        "steer_fl": 0.36,
+        "steer_fr": 0.37
+      },
+      "pos": [
+        223.927,
+        -0.011,
+        -0.0005
+      ],
+      "quat": [
+        -0.0,
+        0.00102,
+        -0.00013,
+        1.0
+      ]
+    },
+    {
+      "t": 25.6,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 34619.1,
+        "susp_fl": 0.0037,
+        "wheel_fr": 34619.2,
+        "susp_fr": 0.0036,
+        "wheel_rl": 34621.2,
+        "susp_rl": -0.0025,
+        "wheel_rr": 34621.2,
+        "susp_rr": -0.0025,
+        "steer_fl": 0.43,
+        "steer_fr": 0.44
+      },
+      "pos": [
+        224.157,
+        -0.01,
+        -0.0005
+      ],
+      "quat": [
+        1e-05,
+        0.00099,
+        0.00014,
+        1.0
+      ]
+    },
+    {
+      "t": 25.7,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 34653.3,
+        "susp_fl": 0.0031,
+        "wheel_fr": 34653.5,
+        "susp_fr": 0.0029,
+        "wheel_rl": 34655.4,
+        "susp_rl": -0.0022,
+        "wheel_rr": 34655.5,
+        "susp_rr": -0.0022,
+        "steer_fl": 0.32,
+        "steer_fr": 0.32
+      },
+      "pos": [
+        224.38,
+        -0.009,
+        -0.0005
+      ],
+      "quat": [
+        -1e-05,
+        0.00097,
+        0.0004,
+        1.0
+      ]
+    },
+    {
+      "t": 25.8,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 34686.5,
+        "susp_fl": 0.0035,
+        "wheel_fr": 34686.8,
+        "susp_fr": 0.0035,
+        "wheel_rl": 34688.6,
+        "susp_rl": -0.0025,
+        "wheel_rr": 34688.8,
+        "susp_rr": -0.0025,
+        "steer_fl": 0.05,
+        "steer_fr": 0.05
+      },
+      "pos": [
+        224.596,
+        -0.009,
+        -0.0005
+      ],
+      "quat": [
+        -0.0,
+        0.00096,
+        0.00053,
+        1.0
+      ]
+    },
+    {
+      "t": 25.9,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 34718.5,
+        "susp_fl": 0.0031,
+        "wheel_fr": 34718.9,
+        "susp_fr": 0.003,
+        "wheel_rl": 34720.7,
+        "susp_rl": -0.0023,
+        "wheel_rr": 34720.9,
+        "susp_rr": -0.0023,
+        "steer_fl": 0.26,
+        "steer_fr": 0.24
+      },
+      "pos": [
+        224.804,
+        -0.008,
+        -0.0005
+      ],
+      "quat": [
+        0.0,
+        0.00098,
+        0.00058,
+        1.0
+      ]
+    },
+    {
+      "t": 26.0,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 34749.5,
+        "susp_fl": 0.0035,
+        "wheel_fr": 34749.9,
+        "susp_fr": 0.0035,
+        "wheel_rl": 34751.6,
+        "susp_rl": -0.0029,
+        "wheel_rr": 34751.9,
+        "susp_rr": -0.0029,
+        "steer_fl": 0.24,
+        "steer_fr": 0.25
+      },
+      "pos": [
+        225.005,
+        -0.008,
+        -0.0005
+      ],
+      "quat": [
+        -0.0,
+        0.00098,
+        0.00075,
+        1.0
+      ]
+    },
+    {
+      "t": 26.1,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 34779.4,
+        "susp_fl": 0.0036,
+        "wheel_fr": 34779.8,
+        "susp_fr": 0.0036,
+        "wheel_rl": 34781.5,
+        "susp_rl": -0.0025,
+        "wheel_rr": 34781.8,
+        "susp_rr": -0.0026,
+        "steer_fl": 0.1,
+        "steer_fr": 0.1
+      },
+      "pos": [
+        225.2,
+        -0.007,
+        -0.0005
+      ],
+      "quat": [
+        -1e-05,
+        0.00096,
+        0.00085,
+        1.0
+      ]
+    },
+    {
+      "t": 26.2,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 34808.2,
+        "susp_fl": 0.0029,
+        "wheel_fr": 34808.7,
+        "susp_fr": 0.0029,
+        "wheel_rl": 34810.3,
+        "susp_rl": -0.0023,
+        "wheel_rr": 34810.7,
+        "susp_rr": -0.0023,
+        "steer_fl": 0.03,
+        "steer_fr": 0.03
+      },
+      "pos": [
+        225.387,
+        -0.007,
+        -0.0005
+      ],
+      "quat": [
+        -1e-05,
+        0.00094,
+        0.00088,
+        1.0
+      ]
+    },
+    {
+      "t": 26.3,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 34836.0,
+        "susp_fl": 0.0034,
+        "wheel_fr": 34836.5,
+        "susp_fr": 0.0029,
+        "wheel_rl": 34838.2,
+        "susp_rl": -0.0021,
+        "wheel_rr": 34838.5,
+        "susp_rr": -0.0021,
+        "steer_fl": -0.19,
+        "steer_fr": -0.18
+      },
+      "pos": [
+        225.568,
+        -0.006,
+        -0.0004
+      ],
+      "quat": [
+        1e-05,
+        0.00093,
+        0.00086,
+        1.0
+      ]
+    },
+    {
+      "t": 26.4,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 34862.8,
+        "susp_fl": 0.0031,
+        "wheel_fr": 34863.2,
+        "susp_fr": 0.0032,
+        "wheel_rl": 34865.0,
+        "susp_rl": -0.0021,
+        "wheel_rr": 34865.3,
+        "susp_rr": -0.0026,
+        "steer_fl": -0.19,
+        "steer_fr": -0.17
+      },
+      "pos": [
+        225.742,
+        -0.006,
+        -0.0003
+      ],
+      "quat": [
+        -1e-05,
+        0.00089,
+        0.00076,
+        1.0
+      ]
+    },
+    {
+      "t": 26.5,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 34888.5,
+        "susp_fl": 0.0028,
+        "wheel_fr": 34888.9,
+        "susp_fr": 0.0027,
+        "wheel_rl": 34890.7,
+        "susp_rl": -0.0022,
+        "wheel_rr": 34890.9,
+        "susp_rr": -0.0027,
+        "steer_fl": -0.16,
+        "steer_fr": -0.14
+      },
+      "pos": [
+        225.909,
+        -0.006,
+        -0.0003
+      ],
+      "quat": [
+        1e-05,
+        0.00091,
+        0.00068,
+        1.0
+      ]
+    },
+    {
+      "t": 26.6,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 34913.2,
+        "susp_fl": 0.0029,
+        "wheel_fr": 34913.5,
+        "susp_fr": 0.0029,
+        "wheel_rl": 34915.4,
+        "susp_rl": -0.0022,
+        "wheel_rr": 34915.6,
+        "susp_rr": -0.0025,
+        "steer_fl": 0.16,
+        "steer_fr": 0.09
+      },
+      "pos": [
+        226.069,
+        -0.006,
+        -0.0003
+      ],
+      "quat": [
+        -0.0,
+        0.00093,
+        0.00065,
+        1.0
+      ]
+    },
+    {
+      "t": 26.7,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 34936.8,
+        "susp_fl": 0.0033,
+        "wheel_fr": 34937.2,
+        "susp_fr": 0.0033,
+        "wheel_rl": 34939.0,
+        "susp_rl": -0.0028,
+        "wheel_rr": 34939.3,
+        "susp_rr": -0.0022,
+        "steer_fl": 0.13,
+        "steer_fr": 0.1
+      },
+      "pos": [
+        226.223,
+        -0.006,
+        -0.0003
+      ],
+      "quat": [
+        -1e-05,
+        0.00091,
+        0.00072,
+        1.0
+      ]
+    },
+    {
+      "t": 26.8,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 34959.5,
+        "susp_fl": 0.0032,
+        "wheel_fr": 34959.9,
+        "susp_fr": 0.0032,
+        "wheel_rl": 34961.7,
+        "susp_rl": -0.0021,
+        "wheel_rr": 34962.0,
+        "susp_rr": -0.0021,
+        "steer_fl": 0.14,
+        "steer_fr": 0.16
+      },
+      "pos": [
+        226.37,
+        -0.005,
+        -0.0003
+      ],
+      "quat": [
+        1e-05,
+        0.00089,
+        0.00077,
+        1.0
+      ]
+    },
+    {
+      "t": 26.9,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 34981.1,
+        "susp_fl": 0.003,
+        "wheel_fr": 34981.5,
+        "susp_fr": 0.0031,
+        "wheel_rl": 34983.3,
+        "susp_rl": -0.0021,
+        "wheel_rr": 34983.7,
+        "susp_rr": -0.0021,
+        "steer_fl": 0.22,
+        "steer_fr": 0.22
+      },
+      "pos": [
+        226.511,
+        -0.005,
+        -0.0002
+      ],
+      "quat": [
+        -0.0,
+        0.00088,
+        0.00085,
+        1.0
+      ]
+    },
+    {
+      "t": 27.0,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 35001.8,
+        "susp_fl": 0.0029,
+        "wheel_fr": 35002.2,
+        "susp_fr": 0.0028,
+        "wheel_rl": 35004.0,
+        "susp_rl": -0.0021,
+        "wheel_rr": 35004.4,
+        "susp_rr": -0.0021,
+        "steer_fl": 0.09,
+        "steer_fr": 0.08
+      },
+      "pos": [
+        226.645,
+        -0.004,
+        -0.0002
+      ],
+      "quat": [
+        -1e-05,
+        0.00083,
+        0.00091,
+        1.0
+      ]
+    },
+    {
+      "t": 27.1,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 35021.6,
+        "susp_fl": 0.0027,
+        "wheel_fr": 35022.1,
+        "susp_fr": 0.0027,
+        "wheel_rl": 35023.8,
+        "susp_rl": -0.002,
+        "wheel_rr": 35024.2,
+        "susp_rr": -0.002,
+        "steer_fl": 0.05,
+        "steer_fr": 0.05
+      },
+      "pos": [
+        226.774,
+        -0.004,
+        -0.0001
+      ],
+      "quat": [
+        -0.0,
+        0.00078,
+        0.00094,
+        1.0
+      ]
+    },
+    {
+      "t": 27.2,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 35040.3,
+        "susp_fl": 0.0028,
+        "wheel_fr": 35040.9,
+        "susp_fr": 0.0027,
+        "wheel_rl": 35042.6,
+        "susp_rl": -0.0021,
+        "wheel_rr": 35043.0,
+        "susp_rr": -0.0021,
+        "steer_fl": 0.11,
+        "steer_fr": 0.1
+      },
+      "pos": [
+        226.896,
+        -0.004,
+        -0.0001
+      ],
+      "quat": [
+        -1e-05,
+        0.00081,
+        0.00096,
+        1.0
+      ]
+    },
+    {
+      "t": 27.3,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 35058.2,
+        "susp_fl": 0.0028,
+        "wheel_fr": 35058.7,
+        "susp_fr": 0.0028,
+        "wheel_rl": 35060.4,
+        "susp_rl": -0.0021,
+        "wheel_rr": 35060.9,
+        "susp_rr": -0.0022,
+        "steer_fl": 0.11,
+        "steer_fr": 0.11
+      },
+      "pos": [
+        227.012,
+        -0.004,
+        -0.0001
+      ],
+      "quat": [
+        -0.0,
+        0.00083,
+        0.001,
+        1.0
+      ]
+    },
+    {
+      "t": 27.4,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 35075.1,
+        "susp_fl": 0.0027,
+        "wheel_fr": 35075.7,
+        "susp_fr": 0.0027,
+        "wheel_rl": 35077.4,
+        "susp_rl": -0.002,
+        "wheel_rr": 35077.8,
+        "susp_rr": -0.002,
+        "steer_fl": 0.03,
+        "steer_fr": 0.03
+      },
+      "pos": [
+        227.122,
+        -0.003,
+        -0.0001
+      ],
+      "quat": [
+        -0.0,
+        0.00077,
+        0.00103,
+        1.0
+      ]
+    },
+    {
+      "t": 27.5,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 35091.2,
+        "susp_fl": 0.0026,
+        "wheel_fr": 35091.7,
+        "susp_fr": 0.0026,
+        "wheel_rl": 35093.4,
+        "susp_rl": -0.0019,
+        "wheel_rr": 35093.9,
+        "susp_rr": -0.0019,
+        "steer_fl": -0.06,
+        "steer_fr": -0.06
+      },
+      "pos": [
+        227.226,
+        -0.003,
+        -0.0001
+      ],
+      "quat": [
+        -0.0,
+        0.00076,
+        0.00103,
+        1.0
+      ]
+    },
+    {
+      "t": 27.6,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 35106.2,
+        "susp_fl": 0.0028,
+        "wheel_fr": 35106.8,
+        "susp_fr": 0.0028,
+        "wheel_rl": 35108.5,
+        "susp_rl": -0.002,
+        "wheel_rr": 35108.9,
+        "susp_rr": -0.002,
+        "steer_fl": -0.07,
+        "steer_fr": -0.07
+      },
+      "pos": [
+        227.324,
+        -0.003,
+        -0.0001
+      ],
+      "quat": [
+        -0.0,
+        0.0008,
+        0.00101,
+        1.0
+      ]
+    },
+    {
+      "t": 27.7,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 35120.4,
+        "susp_fl": 0.0027,
+        "wheel_fr": 35120.9,
+        "susp_fr": 0.0027,
+        "wheel_rl": 35122.7,
+        "susp_rl": -0.002,
+        "wheel_rr": 35123.1,
+        "susp_rr": -0.002,
+        "steer_fl": -0.06,
+        "steer_fr": -0.06
+      },
+      "pos": [
+        227.416,
+        -0.003,
+        -0.0001
+      ],
+      "quat": [
+        -0.0,
+        0.00079,
+        0.00099,
+        1.0
+      ]
+    },
+    {
+      "t": 27.8,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 35133.9,
+        "susp_fl": 0.0021,
+        "wheel_fr": 35134.4,
+        "susp_fr": 0.0021,
+        "wheel_rl": 35136.2,
+        "susp_rl": -0.0014,
+        "wheel_rr": 35136.6,
+        "susp_rr": -0.0014,
+        "steer_fl": -0.07,
+        "steer_fr": -0.08
+      },
+      "pos": [
+        227.504,
+        -0.003,
+        -0.0001
+      ],
+      "quat": [
+        -0.0,
+        0.00059,
+        0.00097,
+        1.0
+      ]
+    },
+    {
+      "t": 27.9,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 35146.7,
+        "susp_fl": 0.0016,
+        "wheel_fr": 35147.3,
+        "susp_fr": 0.0016,
+        "wheel_rl": 35149.0,
+        "susp_rl": -0.0011,
+        "wheel_rr": 35149.4,
+        "susp_rr": -0.0011,
+        "steer_fl": -0.08,
+        "steer_fr": -0.08
+      },
+      "pos": [
+        227.587,
+        -0.003,
+        -0.0001
+      ],
+      "quat": [
+        -0.0,
+        0.00045,
+        0.00095,
+        1.0
+      ]
+    },
+    {
+      "t": 28.0,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 35158.8,
+        "susp_fl": 0.0018,
+        "wheel_fr": 35159.3,
+        "susp_fr": 0.0017,
+        "wheel_rl": 35161.0,
+        "susp_rl": -0.0013,
+        "wheel_rr": 35161.4,
+        "susp_rr": -0.0013,
+        "steer_fl": -0.05,
+        "steer_fr": -0.05
+      },
+      "pos": [
+        227.665,
+        -0.002,
+        -0.0
+      ],
+      "quat": [
+        -0.0,
+        0.00051,
+        0.00094,
+        1.0
+      ]
+    },
+    {
+      "t": 28.1,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 35169.8,
+        "susp_fl": 0.0024,
+        "wheel_fr": 35170.3,
+        "susp_fr": 0.0024,
+        "wheel_rl": 35172.1,
+        "susp_rl": -0.002,
+        "wheel_rr": 35172.5,
+        "susp_rr": -0.002,
+        "steer_fl": -0.07,
+        "steer_fr": -0.07
+      },
+      "pos": [
+        227.737,
+        -0.002,
+        -0.0
+      ],
+      "quat": [
+        -0.0,
+        0.00073,
+        0.00093,
+        1.0
+      ]
+    },
+    {
+      "t": 28.2,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 35179.9,
+        "susp_fl": 0.003,
+        "wheel_fr": 35180.4,
+        "susp_fr": 0.003,
+        "wheel_rl": 35182.2,
+        "susp_rl": -0.0024,
+        "wheel_rr": 35182.5,
+        "susp_rr": -0.0024,
+        "steer_fl": -0.08,
+        "steer_fr": -0.08
+      },
+      "pos": [
+        227.802,
+        -0.002,
+        -0.0001
+      ],
+      "quat": [
+        -0.0,
+        0.0009,
+        0.00091,
+        1.0
+      ]
+    },
+    {
+      "t": 28.3,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 35189.1,
+        "susp_fl": 0.003,
+        "wheel_fr": 35189.6,
+        "susp_fr": 0.003,
+        "wheel_rl": 35191.4,
+        "susp_rl": -0.0022,
+        "wheel_rr": 35191.8,
+        "susp_rr": -0.0022,
+        "steer_fl": -0.06,
+        "steer_fr": -0.06
+      },
+      "pos": [
+        227.862,
+        -0.002,
+        -0.0002
+      ],
+      "quat": [
+        -0.0,
+        0.00086,
+        0.0009,
+        1.0
+      ]
+    },
+    {
+      "t": 28.4,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 35197.6,
+        "susp_fl": 0.0024,
+        "wheel_fr": 35198.1,
+        "susp_fr": 0.0024,
+        "wheel_rl": 35199.9,
+        "susp_rl": -0.0016,
+        "wheel_rr": 35200.3,
+        "susp_rr": -0.0016,
+        "steer_fl": -0.08,
+        "steer_fr": -0.08
+      },
+      "pos": [
+        227.917,
+        -0.002,
+        -0.0002
+      ],
+      "quat": [
+        -0.0,
+        0.00068,
+        0.00089,
+        1.0
+      ]
+    },
+    {
+      "t": 28.5,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 35205.5,
+        "susp_fl": 0.0016,
+        "wheel_fr": 35206.0,
+        "susp_fr": 0.0016,
+        "wheel_rl": 35207.8,
+        "susp_rl": -0.0009,
+        "wheel_rr": 35208.2,
+        "susp_rr": -0.0009,
+        "steer_fl": -0.09,
+        "steer_fr": -0.09
+      },
+      "pos": [
+        227.969,
+        -0.002,
+        -0.0001
+      ],
+      "quat": [
+        -0.0,
+        0.00042,
+        0.00088,
+        1.0
+      ]
+    },
+    {
+      "t": 28.6,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 35213.1,
+        "susp_fl": 0.0005,
+        "wheel_fr": 35213.5,
+        "susp_fr": 0.0005,
+        "wheel_rl": 35215.4,
+        "susp_rl": -0.0002,
+        "wheel_rr": 35215.7,
+        "susp_rr": -0.0002,
+        "steer_fl": -0.08,
+        "steer_fr": -0.08
+      },
+      "pos": [
+        228.018,
+        -0.002,
+        -0.0
+      ],
+      "quat": [
+        -0.0,
+        0.00012,
+        0.00087,
+        1.0
+      ]
+    },
+    {
+      "t": 28.7,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 35220.3,
+        "susp_fl": -0.0002,
+        "wheel_fr": 35220.8,
+        "susp_fr": -0.0002,
+        "wheel_rl": 35222.6,
+        "susp_rl": 0.0002,
+        "wheel_rr": 35222.9,
+        "susp_rr": 0.0002,
+        "steer_fl": -0.07,
+        "steer_fr": -0.07
+      },
+      "pos": [
+        228.065,
+        -0.002,
+        0.0001
+      ],
+      "quat": [
+        -0.0,
+        -7e-05,
+        0.00086,
+        1.0
+      ]
+    },
+    {
+      "t": 28.8,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 35227.3,
+        "susp_fl": -0.0003,
+        "wheel_fr": 35227.7,
+        "susp_fr": -0.0003,
+        "wheel_rl": 35229.6,
+        "susp_rl": 0.0002,
+        "wheel_rr": 35229.9,
+        "susp_rr": 0.0002,
+        "steer_fl": -0.06,
+        "steer_fr": -0.06
+      },
+      "pos": [
+        228.11,
+        -0.002,
+        0.0002
+      ],
+      "quat": [
+        -0.0,
+        -9e-05,
+        0.00085,
+        1.0
+      ]
+    },
+    {
+      "t": 28.9,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 35234.0,
+        "susp_fl": -0.0001,
+        "wheel_fr": 35234.5,
+        "susp_fr": -0.0001,
+        "wheel_rl": 35236.3,
+        "susp_rl": 0.0,
+        "wheel_rr": 35236.6,
+        "susp_rr": 0.0,
+        "steer_fl": -0.03,
+        "steer_fr": -0.03
+      },
+      "pos": [
+        228.154,
+        -0.002,
+        0.0002
+      ],
+      "quat": [
+        -0.0,
+        -3e-05,
+        0.00084,
+        1.0
+      ]
+    },
+    {
+      "t": 29.0,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 35240.5,
+        "susp_fl": 0.0001,
+        "wheel_fr": 35240.9,
+        "susp_fr": 0.0001,
+        "wheel_rl": 35242.8,
+        "susp_rl": -0.0001,
+        "wheel_rr": 35243.1,
+        "susp_rr": -0.0001,
+        "steer_fl": 0.0,
+        "steer_fr": 0.0
+      },
+      "pos": [
+        228.196,
+        -0.002,
+        0.0002
+      ],
+      "quat": [
+        -0.0,
+        5e-05,
+        0.00084,
+        1.0
+      ]
+    },
+    {
+      "t": 29.1,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 35246.7,
+        "susp_fl": 0.0003,
+        "wheel_fr": 35247.2,
+        "susp_fr": 0.0003,
+        "wheel_rl": 35249.0,
+        "susp_rl": -0.0001,
+        "wheel_rr": 35249.4,
+        "susp_rr": -0.0001,
+        "steer_fl": 0.01,
+        "steer_fr": 0.01
+      },
+      "pos": [
+        228.236,
+        -0.002,
+        0.0001
+      ],
+      "quat": [
+        -0.0,
+        7e-05,
+        0.00084,
+        1.0
+      ]
+    },
+    {
+      "t": 29.2,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 35252.8,
+        "susp_fl": 0.0002,
+        "wheel_fr": 35253.2,
+        "susp_fr": 0.0002,
+        "wheel_rl": 35255.0,
+        "susp_rl": -0.0,
+        "wheel_rr": 35255.4,
+        "susp_rr": -0.0,
+        "steer_fl": -0.04,
+        "steer_fr": -0.04
+      },
+      "pos": [
+        228.275,
+        -0.002,
+        0.0001
+      ],
+      "quat": [
+        -0.0,
+        4e-05,
+        0.00084,
+        1.0
+      ]
+    },
+    {
+      "t": 29.3,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 35258.6,
+        "susp_fl": 0.0001,
+        "wheel_fr": 35259.0,
+        "susp_fr": 0.0001,
+        "wheel_rl": 35260.9,
+        "susp_rl": 0.0001,
+        "wheel_rr": 35261.2,
+        "susp_rr": 0.0001,
+        "steer_fl": -0.09,
+        "steer_fr": -0.09
+      },
+      "pos": [
+        228.313,
+        -0.002,
+        0.0001
+      ],
+      "quat": [
+        -0.0,
+        1e-05,
+        0.00083,
+        1.0
+      ]
+    },
+    {
+      "t": 29.4,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 35264.2,
+        "susp_fl": 0.0001,
+        "wheel_fr": 35264.6,
+        "susp_fr": 0.0001,
+        "wheel_rl": 35266.5,
+        "susp_rl": 0.0001,
+        "wheel_rr": 35266.8,
+        "susp_rr": 0.0001,
+        "steer_fl": -0.09,
+        "steer_fr": -0.09
+      },
+      "pos": [
+        228.349,
+        -0.002,
+        0.0001
+      ],
+      "quat": [
+        -0.0,
+        -0.0,
+        0.00082,
+        1.0
+      ]
+    },
+    {
+      "t": 29.5,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 35269.5,
+        "susp_fl": 0.0,
+        "wheel_fr": 35270.0,
+        "susp_fr": 0.0,
+        "wheel_rl": 35271.8,
+        "susp_rl": 0.0,
+        "wheel_rr": 35272.1,
+        "susp_rr": 0.0,
+        "steer_fl": -0.11,
+        "steer_fr": -0.11
+      },
+      "pos": [
+        228.384,
+        -0.002,
+        0.0001
+      ],
+      "quat": [
+        -0.0,
+        -0.0,
+        0.00081,
+        1.0
+      ]
+    },
+    {
+      "t": 29.6,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 35274.7,
+        "susp_fl": 0.0,
+        "wheel_fr": 35275.1,
+        "susp_fr": 0.0,
+        "wheel_rl": 35277.0,
+        "susp_rl": 0.0,
+        "wheel_rr": 35277.3,
+        "susp_rr": 0.0,
+        "steer_fl": -0.11,
+        "steer_fr": -0.11
+      },
+      "pos": [
+        228.418,
+        -0.002,
+        0.0002
+      ],
+      "quat": [
+        -0.0,
+        1e-05,
+        0.0008,
+        1.0
+      ]
+    },
+    {
+      "t": 29.7,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 35279.6,
+        "susp_fl": 0.0001,
+        "wheel_fr": 35280.0,
+        "susp_fr": 0.0001,
+        "wheel_rl": 35281.9,
+        "susp_rl": -0.0,
+        "wheel_rr": 35282.2,
+        "susp_rr": -0.0001,
+        "steer_fl": -0.1,
+        "steer_fr": -0.1
+      },
+      "pos": [
+        228.45,
+        -0.002,
+        0.0001
+      ],
+      "quat": [
+        -0.0,
+        3e-05,
+        0.00079,
+        1.0
+      ]
+    },
+    {
+      "t": 29.8,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 35282.6,
+        "susp_fl": 0.0041,
+        "wheel_fr": 35283.0,
+        "susp_fr": 0.0041,
+        "wheel_rl": 35284.9,
+        "susp_rl": -0.0036,
+        "wheel_rr": 35285.2,
+        "susp_rr": -0.0037,
+        "steer_fl": -0.09,
+        "steer_fr": -0.09
+      },
+      "pos": [
+        228.469,
+        -0.001,
+        -0.0
+      ],
+      "quat": [
+        -0.0,
+        0.0013,
+        0.00079,
+        1.0
+      ]
+    },
+    {
+      "t": 29.9,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 35283.5,
+        "susp_fl": 0.008,
+        "wheel_fr": 35284.0,
+        "susp_fr": 0.008,
+        "wheel_rl": 35285.8,
+        "susp_rl": -0.0066,
+        "wheel_rr": 35286.1,
+        "susp_rr": -0.0066,
+        "steer_fl": -0.07,
+        "steer_fr": -0.07
+      },
+      "pos": [
+        228.475,
+        -0.001,
+        -0.0005
+      ],
+      "quat": [
+        -0.0,
+        0.00244,
+        0.00078,
+        1.0
+      ],
+      "label": "Stopped 3.9 m short"
+    },
+    {
+      "t": 30.0,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 35284.0,
+        "susp_fl": 0.0068,
+        "wheel_fr": 35284.4,
+        "susp_fr": 0.0068,
+        "wheel_rl": 35286.3,
+        "susp_rl": -0.0048,
+        "wheel_rr": 35286.6,
+        "susp_rr": -0.0048,
+        "steer_fl": -0.08,
+        "steer_fr": -0.08
+      },
+      "pos": [
+        228.478,
+        -0.001,
+        -0.0008
+      ],
+      "quat": [
+        -0.0,
+        0.00193,
+        0.00078,
+        1.0
+      ]
+    },
+    {
+      "t": 30.1,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 35284.0,
+        "susp_fl": 0.0031,
+        "wheel_fr": 35284.5,
+        "susp_fr": 0.0031,
+        "wheel_rl": 35286.3,
+        "susp_rl": -0.0013,
+        "wheel_rr": 35286.6,
+        "susp_rr": -0.0013,
+        "steer_fl": -0.05,
+        "steer_fr": -0.05
+      },
+      "pos": [
+        228.478,
+        -0.001,
+        -0.0007
+      ],
+      "quat": [
+        -0.0,
+        0.00073,
+        0.00078,
+        1.0
+      ]
+    },
+    {
+      "t": 30.2,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 35284.0,
+        "susp_fl": -0.0004,
+        "wheel_fr": 35284.4,
+        "susp_fr": -0.0004,
+        "wheel_rl": 35286.3,
+        "susp_rl": 0.0012,
+        "wheel_rr": 35286.6,
+        "susp_rr": 0.0012,
+        "steer_fl": -0.03,
+        "steer_fr": -0.03
+      },
+      "pos": [
+        228.478,
+        -0.001,
+        -0.0002
+      ],
+      "quat": [
+        -0.0,
+        -0.00028,
+        0.00078,
+        1.0
+      ]
+    },
+    {
+      "t": 30.3,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 35284.0,
+        "susp_fl": -0.002,
+        "wheel_fr": 35284.4,
+        "susp_fr": -0.002,
+        "wheel_rl": 35286.3,
+        "susp_rl": 0.0017,
+        "wheel_rr": 35286.6,
+        "susp_rr": 0.0017,
+        "steer_fl": -0.03,
+        "steer_fr": -0.03
+      },
+      "pos": [
+        228.478,
+        -0.001,
+        0.0003
+      ],
+      "quat": [
+        -0.0,
+        -0.00063,
+        0.00078,
+        1.0
+      ]
+    },
+    {
+      "t": 30.4,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 35283.9,
+        "susp_fl": -0.0018,
+        "wheel_fr": 35284.4,
+        "susp_fr": -0.0018,
+        "wheel_rl": 35286.2,
+        "susp_rl": 0.0009,
+        "wheel_rr": 35286.5,
+        "susp_rr": 0.0009,
+        "steer_fl": -0.03,
+        "steer_fr": -0.03
+      },
+      "pos": [
+        228.478,
+        -0.001,
+        0.0006
+      ],
+      "quat": [
+        -0.0,
+        -0.00046,
+        0.00078,
+        1.0
+      ]
+    },
+    {
+      "t": 30.5,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 35283.9,
+        "susp_fl": -0.0008,
+        "wheel_fr": 35284.4,
+        "susp_fr": -0.0008,
+        "wheel_rl": 35286.2,
+        "susp_rl": -0.0001,
+        "wheel_rr": 35286.5,
+        "susp_rr": -0.0001,
+        "steer_fl": -0.05,
+        "steer_fr": -0.05
+      },
+      "pos": [
+        228.478,
+        -0.001,
+        0.0006
+      ],
+      "quat": [
+        -0.0,
+        -0.00012,
+        0.00078,
+        1.0
+      ]
+    },
+    {
+      "t": 30.6,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 35283.9,
+        "susp_fl": 0.0002,
+        "wheel_fr": 35284.4,
+        "susp_fr": 0.0002,
+        "wheel_rl": 35286.2,
+        "susp_rl": -0.0005,
+        "wheel_rr": 35286.5,
+        "susp_rr": -0.0005,
+        "steer_fl": -0.06,
+        "steer_fr": -0.06
+      },
+      "pos": [
+        228.478,
+        -0.001,
+        0.0003
+      ],
+      "quat": [
+        -0.0,
+        0.00012,
+        0.00078,
+        1.0
+      ]
+    },
+    {
+      "t": 30.7,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 35284.0,
+        "susp_fl": 0.0007,
+        "wheel_fr": 35284.4,
+        "susp_fr": 0.0007,
+        "wheel_rl": 35286.3,
+        "susp_rl": -0.0004,
+        "wheel_rr": 35286.6,
+        "susp_rr": -0.0004,
+        "steer_fl": -0.05,
+        "steer_fr": -0.05
+      },
+      "pos": [
+        228.478,
+        -0.001,
+        0.0
+      ],
+      "quat": [
+        -0.0,
+        0.00017,
+        0.00078,
+        1.0
+      ]
+    },
+    {
+      "t": 30.8,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 35284.0,
+        "susp_fl": 0.0006,
+        "wheel_fr": 35284.4,
+        "susp_fr": 0.0006,
+        "wheel_rl": 35286.3,
+        "susp_rl": -0.0,
+        "wheel_rr": 35286.6,
+        "susp_rr": -0.0,
+        "steer_fl": -0.04,
+        "steer_fr": -0.04
+      },
+      "pos": [
+        228.478,
+        -0.001,
+        -0.0001
+      ],
+      "quat": [
+        -0.0,
+        0.0001,
+        0.00078,
+        1.0
+      ]
+    },
+    {
+      "t": 30.9,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 35284.0,
+        "susp_fl": 0.0003,
+        "wheel_fr": 35284.4,
+        "susp_fr": 0.0003,
+        "wheel_rl": 35286.3,
+        "susp_rl": 0.0002,
+        "wheel_rr": 35286.6,
+        "susp_rr": 0.0002,
+        "steer_fl": -0.03,
+        "steer_fr": -0.03
+      },
+      "pos": [
+        228.478,
+        -0.001,
+        -0.0
+      ],
+      "quat": [
+        -0.0,
+        2e-05,
+        0.00078,
+        1.0
+      ]
+    },
+    {
+      "t": 31.0,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 35284.0,
+        "susp_fl": -0.0,
+        "wheel_fr": 35284.4,
+        "susp_fr": -0.0,
+        "wheel_rl": 35286.3,
+        "susp_rl": 0.0002,
+        "wheel_rr": 35286.6,
+        "susp_rr": 0.0002,
+        "steer_fl": -0.01,
+        "steer_fr": -0.01
+      },
+      "pos": [
+        228.478,
+        -0.001,
+        0.0001
+      ],
+      "quat": [
+        -0.0,
+        -4e-05,
+        0.00078,
+        1.0
+      ]
+    },
+    {
+      "t": 31.1,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 35284.0,
+        "susp_fl": -0.0001,
+        "wheel_fr": 35284.4,
+        "susp_fr": -0.0001,
+        "wheel_rl": 35286.3,
+        "susp_rl": 0.0001,
+        "wheel_rr": 35286.6,
+        "susp_rr": 0.0001,
+        "steer_fl": 0.02,
+        "steer_fr": 0.02
+      },
+      "pos": [
+        228.478,
+        -0.001,
+        0.0002
+      ],
+      "quat": [
+        -0.0,
+        -4e-05,
+        0.00078,
+        1.0
+      ]
+    },
+    {
+      "t": 31.2,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 35284.0,
+        "susp_fl": -0.0001,
+        "wheel_fr": 35284.4,
+        "susp_fr": -0.0001,
+        "wheel_rl": 35286.3,
+        "susp_rl": 0.0,
+        "wheel_rr": 35286.6,
+        "susp_rr": 0.0,
+        "steer_fl": 0.03,
+        "steer_fr": 0.03
+      },
+      "pos": [
+        228.478,
+        -0.001,
+        0.0002
+      ],
+      "quat": [
+        -0.0,
+        -2e-05,
+        0.00078,
+        1.0
+      ]
+    },
+    {
+      "t": 31.3,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 35284.0,
+        "susp_fl": -0.0,
+        "wheel_fr": 35284.4,
+        "susp_fr": -0.0,
+        "wheel_rl": 35286.3,
+        "susp_rl": -0.0,
+        "wheel_rr": 35286.6,
+        "susp_rr": -0.0,
+        "steer_fl": 0.01,
+        "steer_fr": 0.01
+      },
+      "pos": [
+        228.478,
+        -0.001,
+        0.0002
+      ],
+      "quat": [
+        -0.0,
+        -0.0,
+        0.00078,
+        1.0
+      ]
+    },
+    {
+      "t": 31.4,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 35284.0,
+        "susp_fl": 0.0001,
+        "wheel_fr": 35284.4,
+        "susp_fr": 0.0001,
+        "wheel_rl": 35286.3,
+        "susp_rl": 0.0,
+        "wheel_rr": 35286.6,
+        "susp_rr": -0.0,
+        "steer_fl": -0.03,
+        "steer_fr": -0.03
+      },
+      "pos": [
+        228.478,
+        -0.001,
+        0.0001
+      ],
+      "quat": [
+        -0.0,
+        1e-05,
+        0.00078,
+        1.0
+      ]
+    },
+    {
+      "t": 31.5,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 35284.0,
+        "susp_fl": 0.0001,
+        "wheel_fr": 35284.4,
+        "susp_fr": 0.0001,
+        "wheel_rl": 35286.3,
+        "susp_rl": 0.0,
+        "wheel_rr": 35286.6,
+        "susp_rr": 0.0,
+        "steer_fl": -0.04,
+        "steer_fr": -0.04
+      },
+      "pos": [
+        228.478,
+        -0.001,
+        0.0001
+      ],
+      "quat": [
+        -0.0,
+        1e-05,
+        0.00078,
+        1.0
+      ]
+    },
+    {
+      "t": 31.6,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 35284.0,
+        "susp_fl": 0.0001,
+        "wheel_fr": 35284.4,
+        "susp_fr": 0.0001,
+        "wheel_rl": 35286.3,
+        "susp_rl": 0.0001,
+        "wheel_rr": 35286.6,
+        "susp_rr": 0.0001,
+        "steer_fl": -0.03,
+        "steer_fr": -0.03
+      },
+      "pos": [
+        228.478,
+        -0.001,
+        0.0001
+      ],
+      "quat": [
+        -0.0,
+        1e-05,
+        0.00078,
+        1.0
+      ]
+    },
+    {
+      "t": 31.7,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 35284.0,
+        "susp_fl": 0.0001,
+        "wheel_fr": 35284.4,
+        "susp_fr": 0.0001,
+        "wheel_rl": 35286.3,
+        "susp_rl": 0.0001,
+        "wheel_rr": 35286.6,
+        "susp_rr": 0.0001,
+        "steer_fl": -0.04,
+        "steer_fr": -0.04
+      },
+      "pos": [
+        228.478,
+        -0.001,
+        0.0001
+      ],
+      "quat": [
+        -0.0,
+        0.0,
+        0.00078,
+        1.0
+      ]
+    },
+    {
+      "t": 31.8,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 35284.0,
+        "susp_fl": 0.0,
+        "wheel_fr": 35284.4,
+        "susp_fr": 0.0,
+        "wheel_rl": 35286.3,
+        "susp_rl": 0.0,
+        "wheel_rr": 35286.6,
+        "susp_rr": 0.0,
+        "steer_fl": -0.04,
+        "steer_fr": -0.04
+      },
+      "pos": [
+        228.478,
+        -0.001,
+        0.0001
+      ],
+      "quat": [
+        -0.0,
+        -0.0,
+        0.00078,
+        1.0
+      ]
+    },
+    {
+      "t": 31.9,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 35284.0,
+        "susp_fl": 0.0,
+        "wheel_fr": 35284.4,
+        "susp_fr": 0.0,
+        "wheel_rl": 35286.3,
+        "susp_rl": 0.0,
+        "wheel_rr": 35286.6,
+        "susp_rr": 0.0,
+        "steer_fl": -0.02,
+        "steer_fr": -0.02
+      },
+      "pos": [
+        228.478,
+        -0.001,
+        0.0002
+      ],
+      "quat": [
+        -0.0,
+        -0.0,
+        0.00078,
+        1.0
+      ]
+    },
+    {
+      "t": 32.0,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 35284.0,
+        "susp_fl": 0.0,
+        "wheel_fr": 35284.4,
+        "susp_fr": 0.0,
+        "wheel_rl": 35286.3,
+        "susp_rl": 0.0,
+        "wheel_rr": 35286.6,
+        "susp_rr": 0.0,
+        "steer_fl": -0.02,
+        "steer_fr": -0.02
+      },
+      "pos": [
+        228.478,
+        -0.001,
+        0.0002
+      ],
+      "quat": [
+        -0.0,
+        -0.0,
+        0.00078,
+        1.0
+      ]
+    },
+    {
+      "t": 32.1,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 35284.0,
+        "susp_fl": 0.0,
+        "wheel_fr": 35284.4,
+        "susp_fr": 0.0,
+        "wheel_rl": 35286.3,
+        "susp_rl": 0.0,
+        "wheel_rr": 35286.6,
+        "susp_rr": 0.0,
+        "steer_fl": 0.0,
+        "steer_fr": 0.0
+      },
+      "pos": [
+        228.478,
+        -0.001,
+        0.0001
+      ],
+      "quat": [
+        -0.0,
+        0.0,
+        0.00078,
+        1.0
+      ]
+    },
+    {
+      "t": 32.2,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 35284.0,
+        "susp_fl": 0.0001,
+        "wheel_fr": 35284.4,
+        "susp_fr": 0.0,
+        "wheel_rl": 35286.3,
+        "susp_rl": 0.0,
+        "wheel_rr": 35286.6,
+        "susp_rr": 0.0,
+        "steer_fl": 0.02,
+        "steer_fr": 0.02
+      },
+      "pos": [
+        228.478,
+        -0.001,
+        0.0001
+      ],
+      "quat": [
+        -0.0,
+        0.0,
+        0.00078,
+        1.0
+      ]
+    },
+    {
+      "t": 32.3,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 35284.0,
+        "susp_fl": 0.0001,
+        "wheel_fr": 35284.4,
+        "susp_fr": 0.0,
+        "wheel_rl": 35286.3,
+        "susp_rl": 0.0,
+        "wheel_rr": 35286.6,
+        "susp_rr": 0.0,
+        "steer_fl": 0.02,
+        "steer_fr": 0.02
+      },
+      "pos": [
+        228.478,
+        -0.001,
+        0.0001
+      ],
+      "quat": [
+        -0.0,
+        0.0,
+        0.00078,
+        1.0
+      ]
+    },
+    {
+      "t": 32.4,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 35284.0,
+        "susp_fl": 0.0001,
+        "wheel_fr": 35284.4,
+        "susp_fr": 0.0,
+        "wheel_rl": 35286.3,
+        "susp_rl": 0.0,
+        "wheel_rr": 35286.6,
+        "susp_rr": 0.0,
+        "steer_fl": 0.01,
+        "steer_fr": 0.01
+      },
+      "pos": [
+        228.478,
+        -0.001,
+        0.0001
+      ],
+      "quat": [
+        -0.0,
+        0.0,
+        0.00078,
+        1.0
+      ]
+    },
+    {
+      "t": 32.5,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 35284.0,
+        "susp_fl": 0.0001,
+        "wheel_fr": 35284.4,
+        "susp_fr": 0.0,
+        "wheel_rl": 35286.3,
+        "susp_rl": 0.0,
+        "wheel_rr": 35286.6,
+        "susp_rr": 0.0,
+        "steer_fl": 0.01,
+        "steer_fr": 0.01
+      },
+      "pos": [
+        228.478,
+        -0.001,
+        0.0001
+      ],
+      "quat": [
+        -0.0,
+        0.0,
+        0.00078,
+        1.0
+      ]
+    },
+    {
+      "t": 32.6,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 35284.0,
+        "susp_fl": 0.0,
+        "wheel_fr": 35284.4,
+        "susp_fr": 0.0,
+        "wheel_rl": 35286.3,
+        "susp_rl": 0.0,
+        "wheel_rr": 35286.6,
+        "susp_rr": 0.0,
+        "steer_fl": -0.0,
+        "steer_fr": -0.0
+      },
+      "pos": [
+        228.478,
+        -0.001,
+        0.0001
+      ],
+      "quat": [
+        -0.0,
+        0.0,
+        0.00078,
+        1.0
+      ]
+    },
+    {
+      "t": 32.7,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 35284.0,
+        "susp_fl": 0.0,
+        "wheel_fr": 35284.4,
+        "susp_fr": 0.0,
+        "wheel_rl": 35286.3,
+        "susp_rl": 0.0,
+        "wheel_rr": 35286.6,
+        "susp_rr": 0.0,
+        "steer_fl": -0.01,
+        "steer_fr": -0.01
+      },
+      "pos": [
+        228.478,
+        -0.001,
+        0.0001
+      ],
+      "quat": [
+        -0.0,
+        0.0,
+        0.00078,
+        1.0
+      ]
+    },
+    {
+      "t": 32.8,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 35284.0,
+        "susp_fl": 0.0,
+        "wheel_fr": 35284.4,
+        "susp_fr": 0.0,
+        "wheel_rl": 35286.3,
+        "susp_rl": 0.0,
+        "wheel_rr": 35286.6,
+        "susp_rr": 0.0,
+        "steer_fl": -0.01,
+        "steer_fr": -0.01
+      },
+      "pos": [
+        228.478,
+        -0.001,
+        0.0001
+      ],
+      "quat": [
+        -0.0,
+        0.0,
+        0.00078,
+        1.0
+      ]
+    },
+    {
+      "t": 32.9,
+      "ease": "linear",
+      "joints": {
+        "wheel_fl": 35284.0,
+        "susp_fl": 0.0,
+        "wheel_fr": 35284.4,
+        "susp_fr": 0.0,
+        "wheel_rl": 35286.3,
+        "susp_rl": 0.0,
+        "wheel_rr": 35286.6,
+        "susp_rr": 0.0,
+        "steer_fl": -0.04,
+        "steer_fr": -0.04
+      },
+      "pos": [
+        228.478,
+        -0.001,
+        0.0001
+      ],
+      "quat": [
+        -0.0,
+        0.0,
+        0.00078,
+        1.0
+      ]
+    }
+  ]
+}

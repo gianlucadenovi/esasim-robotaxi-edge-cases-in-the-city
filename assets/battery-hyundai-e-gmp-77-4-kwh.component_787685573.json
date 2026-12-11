@@ -1,0 +1,107 @@
+{
+  "format": "esasim.component/1",
+  "id": "battery-hyundai-e-gmp-77-4-kwh",
+  "role": "sensor",
+  "kind": "battery",
+  "make": "Hyundai (SK On cells)",
+  "product": "E-GMP 800 V NMC traction battery, 77.4 kWh",
+  "name": "Battery (77.4 kWh)",
+  "module": "cmp_battery_hyundai_e_gmp_77_4_kwh",
+  "summary": "The 77.4 kWh, 697 V pack under the drive and the robotaxi's own load: voltage, current, charge and energy used.",
+  "gives": [
+    "pack_v",
+    "pack_a",
+    "power_w",
+    "soc",
+    "energy_wh_used",
+    "low"
+  ],
+  "needs": [
+    "drive_power_w"
+  ],
+  "settings": {
+    "aux_load_w": {
+      "value": 2500,
+      "unit": "W",
+      "source": {
+        "kind": "assumed",
+        "note": "autonomy computer, 27 sensors, cleaning, cabin"
+      },
+      "label": "Robotaxi's own load"
+    },
+    "capacity_kwh": {
+      "value": 77.4,
+      "unit": "kWh",
+      "source": {
+        "kind": "datasheet",
+        "note": "77.4 kWh, 697 V",
+        "ref": "Hyundai IONIQ 5 specifications (hyundai.com spec sheets 2021-2026; Kia EV6 owner's manual for the shared E-GMP data)"
+      },
+      "label": "Capacity"
+    },
+    "internal_resistance_ohm": {
+      "value": 0.1,
+      "unit": "ohm",
+      "source": {
+        "kind": "assumed"
+      },
+      "label": "Internal resistance"
+    },
+    "max_charge_kw": {
+      "value": 200,
+      "unit": "kW",
+      "source": {
+        "kind": "assumed"
+      },
+      "label": "Most charge (regen)"
+    },
+    "max_discharge_kw": {
+      "value": 277,
+      "unit": "kW",
+      "source": {
+        "kind": "datasheet",
+        "note": "battery output 277 kW (Kia EV6 manual, same pack)",
+        "ref": "Hyundai IONIQ 5 specifications (hyundai.com spec sheets 2021-2026; Kia EV6 owner's manual for the shared E-GMP data)"
+      },
+      "label": "Most discharge"
+    },
+    "ocv_empty_v": {
+      "value": 600,
+      "unit": "V",
+      "source": {
+        "kind": "assumed"
+      },
+      "label": "Open-circuit voltage, empty"
+    },
+    "ocv_full_v": {
+      "value": 780,
+      "unit": "V",
+      "source": {
+        "kind": "assumed",
+        "note": "192s NMC at 4.06 V"
+      },
+      "label": "Open-circuit voltage, full"
+    },
+    "reserve_pct": {
+      "value": 10,
+      "unit": "%",
+      "source": {
+        "kind": "assumed"
+      },
+      "label": "Reserve"
+    },
+    "start_soc_pct": {
+      "value": 90,
+      "unit": "%",
+      "source": {
+        "kind": "assumed"
+      },
+      "label": "Charge at the start"
+    }
+  },
+  "block": {
+    "id": "ws-battery-hyundai-e-gmp-77-4-kwh",
+    "version": 1,
+    "part": "battery"
+  }
+}

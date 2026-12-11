@@ -1,0 +1,184 @@
+{
+    "esasim": {
+        "kind": "blueprint",
+        "flow_id": 229
+    },
+    "name": "2 · Drive the city",
+    "description": "The robotaxi drives a route through the city with its 29 sensors in the loop: traffic, pedestrians, traffic lights, any hour and weather.",
+    "published_version": 4,
+    "updated": "2026-12-11 22:15:04",
+    "graph": {
+        "nodes": [
+            {
+                "id": "model_in",
+                "type": "project-assets",
+                "x": -420,
+                "y": -120,
+                "params": {
+                    "files": "assets/motional_ioniq5_787685573.xml, assets/motional_ioniq5__*.obj, assets/motional_ioniq5__motional_logo_787685573.png"
+                },
+                "title": "The robotaxi (marketplace: Motional IONIQ 5 robotaxi)"
+            },
+            {
+                "id": "city_in",
+                "type": "project-assets",
+                "x": -420,
+                "y": 80,
+                "params": {
+                    "files": "assets/procedural_city_5_*.glb, assets/new_york_city_*.glb"
+                },
+                "title": "The city (marketplace: Procedural City 5, New York City)"
+            },
+            {
+                "id": "drive",
+                "type": "ws-motional-ioniq-5-robotaxi",
+                "x": 0,
+                "y": 0,
+                "params": {
+                    "use": "Drive the city",
+                    "route_m": 3000,
+                    "drive_min": 0,
+                    "live_speed": 1,
+                    "lidar_in_view": "true",
+                    "model_yaw_deg": 90,
+                    "outside_c": 9,
+                    "seed": 1
+                },
+                "title": "The robotaxi drives the city"
+            },
+            {
+                "id": "tel",
+                "type": "telemetry",
+                "x": 380,
+                "y": -60,
+                "params": {
+                    "interval": 0.2,
+                    "channels": "car,lights,lidar,site,nav,event",
+                    "keep": 12000
+                },
+                "title": "Live"
+            },
+            {
+                "id": "main",
+                "type": "scene-3d",
+                "x": 800,
+                "y": -300,
+                "params": {
+                    "scene": "scenes/city.scene.json",
+                    "quality": "high"
+                },
+                "title": "The robotaxi in the city"
+            },
+            {
+                "id": "map",
+                "type": "ws-city-map-click-to-go",
+                "x": 800,
+                "y": 60,
+                "params": [],
+                "title": "City map · click to send the robotaxi"
+            },
+            {
+                "id": "chart",
+                "type": "timeline-view",
+                "x": 800,
+                "y": 240,
+                "params": {
+                    "values": "car.kmh=Speed (km/h),car.target=Target (km/h),car.limit=Limit (km/h),car.kw=Battery power (kW),car.soc=Battery (%),car.obstacle=In the path (m),car.roll=Body roll (deg),car.pitch=Body pitch (deg)",
+                    "title": "Speed, power, body motion and what is ahead"
+                },
+                "title": "Drive"
+            }
+        ],
+        "edges": [
+            {
+                "id": "model_in.files>drive.model",
+                "from": {
+                    "node": "model_in",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "drive",
+                    "port": "model"
+                }
+            },
+            {
+                "id": "city_in.files>drive.city",
+                "from": {
+                    "node": "city_in",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "drive",
+                    "port": "city"
+                }
+            },
+            {
+                "id": "drive.telemetry>tel.from",
+                "from": {
+                    "node": "drive",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "tel",
+                    "port": "from"
+                }
+            },
+            {
+                "id": "tel.stream>main.data",
+                "from": {
+                    "node": "tel",
+                    "port": "stream"
+                },
+                "to": {
+                    "node": "main",
+                    "port": "data"
+                }
+            },
+            {
+                "id": "tel.stream>map.data",
+                "from": {
+                    "node": "tel",
+                    "port": "stream"
+                },
+                "to": {
+                    "node": "map",
+                    "port": "data"
+                }
+            },
+            {
+                "id": "tel.stream>chart.data",
+                "from": {
+                    "node": "tel",
+                    "port": "stream"
+                },
+                "to": {
+                    "node": "chart",
+                    "port": "data"
+                }
+            }
+        ],
+        "notes": [],
+        "dash": {
+            "items": {
+                "main": {
+                    "x": 0,
+                    "y": 0,
+                    "w": 12,
+                    "h": 11
+                },
+                "chart": {
+                    "x": 0,
+                    "y": 11,
+                    "w": 7,
+                    "h": 11
+                },
+                "map": {
+                    "x": 7,
+                    "y": 11,
+                    "w": 5,
+                    "h": 13
+                }
+            }
+        }
+    }
+}

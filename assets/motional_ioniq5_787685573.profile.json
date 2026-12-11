@@ -1,0 +1,320 @@
+{
+ "format": "esasim.robot-profile/1",
+ "name": "Motional IONIQ 5 robotaxi",
+ "model": "motional_ioniq5_787685573.xml",
+ "kind": "wheeled",
+ "source": {
+  "from": "hyundai_ioniq_5_n_2025.glb (supplied by the project owner)",
+  "license": "mesh: \"Hyundai Ioniq 5 N (2025)\" by [geyges](https://sketchfab.com/geyges) (https://sketchfab.com/geyges), Sketchfab Standard licence (use in projects; not to be redistributed as a stand-alone asset); sensor kit, paint and logos added by EsaSim after Motional's photos; vehicle figures from Hyundai's published specifications; parts from their makers' pages (see each part block); some values assumed",
+  "credit": "mesh: \"Hyundai Ioniq 5 N (2025)\" by [geyges](https://sketchfab.com/geyges) (https://sketchfab.com/geyges), Sketchfab Standard licence"
+ },
+ "base": "chassis",
+ "body": {
+  "torso": "chassis",
+  "standing_height": "auto",
+  "fall_height": 0.2,
+  "wheels": [
+   "wheel_fl",
+   "wheel_fr",
+   "wheel_rl",
+   "wheel_rr"
+  ]
+ },
+ "joint_groups": {
+  "steering": "steer_fl|steer_fr",
+  "wheels": "wheel_fl|wheel_fr|wheel_rl|wheel_rr",
+  "suspension": "susp_fl|susp_fr|susp_rl|susp_rr"
+ },
+ "default_pose": {
+  "steer_fl": 0.0,
+  "steer_fr": 0.0
+ },
+ "actuators": [
+  {
+   "group": "wheels",
+   "type": "motor",
+   "effort": 6000.0,
+   "note": "wheel torque, N m: the drive units and the brakes act through it"
+  },
+  {
+   "group": "steering",
+   "type": "position",
+   "kp": 60000.0,
+   "kv": 1500.0,
+   "note": "each front wheel's angle (Ackermann from the steering part)"
+  }
+ ],
+ "control": {
+  "rate_hz": 50,
+  "note": "A car: drive it with the robot block (Use: Simulate) and its parts (drive units, brakes, R-MDPS steering, driving controller). Robot Lab's legged-robot scenarios do not apply."
+ },
+ "sensors": [
+  {
+   "id": "cam_front_narrow",
+   "type": "camera",
+   "name": "automotive 8 MP",
+   "mount": {
+    "link": "chassis",
+    "site": "cam_front_narrow"
+   }
+  },
+  {
+   "id": "cam_front_mid",
+   "type": "camera",
+   "name": "automotive 8 MP",
+   "mount": {
+    "link": "chassis",
+    "site": "cam_front_mid"
+   }
+  },
+  {
+   "id": "cam_left_front",
+   "type": "camera",
+   "name": "automotive 8 MP",
+   "mount": {
+    "link": "chassis",
+    "site": "cam_left_front"
+   }
+  },
+  {
+   "id": "radar_roof_left",
+   "type": "radar",
+   "name": "Aptiv corner radar",
+   "mount": {
+    "link": "chassis",
+    "site": "radar_roof_left"
+   }
+  },
+  {
+   "id": "cam_left_rear",
+   "type": "camera",
+   "name": "automotive 8 MP",
+   "mount": {
+    "link": "chassis",
+    "site": "cam_left_rear"
+   }
+  },
+  {
+   "id": "cam_front_wide",
+   "type": "camera",
+   "name": "automotive 8 MP",
+   "mount": {
+    "link": "chassis",
+    "site": "cam_front_wide"
+   }
+  },
+  {
+   "id": "cam_right_front",
+   "type": "camera",
+   "name": "automotive 8 MP",
+   "mount": {
+    "link": "chassis",
+    "site": "cam_right_front"
+   }
+  },
+  {
+   "id": "radar_roof_right",
+   "type": "radar",
+   "name": "Aptiv corner radar",
+   "mount": {
+    "link": "chassis",
+    "site": "radar_roof_right"
+   }
+  },
+  {
+   "id": "cam_right_rear",
+   "type": "camera",
+   "name": "automotive 8 MP",
+   "mount": {
+    "link": "chassis",
+    "site": "cam_right_rear"
+   }
+  },
+  {
+   "id": "lidar_roof",
+   "type": "lidar",
+   "name": "Ouster Alpha Prime VLS-128",
+   "mount": {
+    "link": "chassis",
+    "site": "lidar_roof"
+   }
+  },
+  {
+   "id": "cam_rear_left",
+   "type": "camera",
+   "name": "automotive 8 MP",
+   "mount": {
+    "link": "chassis",
+    "site": "cam_rear_left"
+   }
+  },
+  {
+   "id": "cam_rear_right",
+   "type": "camera",
+   "name": "automotive 8 MP",
+   "mount": {
+    "link": "chassis",
+    "site": "cam_rear_right"
+   }
+  },
+  {
+   "id": "radar_roof_rear",
+   "type": "radar",
+   "name": "Aptiv corner radar",
+   "mount": {
+    "link": "chassis",
+    "site": "radar_roof_rear"
+   }
+  },
+  {
+   "id": "gnss",
+   "type": "gnss",
+   "name": "Aptiv GVPM antenna",
+   "mount": {
+    "link": "chassis",
+    "site": "gnss"
+   }
+  },
+  {
+   "id": "imu",
+   "type": "imu",
+   "name": "Aptiv GVPM IMU",
+   "mount": {
+    "link": "chassis",
+    "site": "imu"
+   }
+  },
+  {
+   "id": "cam_fender_left",
+   "type": "camera",
+   "name": "automotive 8 MP",
+   "mount": {
+    "link": "chassis",
+    "site": "cam_fender_left"
+   }
+  },
+  {
+   "id": "radar_fender_left",
+   "type": "radar",
+   "name": "Aptiv corner radar",
+   "mount": {
+    "link": "chassis",
+    "site": "radar_fender_left"
+   }
+  },
+  {
+   "id": "lidar_fender_left",
+   "type": "lidar",
+   "name": "Hesai QT128",
+   "mount": {
+    "link": "chassis",
+    "site": "lidar_fender_left"
+   }
+  },
+  {
+   "id": "cam_fender_right",
+   "type": "camera",
+   "name": "automotive 8 MP",
+   "mount": {
+    "link": "chassis",
+    "site": "cam_fender_right"
+   }
+  },
+  {
+   "id": "radar_fender_right",
+   "type": "radar",
+   "name": "Aptiv corner radar",
+   "mount": {
+    "link": "chassis",
+    "site": "radar_fender_right"
+   }
+  },
+  {
+   "id": "lidar_fender_right",
+   "type": "lidar",
+   "name": "Hesai QT128",
+   "mount": {
+    "link": "chassis",
+    "site": "lidar_fender_right"
+   }
+  },
+  {
+   "id": "radar_front",
+   "type": "radar",
+   "name": "Aptiv FLR4+",
+   "mount": {
+    "link": "chassis",
+    "site": "radar_front"
+   }
+  },
+  {
+   "id": "cam_bumper_left",
+   "type": "camera",
+   "name": "automotive 8 MP",
+   "mount": {
+    "link": "chassis",
+    "site": "cam_bumper_left"
+   }
+  },
+  {
+   "id": "radar_front_left",
+   "type": "radar",
+   "name": "Aptiv corner radar",
+   "mount": {
+    "link": "chassis",
+    "site": "radar_front_left"
+   }
+  },
+  {
+   "id": "cam_bumper_right",
+   "type": "camera",
+   "name": "automotive 8 MP",
+   "mount": {
+    "link": "chassis",
+    "site": "cam_bumper_right"
+   }
+  },
+  {
+   "id": "radar_front_right",
+   "type": "radar",
+   "name": "Aptiv corner radar",
+   "mount": {
+    "link": "chassis",
+    "site": "radar_front_right"
+   }
+  },
+  {
+   "id": "radar_rear",
+   "type": "radar",
+   "name": "Aptiv corner radar",
+   "mount": {
+    "link": "chassis",
+    "site": "radar_rear"
+   }
+  },
+  {
+   "id": "radar_rear_left",
+   "type": "radar",
+   "name": "Aptiv corner radar",
+   "mount": {
+    "link": "chassis",
+    "site": "radar_rear_left"
+   }
+  },
+  {
+   "id": "radar_rear_right",
+   "type": "radar",
+   "name": "Aptiv corner radar",
+   "mount": {
+    "link": "chassis",
+    "site": "radar_rear_right"
+   }
+  }
+ ],
+ "notes": [
+  "Front is +x, y to the left, z up; the origin is on the ground at mid-wheelbase.",
+  "Mass 2180 kg (IONIQ 5 AWD 77.4 kWh, 2,050-2,100 kg, plus about 80 kg of sensors and computer); unsprung 45 kg a corner.",
+  "Suspension: a vertical slide at each corner, 1.35 Hz front, 1.50 Hz rear, damping ratio 0.32, +-90 mm travel. Tyres: cylinders, friction 1.12.",
+  "Steering: steer_fl, steer_fr, up to 42 deg (the R-MDPS part limits the inner wheel to 41 deg: 12.1 m turning circle, Hyundai 11.98 m)."
+ ]
+}

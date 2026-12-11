@@ -1,0 +1,38 @@
+{
+  "mass_kg": 2180.0,
+  "city_drive": {
+    "top_speed_kmh": 50.5,
+    "lane_keeping_error_m_max": 0.118,
+    "van_passed_with_lateral_offset_m": 3.58,
+    "pedestrian_first_in_path_s_and_m": [
+      15.8,
+      72.3
+    ],
+    "stopped_at_s": 29.92,
+    "stopped_gap_to_pedestrian_m": 3.94,
+    "emergency_braking": false,
+    "energy_used_wh": 79.5,
+    "mean_battery_kw": 8.69,
+    "distance_m": 228.5
+  },
+  "tests": {
+    "zero_to_100_kmh_s": 5.28,
+    "zero_to_100_distance_m": 84.2,
+    "braking_100_to_0_m": 38.1,
+    "braking_100_to_0_s": 2.68,
+    "abs_active_s": 2.04,
+    "mean_decel_g": 1.03,
+    "turning_circle_kerb_to_kerb_m": 12.15
+  },
+  "published": {
+    "zero_to_100_kmh_s": "Hyundai: 5.2 s (AWD 72.6 kWh) to 5.3 s (77.4 kWh)",
+    "braking_100_to_0_m": "IONIQ 5 tests: about 35-38 m",
+    "turning_circle_kerb_to_kerb_m": "Hyundai: 11.98 m"
+  },
+  "sensors": {
+    "lidars": 3,
+    "radars": 11,
+    "cameras": 13,
+    "gnss_imu": 1
+  }
+}

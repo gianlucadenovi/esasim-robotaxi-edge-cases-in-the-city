@@ -1,0 +1,49 @@
+{
+    "esasim": {
+        "kind": "blueprint",
+        "flow_id": 230
+    },
+    "name": "Maintenance · Probe the city",
+    "description": "Scratch: the city pieces' triangles and lidar ray speed.",
+    "published_version": 1,
+    "updated": "2026-12-11 20:29:09",
+    "graph": {
+        "nodes": [
+            {
+                "id": "city_in",
+                "type": "project-assets",
+                "x": -300,
+                "y": 0,
+                "params": {
+                    "files": "assets/procedural_city_5_*.glb, assets/new_york_city_*.glb"
+                },
+                "title": "City pieces"
+            },
+            {
+                "id": "probe",
+                "type": "ws-city-probe-meshes-and-rays",
+                "x": 0,
+                "y": 0,
+                "params": [],
+                "title": "Probe"
+            }
+        ],
+        "edges": [
+            {
+                "id": "city_in.files>probe.city",
+                "from": {
+                    "node": "city_in",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "probe",
+                    "port": "city"
+                }
+            }
+        ],
+        "notes": [],
+        "dash": {
+            "items": []
+        }
+    }
+}

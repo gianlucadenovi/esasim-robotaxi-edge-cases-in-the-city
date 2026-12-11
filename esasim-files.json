@@ -1,0 +1,1265 @@
+{
+    "esasim": {
+        "kind": "files",
+        "version": 1
+    },
+    "release": "esasim-files",
+    "datasets": [],
+    "assets": [
+        {
+            "path": "LICENSE_437391185",
+            "size": 1193,
+            "sha256": "345b61729fb4c8eef514c0f9a70682f0b8a955a3263b2fcd93557f573bdea40d",
+            "zip": "assets/LICENSE_437391185",
+            "in": "repo"
+        },
+        {
+            "path": "LICENSE_581303388",
+            "size": 1201,
+            "sha256": "b79438d4bbeae89e4c97587ad54d7a66f5e8b89916657b81abba046296cac21d",
+            "zip": "assets/LICENSE_581303388",
+            "in": "repo"
+        },
+        {
+            "path": "LICENSE_787685573",
+            "size": 1217,
+            "sha256": "26d483435e7d40fd156bce736a598420faa5125a2c03e1863039cb6c9f8630ce",
+            "zip": "assets/LICENSE_787685573",
+            "in": "repo"
+        },
+        {
+            "path": "LICENSE_885498901",
+            "size": 1201,
+            "sha256": "7911138ed16ca3bdd104154d0e41ecde3c7c5dd05e7580ef92447c35f60b7b5b",
+            "zip": "assets/LICENSE_885498901",
+            "in": "repo"
+        },
+        {
+            "path": "README_787685573.md",
+            "size": 4890,
+            "sha256": "a68c72f642edfa21bb6aa79caba3a4245c0504a3d9defebff371edb896c75786",
+            "zip": "assets/README_787685573.md",
+            "in": "repo"
+        },
+        {
+            "path": "battery-hyundai-e-gmp-77-4-kwh.component_787685573.json",
+            "size": 2704,
+            "sha256": "941147075dbc9bbce422673e1e54a256796f00e0ebd65d9180f92ea90840d80f",
+            "zip": "assets/battery-hyundai-e-gmp-77-4-kwh.component_787685573.json",
+            "in": "repo"
+        },
+        {
+            "path": "brakes-hyundai-ioniq-5-with-abs.component_787685573.json",
+            "size": 2774,
+            "sha256": "8f052c00f45d3bbb41e15097da55dafdcdeeb40862cfe4abd82cd3ed59eb35bf",
+            "zip": "assets/brakes-hyundai-ioniq-5-with-abs.component_787685573.json",
+            "in": "repo"
+        },
+        {
+            "path": "camera-automotive-8-mp-cam-bumper-left.component_787685573.json",
+            "size": 1891,
+            "sha256": "3d3d086f76e33dca88c373ec0c381c5c4d9fa21b0e5a625d06daa05b039a74ed",
+            "zip": "assets/camera-automotive-8-mp-cam-bumper-left.component_787685573.json",
+            "in": "repo"
+        },
+        {
+            "path": "camera-automotive-8-mp-cam-bumper-right.component_787685573.json",
+            "size": 1895,
+            "sha256": "ef901bb0096c541a750e0ac49f7a01d0d40a5194fd0b50380041c4d25eb6912d",
+            "zip": "assets/camera-automotive-8-mp-cam-bumper-right.component_787685573.json",
+            "in": "repo"
+        },
+        {
+            "path": "camera-automotive-8-mp-cam-fender-left.component_787685573.json",
+            "size": 1891,
+            "sha256": "23baad46e48f483a1e6905c7b73762a6a1cfb70cafc24fcdb67f9601cd754bfa",
+            "zip": "assets/camera-automotive-8-mp-cam-fender-left.component_787685573.json",
+            "in": "repo"
+        },
+        {
+            "path": "camera-automotive-8-mp-cam-fender-right.component_787685573.json",
+            "size": 1895,
+            "sha256": "45301886d63dbd50c24782b4ca5ce83f334b619658ccacc61395e0d6d1ada1c6",
+            "zip": "assets/camera-automotive-8-mp-cam-fender-right.component_787685573.json",
+            "in": "repo"
+        },
+        {
+            "path": "camera-automotive-8-mp-cam-front-mid.component_787685573.json",
+            "size": 1881,
+            "sha256": "37d77075213cad648db4f88ecc83abc957aa6f5cdf9173d99eea49d4b54bb516",
+            "zip": "assets/camera-automotive-8-mp-cam-front-mid.component_787685573.json",
+            "in": "repo"
+        },
+        {
+            "path": "camera-automotive-8-mp-cam-front-narrow.component_787685573.json",
+            "size": 1893,
+            "sha256": "b1855b74ecde0c52d8f6068246d9bca0e1401a17309eb414f2ba5d74f6c866a7",
+            "zip": "assets/camera-automotive-8-mp-cam-front-narrow.component_787685573.json",
+            "in": "repo"
+        },
+        {
+            "path": "camera-automotive-8-mp-cam-front-wide.component_787685573.json",
+            "size": 1887,
+            "sha256": "41e8bb0ca44ce394f970718d1afcd83dfab937165fb914d25ce7d92e07a25e00",
+            "zip": "assets/camera-automotive-8-mp-cam-front-wide.component_787685573.json",
+            "in": "repo"
+        },
+        {
+            "path": "camera-automotive-8-mp-cam-left-front.component_787685573.json",
+            "size": 1887,
+            "sha256": "0609413d17e3edf811a6e242d76e98ac35c354a6ae7465c34922ef372ddc7e7f",
+            "zip": "assets/camera-automotive-8-mp-cam-left-front.component_787685573.json",
+            "in": "repo"
+        },
+        {
+            "path": "camera-automotive-8-mp-cam-left-rear.component_787685573.json",
+            "size": 1883,
+            "sha256": "d98888320087e1a3e16473e27954401b8fc5bc56941c50b1ec7e50a4b34a369d",
+            "zip": "assets/camera-automotive-8-mp-cam-left-rear.component_787685573.json",
+            "in": "repo"
+        },
+        {
+            "path": "camera-automotive-8-mp-cam-rear-left.component_787685573.json",
+            "size": 1881,
+            "sha256": "0af99443a404fc04af97d3a7080bbb2f7c5028b7768a98768cb455cbfe84981f",
+            "zip": "assets/camera-automotive-8-mp-cam-rear-left.component_787685573.json",
+            "in": "repo"
+        },
+        {
+            "path": "camera-automotive-8-mp-cam-rear-right.component_787685573.json",
+            "size": 1885,
+            "sha256": "8bf4368928f50018c91a243342775758059fa5f2b66404595e24703c90a97dc0",
+            "zip": "assets/camera-automotive-8-mp-cam-rear-right.component_787685573.json",
+            "in": "repo"
+        },
+        {
+            "path": "camera-automotive-8-mp-cam-right-front.component_787685573.json",
+            "size": 1891,
+            "sha256": "3a918305c49e5520b0d7253117b189e26304bd4d28f3636c79dcc19ef9ae146f",
+            "zip": "assets/camera-automotive-8-mp-cam-right-front.component_787685573.json",
+            "in": "repo"
+        },
+        {
+            "path": "camera-automotive-8-mp-cam-right-rear.component_787685573.json",
+            "size": 1887,
+            "sha256": "9ef4e1c15fb0dbfe5bad6674bf69aa99254d72d38330b50738f1c622e1919966",
+            "zip": "assets/camera-automotive-8-mp-cam-right-rear.component_787685573.json",
+            "in": "repo"
+        },
+        {
+            "path": "cmp_battery_hyundai_e_gmp_77_4_kwh_787685573.py",
+            "size": 4455,
+            "sha256": "d7da2fd3a6db3edcabac05543fe03b8cef279420f10b80847066db94a30ca0c0",
+            "zip": "assets/cmp_battery_hyundai_e_gmp_77_4_kwh_787685573.py",
+            "in": "repo"
+        },
+        {
+            "path": "cmp_brakes_hyundai_ioniq_5_with_abs_787685573.py",
+            "size": 5832,
+            "sha256": "7c29bc4803f359554aa012d7923b2370c29fe48692856af019c6dcbb67f02f54",
+            "zip": "assets/cmp_brakes_hyundai_ioniq_5_with_abs_787685573.py",
+            "in": "repo"
+        },
+        {
+            "path": "cmp_camera_automotive_8_mp__cam_bumper_left_787685573.py",
+            "size": 3969,
+            "sha256": "72366d58e0ba6d42061ec9fca97798ace74642947c53491635fe754c5ed64f80",
+            "zip": "assets/cmp_camera_automotive_8_mp__cam_bumper_left_787685573.py",
+            "in": "repo"
+        },
+        {
+            "path": "cmp_camera_automotive_8_mp__cam_bumper_right_787685573.py",
+            "size": 3969,
+            "sha256": "72366d58e0ba6d42061ec9fca97798ace74642947c53491635fe754c5ed64f80",
+            "zip": "assets/cmp_camera_automotive_8_mp__cam_bumper_right_787685573.py",
+            "in": "repo"
+        },
+        {
+            "path": "cmp_camera_automotive_8_mp__cam_fender_left_787685573.py",
+            "size": 3969,
+            "sha256": "72366d58e0ba6d42061ec9fca97798ace74642947c53491635fe754c5ed64f80",
+            "zip": "assets/cmp_camera_automotive_8_mp__cam_fender_left_787685573.py",
+            "in": "repo"
+        },
+        {
+            "path": "cmp_camera_automotive_8_mp__cam_fender_right_787685573.py",
+            "size": 3969,
+            "sha256": "72366d58e0ba6d42061ec9fca97798ace74642947c53491635fe754c5ed64f80",
+            "zip": "assets/cmp_camera_automotive_8_mp__cam_fender_right_787685573.py",
+            "in": "repo"
+        },
+        {
+            "path": "cmp_camera_automotive_8_mp__cam_front_mid_787685573.py",
+            "size": 3969,
+            "sha256": "72366d58e0ba6d42061ec9fca97798ace74642947c53491635fe754c5ed64f80",
+            "zip": "assets/cmp_camera_automotive_8_mp__cam_front_mid_787685573.py",
+            "in": "repo"
+        },
+        {
+            "path": "cmp_camera_automotive_8_mp__cam_front_narrow_787685573.py",
+            "size": 3969,
+            "sha256": "72366d58e0ba6d42061ec9fca97798ace74642947c53491635fe754c5ed64f80",
+            "zip": "assets/cmp_camera_automotive_8_mp__cam_front_narrow_787685573.py",
+            "in": "repo"
+        },
+        {
+            "path": "cmp_camera_automotive_8_mp__cam_front_wide_787685573.py",
+            "size": 3969,
+            "sha256": "72366d58e0ba6d42061ec9fca97798ace74642947c53491635fe754c5ed64f80",
+            "zip": "assets/cmp_camera_automotive_8_mp__cam_front_wide_787685573.py",
+            "in": "repo"
+        },
+        {
+            "path": "cmp_camera_automotive_8_mp__cam_left_front_787685573.py",
+            "size": 3969,
+            "sha256": "72366d58e0ba6d42061ec9fca97798ace74642947c53491635fe754c5ed64f80",
+            "zip": "assets/cmp_camera_automotive_8_mp__cam_left_front_787685573.py",
+            "in": "repo"
+        },
+        {
+            "path": "cmp_camera_automotive_8_mp__cam_left_rear_787685573.py",
+            "size": 3969,
+            "sha256": "72366d58e0ba6d42061ec9fca97798ace74642947c53491635fe754c5ed64f80",
+            "zip": "assets/cmp_camera_automotive_8_mp__cam_left_rear_787685573.py",
+            "in": "repo"
+        },
+        {
+            "path": "cmp_camera_automotive_8_mp__cam_rear_left_787685573.py",
+            "size": 3969,
+            "sha256": "72366d58e0ba6d42061ec9fca97798ace74642947c53491635fe754c5ed64f80",
+            "zip": "assets/cmp_camera_automotive_8_mp__cam_rear_left_787685573.py",
+            "in": "repo"
+        },
+        {
+            "path": "cmp_camera_automotive_8_mp__cam_rear_right_787685573.py",
+            "size": 3969,
+            "sha256": "72366d58e0ba6d42061ec9fca97798ace74642947c53491635fe754c5ed64f80",
+            "zip": "assets/cmp_camera_automotive_8_mp__cam_rear_right_787685573.py",
+            "in": "repo"
+        },
+        {
+            "path": "cmp_camera_automotive_8_mp__cam_right_front_787685573.py",
+            "size": 3969,
+            "sha256": "72366d58e0ba6d42061ec9fca97798ace74642947c53491635fe754c5ed64f80",
+            "zip": "assets/cmp_camera_automotive_8_mp__cam_right_front_787685573.py",
+            "in": "repo"
+        },
+        {
+            "path": "cmp_camera_automotive_8_mp__cam_right_rear_787685573.py",
+            "size": 3969,
+            "sha256": "72366d58e0ba6d42061ec9fca97798ace74642947c53491635fe754c5ed64f80",
+            "zip": "assets/cmp_camera_automotive_8_mp__cam_right_rear_787685573.py",
+            "in": "repo"
+        },
+        {
+            "path": "cmp_drive_unit_hyundai_e_gmp__drive_front_787685573.py",
+            "size": 7813,
+            "sha256": "4fcf2d4038005928e75791a48c694c2a78d6c02388be658af0f14d32b21d8d7f",
+            "zip": "assets/cmp_drive_unit_hyundai_e_gmp__drive_front_787685573.py",
+            "in": "repo"
+        },
+        {
+            "path": "cmp_drive_unit_hyundai_e_gmp__drive_rear_787685573.py",
+            "size": 7813,
+            "sha256": "4fcf2d4038005928e75791a48c694c2a78d6c02388be658af0f14d32b21d8d7f",
+            "zip": "assets/cmp_drive_unit_hyundai_e_gmp__drive_rear_787685573.py",
+            "in": "repo"
+        },
+        {
+            "path": "cmp_gnss_imu_aptiv_gvpm_787685573.py",
+            "size": 5866,
+            "sha256": "fed8bd17c96239e4357769e529cff057c1e71b86c339707c1367dfe7736cd597",
+            "zip": "assets/cmp_gnss_imu_aptiv_gvpm_787685573.py",
+            "in": "repo"
+        },
+        {
+            "path": "cmp_lidar_hesai_qt128__lidar_fender_left_787685573.py",
+            "size": 6124,
+            "sha256": "3fa6fe337a11de0fe9edc5678f9f1895eaef23c35840de1fbf282505d4fd6887",
+            "zip": "assets/cmp_lidar_hesai_qt128__lidar_fender_left_787685573.py",
+            "in": "repo"
+        },
+        {
+            "path": "cmp_lidar_hesai_qt128__lidar_fender_right_787685573.py",
+            "size": 6124,
+            "sha256": "3fa6fe337a11de0fe9edc5678f9f1895eaef23c35840de1fbf282505d4fd6887",
+            "zip": "assets/cmp_lidar_hesai_qt128__lidar_fender_right_787685573.py",
+            "in": "repo"
+        },
+        {
+            "path": "cmp_lidar_ouster_alpha_prime_vls_128_787685573.py",
+            "size": 6155,
+            "sha256": "86a29b279291b450e5bb408b3d3f7aa58affb57980386d665db1b091e7218df2",
+            "zip": "assets/cmp_lidar_ouster_alpha_prime_vls_128_787685573.py",
+            "in": "repo"
+        },
+        {
+            "path": "cmp_radar_aptiv_corner_radar_srr_class__radar_fender_left_787685573.py",
+            "size": 6839,
+            "sha256": "d043ccd60b6c8fa9e9f952454a921c97694245cb7209ea15c5c1b39e4b2ca6cb",
+            "zip": "assets/cmp_radar_aptiv_corner_radar_srr_class__radar_fender_left_787685573.py",
+            "in": "repo"
+        },
+        {
+            "path": "cmp_radar_aptiv_corner_radar_srr_class__radar_fender_right_787685573.py",
+            "size": 6839,
+            "sha256": "d043ccd60b6c8fa9e9f952454a921c97694245cb7209ea15c5c1b39e4b2ca6cb",
+            "zip": "assets/cmp_radar_aptiv_corner_radar_srr_class__radar_fender_right_787685573.py",
+            "in": "repo"
+        },
+        {
+            "path": "cmp_radar_aptiv_corner_radar_srr_class__radar_front_left_787685573.py",
+            "size": 6839,
+            "sha256": "d043ccd60b6c8fa9e9f952454a921c97694245cb7209ea15c5c1b39e4b2ca6cb",
+            "zip": "assets/cmp_radar_aptiv_corner_radar_srr_class__radar_front_left_787685573.py",
+            "in": "repo"
+        },
+        {
+            "path": "cmp_radar_aptiv_corner_radar_srr_class__radar_front_right_787685573.py",
+            "size": 6839,
+            "sha256": "d043ccd60b6c8fa9e9f952454a921c97694245cb7209ea15c5c1b39e4b2ca6cb",
+            "zip": "assets/cmp_radar_aptiv_corner_radar_srr_class__radar_front_right_787685573.py",
+            "in": "repo"
+        },
+        {
+            "path": "cmp_radar_aptiv_corner_radar_srr_class__radar_rear_787685573.py",
+            "size": 6839,
+            "sha256": "d043ccd60b6c8fa9e9f952454a921c97694245cb7209ea15c5c1b39e4b2ca6cb",
+            "zip": "assets/cmp_radar_aptiv_corner_radar_srr_class__radar_rear_787685573.py",
+            "in": "repo"
+        },
+        {
+            "path": "cmp_radar_aptiv_corner_radar_srr_class__radar_rear_left_787685573.py",
+            "size": 6839,
+            "sha256": "d043ccd60b6c8fa9e9f952454a921c97694245cb7209ea15c5c1b39e4b2ca6cb",
+            "zip": "assets/cmp_radar_aptiv_corner_radar_srr_class__radar_rear_left_787685573.py",
+            "in": "repo"
+        },
+        {
+            "path": "cmp_radar_aptiv_corner_radar_srr_class__radar_rear_right_787685573.py",
+            "size": 6839,
+            "sha256": "d043ccd60b6c8fa9e9f952454a921c97694245cb7209ea15c5c1b39e4b2ca6cb",
+            "zip": "assets/cmp_radar_aptiv_corner_radar_srr_class__radar_rear_right_787685573.py",
+            "in": "repo"
+        },
+        {
+            "path": "cmp_radar_aptiv_corner_radar_srr_class__radar_roof_left_787685573.py",
+            "size": 6839,
+            "sha256": "d043ccd60b6c8fa9e9f952454a921c97694245cb7209ea15c5c1b39e4b2ca6cb",
+            "zip": "assets/cmp_radar_aptiv_corner_radar_srr_class__radar_roof_left_787685573.py",
+            "in": "repo"
+        },
+        {
+            "path": "cmp_radar_aptiv_corner_radar_srr_class__radar_roof_rear_787685573.py",
+            "size": 6839,
+            "sha256": "d043ccd60b6c8fa9e9f952454a921c97694245cb7209ea15c5c1b39e4b2ca6cb",
+            "zip": "assets/cmp_radar_aptiv_corner_radar_srr_class__radar_roof_rear_787685573.py",
+            "in": "repo"
+        },
+        {
+            "path": "cmp_radar_aptiv_corner_radar_srr_class__radar_roof_right_787685573.py",
+            "size": 6839,
+            "sha256": "d043ccd60b6c8fa9e9f952454a921c97694245cb7209ea15c5c1b39e4b2ca6cb",
+            "zip": "assets/cmp_radar_aptiv_corner_radar_srr_class__radar_roof_right_787685573.py",
+            "in": "repo"
+        },
+        {
+            "path": "cmp_radar_aptiv_flr4_imaging_787685573.py",
+            "size": 6839,
+            "sha256": "62838974ac262ba06ca37fa07097f02f895e7b59486551c8d673bbe692704678",
+            "zip": "assets/cmp_radar_aptiv_flr4_imaging_787685573.py",
+            "in": "repo"
+        },
+        {
+            "path": "cmp_steering_hyundai_r_mdps_787685573.py",
+            "size": 5044,
+            "sha256": "745a948e39dbea196f81678d8c1f18ea6c63e2c1ac5c374e5b3ee9cd522b4879",
+            "zip": "assets/cmp_steering_hyundai_r_mdps_787685573.py",
+            "in": "repo"
+        },
+        {
+            "path": "cover_787685573.webp",
+            "size": 37260,
+            "sha256": "b77320fa19d235e523b3756ef914398ef50102f5bf0600306218e7875af46989",
+            "zip": "assets/cover_787685573.webp",
+            "in": "repo"
+        },
+        {
+            "path": "demo_787685573.json",
+            "size": 178790,
+            "sha256": "649c2a35927e93b9d66344376137e9a2e6bfa3dd2ff074a9eeba1a17f9da5afc",
+            "zip": "assets/demo_787685573.json",
+            "in": "repo"
+        },
+        {
+            "path": "drive-unit-hyundai-e-gmp-drive-front.component_787685573.json",
+            "size": 4319,
+            "sha256": "2ab0a4a26fe7afb149e6c84343a72aa72a5eb099fdef610126bf4f79f127d04f",
+            "zip": "assets/drive-unit-hyundai-e-gmp-drive-front.component_787685573.json",
+            "in": "repo"
+        },
+        {
+            "path": "drive-unit-hyundai-e-gmp-drive-rear.component_787685573.json",
+            "size": 4317,
+            "sha256": "7e013659c5d746290a9f83df75c2087a3954e0856005b2ce09a04b849d1b150a",
+            "zip": "assets/drive-unit-hyundai-e-gmp-drive-rear.component_787685573.json",
+            "in": "repo"
+        },
+        {
+            "path": "drive_787685573.csv",
+            "size": 188959,
+            "sha256": "75154a29518edb42f5beaf3367fc4500d6401f29ddaa1b2c96e8fd245cf499a0",
+            "zip": "assets/drive_787685573.csv",
+            "in": "repo"
+        },
+        {
+            "path": "drive_787685573.png",
+            "size": 86588,
+            "sha256": "d8e311f1ca9f1c8072766815291aff99c7c6caaaac3060479cb5d22d4c1d9af5",
+            "zip": "assets/drive_787685573.png",
+            "in": "repo"
+        },
+        {
+            "path": "gnss-imu-aptiv-gvpm.component_787685573.json",
+            "size": 3157,
+            "sha256": "c4e3e6ffbc9e4ff8bf86a7710451941e097d4d16b2efa3cb2050446713a4e08c",
+            "zip": "assets/gnss-imu-aptiv-gvpm.component_787685573.json",
+            "in": "repo"
+        },
+        {
+            "path": "lidar-hesai-qt128-lidar-fender-left.component_787685573.json",
+            "size": 4037,
+            "sha256": "108efa255a2a522d0324f6a1a6c5f6500515e63a3d2b16c776b574d0f2e82b77",
+            "zip": "assets/lidar-hesai-qt128-lidar-fender-left.component_787685573.json",
+            "in": "repo"
+        },
+        {
+            "path": "lidar-hesai-qt128-lidar-fender-right.component_787685573.json",
+            "size": 4041,
+            "sha256": "668099563fdd050ac64c554e7c396c6b56fecf70b623012fe62727f5e58c64c0",
+            "zip": "assets/lidar-hesai-qt128-lidar-fender-right.component_787685573.json",
+            "in": "repo"
+        },
+        {
+            "path": "lidar-ouster-alpha-prime-vls-128.component_787685573.json",
+            "size": 4050,
+            "sha256": "deebe9f665ae682f0f4638b246abc50186c6213a030b6233fc8762975626b908",
+            "zip": "assets/lidar-ouster-alpha-prime-vls-128.component_787685573.json",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5.lab_787685573.json",
+            "size": 1444,
+            "sha256": "b66895c9d955458f6587fdf43f4e3ffb14d6fb448557aed74b18ca1fa1b57378",
+            "zip": "assets/motional_ioniq5.lab_787685573.json",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5.parts_787685573.json",
+            "size": 6561,
+            "sha256": "58dfa7c44a4245c911c773bb598eceb4da692c1f9b45725cecfd1c93ab7af7f1",
+            "zip": "assets/motional_ioniq5.parts_787685573.json",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5_787685573.preview.glb",
+            "size": 41270224,
+            "sha256": "3d634c5d2b86f3fa330d6be35ac026cafa30624868e4f2940fe7743cacb4ba99",
+            "zip": "assets/motional_ioniq5_787685573.preview.glb",
+            "in": "release",
+            "tag": "esasim-files",
+            "asset": "asset--motional_ioniq5_787685573.preview.glb"
+        },
+        {
+            "path": "motional_ioniq5_787685573.profile.json",
+            "size": 6882,
+            "sha256": "405d750592f733f1e291a8f332e1708779a8f9ebf8be877a53cc5dd8c7a36f42",
+            "zip": "assets/motional_ioniq5_787685573.profile.json",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5_787685573.xml",
+            "size": 35838,
+            "sha256": "361622cae83608e2a7e8836d400147e9ca8d6b219adcaca0546d8bb2b52001f2",
+            "zip": "assets/motional_ioniq5_787685573.xml",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__chassis__BlackPlasticExterior_0_787685573.obj",
+            "size": 489819,
+            "sha256": "a7da19898b720b45ae3b84676f1bd82cc979db866b196c78e2c49ff3d8ea83b6",
+            "zip": "assets/motional_ioniq5__chassis__BlackPlasticExterior_0_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__chassis__BlackPlasticExterior_787685573.obj",
+            "size": 2167851,
+            "sha256": "7f038f9c09a1a5e241d0db40e76956d81e6717af2573d66929785bf6b33da751",
+            "zip": "assets/motional_ioniq5__chassis__BlackPlasticExterior_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__chassis__BlackPlasticGlossyExterior_0_787685573.obj",
+            "size": 1281,
+            "sha256": "5871929964fe94e728f106404995722e457ab9270dc2f5129f418a60e27fa880",
+            "zip": "assets/motional_ioniq5__chassis__BlackPlasticGlossyExterior_0_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__chassis__BlackPlasticGlossyExterior_787685573.obj",
+            "size": 3065,
+            "sha256": "83ecb33a787cc64a5c5aa4fdb774630b198a6f06a4cfe0f5c764cedff1ca8199",
+            "zip": "assets/motional_ioniq5__chassis__BlackPlasticGlossyExterior_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__chassis__BlackPlasticInterior_0_787685573.obj",
+            "size": 550260,
+            "sha256": "3d05a74b69f7d0cddf0697b3311cef9f3f3763e8c341a53f84529ec0421d02c6",
+            "zip": "assets/motional_ioniq5__chassis__BlackPlasticInterior_0_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__chassis__BlackPlasticInterior_787685573.obj",
+            "size": 76178,
+            "sha256": "1209daff9688f69fa873e411c0dd3122b24bf00c8f688f7bd2ddc0e5be59f572",
+            "zip": "assets/motional_ioniq5__chassis__BlackPlasticInterior_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__chassis__BlackSpeaker_787685573.obj",
+            "size": 16003,
+            "sha256": "36289549c38fd9c353c7c7b713412a867f2099358131c8928e2abeefe105c7e2",
+            "zip": "assets/motional_ioniq5__chassis__BlackSpeaker_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__chassis__Blue_787685573.obj",
+            "size": 78980,
+            "sha256": "30dd408c0ca2089337f041fd88810643abad97eab1ded0d9b96881e841a453af",
+            "zip": "assets/motional_ioniq5__chassis__Blue_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__chassis__BrakeDisc_787685573.obj",
+            "size": 813161,
+            "sha256": "c6e027ffd1792aa0c514096505f7015fc6cff03e3c91eff9a6de2b9a05461259",
+            "zip": "assets/motional_ioniq5__chassis__BrakeDisc_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__chassis__CaliperRed_787685573.obj",
+            "size": 1779285,
+            "sha256": "7a385c743e1a27449acc5b584db3abd01a698a1dad2d9d49863af0dcb99bbb82",
+            "zip": "assets/motional_ioniq5__chassis__CaliperRed_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__chassis__ChromeTrimExterior_787685573.obj",
+            "size": 252,
+            "sha256": "21d6c1dba846365c2be9ac23d3195739991f22cd6236c9ccb9840851d2dd21c7",
+            "zip": "assets/motional_ioniq5__chassis__ChromeTrimExterior_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__chassis__Chrome_0_787685573.obj",
+            "size": 8228,
+            "sha256": "354bc0455e84a9622a42f6b131fcd9e46ed1ef7fe719a024eb2f8311a0b53766",
+            "zip": "assets/motional_ioniq5__chassis__Chrome_0_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__chassis__Chrome_1_787685573.obj",
+            "size": 42307,
+            "sha256": "6606be0c28f480dab53d4c8f24130175aa54103910597e73959c0e714413a424",
+            "zip": "assets/motional_ioniq5__chassis__Chrome_1_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__chassis__Chrome_787685573.obj",
+            "size": 99835,
+            "sha256": "d87825f96d66f46adcd3eb69d1cfa9be447564842d94113b1de1cf08eac05c4d",
+            "zip": "assets/motional_ioniq5__chassis__Chrome_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__chassis__Chrome_interior_matte_787685573.obj",
+            "size": 4169,
+            "sha256": "d5017dd7868d85dd2d9cd2cced29c1bfcb65125a54b72f71cd8ed50d273e24ea",
+            "zip": "assets/motional_ioniq5__chassis__Chrome_interior_matte_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__chassis__ClearCoatPaintStandard_BLACK_0_787685573.obj",
+            "size": 193914,
+            "sha256": "bb9aea505822057354805341f946cacf5226f8f69b4cd257c1e2ea4022cfb21f",
+            "zip": "assets/motional_ioniq5__chassis__ClearCoatPaintStandard_BLACK_0_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__chassis__ClearCoatPaintStandard_BLACK_787685573.obj",
+            "size": 1588753,
+            "sha256": "db4e22b001ec7b33fc5ea778ce110e93faa0d87d19e52124260d022ea2d7cb35",
+            "zip": "assets/motional_ioniq5__chassis__ClearCoatPaintStandard_BLACK_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__chassis__Darkgrey_787685573.obj",
+            "size": 545360,
+            "sha256": "873f375867a53795267bb0f58d88ca54f84d5d7f6d7ebc5b52d15f527d0f7f2c",
+            "zip": "assets/motional_ioniq5__chassis__Darkgrey_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__chassis__DoorSeal_787685573.obj",
+            "size": 229525,
+            "sha256": "458e972ab9cc56460211be315024357785fc80e9f94977bc71cc9dd4e2d6d8b9",
+            "zip": "assets/motional_ioniq5__chassis__DoorSeal_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__chassis__DullChromeInterior_0_787685573.obj",
+            "size": 11461,
+            "sha256": "4c4f94af723a8431f431bb1955380b3941b12abb303ef49c4aed5182ee4919b3",
+            "zip": "assets/motional_ioniq5__chassis__DullChromeInterior_0_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__chassis__DullChromeInterior_787685573.obj",
+            "size": 36227,
+            "sha256": "48de9de8badf984eb3b03d76418d7bd15c89c45c97c3b41f161b8542c3b820fe",
+            "zip": "assets/motional_ioniq5__chassis__DullChromeInterior_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__chassis__DullChrome_787685573.obj",
+            "size": 1009708,
+            "sha256": "556908115cfaf1b940069d7648ddedb407486931a56565c6a7ac918fb8111b20",
+            "zip": "assets/motional_ioniq5__chassis__DullChrome_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__chassis__GreyTrim_787685573.obj",
+            "size": 1474590,
+            "sha256": "5593ad4de6b783c409459747d5a1ceb8d426a929729bcd934cb4c5ef12acf7c3",
+            "zip": "assets/motional_ioniq5__chassis__GreyTrim_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__chassis__Leather_787685573.obj",
+            "size": 12770,
+            "sha256": "5c73c8dcd46f0587ad63850c457f4cee4f8e676f84e32933f49d438c85fca62a",
+            "zip": "assets/motional_ioniq5__chassis__Leather_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__chassis__LightGrey_787685573.obj",
+            "size": 210844,
+            "sha256": "87774867ad673fed00844375f0741935324718eb9a82b7e49cc37bfa18f099c0",
+            "zip": "assets/motional_ioniq5__chassis__LightGrey_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__chassis__Matte_Black_787685573.obj",
+            "size": 35738,
+            "sha256": "963865f3fa255c5e3d5ce05d343ee40d560d4cac9502aed5202b15951e7aa324",
+            "zip": "assets/motional_ioniq5__chassis__Matte_Black_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__chassis__Mirror_787685573.obj",
+            "size": 5190,
+            "sha256": "23932d21e234a57e3bfda1f29e54d7625bcf96fe0b3e5a278ab72e83d3550158",
+            "zip": "assets/motional_ioniq5__chassis__Mirror_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__chassis__NlineRed_0_787685573.obj",
+            "size": 58667,
+            "sha256": "1cdba9ba89305ebfcf74fffbed53e3fe85eed2c548049153e35509e45fcb2e9a",
+            "zip": "assets/motional_ioniq5__chassis__NlineRed_0_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__chassis__NlineRed_787685573.obj",
+            "size": 82232,
+            "sha256": "310566d6a510d31fec7cd15e7bd127f1b741e5ac0750f6170c46987946e1ff80",
+            "zip": "assets/motional_ioniq5__chassis__NlineRed_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__chassis__OrangeBumpPlasticLightCase_787685573.obj",
+            "size": 2371,
+            "sha256": "fc7511194f59e007827336927b4cab7eb766ef111d9f8ffae7e47581b9d6900b",
+            "zip": "assets/motional_ioniq5__chassis__OrangeBumpPlasticLightCase_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__chassis__RedBumpPlasticLightCase_787685573.obj",
+            "size": 28159,
+            "sha256": "7168769e640f2fab8237b55ec513186d412953f21fb8e1bef79be4f1c13dd83d",
+            "zip": "assets/motional_ioniq5__chassis__RedBumpPlasticLightCase_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__chassis__Silver_787685573.obj",
+            "size": 5845,
+            "sha256": "3016e6b821ba003f7a49b02e8f5f3bab10961e587b30052b171b62ec2c1d9fb5",
+            "zip": "assets/motional_ioniq5__chassis__Silver_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__chassis__SmoothLeather_787685573.obj",
+            "size": 418831,
+            "sha256": "bfee45e16f152d6ac3284e84c0299476debb33afad84f912c5b12364ccbe3ec3",
+            "zip": "assets/motional_ioniq5__chassis__SmoothLeather_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__chassis__TintedRoofGlass_0_787685573.obj",
+            "size": 101970,
+            "sha256": "a13c882dfb45562cf472cec5b1668285eac3bd785d55abf37ab823cf7a64e70e",
+            "zip": "assets/motional_ioniq5__chassis__TintedRoofGlass_0_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__chassis__TintedRoofGlass_787685573.obj",
+            "size": 125776,
+            "sha256": "435134a14b47115a73192b41ad4cab8af816170db173342624a2f8199a21971c",
+            "zip": "assets/motional_ioniq5__chassis__TintedRoofGlass_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__chassis__kit_black_787685573.obj",
+            "size": 24513,
+            "sha256": "dc4f4eaca6d42f963e409efc6ddb28ded66e86240064add56bc304f783e9da57",
+            "zip": "assets/motional_ioniq5__chassis__kit_black_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__chassis__kit_blue_787685573.obj",
+            "size": 4575,
+            "sha256": "b499927c4eab464124761d63fab56b82e99be21728c79482cfc183bbc35452fb",
+            "zip": "assets/motional_ioniq5__chassis__kit_blue_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__chassis__kit_gloss_787685573.obj",
+            "size": 1813,
+            "sha256": "3bd6949cd7f6a52ee0194d49cbb6a86abb6bee0be0424d81ec2285bfb2fbb096",
+            "zip": "assets/motional_ioniq5__chassis__kit_gloss_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__chassis__kit_grey_787685573.obj",
+            "size": 20884,
+            "sha256": "a2542e788b38508aa8e3258d3b5d0c88d36ffc819ee8767818693cf5fecb30fc",
+            "zip": "assets/motional_ioniq5__chassis__kit_grey_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__chassis__kit_lens_787685573.obj",
+            "size": 34334,
+            "sha256": "5672d110959e69f18fbf006789c915ab25cba71bc73d43b9a5df9e6637bf1769",
+            "zip": "assets/motional_ioniq5__chassis__kit_lens_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__chassis__kit_lightgrey_787685573.obj",
+            "size": 14847,
+            "sha256": "c1f7addbe40f98f7185f1b08009c0b484813939db45699c99284518d1a48d1b1",
+            "zip": "assets/motional_ioniq5__chassis__kit_lightgrey_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__chassis__kit_silver_787685573.obj",
+            "size": 9722,
+            "sha256": "9946236bd03145fbafbeaab48f0edd97b016e5b664266f84c19c3028738169ff",
+            "zip": "assets/motional_ioniq5__chassis__kit_silver_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__chassis__kit_white_787685573.obj",
+            "size": 22983,
+            "sha256": "6cdbfc6df3a0b81a005eb66385eb77bedc946d1c8579c69302646a621f69a4d4",
+            "zip": "assets/motional_ioniq5__chassis__kit_white_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__chassis__kit_window_787685573.obj",
+            "size": 3408,
+            "sha256": "357386e0f4d6b5ae1a5e8308a95c0d211a7a579ae74a0d7011758d2fbd612bda",
+            "zip": "assets/motional_ioniq5__chassis__kit_window_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__chassis__logo_left_787685573.obj",
+            "size": 121573,
+            "sha256": "6996db1112ec42754a744cc6bb28397b0113c6185b13ff9b8f16269a3c832767",
+            "zip": "assets/motional_ioniq5__chassis__logo_left_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__chassis__logo_right_787685573.obj",
+            "size": 122844,
+            "sha256": "3717e1bd393d970c81dbf172fb37e2aa773dc6d345c82202290bc37861f99193",
+            "zip": "assets/motional_ioniq5__chassis__logo_right_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__chassis__material_787685573.obj",
+            "size": 1457,
+            "sha256": "af8dd1a1d6ab78eb1dfd5cb338597bf8d8499242329cb3dbbbb9425abce6d0bf",
+            "zip": "assets/motional_ioniq5__chassis__material_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__chassis__material_inMaa_787685573.obj",
+            "size": 1961116,
+            "sha256": "23d867f0e85ae6c441a80bb7860a37e89c9346c5a5dcc6c71a03a13e37492ee5",
+            "zip": "assets/motional_ioniq5__chassis__material_inMaa_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__motional_logo_787685573.png",
+            "size": 65233,
+            "sha256": "af2c18036055bf4d192069c0ddc9a30049d169732ee5b9fcfa8cfadb24bebe45",
+            "zip": "assets/motional_ioniq5__motional_logo_787685573.png",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__wheel_fl__BlackPlasticExterior_1_787685573.obj",
+            "size": 313224,
+            "sha256": "d36a602abef8d171d3eafb31b10d52f99ff474c043aaff77a593554d14ff595e",
+            "zip": "assets/motional_ioniq5__wheel_fl__BlackPlasticExterior_1_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__wheel_fl__ChromeTrimExterior_0_787685573.obj",
+            "size": 207974,
+            "sha256": "07245f049c6e0f7f31aeb786c5327b677b6e2c2e231b486279ec1abddaa169f7",
+            "zip": "assets/motional_ioniq5__wheel_fl__ChromeTrimExterior_0_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__wheel_fl__Darkgrey_0_787685573.obj",
+            "size": 7758,
+            "sha256": "cb47be6db927c31a0532580d6aa1e34ee42c11b523fa959cf1fbbb4ac7b834a3",
+            "zip": "assets/motional_ioniq5__wheel_fl__Darkgrey_0_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__wheel_fl__LightGrey_0_787685573.obj",
+            "size": 1651,
+            "sha256": "8948aadb251b9a396b442f7cccb0192813f5cb510e1ad63088e690454f92627c",
+            "zip": "assets/motional_ioniq5__wheel_fl__LightGrey_0_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__wheel_fl__Matte_Black_0_787685573.obj",
+            "size": 1333,
+            "sha256": "80cc085f65459e70916b1510a5a7c79b4398f687e3ed62bf337c2201a1f3ad72",
+            "zip": "assets/motional_ioniq5__wheel_fl__Matte_Black_0_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__wheel_fl__NLineTyre_787685573.obj",
+            "size": 27112,
+            "sha256": "c70e76c6cade51432a751d66c2b7ead712f3b217e06e76f79387f5ea34c45a6b",
+            "zip": "assets/motional_ioniq5__wheel_fl__NLineTyre_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__wheel_fl__RadiatorDark_787685573.obj",
+            "size": 97216,
+            "sha256": "be433a54f280275d3b62f9933ececd6bbfa1cc3de9caf6ee5ed9906b081b2c13",
+            "zip": "assets/motional_ioniq5__wheel_fl__RadiatorDark_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__wheel_fl__Red_0_787685573.obj",
+            "size": 124,
+            "sha256": "7c6529e372b71401f02f10ea365d6a10db1c722a0b9923b3dd86d1a009d19940",
+            "zip": "assets/motional_ioniq5__wheel_fl__Red_0_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__wheel_fr__BlackPlasticExterior_1_787685573.obj",
+            "size": 318542,
+            "sha256": "9ef5959d78d8ace528e898074ef910f83f94ceb7b01cc450b4306de2e5b9d952",
+            "zip": "assets/motional_ioniq5__wheel_fr__BlackPlasticExterior_1_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__wheel_fr__ChromeTrimExterior_0_787685573.obj",
+            "size": 211682,
+            "sha256": "92560a123c09b12d939d41a5988cef170e9e58326b7a4d5c019cf9a25835a54e",
+            "zip": "assets/motional_ioniq5__wheel_fr__ChromeTrimExterior_0_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__wheel_fr__Darkgrey_0_787685573.obj",
+            "size": 7878,
+            "sha256": "bff343ff666bfca78acfd6e6691f77d2195777cc832127bfdd5ce5853c5edeb0",
+            "zip": "assets/motional_ioniq5__wheel_fr__Darkgrey_0_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__wheel_fr__LightGrey_0_787685573.obj",
+            "size": 1695,
+            "sha256": "cd979145c2a2b40e580665b560baac947d085c03c2ef28d42b9f91695a9bb684",
+            "zip": "assets/motional_ioniq5__wheel_fr__LightGrey_0_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__wheel_fr__Matte_Black_0_787685573.obj",
+            "size": 1301,
+            "sha256": "cc2c2954780e2e8646aff024bad1d4c824b80431fbe5a1313fcb2978d7fbccdd",
+            "zip": "assets/motional_ioniq5__wheel_fr__Matte_Black_0_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__wheel_fr__NLineTyre_787685573.obj",
+            "size": 27072,
+            "sha256": "d25b301ed63a62dad3ee5cbc54e47c5adf24dfd7e8ef0c60a4ecc0d367d74b55",
+            "zip": "assets/motional_ioniq5__wheel_fr__NLineTyre_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__wheel_fr__RadiatorDark_787685573.obj",
+            "size": 96090,
+            "sha256": "cd4f2775e5e99525481497b8782e28afaec9b66715f4ad26567872170c2d7b19",
+            "zip": "assets/motional_ioniq5__wheel_fr__RadiatorDark_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__wheel_fr__Red_0_787685573.obj",
+            "size": 124,
+            "sha256": "2630adc6e7f57aae9e3705ae201439c71ace28d7bc91c74494cf203f6d3b87ab",
+            "zip": "assets/motional_ioniq5__wheel_fr__Red_0_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__wheel_rl__BlackPlasticExterior_1_787685573.obj",
+            "size": 313196,
+            "sha256": "3e21a87ce9f36ba15ceb8bedbf9b7bf0cffb55c44989782b1d44c5b2dc19f262",
+            "zip": "assets/motional_ioniq5__wheel_rl__BlackPlasticExterior_1_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__wheel_rl__ChromeTrimExterior_0_787685573.obj",
+            "size": 207974,
+            "sha256": "1d6c9822a39a29a8092b1d55d9e32b0d6c3c08689e12445ab0238dad4ae58fa3",
+            "zip": "assets/motional_ioniq5__wheel_rl__ChromeTrimExterior_0_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__wheel_rl__Darkgrey_0_787685573.obj",
+            "size": 7758,
+            "sha256": "cb47be6db927c31a0532580d6aa1e34ee42c11b523fa959cf1fbbb4ac7b834a3",
+            "zip": "assets/motional_ioniq5__wheel_rl__Darkgrey_0_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__wheel_rl__LightGrey_0_787685573.obj",
+            "size": 1651,
+            "sha256": "8948aadb251b9a396b442f7cccb0192813f5cb510e1ad63088e690454f92627c",
+            "zip": "assets/motional_ioniq5__wheel_rl__LightGrey_0_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__wheel_rl__Matte_Black_0_787685573.obj",
+            "size": 1333,
+            "sha256": "80cc085f65459e70916b1510a5a7c79b4398f687e3ed62bf337c2201a1f3ad72",
+            "zip": "assets/motional_ioniq5__wheel_rl__Matte_Black_0_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__wheel_rl__NLineTyre_787685573.obj",
+            "size": 27112,
+            "sha256": "d62030176195914bed07a06da88d25a6ea9c4c704d35f7af3d1f2bc0fbdda28a",
+            "zip": "assets/motional_ioniq5__wheel_rl__NLineTyre_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__wheel_rl__RadiatorDark_787685573.obj",
+            "size": 97216,
+            "sha256": "932085ebf8e2c6bc121167e26bbbc83806eda54ac77c2c12d9c1011efa1f2d11",
+            "zip": "assets/motional_ioniq5__wheel_rl__RadiatorDark_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__wheel_rl__Red_0_787685573.obj",
+            "size": 124,
+            "sha256": "7c6529e372b71401f02f10ea365d6a10db1c722a0b9923b3dd86d1a009d19940",
+            "zip": "assets/motional_ioniq5__wheel_rl__Red_0_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__wheel_rr__BlackPlasticExterior_1_787685573.obj",
+            "size": 318514,
+            "sha256": "db62071e5746f5c8f7bf83488ac41b1c8f780cd631111e970846b9bc55aa2ba3",
+            "zip": "assets/motional_ioniq5__wheel_rr__BlackPlasticExterior_1_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__wheel_rr__ChromeTrimExterior_0_787685573.obj",
+            "size": 211682,
+            "sha256": "da3b21dc5d22cb7684cbea4428a2db3368eb04fbc192c333a89c5abadabf3fa1",
+            "zip": "assets/motional_ioniq5__wheel_rr__ChromeTrimExterior_0_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__wheel_rr__Darkgrey_0_787685573.obj",
+            "size": 7878,
+            "sha256": "bff343ff666bfca78acfd6e6691f77d2195777cc832127bfdd5ce5853c5edeb0",
+            "zip": "assets/motional_ioniq5__wheel_rr__Darkgrey_0_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__wheel_rr__LightGrey_0_787685573.obj",
+            "size": 1695,
+            "sha256": "cd979145c2a2b40e580665b560baac947d085c03c2ef28d42b9f91695a9bb684",
+            "zip": "assets/motional_ioniq5__wheel_rr__LightGrey_0_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__wheel_rr__Matte_Black_0_787685573.obj",
+            "size": 1301,
+            "sha256": "cc2c2954780e2e8646aff024bad1d4c824b80431fbe5a1313fcb2978d7fbccdd",
+            "zip": "assets/motional_ioniq5__wheel_rr__Matte_Black_0_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__wheel_rr__NLineTyre_787685573.obj",
+            "size": 27072,
+            "sha256": "3d6c5d7f091978fe5ca73647f38d2381e3a804a31f06ecf9d8a3a6bbb5a3860c",
+            "zip": "assets/motional_ioniq5__wheel_rr__NLineTyre_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__wheel_rr__RadiatorDark_787685573.obj",
+            "size": 96090,
+            "sha256": "fc77b47f6dd5b7f61288b8a257d783a430618576ee68fb4f2a2d3c31438d75e2",
+            "zip": "assets/motional_ioniq5__wheel_rr__RadiatorDark_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "motional_ioniq5__wheel_rr__Red_0_787685573.obj",
+            "size": 124,
+            "sha256": "2630adc6e7f57aae9e3705ae201439c71ace28d7bc91c74494cf203f6d3b87ab",
+            "zip": "assets/motional_ioniq5__wheel_rr__Red_0_787685573.obj",
+            "in": "repo"
+        },
+        {
+            "path": "new_york_city_437391185.preview.glb",
+            "size": 63292476,
+            "sha256": "7bff3e216a28403e79a8cbe5c19d524088a754d1f38ae16e0f87035c86cbba67",
+            "zip": "assets/new_york_city_437391185.preview.glb",
+            "in": "release",
+            "tag": "esasim-files",
+            "asset": "asset--new_york_city_437391185.preview.glb"
+        },
+        {
+            "path": "procedural_city_3_885498901.preview.glb",
+            "size": 40358352,
+            "sha256": "0d50e649d3a9ac753ebff475eb637de0cdb85541090c7c9040547dbb46b2fd67",
+            "zip": "assets/procedural_city_3_885498901.preview.glb",
+            "in": "release",
+            "tag": "esasim-files",
+            "asset": "asset--procedural_city_3_885498901.preview.glb"
+        },
+        {
+            "path": "procedural_city_5_581303388.preview.glb",
+            "size": 65244352,
+            "sha256": "7ee8607a6b76d80d595800ffc918fb8c380d18da6e6592be0b94cc3f07106644",
+            "zip": "assets/procedural_city_5_581303388.preview.glb",
+            "in": "release",
+            "tag": "esasim-files",
+            "asset": "asset--procedural_city_5_581303388.preview.glb"
+        },
+        {
+            "path": "radar-aptiv-corner-radar-srr-class-radar-fender-left.component_787685573.json",
+            "size": 3865,
+            "sha256": "301037ad319cefeb563fc80062e70c88a1452aa53df394d044a856d95c3b225a",
+            "zip": "assets/radar-aptiv-corner-radar-srr-class-radar-fender-left.component_787685573.json",
+            "in": "repo"
+        },
+        {
+            "path": "radar-aptiv-corner-radar-srr-class-radar-fender-right.component_787685573.json",
+            "size": 3869,
+            "sha256": "ab194f606c642ccb9bd0e0f5f725ece191748f7c35cbead3ebed0e6846193b92",
+            "zip": "assets/radar-aptiv-corner-radar-srr-class-radar-fender-right.component_787685573.json",
+            "in": "repo"
+        },
+        {
+            "path": "radar-aptiv-corner-radar-srr-class-radar-front-left.component_787685573.json",
+            "size": 3861,
+            "sha256": "d6051181582ca10879cf968f7f191ca4cd0d81297c9a37a67afa19647ed66e01",
+            "zip": "assets/radar-aptiv-corner-radar-srr-class-radar-front-left.component_787685573.json",
+            "in": "repo"
+        },
+        {
+            "path": "radar-aptiv-corner-radar-srr-class-radar-front-right.component_787685573.json",
+            "size": 3865,
+            "sha256": "3c472267f2a9f1dc88f46c1bb7650140f4e62de733b66471382c68b45bd44893",
+            "zip": "assets/radar-aptiv-corner-radar-srr-class-radar-front-right.component_787685573.json",
+            "in": "repo"
+        },
+        {
+            "path": "radar-aptiv-corner-radar-srr-class-radar-rear-left.component_787685573.json",
+            "size": 3857,
+            "sha256": "f3f450421c1778757276151c6be55accda5f8b13a7b05a74aa7c9191a913c12d",
+            "zip": "assets/radar-aptiv-corner-radar-srr-class-radar-rear-left.component_787685573.json",
+            "in": "repo"
+        },
+        {
+            "path": "radar-aptiv-corner-radar-srr-class-radar-rear-right.component_787685573.json",
+            "size": 3861,
+            "sha256": "008fcc588a577e86e90e756436dabbbdc4054bf39cc7f8e701713d27952e6cb6",
+            "zip": "assets/radar-aptiv-corner-radar-srr-class-radar-rear-right.component_787685573.json",
+            "in": "repo"
+        },
+        {
+            "path": "radar-aptiv-corner-radar-srr-class-radar-rear.component_787685573.json",
+            "size": 3837,
+            "sha256": "b1124fdcca1e93f5262720b759ad9b50174286aeb8a00ce373fc81153bf2f216",
+            "zip": "assets/radar-aptiv-corner-radar-srr-class-radar-rear.component_787685573.json",
+            "in": "repo"
+        },
+        {
+            "path": "radar-aptiv-corner-radar-srr-class-radar-roof-left.component_787685573.json",
+            "size": 3857,
+            "sha256": "a6810ba7f8337730a826aef69b14a494f74bb7598b6bc19e71ea4959d763bb4b",
+            "zip": "assets/radar-aptiv-corner-radar-srr-class-radar-roof-left.component_787685573.json",
+            "in": "repo"
+        },
+        {
+            "path": "radar-aptiv-corner-radar-srr-class-radar-roof-rear.component_787685573.json",
+            "size": 3857,
+            "sha256": "039071de6e41f0922eaf3d3c2b7c5ce49099c01d2403fea48c85d1f9676dfdcd",
+            "zip": "assets/radar-aptiv-corner-radar-srr-class-radar-roof-rear.component_787685573.json",
+            "in": "repo"
+        },
+        {
+            "path": "radar-aptiv-corner-radar-srr-class-radar-roof-right.component_787685573.json",
+            "size": 3861,
+            "sha256": "2eb1755fe9447b3078f90d2e1e59808e3e726e12a2298e7d1dceefefbf457ec4",
+            "zip": "assets/radar-aptiv-corner-radar-srr-class-radar-roof-right.component_787685573.json",
+            "in": "repo"
+        },
+        {
+            "path": "radar-aptiv-flr4-imaging.component_787685573.json",
+            "size": 4110,
+            "sha256": "bd6e2849b887a745e53f55ecd3de1fe0f5c5384ce6a007b5acf46ad5f47ec842",
+            "zip": "assets/radar-aptiv-flr4-imaging.component_787685573.json",
+            "in": "repo"
+        },
+        {
+            "path": "report_787685573.json",
+            "size": 998,
+            "sha256": "b7cd48e2c50c1c83828c2bc9593f4e5da6a9d435b697a8115d7d09d78c9edcef",
+            "zip": "assets/report_787685573.json",
+            "in": "repo"
+        },
+        {
+            "path": "result_787685573.json",
+            "size": 998,
+            "sha256": "b7cd48e2c50c1c83828c2bc9593f4e5da6a9d435b697a8115d7d09d78c9edcef",
+            "zip": "assets/result_787685573.json",
+            "in": "repo"
+        },
+        {
+            "path": "scenes/blinkers.js",
+            "size": 2602,
+            "sha256": "c2fbbc6e9bc2faa59e8fe5298909ea4687f10521083d97a3e9c63e56e6cd4ff1",
+            "zip": "assets/scenes/blinkers.js",
+            "in": "repo"
+        },
+        {
+            "path": "scenes/cams.js",
+            "size": 2511,
+            "sha256": "0641b8b2f8a23219818e5f8fb35f713b4ff05d6a80f13903af55ab774e6ed281",
+            "zip": "assets/scenes/cams.js",
+            "in": "repo"
+        },
+        {
+            "path": "scenes/city.scene.json",
+            "size": 7728,
+            "sha256": "317093dffd70233b19f73b910d58507d4e9d6e4ba9764abd432fdac061cc3750",
+            "zip": "assets/scenes/city.scene.json",
+            "in": "repo"
+        },
+        {
+            "path": "scenes/dash.js",
+            "size": 15184,
+            "sha256": "d89d9282eda15d653c72270f89b9eea343682a7525a729d0ba751305073b704f",
+            "zip": "assets/scenes/dash.js",
+            "in": "repo"
+        },
+        {
+            "path": "scenes/lidar.js",
+            "size": 1967,
+            "sha256": "ecbe0eaac7b365514e1da1337496cbc671ce18317fd6f7083716c1e37c874696",
+            "zip": "assets/scenes/lidar.js",
+            "in": "repo"
+        },
+        {
+            "path": "scenes/lights.js",
+            "size": 5790,
+            "sha256": "950b3157d761d9c82cb826003bb88d2d0a3b37ed4ab7cc1c3f1b1ff629388fa7",
+            "zip": "assets/scenes/lights.js",
+            "in": "repo"
+        },
+        {
+            "path": "scenes/lights_glow.js",
+            "size": 5790,
+            "sha256": "950b3157d761d9c82cb826003bb88d2d0a3b37ed4ab7cc1c3f1b1ff629388fa7",
+            "zip": "assets/scenes/lights_glow.js",
+            "in": "repo"
+        },
+        {
+            "path": "scenes/look.js",
+            "size": 3363,
+            "sha256": "87320aaed13f6e101ae1f992c092b5868848fd3c8af3ff4e2b7751e2182a377e",
+            "zip": "assets/scenes/look.js",
+            "in": "repo"
+        },
+        {
+            "path": "scenes/sensors.js",
+            "size": 11113,
+            "sha256": "21c6db5240adac9fa9d571fd2ca710c37ee4edcb0d57328b6a2fbc37c6357fc1",
+            "zip": "assets/scenes/sensors.js",
+            "in": "repo"
+        },
+        {
+            "path": "scenes/sound.js",
+            "size": 9352,
+            "sha256": "fb34b936737f055e83bf4749f8943ef86a6b8435eb4c19bca1ed21d03e55a288",
+            "zip": "assets/scenes/sound.js",
+            "in": "repo"
+        },
+        {
+            "path": "scenes/steering.js",
+            "size": 6140,
+            "sha256": "d27f31d8bb161b7174a7333f1849b6e760d63668e349591ba5f94dcfb5ad1ccd",
+            "zip": "assets/scenes/steering.js",
+            "in": "repo"
+        },
+        {
+            "path": "scenes/tiles.js",
+            "size": 1507,
+            "sha256": "449cf635a1533ec0ba85ae6049032c152c8bbfea1f52aeb76dd1b236930b434c",
+            "zip": "assets/scenes/tiles.js",
+            "in": "repo"
+        },
+        {
+            "path": "steering-hyundai-r-mdps.component_787685573.json",
+            "size": 2392,
+            "sha256": "55a1edd8967082e58c4a18aab7b25767520d728337accc12e8482660e3f54b2e",
+            "zip": "assets/steering-hyundai-r-mdps.component_787685573.json",
+            "in": "repo"
+        }
+    ],
+    "saved": "2026-12-11T22:47:56+00:00"
+}
