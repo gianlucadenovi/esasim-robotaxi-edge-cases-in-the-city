@@ -2405,8 +2405,8 @@
         },
         {
             "path": "scenes/city.scene.json",
-            "size": 10538,
-            "sha256": "927c0f4c3b6e60a912830736d0707fdaf20a81a5b23aa938b66462117c9b5be7",
+            "size": 10536,
+            "sha256": "644942a5411c7b7036b4c29cabeb479ed67d284c10d9ab85499b96612e8e578c",
             "zip": "assets/scenes/city.scene.json",
             "in": "repo"
         },
@@ -2419,8 +2419,8 @@
         },
         {
             "path": "scenes/errors.js",
-            "size": 2838,
-            "sha256": "300d6a667c049e0ec3df4eaa7d09e56fbce62d46b1653b3acff1c8be1a961a65",
+            "size": 2836,
+            "sha256": "f11e30a0f8a2c40e4dbfb5e6ba2f6878f0cc604be643c65aceb48dafb0d52edf",
             "zip": "assets/scenes/errors.js",
             "in": "repo"
         },
@@ -2483,7 +2483,7 @@
         {
             "path": "scenes/streetlights.js",
             "size": 7196,
-            "sha256": "c7b090b26b8edc6cd3b5def0219d15fe98f213ea0e7fb44c5c984cc0618b8339",
+            "sha256": "d1467fae53522c05e0e6c808b5667325cb6eed0418ada972796cb2f3967a8885",
             "zip": "assets/scenes/streetlights.js",
             "in": "repo"
         },
@@ -2503,8 +2503,8 @@
         },
         {
             "path": "scenes/traffic.js",
-            "size": 4003,
-            "sha256": "5becb0a80543a44e4d5347365cfd2f00b4d593b02bfc07aa3e46721fa80935a3",
+            "size": 6459,
+            "sha256": "1168992f2895c79b3774ae2552b3c5597d14bf66cccce5c7a6c38f82d9cde2cc",
             "zip": "assets/scenes/traffic.js",
             "in": "repo"
         },
@@ -3136,5 +3136,5 @@
             "in": "repo"
         }
     ],
-    "saved": "2026-12-12T06:15:55+00:00"
+    "saved": "2026-12-12T06:32:06+00:00"
 }

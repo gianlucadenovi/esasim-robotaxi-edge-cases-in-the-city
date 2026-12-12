@@ -1,5 +1,5 @@
 # ── EsaSim block ──────────────────────────────────────────────────────
-# Motional IONIQ 5 robotaxi (ws-motional-ioniq-5-robotaxi) · version 17 · worker block, Python: def run(ctx)
+# Motional IONIQ 5 robotaxi (ws-motional-ioniq-5-robotaxi) · version 19 · worker block, Python: def run(ctx)
 # Hyundai IONIQ 5 (AWD, 77.4 kWh) with Motional's sensor suite; parts from Ouster, Level 4 robotaxi, 4,655 x 1,890 mm, 3,000 mm wheelbase, ~2,180 kg with the sensor kit
 # The robotaxi as a system of parts (VLS-128 + 2 QT128 lidars, FLR4+ and 10 corner radars, 13 cameras, GVPM, E-GMP drive units, ABS brakes, R-MDPS steering, 77.4 kWh pack): Robot Lab files, a MuJoCo tes
 # Workspace: Gianluca De Novi's workspace · Author: Gianluca De Novi
@@ -1356,7 +1356,7 @@ class Traffic:
                             break
                     kerb.append(k if k is not None else 0.0)
                 kd = min(kerb)
-                if kd < LANE_W + 2.3:            # no room for a parking lane beside the traffic lane
+                if kd < LANE_W + 2.3 or kd > LANE_W + 4.2:   # a parking lane beside the one traffic lane, not a second lane
                     continue
                 off = kd - 1.15
                 yaw = math.atan2(d[1], d[0])
@@ -1398,7 +1398,7 @@ class Traffic:
                 continue
             seq = [int(self.rng.choice(R.adj[a]))]
             seq.insert(0, a)
-            while len(seq) < 9:
+            while len(seq) < 26:              # a long way: it is far from the robotaxi long before its end
                 nb = [n for n in R.adj[seq[-1]] if n != seq[-2]]
                 if not nb:
                     break
@@ -1545,25 +1545,28 @@ class Traffic:
                 "p": [[100000 + k, k % TRAFFIC_MODELS, r(sp[0]), r(sp[1]), r(sp[2], 3)] for k, sp in self.parked]}
 
     def points(self, Rb, pb, ground):
-        """lidar points on the other cars' bodies (their sides facing the robotaxi), in the robotaxi's frame"""
+        """lidar points on the other cars' bodies (their outline at three heights), in the robotaxi's frame; all at once"""
         np = self.np
-        boxes = [(c["x"], c["y"], c["yaw"], c["len"], TRAFFIC_W[c["m"]]) for c in self.cars] + \
-                [(sp[0], sp[1], sp[2], TRAFFIC_LEN[k % TRAFFIC_MODELS], TRAFFIC_W[k % TRAFFIC_MODELS]) for k, sp in self.parked]
-        out = []
-        for (x, y, yaw, L, W) in boxes:
-            if math.hypot(x - pb[0], y - pb[1]) > 75.0:
-                continue
-            ch, sh = math.cos(yaw), math.sin(yaw)
-            us = np.linspace(-L / 2, L / 2, 9)
-            vs = np.linspace(-W / 2, W / 2, 5)
-            edge = [(u, -W / 2) for u in us] + [(u, W / 2) for u in us] + [(-L / 2, v) for v in vs] + [(L / 2, v) for v in vs]
-            for (u, v) in edge:
-                wx, wy = x + u * ch - v * sh, y + u * sh + v * ch
-                for z in (0.45, 0.9, 1.3):
-                    out.append((wx, wy, ground + z))
-        if not out:
+        B = [(c["x"], c["y"], c["yaw"], c["len"], TRAFFIC_W[c["m"]]) for c in self.cars] + \
+            [(sp[0], sp[1], sp[2], TRAFFIC_LEN[k % TRAFFIC_MODELS], TRAFFIC_W[k % TRAFFIC_MODELS]) for k, sp in self.parked]
+        if not B:
             return None
-        P = np.array(out, float)
+        B = np.array(B, float)
+        B = B[np.hypot(B[:, 0] - pb[0], B[:, 1] - pb[1]) < 75.0]
+        if not len(B):
+            return None
+        if not hasattr(self, "_uv"):          # the outline in units of half length and half width: 9 along each side, 5 across each end
+            us, vs = np.linspace(-1, 1, 9), np.linspace(-1, 1, 5)
+            self._uv = np.r_[np.c_[us, -np.ones(9)], np.c_[us, np.ones(9)], np.c_[-np.ones(5), vs], np.c_[np.ones(5), vs]]
+        U = self._uv[None, :, 0] * B[:, None, 3] / 2
+        V = self._uv[None, :, 1] * B[:, None, 4] / 2
+        ch, sh = np.cos(B[:, 2])[:, None], np.sin(B[:, 2])[:, None]
+        X = B[:, None, 0] + U * ch - V * sh
+        Y = B[:, None, 1] + U * sh + V * ch
+        n = X.size
+        P = np.empty((n * 3, 3))
+        for j, z in enumerate((0.45, 0.9, 1.3)):
+            P[j * n:(j + 1) * n, 0] = X.ravel(); P[j * n:(j + 1) * n, 1] = Y.ravel(); P[j * n:(j + 1) * n, 2] = ground + z
         return (P - pb) @ Rb
 
 

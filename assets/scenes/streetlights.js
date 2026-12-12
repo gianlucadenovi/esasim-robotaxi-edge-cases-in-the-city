@@ -101,7 +101,7 @@ S.on("step", function (dt) {
   ptsMat.uniforms.k.value = nightF * 1.4;
   poolMat.opacity = nightF * 0.55;
   pts.visible = pools.visible = nightF > 0.01;
-  if (acc >= 0.5) { acc = 0; placeSpots(); }
+  if (acc >= 1.5) { acc = 0; placeSpots(); }
   spots.forEach(function (sp) { sp.intensity = 140 * nightF; });   // (always present: a light count change recompiles every material)
 });
 S.on("stop", function () {

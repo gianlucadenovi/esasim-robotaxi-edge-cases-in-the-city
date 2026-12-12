@@ -5,14 +5,41 @@
 // turn and the front ones steer. Cars far from the camera are not drawn.
 var THREE = S.THREE;
 var SRC = ["npc_golf", "npc_jetta", "npc_carnival", "npc_x7"];
+// each model's own axes, read from the files themselves (the wheels' places in each model): the robotaxi and the X7 have
+// their nose along glTF +z, the Golf and the Jetta along -z, the Carnival along -x. YAW turns each one's nose along the
+// heading; SPIN is the axis of the wheels' own nodes the wheels roll on (and its sign for rolling forward), STEER the axis
+// they steer on (the Carnival's wheel nodes are turned: its axle is their y, its vertical their -z).
+var YAW = [-Math.PI / 2, -Math.PI / 2, Math.PI, Math.PI / 2];
+var SPIN = [["x", 1], ["x", 1], ["y", -1], ["x", -1]], STEER = [["y", 1], ["y", 1], ["z", -1], ["y", 1]];
 var live = {}, spare = [[], [], [], []], ready = false, zAxis = new THREE.Vector3(0, 0, 1), camL = new THREE.Vector3();
 function srcReady() {
   for (var i = 0; i < SRC.length; i++) {
     var o = S.root.getObjectByName(SRC[i]); if (!o) return false;
     var n = 0; o.traverse(function (q) { if (q.isMesh) n++; }); if (n < 3) return false;
   }
-  SRC.forEach(function (nm) { var o = S.root.getObjectByName(nm); o.visible = false; });
+  SRC.forEach(function (nm) { var o = S.root.getObjectByName(nm); o.visible = false; shrink(o); });
   return true;
+}
+// The four models carry big textures (many of 2048-4096 pixels): on the graphics card, with the city, that was too much and
+// the page lost its 3D view. Before any copy is drawn (the originals stay far out of sight, so their textures were never
+// sent to the card), every texture is redrawn at most 512 pixels across: a car on the street needs no more.
+var MAXT = 512, done = new WeakSet();
+function shrink(root) {
+  root.traverse(function (o) {
+    if (!o.isMesh || !o.material) return;
+    [].concat(o.material).forEach(function (m) {
+      ["map", "normalMap", "roughnessMap", "metalnessMap", "emissiveMap", "aoMap", "alphaMap", "bumpMap", "specularMap", "clearcoatNormalMap", "sheenColorMap", "transmissionMap"].forEach(function (k) {
+        var tx = m[k]; if (!tx || !tx.image || done.has(tx)) return; done.add(tx);
+        var im = tx.image, w = im.width || 0, h = im.height || 0;
+        if (Math.max(w, h) <= MAXT) return;
+        var s = MAXT / Math.max(w, h), c = document.createElement("canvas");
+        c.width = Math.max(1, Math.round(w * s)); c.height = Math.max(1, Math.round(h * s));
+        try { c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); } catch (e) { return; }
+        if (im.close) try { im.close(); } catch (e) { }
+        tx.image = c; tx.needsUpdate = true;
+      });
+    });
+  });
 }
 function make(m) {
   var k = spare[m].pop();
@@ -51,21 +78,25 @@ S.on("step", function () {
   S.camera.getWorldPosition(camL); S.root.worldToLocal(camL);
   var seen = {};
   function place(id, m, x, y, yaw, steer, wheel) {
-    var far = Math.hypot(x - camL.x, y - camL.y) > 220;
+    var far = Math.hypot(x - camL.x, y - camL.y) > 170;
     if (far) { drop(id); return; }
     var k = live[id];
+    if (!k && Object.keys(live).length >= 28) return;            // at most 28 cars drawn at once
     if (!k || k.userData.m !== m) { if (k) drop(id); k = live[id] = make(m); }
     k.position.set(x, y, 0.0);
-    k.quaternion.setFromAxisAngle(zAxis, yaw + Math.PI / 2);
+    var near = Math.hypot(x - camL.x, y - camL.y) < 45;     // shadows only from the cars near the camera (each shadow is one more drawing of the car)
+    if (k.userData.sh !== near) { k.userData.sh = near; k.traverse(function (o) { if (o.isMesh) o.castShadow = near; }); }
+    k.quaternion.setFromAxisAngle(zAxis, yaw + YAW[m]);
     var P = k.userData.parts;
-    ["fl", "fr", "rl", "rr"].forEach(function (c) { if (P["w" + c]) P["w" + c].rotation.set(wheel, 0, 0); });
-    if (P.sfl) P.sfl.rotation.set(0, steer, 0); if (P.sfr) P.sfr.rotation.set(0, steer, 0);
+    var sp = SPIN[m], se = STEER[m];
+    ["fl", "fr", "rl", "rr"].forEach(function (c) { var w = P["w" + c]; if (w) { w.rotation.set(0, 0, 0); w.rotation[sp[0]] = sp[1] * wheel; } });
+    ["sfl", "sfr"].forEach(function (c) { var q = P[c]; if (q) { q.rotation.set(0, 0, 0); q.rotation[se[0]] = se[1] * steer; } });
     seen[id] = true;
   }
   (A.data.c || []).forEach(function (c) {
     var n = nextB[c[0]], x = c[2], y = c[3], yaw = c[4], st = c[7], wh = c[8] || 0;
     if (n) { x += (n[2] - x) * f; y += (n[3] - y) * f; yaw = lerpAng(yaw, n[4], f); st += (n[7] - st) * f; wh = lerpAng(wh, n[8] || 0, f); }
-    place(c[0], c[1], x, y, yaw, st, -wh);
+    place(c[0], c[1], x, y, yaw, st, wh);
   });
   (A.data.p || []).forEach(function (p) { place(p[0], p[1], p[2], p[3], p[4], 0, 0); });
   Object.keys(live).forEach(function (id) { if (!seen[id]) drop(id); });

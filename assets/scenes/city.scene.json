@@ -191,36 +191,36 @@
       "id": "npc_golf",
       "model": "vw_golf_gti_938280821.preview.glb",
       "position": [
-        0.0,
         0,
-        -300
+        0,
+        -20000
       ]
     },
     {
       "id": "npc_jetta",
       "model": "vw_jetta_gli_501325669.preview.glb",
       "position": [
-        8.0,
         0,
-        -300
+        0,
+        -20000
       ]
     },
     {
       "id": "npc_carnival",
       "model": "kia_carnival_224596058.preview.glb",
       "position": [
-        16.0,
         0,
-        -300
+        0,
+        -20000
       ]
     },
     {
       "id": "npc_x7",
       "model": "bmw_x7_439646052.preview.glb",
       "position": [
-        24.0,
         0,
-        -300
+        0,
+        -20000
       ]
     }
   ],

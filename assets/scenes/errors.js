@@ -38,7 +38,7 @@ console.error = function () {
 var gAcc = 0, hidden = 0;
 function chain(o) { var n = []; for (var p = o; p && n.length < 6; p = p.parent) n.push(p.name || p.type); return n.join(" < "); }
 S.on("step", function (dt) {
-  gAcc += dt || 0.016; if (gAcc < 0.5) return; gAcc = 0;
+  gAcc += dt || 0.016; if (gAcc < 2) return; gAcc = 0;
   S.scene.traverse(function (o) {
     if (!(o.isMesh || o.isPoints || o.isLine || o.isSprite) || !o.visible) return;
     var g = o.geometry;

@@ -49,7 +49,7 @@ An [EsaSim](https://esacode.com/) project of the workspace Gianluca De Novi's wo
 
 ### Workspace blocks it uses
 
-- [Motional IONIQ 5 robotaxi](blocks/ws-motional-ioniq-5-robotaxi) · version 17
+- [Motional IONIQ 5 robotaxi](blocks/ws-motional-ioniq-5-robotaxi) · version 19
 - [City map · click to go](blocks/ws-city-map-click-to-go) · version 4
 - [City probe (meshes and rays)](blocks/ws-city-probe-meshes-and-rays) · version 2
 
