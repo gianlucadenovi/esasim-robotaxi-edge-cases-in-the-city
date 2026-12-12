@@ -49,7 +49,7 @@ function signal(n) {
       visor.rotation.z = Math.PI / 2; visor.position.set(0.24, 0, c[1] + 0.05); head.add(visor);
     });
     g.add(head);
-    heads.push({ node: n, way: w[5], lamps: lamps, on: "" });
+    heads.push({ node: n, way: w[5], lamps: lamps, on: "", head: head, glow: null, pos: null, dir: null });
   });
   return g;
 }
@@ -84,7 +84,25 @@ S.on("step", function () {
   heads.forEach(function (h) {
     var c = L.s.charAt(2 * h.node + (h.way === "ns" ? 0 : 1));
     if (c === h.on) return; h.on = c;
-    ["r", "y", "g"].forEach(function (k) { var m = h.lamps[k].material; var lit = k === c; m.emissive.setHex(lit ? COLORS[k] : 0x000000); m.color.setHex(lit ? COLORS[k] : 0x262626); h.lamps[k].userData.glow.visible = lit; });
+    ["r", "y", "g"].forEach(function (k) { var m = h.lamps[k].material; var lit = k === c; m.emissive.setHex(lit ? COLORS[k] : 0x000000); m.color.setHex(lit ? COLORS[k] : 0x262626); h.lamps[k].userData.glow.visible = lit; if (lit) h.glow = h.lamps[k].userData.glow; });
+    if (!"ryg".includes(c) || !c) h.glow = null;
+  });
+  // the glow is seen fully from in front of a signal and fades to almost nothing from behind it (the lamps are hooded
+  // and point one way): its opacity follows the angle between the way the signal faces and the way to the camera
+  S.camera.getWorldPosition(camW);
+  heads.forEach(function (h) {
+    if (!h.glow) return;
+    if (!h.dir) {
+      h.head.updateWorldMatrix(true, false);
+      h.pos = new THREE.Vector3(0.32, 0, 0).applyMatrix4(h.head.matrixWorld);
+      h.dir = new THREE.Vector3(1, 0, 0).transformDirection(h.head.matrixWorld);
+    }
+    toCam.subVectors(camW, h.pos).normalize();
+    var f = h.dir.dot(toCam);                                         // 1 straight in front, 0 side on, -1 behind
+    var t = Math.max(0, Math.min(1, (f + 0.25) / 0.95)); t = t * t * (3 - 2 * t);
+    h.glow.material.opacity = 0.9 * (0.03 + 0.97 * t);
+    var sc = 1.3 * (0.55 + 0.45 * t); h.glow.scale.set(sc, sc, 1);
   });
 });
+var camW = new THREE.Vector3(), toCam = new THREE.Vector3();
 S.on("stop", function () { groups.forEach(function (g) { S.root.remove(g); }); if (routeLine) S.root.remove(routeLine); });

@@ -48,4 +48,39 @@ S.on("step", function (dt) {
     report(new Error("a thing to draw has no usable geometry, hidden: " + chain(o) + " (geometry: " + (g ? (g.type || "object") + " [" + keys + "]" : "none") + ")"));
   });
 });
+// What the drive's buttons did: a note says the button was sent and then what the drive answered (its event), or that
+// no answer came, with the reason the page gives when sending fails. (Before, a button sent nowhere showed nothing.)
+var ack = null, ackEl = null;
+function note(txt, ok) {
+  if (!S.el) return;
+  if (!ackEl) { ackEl = document.createElement("div"); S.el.appendChild(ackEl); }
+  ackEl.style.cssText = "position:absolute;left:50%;bottom:64px;transform:translateX(-50%);z-index:6;padding:6px 12px;border-radius:8px;" +
+    "background:" + (ok === false ? "rgba(140,20,20,.88)" : "rgba(10,14,22,.82)") + ";color:#fff;font:13px Inter,system-ui,sans-serif;pointer-events:none";
+  ackEl.textContent = txt; ackEl.style.display = "block";
+  clearTimeout(note.t); note.t = setTimeout(function () { if (ackEl) ackEl.style.display = "none"; }, ok == null ? 9000 : 5000);
+}
+function eventsSeen() { var it = S.stream ? S.stream() : [], n = 0; for (var i = 0; i < it.length; i++) if (it[i].channel === "event") n++; return n; }
+var LAB = { reset: "Reset the car", brake: "Emergency stop", swerve: "Swerve" };
+S.on("control", function (name) {
+  if (!LAB[name]) return;
+  ack = { name: name, at: Date.now(), n0: eventsSeen(), retried: false };
+  note(LAB[name] + ": sent to the drive…", null);
+});
+S.on("step", function () {
+  if (!ack) return;
+  var age = Date.now() - ack.at;
+  if (ack.name === "reset") {                          // the drive answers a reset with an event of its own
+    var it = S.stream ? S.stream() : [], n = 0;
+    for (var i = 0; i < it.length; i++) if (it[i].channel === "event") { n++; if (n > ack.n0 && it[i].data && it[i].data.kind === "reset") { note("The car was reset onto the route.", true); ack = null; return; } }
+  } else if (age > 2500) { ack = null; if (ackEl) ackEl.style.display = "none"; return; }
+  if (age > 4000 && !ack.retried) {                    // no answer yet: send it once more from here, to read the reason if it fails
+    ack.retried = true;
+    try {
+      var p = S.send(ack.name, true);
+      if (p && p.then) p.then(function (r) { if (r && r.ok === false) note("Not sent: " + (r.error || "the page refused it"), false); },
+                              function (e) { note("Not sent: " + ((e && e.message) || e), false); });
+    } catch (x) { note("Not sent: " + x.message, false); }
+  }
+  if (age > 12000) { note("The drive did not answer: is the run going on in this page? (the button reaches the drive only from the run's own page)", false); ack = null; }
+});
 S.on("stop", function () { console.error = orig; if (box && box.parentNode) box.parentNode.removeChild(box); });

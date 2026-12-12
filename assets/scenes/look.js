@@ -19,6 +19,19 @@ function sunDirRoot(h) {                 // the direction to the sun in the city
   var az = Math.atan2(Math.sin(H), Math.cos(H) * Math.sin(LAT) - Math.tan(DECL) * Math.cos(LAT)) + Math.PI;   // from north, clockwise
   return { el: el, v: new V3(Math.sin(az) * Math.cos(el), Math.cos(az) * Math.cos(el), Math.sin(el)) };
 }
+// the sun's colour by its height (degrees): through more air near the horizon its blue is scattered away
+var SUNC = [[-1, [1.00, 0.30, 0.12]], [1, [1.00, 0.42, 0.18]], [4, [1.00, 0.55, 0.28]], [9, [1.00, 0.70, 0.42]],
+            [16, [1.00, 0.84, 0.62]], [28, [1.00, 0.94, 0.84]], [45, [1.00, 0.98, 0.95]]];
+function sunColor(el, out) {
+  var a = SUNC[0], b = SUNC[SUNC.length - 1];
+  for (var i = 0; i < SUNC.length - 1; i++) if (el >= SUNC[i][0] && el <= SUNC[i + 1][0]) { a = SUNC[i]; b = SUNC[i + 1]; break; }
+  if (el > SUNC[SUNC.length - 1][0]) a = b; if (el < SUNC[0][0]) b = a;
+  var f = b[0] > a[0] ? (el - a[0]) / (b[0] - a[0]) : 0;
+  out.setRGB(a[1][0] + (b[1][0] - a[1][0]) * f, a[1][1] + (b[1][1] - a[1][1]) * f, a[1][2] + (b[1][2] - a[1][2]) * f);
+}
+var skyDay = new THREE.Color("#cfe2ff"), skyNight = new THREE.Color("#1a2650"), skyGold = new THREE.Color("#ffb07a");
+var gndDay = new THREE.Color("#6b6256"), gndNight = new THREE.Color("#0b0d14"), gndGold = new THREE.Color("#7a4a3a");
+var fogGold = new THREE.Color("#e8a070");
 function smooth(a, b, x) { var t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); }
 var rootQ = new THREE.Quaternion(), dirScene = new V3(0, 1, 0), lightDir = new V3(0, 1, 0), elev = 1, dayF = 1, moon = false;
 var sky = null, envT = 0, envTex = null, fogDay = new THREE.Color("#b8c3cf"), fogNight = new THREE.Color("#0c1220");
@@ -32,18 +45,27 @@ function light(dt) {
   if (S.sun) {
     if (!moon) {
       S.sun.intensity = 2.1 * sunUp;
-      var warm = smooth(2, 25, elev);                                 // low sun: orange; high: warm white
-      S.sun.color.setRGB(1.0, 0.62 + 0.28 * warm, 0.38 + 0.4 * warm);
+      sunColor(elev, S.sun.color);                                    // deep red-orange at the horizon, golden, then white
     } else {                                                          // at night the moon, high in the opposite sky: faint, blue
       S.sun.intensity = 0.45; S.sun.color.setRGB(0.62, 0.72, 1.0);
     }
     S.sun.castShadow = true;
   }
   if (moon) { lightDir.set(-dirScene.x, Math.max(0.5, -dirScene.y), -dirScene.z).normalize(); } else lightDir.copy(dirScene);
-  if (S.hemi) S.hemi.intensity = 0.12 + 0.05 * dayF;
+  if (S.hemi) {
+    S.hemi.intensity = 0.12 + 0.05 * dayF;
+    // the light of the sky itself: blue by day; at sunset and sunrise the side of the sky by the sun glows warm (peach and
+    // pink) for a few degrees either side of the horizon; then the blue hour, then the night's dark blue
+    var glow = Math.max(0, 1 - Math.abs(elev - 1) / 9);                // strongest with the sun just above the horizon
+    if (S.hemi.color) S.hemi.color.copy(skyDay).lerp(skyNight, 1 - dayF).lerp(skyGold, 0.65 * glow);
+    if (S.hemi.groundColor) S.hemi.groundColor.copy(gndDay).lerp(gndNight, 1 - dayF).lerp(gndGold, 0.5 * glow);
+  }
   S.scene.environmentIntensity = 0.16 + 0.3 * dayF;
   S.renderer.toneMappingExposure = 0.4 * k * (1 + 0.9 * (1 - dayF));
-  if (S.scene.fog) S.scene.fog.color.copy(fogNight).lerp(fogDay, dayF);
+  if (S.scene.fog) {                                                  // the haze takes the colour of the low sun too
+    var glow2 = Math.max(0, 1 - Math.abs(elev - 1) / 9);
+    S.scene.fog.color.copy(fogNight).lerp(fogDay, dayF).lerp(fogGold, 0.55 * glow2);
+  }
   var sk = findSky();
   if (sk) sk.material.uniforms.sunPosition.value.copy(dirScene);
   // the light from the sky: redone every 6 s (the sun moves 1.5 degrees in that time)
@@ -133,7 +155,7 @@ var TEX = { glow: flareTex("glow"), ring: flareTex("ring"), disc: flareTex("disc
   var m = new THREE.Sprite(new THREE.SpriteMaterial({ map: TEX[p[0]], color: p[3], transparent: true, blending: THREE.AdditiveBlending, depthTest: false, depthWrite: false, toneMapped: false }));
   m.userData = { at: p[1], size: p[2], k: p[4] }; flare.add(m); pieces.push(m);
 });
-var px = new Uint8Array(4 * 9);
+var px = new Uint8Array(4 * 9), pbo = null, pend = null, sunSeen = 0;
 function drawFlare() {
   var r = S.renderer, cam = S.camera, gl = r.getContext();
   var sp = cam.position.clone().addScaledVector(dirScene, 5000).project(cam);
@@ -142,7 +164,27 @@ function drawFlare() {
   if (front && Math.abs(sp.x) < 0.99 && Math.abs(sp.y) < 0.99) {
     // the picture at the sun's place (3 x 3 pixels): bright sky means it is in view
     var w = r.domElement.width, h = r.domElement.height, x = Math.round((sp.x + 1) / 2 * w) - 1, y = Math.round((sp.y + 1) / 2 * h) - 1;
-    try { gl.readPixels(x, y, 3, 3, gl.RGBA, gl.UNSIGNED_BYTE, px); var s = 0; for (var i = 0; i < 9; i++) s += px[4 * i] + px[4 * i + 1] + px[4 * i + 2]; want = s / 27 > 225 ? 1 : 0; } catch (e) { want = 0; }
+    want = sunSeen;
+    // reading the picture back at once makes the processor wait for the graphics card every frame; instead the read is
+    // queued (into a buffer on the card, with a fence) and its answer taken a frame or two later, when it is ready
+    try {
+      if (!pend && gl.fenceSync) {
+        if (!pbo) { pbo = gl.createBuffer(); gl.bindBuffer(gl.PIXEL_PACK_BUFFER, pbo); gl.bufferData(gl.PIXEL_PACK_BUFFER, 36, gl.STREAM_READ); }
+        gl.bindBuffer(gl.PIXEL_PACK_BUFFER, pbo);
+        gl.readPixels(x, y, 3, 3, gl.RGBA, gl.UNSIGNED_BYTE, 0);
+        gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null);
+        pend = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); gl.flush();
+      }
+    } catch (e) { pend = null; }
+  } else sunSeen = 0;
+  if (pend) {
+    var stt = gl.getSyncParameter(pend, gl.SYNC_STATUS);
+    if (stt === gl.SIGNALED) {
+      gl.deleteSync(pend); pend = null;
+      gl.bindBuffer(gl.PIXEL_PACK_BUFFER, pbo); gl.getBufferSubData(gl.PIXEL_PACK_BUFFER, 0, px); gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null);
+      var s = 0; for (var i = 0; i < 9; i++) s += px[4 * i] + px[4 * i + 1] + px[4 * i + 2];
+      sunSeen = s / 27 > 225 ? 1 : 0;
+    }
   }
   seen += (want - seen) * 0.15; fl = seen * smooth(-1, 4, elev);
   if (fl < 0.01) return;

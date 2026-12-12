@@ -5,8 +5,8 @@
     },
     "name": "2 · Drive the city",
     "description": "The robotaxi drives a route through the city with its 29 sensors in the loop: traffic, pedestrians, traffic lights, any hour and weather.",
-    "published_version": 5,
-    "updated": "2026-12-12 06:12:59",
+    "published_version": 9,
+    "updated": "2026-12-12 15:29:36",
     "graph": {
         "nodes": [
             {
@@ -39,7 +39,7 @@
                     "route_m": 3000,
                     "drive_min": 0,
                     "live_speed": 1,
-                    "lidar_in_view": "true",
+                    "lidar_in_view": "false",
                     "model_yaw_deg": 90,
                     "outside_c": 9,
                     "seed": 1
@@ -53,8 +53,8 @@
                 "y": -60,
                 "params": {
                     "interval": 0.2,
-                    "channels": "car,lights,lidar,site,nav,event,traffic",
-                    "keep": 20000
+                    "channels": "car,lights,site,nav,event,traffic",
+                    "keep": 3000
                 },
                 "title": "Live"
             },
@@ -164,17 +164,17 @@
                     "x": 0,
                     "y": 0,
                     "w": 12,
-                    "h": 11
+                    "h": 13
                 },
                 "chart": {
                     "x": 0,
-                    "y": 11,
+                    "y": 13,
                     "w": 7,
                     "h": 11
                 },
                 "map": {
                     "x": 7,
-                    "y": 11,
+                    "y": 13,
                     "w": 5,
                     "h": 13
                 }

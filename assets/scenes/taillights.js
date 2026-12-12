@@ -81,6 +81,18 @@ function find() {
   var mat = new THREE.MeshStandardMaterial({ color: 0x000000, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 3.2, roughness: 0.25, metalness: 0, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2 });
   mesh = new THREE.Mesh(geo, mat); mesh.userData.mine = true; mesh.renderOrder = 2;
   host.add(mesh);
+  // a soft red glow over each lamp block: faint with the position lights, strong while braking
+  glows = [];
+  [0, 1].forEach(function (side) {
+    BLOCKS.concat([MID]).forEach(function (b, k) {
+      var uc = (b[0] + b[1]) / 2; if (side === 1) uc = 1 - uc;
+      var xx = xe - 2 * xe * uc, zz = (z0 + z1) / 2, hh = hit(xx, zz), yy = (hh ? hh.y : ymax) + 0.03;
+      var sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOWT, color: 0xff2a14, transparent: true, opacity: 0,
+        blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
+      sp.position.set(xx, yy, zz); sp.renderOrder = 6; sp.userData.mine = true; sp.userData.mid = k === 2;
+      host.add(sp); glows.push(sp);
+    });
+  });
   return true;
 }
 // the pixel layout, in fractions of the bar's width (left half; the right half mirrors it)
@@ -117,6 +129,14 @@ function draw(brake, bl, br, flash, rev) {
   for (var u2 = 0.36; u2 < 0.64; u2 += P) for (var r3 = 0; r3 < 5; r3++) px(g, u2, r3, "#121212");
   tex.needsUpdate = true;
 }
+var glows = [], glowW = 0, hostS = new THREE.Vector3(), camH = new THREE.Vector3();
+var GLOWT = (function () {
+  var c = document.createElement("canvas"); c.width = c.height = 128;
+  var g = c.getContext("2d"), r = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  r.addColorStop(0, "rgba(255,255,255,1)"); r.addColorStop(0.2, "rgba(255,255,255,0.6)"); r.addColorStop(0.5, "rgba(255,255,255,0.15)"); r.addColorStop(1, "rgba(255,255,255,0)");
+  g.fillStyle = r; g.fillRect(0, 0, 128, 128);
+  var t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+})();
 var last = "", shown = false, lastT = null, lastV = 0, decel = 0;
 S.on("step", function () {
   if (!mesh) { if (tries++ % 30 === 0) find(); if (!mesh) return; }
@@ -133,5 +153,24 @@ S.on("step", function () {
   var rev = String(S.value("car.gear") || "") === "R";
   var key = (brake ? 1 : 0) + "" + (bl ? 1 : 0) + (br ? 1 : 0) + (flash ? 1 : 0) + (rev ? 1 : 0);
   if (key !== last) { last = key; draw(brake, bl, br, flash, rev); }
+  // the glow: eases up when the brakes come on (stronger the harder the car slows), eases back when they are released;
+  // seen from behind the car, fading away as the camera goes round to its sides and front
+  if (glows.length) {
+    var want = brake ? 0.65 + 0.35 * Math.min(1, Math.max(0, decel) / 3) : 0.16;
+    var dt = Math.min(0.1, Math.max(0, now - (glowT || now))); glowT = now;
+    glowW += (want - glowW) * Math.min(1, dt * (want > glowW ? 12 : 5));
+    var host = mesh.parent; host.getWorldScale(hostS);
+    S.camera.getWorldPosition(camH); host.worldToLocal(camH);
+    glows.forEach(function (sp) {
+      var dx = camH.x - sp.position.x, dy = camH.y - sp.position.y, dz = camH.z - sp.position.z;
+      var f = dy / (Math.hypot(dx, dy, dz) || 1);                    // 1 straight behind the car (model +y)
+      var t = Math.max(0, Math.min(1, (f + 0.1) / 0.6)); t = t * t * (3 - 2 * t);
+      var w = sp.userData.mid ? (brake ? glowW : 0) : glowW;
+      sp.material.opacity = 0.85 * w * t;
+      var size = (sp.userData.mid ? 0.45 : 0.7) * (0.6 + 0.6 * w) / (hostS.x || 1);
+      sp.scale.set(size, size, 1); sp.visible = sp.material.opacity > 0.005;
+    });
+  }
 });
-S.on("stop", function () { if (mesh && mesh.parent) mesh.parent.remove(mesh); });
+var glowT = null;
+S.on("stop", function () { glows.forEach(function (g) { if (g.parent) g.parent.remove(g); }); if (mesh && mesh.parent) mesh.parent.remove(mesh); });

@@ -66,15 +66,45 @@ function build(list) {
   console.log("street lamps: " + n);
 }
 var camL = new THREE.Vector3();
+// The few real spot lights move from lamp to lamp as the camera goes. To avoid any lamp popping on or off, each spot
+// keeps its lamp while that lamp stays among the nearest; one that has to move first fades out, moves while dark and
+// then fades in at its new lamp. Each spot is also dimmed by distance, so a lamp coming into the set starts faint at
+// the edge and brightens as the car approaches.
 function placeSpots() {
   if (!lamps.length) return;
   S.camera.getWorldPosition(camL); S.root.worldToLocal(camL);
   var near = lamps.map(function (L, i) { var dx = L[0] - camL.x, dy = L[1] - camL.y; return [dx * dx + dy * dy, i]; })
-    .sort(function (a, b) { return a[0] - b[0]; }).slice(0, NEAR_LIGHTS);
-  spots.forEach(function (sp, k) {
-    var L = near[k] && lamps[near[k][1]]; if (!L) { sp.intensity = 0; return; }
-    sp.position.set(L[0], L[1], L[2] - 0.1); sp.target.position.set(L[0], L[1], 0);
-    sp.target.updateMatrixWorld();
+    .sort(function (a, b) { return a[0] - b[0]; }).slice(0, NEAR_LIGHTS + 1);
+  var edge = Math.sqrt(near[Math.min(NEAR_LIGHTS, near.length - 1)][0]) + 1;   // the first lamp left out
+  var want = {}; near.slice(0, NEAR_LIGHTS).forEach(function (e) { want[e[1]] = Math.sqrt(e[0]); });
+  var held = {};
+  spots.forEach(function (sp) {
+    var u = sp.userData;
+    if (u.lamp != null && want[u.lamp] != null && !held[u.lamp]) { held[u.lamp] = 1; u.goal = 1; }
+    else u.goal = 0;                                                  // its lamp left the set: fade out, then move
+  });
+  spots.forEach(function (sp) {
+    var u = sp.userData;
+    if (u.goal || u.w > 0.02) return;                                 // still lit or still fading
+    for (var i in want) if (!held[i]) {
+      held[i] = 1; var L = lamps[i]; u.lamp = +i; u.goal = 1;
+      sp.position.set(L[0], L[1], L[2] - 0.1); sp.target.position.set(L[0], L[1], 0); sp.target.updateMatrixWorld();
+      break;
+    }
+  });
+  spots.forEach(function (sp) {                                       // distance dimming toward the edge of the set
+    var u = sp.userData, d = u.lamp != null ? want[u.lamp] : null;
+    u.far = d == null ? 0 : 1 - smoothF(0.55 * edge, edge, d);
+  });
+}
+function smoothF(a, b, x) { var t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); }
+function fadeSpots(dt) {
+  spots.forEach(function (sp) {
+    var u = sp.userData, g = (u.goal || 0) * (u.far == null ? 1 : u.far);
+    if (u.w == null) u.w = 0;
+    u.w += Math.max(-dt * 0.8, Math.min(dt * 0.6, g - u.w));          // about 1.5 s to fade in, a little faster out
+    if (u.w < 0.02 && !u.goal) u.w = 0;
+    sp.intensity = 140 * nightF * u.w;
   });
 }
 S.on("data", function () {});
@@ -101,8 +131,8 @@ S.on("step", function (dt) {
   ptsMat.uniforms.k.value = nightF * 1.4;
   poolMat.opacity = nightF * 0.55;
   pts.visible = pools.visible = nightF > 0.01;
-  if (acc >= 1.5) { acc = 0; placeSpots(); }
-  spots.forEach(function (sp) { sp.intensity = 140 * nightF; });   // (always present: a light count change recompiles every material)
+  if (acc >= 0.3) { acc = 0; placeSpots(); }
+  fadeSpots(Math.min(0.1, dt || 0.016));                           // (always present: a light count change recompiles every material)
 });
 S.on("stop", function () {
   [pts, pools].forEach(function (o) { if (o && o.parent) o.parent.remove(o); });

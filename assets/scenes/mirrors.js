@@ -61,7 +61,7 @@ function find() {
   info += "model parts: " + (names.join(", ") || "none");
   return true;
 }
-var acc = 0, tmp = new THREE.Vector3(), tmp2 = new THREE.Vector3();
+var acc = 0, tmp = new THREE.Vector3(), tmp2 = new THREE.Vector3(), fr = new THREE.Frustum(), pm = new THREE.Matrix4();
 function inside() {              // is the view's camera inside the car?
   if (!host) return false;
   var p = host.worldToLocal(S.camera.getWorldPosition(tmp.set(0, 0, 0)));
@@ -77,7 +77,14 @@ S.on("step", function (dt) {
   var r = S.renderer, prevT = r.getRenderTarget(), prevS = r.shadowMap.autoUpdate;
   r.shadowMap.autoUpdate = false;
   host.updateMatrixWorld(true);
+  // a mirror out of the picture (looking sideways or back from the seat) is not drawn: nobody would see it
+  S.camera.updateMatrixWorld(); fr.setFromProjectionMatrix(pm.multiplyMatrices(S.camera.projectionMatrix, S.camera.matrixWorldInverse));
   mirrors.forEach(function (m) {
+    var bx = new THREE.Box3(); m.glass.forEach(function (g) { bx.expandByObject(g); });
+    m.skip = !bx.isEmpty() && !fr.intersectsBox(bx);
+  });
+  mirrors.forEach(function (m) {
+    if (m.skip) return;
     m.glass.forEach(function (g) { g.visible = false; });
     m.cam.position.copy(host.localToWorld(tmp.copy(m.eye)));
     var tgt = host.localToWorld(tmp2.copy(m.eye).add(m.look));

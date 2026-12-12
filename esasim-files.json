@@ -574,6 +574,13 @@
             "in": "repo"
         },
         {
+            "path": "bmw_x7_lite.glb",
+            "size": 11646176,
+            "sha256": "b36f0348dbf99519240e7328781b244ba4186c2d06231ecce49da762f31716fb",
+            "zip": "assets/bmw_x7_lite.glb",
+            "in": "repo"
+        },
+        {
             "path": "brakes-hyundai-ioniq-5-with-abs.component_787685573.json",
             "size": 2774,
             "sha256": "8f052c00f45d3bbb41e15097da55dafdcdeeb40862cfe4abd82cd3ed59eb35bf",
@@ -935,6 +942,13 @@
             "size": 38246,
             "sha256": "5f2aae3050baacb79c8693038ed457075bd10ef0422922a0a36548f97d79655f",
             "zip": "assets/cover_938280821.webp",
+            "in": "repo"
+        },
+        {
+            "path": "covers/3b9385a0-c8d0-4c73-a257-384d99605a3b.png",
+            "size": 1080527,
+            "sha256": "57600c26ff5ea2023e1b11b8316fbbdbb33f080e774cde219ece4d58e8d0748e",
+            "zip": "assets/covers/3b9385a0-c8d0-4c73-a257-384d99605a3b.png",
             "in": "repo"
         },
         {
@@ -1645,6 +1659,15 @@
             "sha256": "aba301bbb4fa7b7818bb439dd33846ff267bda6fc91fcb5b22aab474bbbe6884",
             "zip": "assets/kia_carnival__wheel_rr__mat_200102849_uvless_1_224596058.obj",
             "in": "repo"
+        },
+        {
+            "path": "kia_carnival_lite.glb",
+            "size": 23802812,
+            "sha256": "402d02f672f584afc6c6341c494336baeedf2cdbf0ff8cf83493d1507e61a402",
+            "zip": "assets/kia_carnival_lite.glb",
+            "in": "release",
+            "tag": "esasim-files",
+            "asset": "asset--kia_carnival_lite.glb"
         },
         {
             "path": "lidar-hesai-qt128-lidar-fender-left.component_787685573.json",
@@ -2405,8 +2428,8 @@
         },
         {
             "path": "scenes/city.scene.json",
-            "size": 10536,
-            "sha256": "644942a5411c7b7036b4c29cabeb479ed67d284c10d9ab85499b96612e8e578c",
+            "size": 10797,
+            "sha256": "6dad54fd9e5f37f78508630c55ac4b5ab6e6a6f11a2fc274b7e6c83e9002da23",
             "zip": "assets/scenes/city.scene.json",
             "in": "repo"
         },
@@ -2419,8 +2442,8 @@
         },
         {
             "path": "scenes/errors.js",
-            "size": 2836,
-            "sha256": "f11e30a0f8a2c40e4dbfb5e6ba2f6878f0cc604be643c65aceb48dafb0d52edf",
+            "size": 5362,
+            "sha256": "c95394242e765df21637e26663a038ca05ff262accb88484f7bb61447da516e6",
             "zip": "assets/scenes/errors.js",
             "in": "repo"
         },
@@ -2440,22 +2463,22 @@
         },
         {
             "path": "scenes/lights_glow.js",
-            "size": 6046,
-            "sha256": "5a60267ea18acae996604b5010dc26cdaf913e6c7bbda27cdf23552ac3b225b0",
+            "size": 7170,
+            "sha256": "4a52792ded4a7c375d42020bdcef5599720292949ea5612497c40660fc3aa756",
             "zip": "assets/scenes/lights_glow.js",
             "in": "repo"
         },
         {
             "path": "scenes/look.js",
-            "size": 14338,
-            "sha256": "17f2402e68d44849b085812113239a73ff60194b2318d432ab00a4cdda5caf55",
+            "size": 17093,
+            "sha256": "0bdd55c8f40e4bae3fb5bc663e8b1c8ac9f867d0b0282b5d35db5899d86d7740",
             "zip": "assets/scenes/look.js",
             "in": "repo"
         },
         {
             "path": "scenes/mirrors.js",
-            "size": 6444,
-            "sha256": "c919ee182376a9b84928c3cf5cf6e41afe670f6cc08734541ac4042dc4cb51d9",
+            "size": 6945,
+            "sha256": "bda54146ee5d2453bf24c4b7f8b226b4fe2be50f6798e8a9184633b3b93de047",
             "zip": "assets/scenes/mirrors.js",
             "in": "repo"
         },
@@ -2467,9 +2490,16 @@
             "in": "repo"
         },
         {
+            "path": "scenes/sky.js",
+            "size": 12179,
+            "sha256": "c9c782397f0610245af6bf3f5367fca5b01b08a4805822b093ce932286745c91",
+            "zip": "assets/scenes/sky.js",
+            "in": "repo"
+        },
+        {
             "path": "scenes/sound.js",
-            "size": 11667,
-            "sha256": "b9dafc557ad0d54eff6794997be7e48505fca65d91c889f8244301ac5f21ee44",
+            "size": 27312,
+            "sha256": "3931f77caee9f5d5c5e75abb08b4a49e3f597559395a6d9b9914c4bec23ae0cb",
             "zip": "assets/scenes/sound.js",
             "in": "repo"
         },
@@ -2482,30 +2512,44 @@
         },
         {
             "path": "scenes/streetlights.js",
-            "size": 7196,
-            "sha256": "d1467fae53522c05e0e6c808b5667325cb6eed0418ada972796cb2f3967a8885",
+            "size": 8994,
+            "sha256": "a9031901c5fbaa97b7075d7e529e563571f70dd127e5c9c0fbeed2f291a7c7e2",
             "zip": "assets/scenes/streetlights.js",
             "in": "repo"
         },
         {
             "path": "scenes/taillights.js",
-            "size": 9565,
-            "sha256": "a7b0907cf8d8170560cb9793ed632e07f41c09163fd9c7439141d178ac3fa68d",
+            "size": 12129,
+            "sha256": "aebb3fd1802ab7a37d79436139502d5df4a76364de1bd4aa899b223930dafa11",
             "zip": "assets/scenes/taillights.js",
             "in": "repo"
         },
         {
             "path": "scenes/tiles.js",
-            "size": 3134,
-            "sha256": "4ed3abb3595b025139fb12284282c98498c2576cd76dd779d5434c20a1ce7dd8",
+            "size": 9653,
+            "sha256": "93800fd496a85509aa69b91bd9896a925fd3e3eb00b38096b3071e99e3ff4cfb",
             "zip": "assets/scenes/tiles.js",
             "in": "repo"
         },
         {
             "path": "scenes/traffic.js",
-            "size": 6459,
-            "sha256": "1168992f2895c79b3774ae2552b3c5597d14bf66cccce5c7a6c38f82d9cde2cc",
+            "size": 9975,
+            "sha256": "e85abad26238700a26f2f9553fcd0b61ec1097aae8756d1bcaf5757eab698f04",
             "zip": "assets/scenes/traffic.js",
+            "in": "repo"
+        },
+        {
+            "path": "scenes/weather.js",
+            "size": 17348,
+            "sha256": "3a07499bbd3d8eb950050257af1a0e0d03286e39629b8fb87b1ce9dcb80afc1c",
+            "zip": "assets/scenes/weather.js",
+            "in": "repo"
+        },
+        {
+            "path": "scenes/windshield.js",
+            "size": 13901,
+            "sha256": "519fb6fac03a2a9948db5f6db6ea6b79752674e98088099957803112a6bb5721",
+            "zip": "assets/scenes/windshield.js",
             "in": "repo"
         },
         {
@@ -2810,6 +2854,15 @@
             "sha256": "45cd4b898f3fb265e6672aafe30f3a525747dbd4255905539b8e20e9fae5529a",
             "zip": "assets/vw_golf_gti__wheel_rr__Tires_5eb91d561f1d8000160fbc56be9eb77d_938280821.obj",
             "in": "repo"
+        },
+        {
+            "path": "vw_golf_gti_lite.glb",
+            "size": 27824244,
+            "sha256": "e29adff4940e43f01d69667764d25bb75884eeccff7ef0d2c603e47fb5344be5",
+            "zip": "assets/vw_golf_gti_lite.glb",
+            "in": "release",
+            "tag": "esasim-files",
+            "asset": "asset--vw_golf_gti_lite.glb"
         },
         {
             "path": "vw_jetta_gli.lab_501325669.json",
@@ -3134,7 +3187,16 @@
             "sha256": "1814511d1a6a93bd9dcde0470cf43310beee19fbd644c5bdcec83b3e6983528b",
             "zip": "assets/vw_jetta_gli__wheel_rr__Tires_5eb91d561f1d8000160fbc56be9eb77d_501325669.obj",
             "in": "repo"
+        },
+        {
+            "path": "vw_jetta_gli_lite.glb",
+            "size": 24842128,
+            "sha256": "8ddff01a466de9a524e65ba61ebb5353097217acb1babc0b407d5146fdf76daf",
+            "zip": "assets/vw_jetta_gli_lite.glb",
+            "in": "release",
+            "tag": "esasim-files",
+            "asset": "asset--vw_jetta_gli_lite.glb"
         }
     ],
-    "saved": "2026-12-12T06:32:06+00:00"
+    "saved": "2026-12-12T16:32:13+00:00"
 }

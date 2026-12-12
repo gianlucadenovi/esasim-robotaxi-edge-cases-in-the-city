@@ -7,14 +7,14 @@
     "name": "Robotaxi edge cases in the city",
     "description": "Motional's IONIQ 5 robotaxi, with its 29 sensors and real drive units, driving a route through a city with traffic, pedestrians and traffic lights, at every hour and in every weather: synthetic data, a vision system trained on it, and a map of where it fails.",
     "type": "autonomous-vehicles",
-    "cover": "c2",
-    "cover_file": "assets/cover.svg",
-    "readme": null,
+    "cover": "upload",
+    "cover_file": "assets/cover.jpg",
+    "readme": "README.md",
     "blueprints": [
         {
             "name": "2 · Drive the city",
             "file": "blueprints/2-drive-the-city.json",
-            "published_version": 5,
+            "published_version": 9,
             "nodes": 7
         },
         {
@@ -27,7 +27,7 @@
     "blocks": [
         {
             "id": "ws-motional-ioniq-5-robotaxi",
-            "version": 19,
+            "version": 28,
             "name": "Motional IONIQ 5 robotaxi"
         },
         {

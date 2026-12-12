@@ -10,13 +10,23 @@ var SRC = ["npc_golf", "npc_jetta", "npc_carnival", "npc_x7"];
 // heading; SPIN is the axis of the wheels' own nodes the wheels roll on (and its sign for rolling forward), STEER the axis
 // they steer on (the Carnival's wheel nodes are turned: its axle is their y, its vertical their -z).
 var YAW = [-Math.PI / 2, -Math.PI / 2, Math.PI, Math.PI / 2];
-var SPIN = [["x", 1], ["x", 1], ["y", -1], ["x", -1]], STEER = [["y", 1], ["y", 1], ["z", -1], ["y", 1]];
-var live = {}, spare = [[], [], [], []], ready = false, zAxis = new THREE.Vector3(0, 0, 1), camL = new THREE.Vector3();
+var RADIUS = [0.328, 0.330, 0.386, 0.391];   // each model's wheel radius (m), from its README
+var SPIN = [["x", -1], ["x", -1], ["y", 1], ["x", 1]], STEER = [["y", 1], ["y", 1], ["z", -1], ["y", 1]];
+var lastParked = null, pScan = 0, live = {}, spare = [[], [], [], []], ready = false, zAxis = new THREE.Vector3(0, 0, 1), camL = new THREE.Vector3();
+// a small note at the bottom right while the car models load, then how many cars are drawn (it goes after 10 s)
+var note = null, noteT = 0;
+function say(txt) {
+  if (!S.el) return;
+  if (!note) { note = document.createElement("div"); note.style.cssText = "position:absolute;right:12px;bottom:12px;z-index:5;padding:4px 10px;border-radius:8px;background:rgba(10,14,22,.75);color:#e6e9ef;font:12px Inter,system-ui,sans-serif;pointer-events:none"; S.el.appendChild(note); }
+  note.textContent = txt; note.style.display = "block";
+}
 function srcReady() {
+  var have = 0;
   for (var i = 0; i < SRC.length; i++) {
-    var o = S.root.getObjectByName(SRC[i]); if (!o) return false;
-    var n = 0; o.traverse(function (q) { if (q.isMesh) n++; }); if (n < 3) return false;
+    var o = S.root.getObjectByName(SRC[i]); if (!o) continue;
+    var n = 0; o.traverse(function (q) { if (q.isMesh) n++; }); if (n >= 3) have++;
   }
+  if (have < SRC.length) { say("Traffic: loading the car models (" + have + " of " + SRC.length + ")"); return false; }
   SRC.forEach(function (nm) { var o = S.root.getObjectByName(nm); o.visible = false; shrink(o); });
   return true;
 }
@@ -54,7 +64,7 @@ function make(m) {
   k.visible = true; k.userData.m = m;
   return k;
 }
-function drop(id) { var k = live[id]; if (!k) return; k.visible = false; spare[k.userData.m].push(k); delete live[id]; }
+function drop(id) { var k = live[id]; if (!k) return; k.visible = false; k.userData.yawPrev = null; k.userData.st = 0; k.userData.px = null; spare[k.userData.m].push(k); delete live[id]; }
 function bracket(now) {            // the traffic messages just before and just after the view's moment
   var it = S.stream ? S.stream() : [], a = null, b = null;
   for (var i = it.length - 1; i >= 0 && i >= it.length - 3000; i--) {
@@ -67,17 +77,18 @@ function bracket(now) {            // the traffic messages just before and just 
 }
 function lerpAng(a, b, f) { var d = ((b - a + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI; return a + d * f; }
 S.on("data", function () {});
-S.on("step", function () {
+S.on("step", function (dtStep) {
+  var dtf = Math.min(0.1, dtStep || 0.016);
   if (!ready) { ready = srcReady(); if (!ready) return; }
   var now = S.time(); if (now == null) return;
   var ab = bracket(now), A = ab[0], B = ab[1];
-  if (!A) return;
+  if (!A) { say("Traffic: models ready, no traffic data yet (restart the drive if this stays)"); return; }
   var f = B ? Math.max(0, Math.min(1, (now - A.t) / Math.max(1e-3, B.t - A.t))) : 0;
   var nextB = {};
   if (B && B.data) (B.data.c || []).forEach(function (c) { nextB[c[0]] = c; });
   S.camera.getWorldPosition(camL); S.root.worldToLocal(camL);
   var seen = {};
-  function place(id, m, x, y, yaw, steer, wheel) {
+  function place(id, m, x, y, yaw, steer, v) {
     var far = Math.hypot(x - camL.x, y - camL.y) > 170;
     if (far) { drop(id); return; }
     var k = live[id];
@@ -88,20 +99,54 @@ S.on("step", function () {
     if (k.userData.sh !== near) { k.userData.sh = near; k.traverse(function (o) { if (o.isMesh) o.castShadow = near; }); }
     k.quaternion.setFromAxisAngle(zAxis, yaw + YAW[m]);
     var P = k.userData.parts;
-    var sp = SPIN[m], se = STEER[m];
+    // the wheels roll by the car's own speed, frame by frame: the angle the drive sends twice a second was too coarse
+    // (at town speeds a wheel turns several times between two messages, and they seemed to spin backward)
+    // (from how far the car has actually moved on screen since the last frame, not from the speed in the message: a
+    // car held still between two messages, or with the view paused, kept its wheels turning)
+    var u0 = k.userData, mv = 0;
+    if (u0.px != null) {
+      var ddx = x - u0.px, ddy = y - u0.py, dd = Math.hypot(ddx, ddy);
+      if (dd < 5) mv = dd * ((ddx * Math.cos(yaw) + ddy * Math.sin(yaw)) >= 0 ? 1 : -1);
+    }
+    u0.px = x; u0.py = y;
+    k.userData.wa = ((k.userData.wa || 0) + mv / RADIUS[m]) % (2 * Math.PI);
+    // the steering angle from the car's own path, frame by frame: how fast it turns for the distance it goes (its curve),
+    // turned into a wheel angle for its wheelbase (about 2.7 m), eased so the wheels turn in and straighten smoothly.
+    // (the angle in the drive's messages is a snapshot twice a second, and the lanes' corners are short, so it was
+    // almost always caught at zero)
+    var u = k.userData;
+    if (u.yawPrev != null && dtf > 0) {
+      var dy = Math.atan2(Math.sin(yaw - u.yawPrev), Math.cos(yaw - u.yawPrev)), ds = Math.abs(mv);
+      var want = ds > 0.004 ? Math.atan(2.7 * dy / ds) : (u.st || 0);
+      want = Math.max(-0.6, Math.min(0.6, want));
+      u.st = (u.st || 0) + (want - (u.st || 0)) * Math.min(1, dtf * 5);
+    }
+    u.yawPrev = yaw; steer = u.st || 0;
+    var wheel = k.userData.wa, sp = SPIN[m], se = STEER[m];
     ["fl", "fr", "rl", "rr"].forEach(function (c) { var w = P["w" + c]; if (w) { w.rotation.set(0, 0, 0); w.rotation[sp[0]] = sp[1] * wheel; } });
     ["sfl", "sfr"].forEach(function (c) { var q = P[c]; if (q) { q.rotation.set(0, 0, 0); q.rotation[se[0]] = se[1] * steer; } });
     seen[id] = true;
   }
+  var heard = [];                                  // for the sound: where the driving cars are and how fast (city frame)
   (A.data.c || []).forEach(function (c) {
-    var n = nextB[c[0]], x = c[2], y = c[3], yaw = c[4], st = c[7], wh = c[8] || 0;
-    if (n) { x += (n[2] - x) * f; y += (n[3] - y) * f; yaw = lerpAng(yaw, n[4], f); st += (n[7] - st) * f; wh = lerpAng(wh, n[8] || 0, f); }
-    place(c[0], c[1], x, y, yaw, st, wh);
+    var n = nextB[c[0]], x = c[2], y = c[3], yaw = c[4], st = c[7], v = c[5] || 0;
+    if (n) { x += (n[2] - x) * f; y += (n[3] - y) * f; yaw = lerpAng(yaw, n[4], f); st += (n[7] - st) * f; v += ((n[5] || 0) - v) * f; }
+    place(c[0], c[1], x, y, yaw, st, v);
+    heard.push({ id: c[0], x: x, y: y, v: v, turn: Math.abs(st) });
   });
-  (A.data.p || []).forEach(function (p) { place(p[0], p[1], p[2], p[3], p[4], 0, 0); });
+  S.scene.userData.traffic = heard;
+  if (A.data.p) lastParked = A.data.p;
+  else if (!lastParked || (pScan += 1) % 60 === 0) {   // (parked cars come only when they change: the newest list before now)
+    var its = S.stream(); for (var q = its.length - 1; q >= 0 && q >= its.length - 3000; q--) { var it = its[q]; if (it.channel === "traffic" && +it.t <= now && it.data && it.data.p) { lastParked = it.data.p; break; } }
+  }
+  (lastParked || []).forEach(function (p) { place(p[0], p[1], p[2], p[3], p[4], 0, 0); });
   Object.keys(live).forEach(function (id) { if (!seen[id]) drop(id); });
+  noteT += 1;
+  if (note && noteT < 600) say("Traffic: " + Object.keys(live).length + " cars in view (" + (A.data.c || []).length + " driving, " + (lastParked || []).length + " parked near the robotaxi)");
+  else if (note && noteT === 600) note.style.display = "none";
 });
 S.on("stop", function () {
+  if (note && note.parentNode) note.parentNode.removeChild(note);
   Object.keys(live).forEach(drop);
   spare.forEach(function (l) { l.forEach(function (k) { if (k.parent) k.parent.remove(k); }); });
 });

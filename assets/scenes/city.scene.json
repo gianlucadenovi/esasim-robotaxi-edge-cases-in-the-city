@@ -9,6 +9,8 @@
   "scripts": [
     "scenes/errors.js",
     "scenes/look.js",
+    "scenes/weather.js",
+    "scenes/sky.js",
     "scenes/tiles.js",
     "scenes/lights_glow.js",
     "scenes/streetlights.js",
@@ -21,7 +23,8 @@
     "scenes/blinkers.js",
     "scenes/taillights.js",
     "scenes/sound.js",
-    "scenes/mirrors.js"
+    "scenes/mirrors.js",
+    "scenes/windshield.js"
   ],
   "data": {
     "smooth": 0.12,
@@ -189,7 +192,7 @@
     },
     {
       "id": "npc_golf",
-      "model": "vw_golf_gti_938280821.preview.glb",
+      "model": "vw_golf_gti_lite.glb",
       "position": [
         0,
         0,
@@ -198,7 +201,7 @@
     },
     {
       "id": "npc_jetta",
-      "model": "vw_jetta_gli_501325669.preview.glb",
+      "model": "vw_jetta_gli_lite.glb",
       "position": [
         0,
         0,
@@ -207,7 +210,7 @@
     },
     {
       "id": "npc_carnival",
-      "model": "kia_carnival_224596058.preview.glb",
+      "model": "kia_carnival_lite.glb",
       "position": [
         0,
         0,
@@ -216,7 +219,7 @@
     },
     {
       "id": "npc_x7",
-      "model": "bmw_x7_439646052.preview.glb",
+      "model": "bmw_x7_lite.glb",
       "position": [
         0,
         0,
@@ -571,7 +574,7 @@
     {
       "type": "text",
       "at": "bottom",
-      "text": "{@car.mode} · light {@car.light} · GNSS {@car.lat:0.000000}, {@car.lon:0.000000} · heading {@car.hd:0}°",
+      "text": "{@car.mode} \u00b7 light {@car.light} \u00b7 GNSS {@car.lat:0.000000}, {@car.lon:0.000000} \u00b7 heading {@car.hd:0}\u00b0",
       "size": "small"
     }
   ],
@@ -595,6 +598,19 @@
       "min": 0.4,
       "max": 2,
       "value": 1
+    },
+    {
+      "type": "select",
+      "name": "weather",
+      "label": "Weather",
+      "options": [
+        "auto",
+        "clear",
+        "cloudy",
+        "drizzle",
+        "rain"
+      ],
+      "value": "auto"
     },
     {
       "type": "pick",

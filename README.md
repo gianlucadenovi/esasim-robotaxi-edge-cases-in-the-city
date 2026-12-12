@@ -1,5 +1,5 @@
 <!-- esasim: cover -->
-![Robotaxi edge cases in the city](assets/cover.svg)
+![Robotaxi edge cases in the city](assets/cover.jpg)
 <!-- /esasim: cover -->
 
 <div align="center">
@@ -16,6 +16,10 @@
 
 </div>
 
+## Overview
+
+_What the project does, for whom, and what it shows. A picture of a result helps: ![result](pictures/result.png)._
+
 ## Flows
 
 - **2 · Drive the city**: The robotaxi drives a route through the city with its 29 sensors in the loop: traffic, pedestrians, traffic lights, any hour and weather.
@@ -25,6 +29,7 @@
 
 - A computer with the EsaSim worker (Project > Compute).
 - Python packages, installed by the worker the first time: `torch`, `mujoco>=3.3,<4`, `numpy`, `matplotlib`, `trimesh`, `open3d`, `pillow`, `scipy`.
+- _Accounts to make, if any (where, and which setting they go to)._
 
 ## How to run it
 
@@ -35,6 +40,16 @@
 ## What you get
 
 - On the **View** page: *The robotaxi (marketplace: Motional IONIQ 5 robotaxi)* (2 · Drive the city), *The city (marketplace: Procedural City 5, New York City)* (2 · Drive the city), *Live* (2 · Drive the city), *The robotaxi in the city* (2 · Drive the city), *City map · click to send the robotaxi* (2 · Drive the city), *Drive* (2 · Drive the city), *City pieces* (Maintenance · Probe the city).
+- _The results to look at first, and how to read them._
+
+## Data and licences
+
+- _Where the data comes from, its licence, and how to credit it._
+- _The models used and their licences._
+
+## Notes
+
+_Limits, known issues, what to try next._
 
 <!-- esasim: files of the project -->
 
@@ -44,12 +59,12 @@ An [EsaSim](https://esacode.com/) project of the workspace Gianluca De Novi's wo
 
 ### Blueprints in this repository
 
-- [2 · Drive the city](blueprints/2-drive-the-city.json) · 7 blocks · version 5
+- [2 · Drive the city](blueprints/2-drive-the-city.json) · 7 blocks · version 9
 - [Maintenance · Probe the city](blueprints/maintenance-probe-the-city.json) · 2 blocks · version 1
 
 ### Workspace blocks it uses
 
-- [Motional IONIQ 5 robotaxi](blocks/ws-motional-ioniq-5-robotaxi) · version 19
+- [Motional IONIQ 5 robotaxi](blocks/ws-motional-ioniq-5-robotaxi) · version 28
 - [City map · click to go](blocks/ws-city-map-click-to-go) · version 4
 - [City probe (meshes and rays)](blocks/ws-city-probe-meshes-and-rays) · version 2
 
@@ -117,6 +132,6 @@ The files the project's views draw with (3D models, textures, sounds), in [asset
 - [bmw_x7__knuckle_fl__Koleso_support_439646052.obj](assets/bmw_x7__knuckle_fl__Koleso_support_439646052.obj) · 68 KB
 - [bmw_x7__knuckle_fr__Koleso_support_439646052.obj](assets/bmw_x7__knuckle_fr__Koleso_support_439646052.obj) · 69 KB
 - [bmw_x7__knuckle_rl__Koleso_support_439646052.obj](assets/bmw_x7__knuckle_rl__Koleso_support_439646052.obj) · 66 KB
-- and 385 more
+- and 393 more
 
 Keys pasted in blocks (secret settings) are not saved here, nor are the team and the results of runs.
