@@ -1,0 +1,19 @@
+{
+ "format": "esasim.robot-lab/1",
+ "id": "kia_carnival",
+ "title": "Kia Carnival (KA4, 3.5 V6)",
+ "kind": "wheeled",
+ "model": "kia_carnival_224596058.xml",
+ "profile": "kia_carnival_224596058.profile.json",
+ "floating": true,
+ "mass_kg": 2150.0,
+ "joints": 10,
+ "origin": "kia_carnival.glb (project owner); mesh by \"Kia Carnival\" by [geyges](https://sketchfab.com/geyges) (https://sketchfab.com/geyges), Sketchfab Standard licence",
+ "notes": [
+  "a car on four sprung corners: steer_fl, steer_fr (steering), wheel_fl..rr (wheel spin, driven), susp_fl..rr (suspension, passive)",
+  "look: the model's exterior as authored (black paint, chrome, glass); the cabin left out of the MuJoCo visuals (darker glass instead), kept in the GLB; the calipers steer with the wheels, the discs and rims spin",
+  "checked in MuJoCo (a test driver's engine, gearbox, traction control and ABS): 0-100 km/h 8.22 s (tested 8.9 s), 100-0 km/h 40.9 m (tested 42 m), turning circle 11.62 m (Kia 11.7 m)",
+  "Robot Lab: no scenarios (wheeled vehicles)"
+ ],
+ "curriculum": []
+}

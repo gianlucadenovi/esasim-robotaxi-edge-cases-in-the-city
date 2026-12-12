@@ -1,0 +1,304 @@
+<mujoco model="kia_carnival">
+  <!-- Kia Carnival (KA4, 3.5 V6). Mesh: "Kia Carnival" by geyges (sketchfab.com/geyges), Sketchfab Standard licence;
+       wheels rigged by EsaSim (the cabin is left out here: it is in the GLB).
+       Units: metres, kilograms, seconds. Frame: x forward, y left, z up; origin on the ground at mid-wheelbase. -->
+  <compiler angle="radian" meshdir="." texturedir="." autolimits="true"/>
+  <option timestep="0.002" integrator="implicitfast" cone="elliptic" impratio="2"/>
+  <size memory="200M"/>
+  <visual><global offwidth="1600" offheight="900"/><quality shadowsize="4096"/><map znear="0.02" zfar="2000"/></visual>
+  <default>
+    <default class="visual"><geom type="mesh" contype="0" conaffinity="0" group="2" mass="0"/></default>
+    <default class="tyre"><geom group="3" contype="2" conaffinity="1" mass="0" friction="0.98 0.02 0.002" condim="6" solref="0.008 1" solimp="0.95 0.99 0.002" priority="1" rgba="0.1 0.1 0.1 1"/></default>
+    <default class="hull"><geom type="box" group="3" contype="4" conaffinity="1" mass="0" friction="0.5" rgba="0.8 0.3 0.3 0.3"/></default>
+  </default>
+  <asset>
+    <texture name="t_light_drl_199560345" type="2d" file="kia_carnival__light_drl_199560345_224596058.png"/>
+    <texture name="t_light_drl_199560345_0" type="2d" file="kia_carnival__light_drl_199560345_0_224596058.png"/>
+    <texture name="t_light_drl_199560345_1" type="2d" file="kia_carnival__light_drl_199560345_1_224596058.png"/>
+    <texture name="t_light_drl_199560345_2" type="2d" file="kia_carnival__light_drl_199560345_2_224596058.png"/>
+    <texture name="t_light_drl_199560345_4" type="2d" file="kia_carnival__light_drl_199560345_4_224596058.png"/>
+    <texture name="t_light_drl_199560345_5" type="2d" file="kia_carnival__light_drl_199560345_5_224596058.png"/>
+    <texture name="t_light_drl_199560345_6" type="2d" file="kia_carnival__light_drl_199560345_6_224596058.png"/>
+    <texture name="t_mat_199247542" type="2d" file="kia_carnival__mat_199247542_224596058.png"/>
+    <texture name="t_mat_199247542_0" type="2d" file="kia_carnival__mat_199247542_0_224596058.png"/>
+    <texture name="t_mat_199247542_1" type="2d" file="kia_carnival__mat_199247542_1_224596058.png"/>
+    <texture name="t_mat_199247542_2" type="2d" file="kia_carnival__mat_199247542_2_224596058.png"/>
+    <texture name="t_mat_199247542_28" type="2d" file="kia_carnival__mat_199247542_28_224596058.png"/>
+    <texture name="t_mat_199247542_29" type="2d" file="kia_carnival__mat_199247542_29_224596058.png"/>
+    <texture name="t_mat_199247542_3" type="2d" file="kia_carnival__mat_199247542_3_224596058.png"/>
+    <texture name="t_mat_199247542_30" type="2d" file="kia_carnival__mat_199247542_30_224596058.png"/>
+    <texture name="t_mat_199247542_31" type="2d" file="kia_carnival__mat_199247542_31_224596058.png"/>
+    <texture name="t_mat_199247542_32" type="2d" file="kia_carnival__mat_199247542_32_224596058.png"/>
+    <texture name="t_mat_199247542_4" type="2d" file="kia_carnival__mat_199247542_4_224596058.png"/>
+    <texture name="t_mat_199247542_5" type="2d" file="kia_carnival__mat_199247542_5_224596058.png"/>
+    <texture name="t_mat_199247542_6" type="2d" file="kia_carnival__mat_199247542_6_224596058.png"/>
+    <texture name="t_mat_199247542_7" type="2d" file="kia_carnival__mat_199247542_7_224596058.png"/>
+    <texture name="t_mat_199247542_8" type="2d" file="kia_carnival__mat_199247542_8_224596058.png"/>
+    <texture name="t_mat_199247542_9" type="2d" file="kia_carnival__mat_199247542_9_224596058.png"/>
+    <texture name="t_mat_200102849_uvless" type="2d" file="kia_carnival__mat_200102849_uvless_224596058.png"/>
+    <texture name="t_mat_200102849_uvless_0" type="2d" file="kia_carnival__mat_200102849_uvless_0_224596058.png"/>
+    <material name="m_light_drl_199560345" texture="t_light_drl_199560345" rgba="1.0000 1.0000 1.0000 1.0000" specular="0.30" shininess="0.50" reflectance="0.00"/>
+    <material name="m_light_drl_199560345_0" texture="t_light_drl_199560345_0" rgba="1.0000 1.0000 1.0000 1.0000" specular="0.30" shininess="0.50" reflectance="0.00"/>
+    <material name="m_light_drl_199560345_1" texture="t_light_drl_199560345_1" rgba="1.0000 1.0000 1.0000 1.0000" specular="0.30" shininess="0.50" reflectance="0.00"/>
+    <material name="m_light_drl_199560345_2" texture="t_light_drl_199560345_2" rgba="1.0000 1.0000 1.0000 1.0000" specular="0.30" shininess="0.50" reflectance="0.00"/>
+    <material name="m_light_drl_199560345_4" texture="t_light_drl_199560345_4" rgba="1.0000 1.0000 1.0000 1.0000" specular="0.30" shininess="0.50" reflectance="0.00"/>
+    <material name="m_light_drl_199560345_5" texture="t_light_drl_199560345_5" rgba="1.0000 1.0000 1.0000 1.0000" specular="0.30" shininess="0.50" reflectance="0.00"/>
+    <material name="m_light_drl_199560345_6" texture="t_light_drl_199560345_6" rgba="1.0000 1.0000 1.0000 1.0000" specular="0.30" shininess="0.50" reflectance="0.00"/>
+    <material name="m_mat_199247464" rgba="0.1107 0.1107 0.1107 1.0000" specular="0.30" shininess="0.92" reflectance="0.00"/>
+    <material name="m_mat_199247464_0" rgba="0.1107 0.1107 0.1107 1.0000" specular="0.30" shininess="0.20" reflectance="0.00"/>
+    <material name="m_mat_199247472" rgba="0.5959 0.5959 0.5959 1.0000" specular="0.30" shininess="0.80" reflectance="0.00"/>
+    <material name="m_mat_199247473" rgba="0.0000 0.0000 0.0000 1.0000" specular="0.30" shininess="0.34" reflectance="0.00"/>
+    <material name="m_mat_199247480" rgba="0.7156 0.0000 0.0000 0.8500" specular="1.00" shininess="1.00" reflectance="0.10"/>
+    <material name="m_mat_199247494" rgba="0.1809 0.1809 0.1809 0.8500" specular="1.00" shininess="1.00" reflectance="0.10"/>
+    <material name="m_mat_199247496_uvless" rgba="0.7569 0.7569 0.7569 1.0000" specular="0.30" shininess="0.88" reflectance="0.00"/>
+    <material name="m_mat_199247505" rgba="0.8294 0.8294 0.8294 1.0000" specular="0.30" shininess="0.42" reflectance="0.00"/>
+    <material name="m_mat_199247512" rgba="0.5419 0.2690 0.0000 1.0000" specular="0.30" shininess="0.05" reflectance="0.00"/>
+    <material name="m_mat_199247512_0" rgba="0.5419 0.2690 0.0000 1.0000" specular="0.30" shininess="0.05" reflectance="0.00"/>
+    <material name="m_mat_199247514" rgba="0.4932 0.4932 0.4932 1.0000" specular="0.30" shininess="0.80" reflectance="0.00"/>
+    <material name="m_mat_199247537" rgba="0.8575 0.8316 0.7907 1.0000" specular="0.30" shininess="0.05" reflectance="0.00"/>
+    <material name="m_mat_199247542" texture="t_mat_199247542" rgba="1.0000 1.0000 1.0000 1.0000" specular="0.30" shininess="0.16" reflectance="0.00"/>
+    <material name="m_mat_199247542_0" texture="t_mat_199247542_0" rgba="1.0000 1.0000 1.0000 1.0000" specular="0.30" shininess="0.05" reflectance="0.00"/>
+    <material name="m_mat_199247542_1" texture="t_mat_199247542_1" rgba="1.0000 1.0000 1.0000 1.0000" specular="0.30" shininess="0.16" reflectance="0.00"/>
+    <material name="m_mat_199247542_2" texture="t_mat_199247542_2" rgba="1.0000 1.0000 1.0000 1.0000" specular="0.30" shininess="0.26" reflectance="0.00"/>
+    <material name="m_mat_199247542_28" texture="t_mat_199247542_28" rgba="1.0000 1.0000 1.0000 1.0000" specular="0.30" shininess="0.05" reflectance="0.00"/>
+    <material name="m_mat_199247542_29" texture="t_mat_199247542_29" rgba="1.0000 1.0000 1.0000 1.0000" specular="0.30" shininess="0.88" reflectance="0.00"/>
+    <material name="m_mat_199247542_3" texture="t_mat_199247542_3" rgba="1.0000 1.0000 1.0000 1.0000" specular="0.30" shininess="0.53" reflectance="0.00"/>
+    <material name="m_mat_199247542_30" texture="t_mat_199247542_30" rgba="1.0000 1.0000 1.0000 1.0000" specular="0.30" shininess="0.16" reflectance="0.00"/>
+    <material name="m_mat_199247542_31" texture="t_mat_199247542_31" rgba="1.0000 1.0000 1.0000 1.0000" specular="0.30" shininess="0.09" reflectance="0.00"/>
+    <material name="m_mat_199247542_32" texture="t_mat_199247542_32" rgba="1.0000 1.0000 1.0000 1.0000" specular="0.30" shininess="0.05" reflectance="0.00"/>
+    <material name="m_mat_199247542_4" texture="t_mat_199247542_4" rgba="1.0000 1.0000 1.0000 1.0000" specular="0.30" shininess="0.35" reflectance="0.00"/>
+    <material name="m_mat_199247542_5" texture="t_mat_199247542_5" rgba="1.0000 1.0000 1.0000 1.0000" specular="0.30" shininess="0.05" reflectance="0.00"/>
+    <material name="m_mat_199247542_6" texture="t_mat_199247542_6" rgba="1.0000 1.0000 1.0000 1.0000" specular="0.30" shininess="0.17" reflectance="0.00"/>
+    <material name="m_mat_199247542_7" texture="t_mat_199247542_7" rgba="1.0000 1.0000 1.0000 1.0000" specular="0.30" shininess="0.24" reflectance="0.00"/>
+    <material name="m_mat_199247542_8" texture="t_mat_199247542_8" rgba="1.0000 1.0000 1.0000 1.0000" specular="0.30" shininess="0.17" reflectance="0.00"/>
+    <material name="m_mat_199247542_9" texture="t_mat_199247542_9" rgba="1.0000 1.0000 1.0000 1.0000" specular="0.30" shininess="0.17" reflectance="0.00"/>
+    <material name="m_mat_199247547" rgba="0.4007 0.4007 0.4007 1.0000" specular="0.30" shininess="0.26" reflectance="0.00"/>
+    <material name="m_mat_199247551" rgba="0.0000 0.0000 0.0000 0.8590" specular="1.00" shininess="1.00" reflectance="0.10"/>
+    <material name="m_mat_199651213" rgba="0.4007 0.1107 0.1107 1.0000" specular="0.30" shininess="0.32" reflectance="0.00"/>
+    <material name="m_mat_200102849_uvless" texture="t_mat_200102849_uvless" rgba="0.1500 0.1500 0.1500 1.0000" specular="0.90" shininess="0.95" reflectance="0.12"/>
+    <material name="m_mat_200102849_uvless_0" texture="t_mat_200102849_uvless_0" rgba="0.1500 0.1500 0.1500 1.0000" specular="0.30" shininess="0.73" reflectance="0.00"/>
+    <material name="m_mat_200102849_uvless_1" rgba="0.1500 0.1500 0.1500 1.0000" specular="0.30" shininess="0.16" reflectance="0.00"/>
+    <material name="m_mat_203703430" rgba="0.2186 0.2186 0.2186 1.0000" specular="0.30" shininess="0.37" reflectance="0.00"/>
+    <material name="m_mat_199247470" rgba="0.7907 0.7907 0.7907 1.0000" specular="0.30" shininess="0.46" reflectance="0.00"/>
+    <material name="m_mat_199247458" rgba="0.2186 0.2186 0.2186 1.0000" specular="0.30" shininess="0.05" reflectance="0.00"/>
+    <material name="m_mat_199550083" rgba="0.7156 0.7156 0.7156 1.0000" specular="0.30" shininess="0.86" reflectance="0.00"/>
+    <mesh name="chassis__light_drl_199560345" file="kia_carnival__chassis__light_drl_199560345_224596058.obj" inertia="shell"/>
+    <mesh name="chassis__light_drl_199560345_0" file="kia_carnival__chassis__light_drl_199560345_0_224596058.obj" inertia="shell"/>
+    <mesh name="chassis__light_drl_199560345_1" file="kia_carnival__chassis__light_drl_199560345_1_224596058.obj" inertia="shell"/>
+    <mesh name="chassis__light_drl_199560345_2" file="kia_carnival__chassis__light_drl_199560345_2_224596058.obj" inertia="shell"/>
+    <mesh name="chassis__light_drl_199560345_4" file="kia_carnival__chassis__light_drl_199560345_4_224596058.obj" inertia="shell"/>
+    <mesh name="chassis__light_drl_199560345_5" file="kia_carnival__chassis__light_drl_199560345_5_224596058.obj" inertia="shell"/>
+    <mesh name="chassis__light_drl_199560345_6" file="kia_carnival__chassis__light_drl_199560345_6_224596058.obj" inertia="shell"/>
+    <mesh name="chassis__mat_199247464" file="kia_carnival__chassis__mat_199247464_224596058.obj" inertia="shell"/>
+    <mesh name="chassis__mat_199247464_0" file="kia_carnival__chassis__mat_199247464_0_224596058.obj" inertia="shell"/>
+    <mesh name="chassis__mat_199247472" file="kia_carnival__chassis__mat_199247472_224596058.obj" inertia="shell"/>
+    <mesh name="chassis__mat_199247473" file="kia_carnival__chassis__mat_199247473_224596058.obj" inertia="shell"/>
+    <mesh name="chassis__mat_199247480" file="kia_carnival__chassis__mat_199247480_224596058.obj" inertia="shell"/>
+    <mesh name="chassis__mat_199247494" file="kia_carnival__chassis__mat_199247494_224596058.obj" inertia="shell"/>
+    <mesh name="chassis__mat_199247496_uvless" file="kia_carnival__chassis__mat_199247496_uvless_224596058.obj" inertia="shell"/>
+    <mesh name="chassis__mat_199247505" file="kia_carnival__chassis__mat_199247505_224596058.obj" inertia="shell"/>
+    <mesh name="chassis__mat_199247512" file="kia_carnival__chassis__mat_199247512_224596058.obj" inertia="shell"/>
+    <mesh name="chassis__mat_199247512_0" file="kia_carnival__chassis__mat_199247512_0_224596058.obj" inertia="shell"/>
+    <mesh name="chassis__mat_199247514" file="kia_carnival__chassis__mat_199247514_224596058.obj" inertia="shell"/>
+    <mesh name="chassis__mat_199247537" file="kia_carnival__chassis__mat_199247537_224596058.obj" inertia="shell"/>
+    <mesh name="chassis__mat_199247542" file="kia_carnival__chassis__mat_199247542_224596058.obj" inertia="shell"/>
+    <mesh name="chassis__mat_199247542_0" file="kia_carnival__chassis__mat_199247542_0_224596058.obj" inertia="shell"/>
+    <mesh name="chassis__mat_199247542_1" file="kia_carnival__chassis__mat_199247542_1_224596058.obj" inertia="shell"/>
+    <mesh name="chassis__mat_199247542_2" file="kia_carnival__chassis__mat_199247542_2_224596058.obj" inertia="shell"/>
+    <mesh name="chassis__mat_199247542_28" file="kia_carnival__chassis__mat_199247542_28_224596058.obj" inertia="shell"/>
+    <mesh name="chassis__mat_199247542_29" file="kia_carnival__chassis__mat_199247542_29_224596058.obj" inertia="shell"/>
+    <mesh name="chassis__mat_199247542_3" file="kia_carnival__chassis__mat_199247542_3_224596058.obj" inertia="shell"/>
+    <mesh name="chassis__mat_199247542_30" file="kia_carnival__chassis__mat_199247542_30_224596058.obj" inertia="shell"/>
+    <mesh name="chassis__mat_199247542_31" file="kia_carnival__chassis__mat_199247542_31_224596058.obj" inertia="shell"/>
+    <mesh name="chassis__mat_199247542_32" file="kia_carnival__chassis__mat_199247542_32_224596058.obj" inertia="shell"/>
+    <mesh name="chassis__mat_199247542_4" file="kia_carnival__chassis__mat_199247542_4_224596058.obj" inertia="shell"/>
+    <mesh name="chassis__mat_199247542_5" file="kia_carnival__chassis__mat_199247542_5_224596058.obj" inertia="shell"/>
+    <mesh name="chassis__mat_199247542_6" file="kia_carnival__chassis__mat_199247542_6_224596058.obj" inertia="shell"/>
+    <mesh name="chassis__mat_199247542_7" file="kia_carnival__chassis__mat_199247542_7_224596058.obj" inertia="shell"/>
+    <mesh name="chassis__mat_199247542_8" file="kia_carnival__chassis__mat_199247542_8_224596058.obj" inertia="shell"/>
+    <mesh name="chassis__mat_199247542_9" file="kia_carnival__chassis__mat_199247542_9_224596058.obj" inertia="shell"/>
+    <mesh name="chassis__mat_199247547" file="kia_carnival__chassis__mat_199247547_224596058.obj" inertia="shell"/>
+    <mesh name="chassis__mat_199247551" file="kia_carnival__chassis__mat_199247551_224596058.obj" inertia="shell"/>
+    <mesh name="chassis__mat_199651213" file="kia_carnival__chassis__mat_199651213_224596058.obj" inertia="shell"/>
+    <mesh name="chassis__mat_200102849_uvless" file="kia_carnival__chassis__mat_200102849_uvless_224596058.obj" inertia="shell"/>
+    <mesh name="chassis__mat_200102849_uvless_0" file="kia_carnival__chassis__mat_200102849_uvless_0_224596058.obj" inertia="shell"/>
+    <mesh name="chassis__mat_200102849_uvless_1" file="kia_carnival__chassis__mat_200102849_uvless_1_224596058.obj" inertia="shell"/>
+    <mesh name="chassis__mat_203703430" file="kia_carnival__chassis__mat_203703430_224596058.obj" inertia="shell"/>
+    <mesh name="knuckle_fl__mat_199247470" file="kia_carnival__knuckle_fl__mat_199247470_224596058.obj" inertia="shell"/>
+    <mesh name="knuckle_fr__mat_199247470" file="kia_carnival__knuckle_fr__mat_199247470_224596058.obj" inertia="shell"/>
+    <mesh name="knuckle_rl__mat_199247470" file="kia_carnival__knuckle_rl__mat_199247470_224596058.obj" inertia="shell"/>
+    <mesh name="knuckle_rr__mat_199247470" file="kia_carnival__knuckle_rr__mat_199247470_224596058.obj" inertia="shell"/>
+    <mesh name="wheel_fl__mat_199247458" file="kia_carnival__wheel_fl__mat_199247458_224596058.obj" inertia="shell"/>
+    <mesh name="wheel_fl__mat_199247472" file="kia_carnival__wheel_fl__mat_199247472_224596058.obj" inertia="shell"/>
+    <mesh name="wheel_fl__mat_199247473" file="kia_carnival__wheel_fl__mat_199247473_224596058.obj" inertia="shell"/>
+    <mesh name="wheel_fl__mat_199247542_29" file="kia_carnival__wheel_fl__mat_199247542_29_224596058.obj" inertia="shell"/>
+    <mesh name="wheel_fl__mat_199550083" file="kia_carnival__wheel_fl__mat_199550083_224596058.obj" inertia="shell"/>
+    <mesh name="wheel_fl__mat_200102849_uvless_1" file="kia_carnival__wheel_fl__mat_200102849_uvless_1_224596058.obj" inertia="shell"/>
+    <mesh name="wheel_fr__mat_199247458" file="kia_carnival__wheel_fr__mat_199247458_224596058.obj" inertia="shell"/>
+    <mesh name="wheel_fr__mat_199247472" file="kia_carnival__wheel_fr__mat_199247472_224596058.obj" inertia="shell"/>
+    <mesh name="wheel_fr__mat_199247473" file="kia_carnival__wheel_fr__mat_199247473_224596058.obj" inertia="shell"/>
+    <mesh name="wheel_fr__mat_199247542_29" file="kia_carnival__wheel_fr__mat_199247542_29_224596058.obj" inertia="shell"/>
+    <mesh name="wheel_fr__mat_199550083" file="kia_carnival__wheel_fr__mat_199550083_224596058.obj" inertia="shell"/>
+    <mesh name="wheel_fr__mat_200102849_uvless_1" file="kia_carnival__wheel_fr__mat_200102849_uvless_1_224596058.obj" inertia="shell"/>
+    <mesh name="wheel_rl__mat_199247458" file="kia_carnival__wheel_rl__mat_199247458_224596058.obj" inertia="shell"/>
+    <mesh name="wheel_rl__mat_199247473" file="kia_carnival__wheel_rl__mat_199247473_224596058.obj" inertia="shell"/>
+    <mesh name="wheel_rl__mat_199550083" file="kia_carnival__wheel_rl__mat_199550083_224596058.obj" inertia="shell"/>
+    <mesh name="wheel_rl__mat_200102849_uvless_1" file="kia_carnival__wheel_rl__mat_200102849_uvless_1_224596058.obj" inertia="shell"/>
+    <mesh name="wheel_rr__mat_199247458" file="kia_carnival__wheel_rr__mat_199247458_224596058.obj" inertia="shell"/>
+    <mesh name="wheel_rr__mat_199247473" file="kia_carnival__wheel_rr__mat_199247473_224596058.obj" inertia="shell"/>
+    <mesh name="wheel_rr__mat_199550083" file="kia_carnival__wheel_rr__mat_199550083_224596058.obj" inertia="shell"/>
+    <mesh name="wheel_rr__mat_200102849_uvless_1" file="kia_carnival__wheel_rr__mat_200102849_uvless_1_224596058.obj" inertia="shell"/>
+  </asset>
+  <worldbody>
+  <body name="chassis" pos="0 0 0">
+    <freejoint name="root"/>
+    <inertial pos="0.25 0.0 0.7" mass="1950.0" diaginertia="900.0 3600.0 3750.0"/>
+    <geom class="visual" mesh="chassis__light_drl_199560345" material="m_light_drl_199560345"/>
+    <geom class="visual" mesh="chassis__light_drl_199560345_0" material="m_light_drl_199560345_0"/>
+    <geom class="visual" mesh="chassis__light_drl_199560345_1" material="m_light_drl_199560345_1"/>
+    <geom class="visual" mesh="chassis__light_drl_199560345_2" material="m_light_drl_199560345_2"/>
+    <geom class="visual" mesh="chassis__light_drl_199560345_4" material="m_light_drl_199560345_4"/>
+    <geom class="visual" mesh="chassis__light_drl_199560345_5" material="m_light_drl_199560345_5"/>
+    <geom class="visual" mesh="chassis__light_drl_199560345_6" material="m_light_drl_199560345_6"/>
+    <geom class="visual" mesh="chassis__mat_199247464" material="m_mat_199247464"/>
+    <geom class="visual" mesh="chassis__mat_199247464_0" material="m_mat_199247464_0"/>
+    <geom class="visual" mesh="chassis__mat_199247472" material="m_mat_199247472"/>
+    <geom class="visual" mesh="chassis__mat_199247473" material="m_mat_199247473"/>
+    <geom class="visual" mesh="chassis__mat_199247480" material="m_mat_199247480"/>
+    <geom class="visual" mesh="chassis__mat_199247494" material="m_mat_199247494"/>
+    <geom class="visual" mesh="chassis__mat_199247496_uvless" material="m_mat_199247496_uvless"/>
+    <geom class="visual" mesh="chassis__mat_199247505" material="m_mat_199247505"/>
+    <geom class="visual" mesh="chassis__mat_199247512" material="m_mat_199247512"/>
+    <geom class="visual" mesh="chassis__mat_199247512_0" material="m_mat_199247512_0"/>
+    <geom class="visual" mesh="chassis__mat_199247514" material="m_mat_199247514"/>
+    <geom class="visual" mesh="chassis__mat_199247537" material="m_mat_199247537"/>
+    <geom class="visual" mesh="chassis__mat_199247542" material="m_mat_199247542"/>
+    <geom class="visual" mesh="chassis__mat_199247542_0" material="m_mat_199247542_0"/>
+    <geom class="visual" mesh="chassis__mat_199247542_1" material="m_mat_199247542_1"/>
+    <geom class="visual" mesh="chassis__mat_199247542_2" material="m_mat_199247542_2"/>
+    <geom class="visual" mesh="chassis__mat_199247542_28" material="m_mat_199247542_28"/>
+    <geom class="visual" mesh="chassis__mat_199247542_29" material="m_mat_199247542_29"/>
+    <geom class="visual" mesh="chassis__mat_199247542_3" material="m_mat_199247542_3"/>
+    <geom class="visual" mesh="chassis__mat_199247542_30" material="m_mat_199247542_30"/>
+    <geom class="visual" mesh="chassis__mat_199247542_31" material="m_mat_199247542_31"/>
+    <geom class="visual" mesh="chassis__mat_199247542_32" material="m_mat_199247542_32"/>
+    <geom class="visual" mesh="chassis__mat_199247542_4" material="m_mat_199247542_4"/>
+    <geom class="visual" mesh="chassis__mat_199247542_5" material="m_mat_199247542_5"/>
+    <geom class="visual" mesh="chassis__mat_199247542_6" material="m_mat_199247542_6"/>
+    <geom class="visual" mesh="chassis__mat_199247542_7" material="m_mat_199247542_7"/>
+    <geom class="visual" mesh="chassis__mat_199247542_8" material="m_mat_199247542_8"/>
+    <geom class="visual" mesh="chassis__mat_199247542_9" material="m_mat_199247542_9"/>
+    <geom class="visual" mesh="chassis__mat_199247547" material="m_mat_199247547"/>
+    <geom class="visual" mesh="chassis__mat_199247551" material="m_mat_199247551"/>
+    <geom class="visual" mesh="chassis__mat_199651213" material="m_mat_199651213"/>
+    <geom class="visual" mesh="chassis__mat_200102849_uvless" material="m_mat_200102849_uvless"/>
+    <geom class="visual" mesh="chassis__mat_200102849_uvless_0" material="m_mat_200102849_uvless_0"/>
+    <geom class="visual" mesh="chassis__mat_200102849_uvless_1" material="m_mat_200102849_uvless_1"/>
+    <geom class="visual" mesh="chassis__mat_203703430" material="m_mat_203703430"/>
+    <!-- what the body collides with: the body and the cabin (wheels touch the road, the body only in a crash) -->
+    <geom name="hull_body" class="hull" pos="-0.09 0 0.66" size="2.54 0.98 0.44"/>
+    <geom name="hull_cabin" class="hull" pos="-0.75 0 1.43" size="1.7 0.86 0.33"/>
+    <site name="imu" pos="0 0 0.55" size="0.02" rgba="1 0.5 0 1" group="4"/>
+    <site name="gnss" pos="-0.4 0 1.79" size="0.02" rgba="1 0.5 0 1" group="4"/>
+    <camera name="driver" pos="0.25 0.40 1.30" xyaxes="0 -1 0 0.05 0 1" fovy="60"/>
+    <camera name="chase" pos="-9 0 3.2" xyaxes="0 -1 0 0.3 0 1" fovy="45" mode="track"/>
+    <body name="corner_fl" pos="1.5414 0.8547 0.3864">
+      <joint name="susp_fl" type="slide" axis="0 0 1" range="-0.1 0.1" stiffness="37788" springref="-0.1470" damping="2961" armature="1"/>
+      <inertial pos="0 0 0" mass="14.0" diaginertia="0.7 0.7 0.7"/>
+      <body name="knuckle_fl">
+        <joint name="steer_fl" type="hinge" axis="0 0 1" range="-0.7418 0.7418" damping="60" armature="0.5"/>
+        <inertial pos="0 0 0" mass="11" diaginertia="0.12 0.12 0.12"/>
+  <geom class="visual" mesh="knuckle_fl__mat_199247470" material="m_mat_199247470"/>
+          <body name="wheel_fl">
+            <joint name="wheel_fl" type="hinge" axis="0 1 0" damping="0.5" armature="1.6"/>
+            <inertial pos="0 0 0" mass="25.0" diaginertia="0.928 1.750 0.928"/>
+            <geom name="tyre_fl" class="tyre" type="cylinder" size="0.3864 0.1000" quat="0.7071068 0.7071068 0 0"/>
+            <geom class="visual" mesh="wheel_fl__mat_199247458" material="m_mat_199247458"/>
+            <geom class="visual" mesh="wheel_fl__mat_199247472" material="m_mat_199247472"/>
+            <geom class="visual" mesh="wheel_fl__mat_199247473" material="m_mat_199247473"/>
+            <geom class="visual" mesh="wheel_fl__mat_199247542_29" material="m_mat_199247542_29"/>
+            <geom class="visual" mesh="wheel_fl__mat_199550083" material="m_mat_199550083"/>
+            <geom class="visual" mesh="wheel_fl__mat_200102849_uvless_1" material="m_mat_200102849_uvless_1"/>
+          </body>
+      </body>
+    </body>
+    <body name="corner_fr" pos="1.5414 -0.8534 0.3864">
+      <joint name="susp_fr" type="slide" axis="0 0 1" range="-0.1 0.1" stiffness="37788" springref="-0.1470" damping="2961" armature="1"/>
+      <inertial pos="0 0 0" mass="14.0" diaginertia="0.7 0.7 0.7"/>
+      <body name="knuckle_fr">
+        <joint name="steer_fr" type="hinge" axis="0 0 1" range="-0.7418 0.7418" damping="60" armature="0.5"/>
+        <inertial pos="0 0 0" mass="11" diaginertia="0.12 0.12 0.12"/>
+  <geom class="visual" mesh="knuckle_fr__mat_199247470" material="m_mat_199247470"/>
+          <body name="wheel_fr">
+            <joint name="wheel_fr" type="hinge" axis="0 1 0" damping="0.5" armature="1.6"/>
+            <inertial pos="0 0 0" mass="25.0" diaginertia="0.928 1.750 0.928"/>
+            <geom name="tyre_fr" class="tyre" type="cylinder" size="0.3864 0.1000" quat="0.7071068 0.7071068 0 0"/>
+            <geom class="visual" mesh="wheel_fr__mat_199247458" material="m_mat_199247458"/>
+            <geom class="visual" mesh="wheel_fr__mat_199247472" material="m_mat_199247472"/>
+            <geom class="visual" mesh="wheel_fr__mat_199247473" material="m_mat_199247473"/>
+            <geom class="visual" mesh="wheel_fr__mat_199247542_29" material="m_mat_199247542_29"/>
+            <geom class="visual" mesh="wheel_fr__mat_199550083" material="m_mat_199550083"/>
+            <geom class="visual" mesh="wheel_fr__mat_200102849_uvless_1" material="m_mat_200102849_uvless_1"/>
+          </body>
+      </body>
+    </body>
+    <body name="corner_rl" pos="-1.5409 0.8547 0.3864">
+      <joint name="susp_rl" type="slide" axis="0 0 1" range="-0.1 0.1" stiffness="33917" springref="-0.1182" damping="2383" armature="1"/>
+      <inertial pos="0 0 0" mass="25.0" diaginertia="0.7 0.7 0.7"/>
+  <geom class="visual" mesh="knuckle_rl__mat_199247470" material="m_mat_199247470"/>
+        <body name="wheel_rl">
+          <joint name="wheel_rl" type="hinge" axis="0 1 0" damping="0.5" armature="0.0"/>
+          <inertial pos="0 0 0" mass="25.0" diaginertia="0.928 1.750 0.928"/>
+          <geom name="tyre_rl" class="tyre" type="cylinder" size="0.3864 0.1000" quat="0.7071068 0.7071068 0 0"/>
+          <geom class="visual" mesh="wheel_rl__mat_199247458" material="m_mat_199247458"/>
+          <geom class="visual" mesh="wheel_rl__mat_199247473" material="m_mat_199247473"/>
+          <geom class="visual" mesh="wheel_rl__mat_199550083" material="m_mat_199550083"/>
+          <geom class="visual" mesh="wheel_rl__mat_200102849_uvless_1" material="m_mat_200102849_uvless_1"/>
+        </body>
+    </body>
+    <body name="corner_rr" pos="-1.5409 -0.8534 0.3864">
+      <joint name="susp_rr" type="slide" axis="0 0 1" range="-0.1 0.1" stiffness="33917" springref="-0.1182" damping="2383" armature="1"/>
+      <inertial pos="0 0 0" mass="25.0" diaginertia="0.7 0.7 0.7"/>
+  <geom class="visual" mesh="knuckle_rr__mat_199247470" material="m_mat_199247470"/>
+        <body name="wheel_rr">
+          <joint name="wheel_rr" type="hinge" axis="0 1 0" damping="0.5" armature="0.0"/>
+          <inertial pos="0 0 0" mass="25.0" diaginertia="0.928 1.750 0.928"/>
+          <geom name="tyre_rr" class="tyre" type="cylinder" size="0.3864 0.1000" quat="0.7071068 0.7071068 0 0"/>
+          <geom class="visual" mesh="wheel_rr__mat_199247458" material="m_mat_199247458"/>
+          <geom class="visual" mesh="wheel_rr__mat_199247473" material="m_mat_199247473"/>
+          <geom class="visual" mesh="wheel_rr__mat_199550083" material="m_mat_199550083"/>
+          <geom class="visual" mesh="wheel_rr__mat_200102849_uvless_1" material="m_mat_200102849_uvless_1"/>
+        </body>
+    </body>
+  </body>
+  </worldbody>
+  <actuator>
+    <!-- wheel torques (N m at the wheel): the engine through the front wheels, and the brakes, act through these -->
+    <motor name="wheel_fl" joint="wheel_fl" ctrlrange="-8000 8000"/>
+    <motor name="wheel_fr" joint="wheel_fr" ctrlrange="-8000 8000"/>
+    <motor name="wheel_rl" joint="wheel_rl" ctrlrange="-8000 8000"/>
+    <motor name="wheel_rr" joint="wheel_rr" ctrlrange="-8000 8000"/>
+    <!-- steering: the rack sets each front wheel's angle (Ackermann from the controller) -->
+    <position name="steer_fl" joint="steer_fl" kp="60000" kv="1500" ctrlrange="-0.7418 0.7418"/>
+    <position name="steer_fr" joint="steer_fr" kp="60000" kv="1500" ctrlrange="-0.7418 0.7418"/>
+  </actuator>
+  <sensor>
+    <accelerometer name="imu_acc" site="imu"/>
+    <gyro name="imu_gyro" site="imu"/>
+    <framepos name="gnss_pos" objtype="site" objname="gnss"/>
+    <velocimeter name="gnss_vel" site="gnss"/>
+    <jointvel name="wheel_speed_fl" joint="wheel_fl"/>
+    <jointvel name="wheel_speed_fr" joint="wheel_fr"/>
+    <jointvel name="wheel_speed_rl" joint="wheel_rl"/>
+    <jointvel name="wheel_speed_rr" joint="wheel_rr"/>
+    <jointpos name="steer_angle_fl" joint="steer_fl"/>
+    <jointpos name="steer_angle_fr" joint="steer_fr"/>
+    <jointpos name="susp_fl" joint="susp_fl"/>
+    <jointpos name="susp_fr" joint="susp_fr"/>
+    <jointpos name="susp_rl" joint="susp_rl"/>
+    <jointpos name="susp_rr" joint="susp_rr"/>
+  </sensor>
+  <keyframe>
+    <key name="parked" qpos="0 0 0.003 1 0 0 0 0 0 0 0 0 0 0 0 0 0"/>
+  </keyframe>
+</mujoco>

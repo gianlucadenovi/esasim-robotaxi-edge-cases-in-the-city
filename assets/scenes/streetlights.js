@@ -1,88 +1,110 @@
-// The street lights: at dusk the lamps on the city's own light poles come on and stay on until dawn.
-// The poles are found in the city models: parts named like a street lamp, or else the parts that repeat across the city
-// with the shape of a light pole (4 to 12 m tall, under 3.5 m across). Each lamp head (the top of the pole, at the end of
-// its arm) gets a warm glow; the 14 lamps nearest the camera also get a real light shining down on the street, moved from
-// lamp to lamp as the camera goes (a city's hundreds of lights at once would be too much for the graphics card).
+// The city's street lamps at night. The drive finds the lamp heads on the city's own poles (their poles are merged into the
+// city's meshes, so it finds them by shape) and sends them in "site" as lamps [[x, y, z], ...]. From dusk to dawn each one:
+//  - glows: a warm orange halo round the head (sodium-vapour orange)
+//  - shows its light cone: a row of soft billboards from the head down to the ground, bigger and fainter as they go down
+//  - lights the street: a pool of orange light on the ground under it, and the lamps nearest the camera also light what
+//    is under them for real (a few spot lights moved from lamp to lamp as the camera goes)
+// All the halos and cones are one draw, the pools one more, so hundreds of lamps cost little.
 var THREE = S.THREE;
-var heads = [], glows = null, pool = [], found = false, tries = 0, acc = 0, info = "";
-var NEAR = 14, MATS = "";
-function bboxRoot(o) { var b = new THREE.Box3().setFromObject(o); var inv = new THREE.Matrix4().copy(S.root.matrixWorld).invert(); return b.applyMatrix4(inv); }
-function scan() {
-  var tiles = []; S.root.traverse(function (o) { if (/^tile_/.test(o.name || "")) tiles.push(o); });
-  if (tiles.length < 2) return false;
-  var ok = true; tiles.forEach(function (t) { var n = 0; t.traverse(function (o) { if (o.isMesh) n++; }); if (n < 20) ok = false; });
-  if (!ok) return false;
-  S.root.updateMatrixWorld(true);
-  var named = [], byGeo = {};
-  tiles.forEach(function (t) {
-    t.traverse(function (o) {
-      if (!o.isMesh) return;
-      var nm = (o.name || "") + " " + ((o.material && o.material.name) || "") + " " + ((o.parent && o.parent.name) || "");
-      if (/street.?light|streetlamp|lamp.?post|lamppost|light.?pole|lantern|street_lamp/i.test(nm)) named.push(o);
-      var k = o.geometry.uuid; (byGeo[k] = byGeo[k] || []).push(o);
-    });
-  });
-  // what the models offer: materials that glow or are named like lamps (for the record)
-  var mats = {};
-  tiles.forEach(function (t) { t.traverse(function (o) { if (!o.isMesh) return; [].concat(o.material).forEach(function (m) { var e = m.emissive ? (m.emissive.r + m.emissive.g + m.emissive.b) * (m.emissiveIntensity || 1) : 0; var nm = m.name || "?"; if (e > 0.05 || /light|lamp|bulb|glow|emis|neon/i.test(nm)) { mats[nm] = (mats[nm] || 0) + 1; } }); }); });
-  MATS = Object.keys(mats).map(function (k) { return k + "x" + mats[k]; }).join(", ");
-  var poles = named;
-  var how = "named";
-  if (poles.length < 8) {                       // by shape: a part repeated 10+ times, tall and thin
-    poles = []; how = "shape";
-    Object.keys(byGeo).forEach(function (k) {
-      var list = byGeo[k]; if (list.length < 10) return;
-      var b = bboxRoot(list[0]), sz = b.getSize(new THREE.Vector3());
-      if (sz.z > 4 && sz.z < 12 && Math.max(sz.x, sz.y) < 3.5 && Math.min(sz.x, sz.y) < 1.2 && b.min.z < 1.0) poles = poles.concat(list);
-    });
-  }
-  poles.forEach(function (o) {
-    var b = bboxRoot(o), sz = b.getSize(new THREE.Vector3());
-    if (sz.z < 2.5) return;
-    // the lamp head: at the top, at the end of the arm (the far side of the top from the pole's foot)
-    var c = b.getCenter(new THREE.Vector3()), top = b.max.z - 0.25;
-    var hx = c.x, hy = c.y;
-    if (Math.max(sz.x, sz.y) > 1.0) {
-      // the foot: the corner of the box nearer the bottom vertices is unknown; take the end farther from the box centre in the
-      // long direction toward the street: approximate by the box end farther from the tile's sidewalk (unknown) = use the end
-      // whose x or y is farther from the nearest street line is not known either, so put the head at the box's far end along
-      // its long side, the end away from where the mesh has most vertices
-      var pos = o.geometry.attributes.position, v = new THREE.Vector3(), M = new THREE.Matrix4().multiplyMatrices(new THREE.Matrix4().copy(S.root.matrixWorld).invert(), o.matrixWorld), sx = 0, sy = 0, n = 0;
-      for (var i = 0; i < pos.count; i += Math.max(1, Math.floor(pos.count / 300))) { v.fromBufferAttribute(pos, i).applyMatrix4(M); if (v.z < b.min.z + 1.5) { sx += v.x; sy += v.y; n++; } }
-      if (n) { var fx = sx / n, fy = sy / n; if (sz.x > sz.y) hx = fx < c.x ? b.max.x - 0.3 : b.min.x + 0.3; else hy = fy < c.y ? b.max.y - 0.3 : b.min.y + 0.3; }
-    }
-    heads.push(new THREE.Vector3(hx, hy, top));
-  });
-  // one lamp per pole even when a pole is made of several parts
-  var uniq = [];
-  heads.forEach(function (h) { if (!uniq.some(function (u) { return u.distanceTo(h) < 1.5; })) uniq.push(h); });
-  heads = uniq;
-  info = "street lights: " + heads.length + " (" + how + ")";
-  // the glows, as one points cloud (cheap): warm sprites at every head
-  var g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute([].concat.apply([], heads.map(function (h) { return [h.x, h.y, h.z]; })), 3));
-  var c2 = document.createElement("canvas"); c2.width = c2.height = 64; var x = c2.getContext("2d"), r = x.createRadialGradient(32, 32, 0, 32, 32, 32);
-  r.addColorStop(0, "rgba(255,255,255,1)"); r.addColorStop(0.2, "rgba(255,240,210,0.8)"); r.addColorStop(1, "rgba(255,220,170,0)"); x.fillStyle = r; x.fillRect(0, 0, 64, 64);
-  var tex = new THREE.CanvasTexture(c2); tex.colorSpace = THREE.SRGBColorSpace;
-  glows = new THREE.Points(g, new THREE.PointsMaterial({ size: 2.2, map: tex, color: 0xffd9a0, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true, toneMapped: false }));
-  glows.userData.mine = true; glows.renderOrder = 4; S.root.add(glows);
-  for (var k2 = 0; k2 < Math.min(NEAR, heads.length); k2++) {
-    var L = new THREE.SpotLight(0xffd9a8, 0, 28, 1.05, 0.7, 1.4); L.castShadow = false;
-    S.root.add(L); S.root.add(L.target); pool.push(L);
-  }
-  return true;
+var COLOR = new THREE.Color("#ff9a3c"), NEAR_LIGHTS = 6, CONE_STEPS = 9;
+var built = 0, pts = null, pools = null, spots = [], lamps = [], nightF = 0, toast = null, acc = 0;
+function latestSite() {               // the latest "site" the drive sent (it carries the lamps)
+  var it = S.stream ? S.stream() : [];
+  for (var i = it.length - 1; i >= 0 && i >= it.length - 6000; i--) { var x = it[i]; if (x && x.channel === "site" && x.data) return x.data; }
+  return null;
 }
-var tmp = new THREE.Vector3();
-S.on("step", function (dt) {
-  if (!found) { if (tries++ % 60 === 0) found = scan(); if (!found) return; if (info) S.status(info + " | " + MATS.slice(0, 300)); }
-  var night = 1 - (S.scene.userData.dayF === undefined ? 1 : S.scene.userData.dayF);
-  var on = Math.max(0, Math.min(1, (night - 0.25) / 0.35));      // on from dusk, off at dawn
-  glows.material.opacity = on;
-  acc += dt || 0.016; if (acc < 0.5 && on > 0) { pool.forEach(function (L) { L.intensity = on * 90; }); return; }
-  acc = 0;
-  if (on <= 0) { pool.forEach(function (L) { L.intensity = 0; }); return; }
-  // the lamps nearest the camera get the real lights
-  var cp = S.root.worldToLocal(S.camera.getWorldPosition(tmp.set(0, 0, 0)));
-  var near = heads.map(function (h, i) { return [h.distanceToSquared(cp), i]; }).sort(function (a, b) { return a[0] - b[0]; }).slice(0, pool.length);
-  near.forEach(function (n, j) { var h = heads[n[1]], L = pool[j]; L.position.copy(h); L.target.position.set(h.x, h.y, 0); L.intensity = on * 90; });
+function radial(soft) {
+  var c = document.createElement("canvas"); c.width = c.height = 128;
+  var g = c.getContext("2d"), r = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  if (soft) { r.addColorStop(0, "rgba(255,255,255,1)"); r.addColorStop(0.35, "rgba(255,255,255,0.55)"); r.addColorStop(1, "rgba(255,255,255,0)"); }
+  else { r.addColorStop(0, "rgba(255,255,255,1)"); r.addColorStop(0.08, "rgba(255,255,255,0.9)"); r.addColorStop(0.3, "rgba(255,255,255,0.25)"); r.addColorStop(1, "rgba(255,255,255,0)"); }
+  g.fillStyle = r; g.fillRect(0, 0, 128, 128);
+  var t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+var ptsMat = new THREE.ShaderMaterial({
+  uniforms: { map: { value: radial(false) }, color: { value: new THREE.Color().copy(COLOR) }, k: { value: 0 }, scale: { value: 800 } },
+  vertexShader: "attribute float size; attribute float alpha; varying float vA; uniform float scale;\n" +
+    "void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.0); gl_Position = projectionMatrix * mv;\n" +
+    " gl_PointSize = clamp(size * scale / max(0.5, -mv.z), 0.0, 1024.0); vA = alpha; }",
+  fragmentShader: "uniform sampler2D map; uniform vec3 color; uniform float k; varying float vA;\n" +
+    "void main(){ vec4 t = texture2D(map, gl_PointCoord); gl_FragColor = vec4(color * t.a * vA * k, 1.0); }",
+  transparent: true, depthWrite: false, depthTest: true, blending: THREE.AdditiveBlending, toneMapped: false
 });
-S.on("stop", function () { if (glows && glows.parent) glows.parent.remove(glows); pool.forEach(function (L) { if (L.parent) L.parent.remove(L); }); });
+var poolMat = new THREE.MeshBasicMaterial({ map: radial(true), color: COLOR.clone(), transparent: true, depthWrite: false,
+  blending: THREE.AdditiveBlending, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4, toneMapped: false, opacity: 0 });
+function build(list) {
+  lamps = list; built = list.length;
+  var n = list.length, per = 1 + CONE_STEPS, P = new Float32Array(n * per * 3), SZ = new Float32Array(n * per), AL = new Float32Array(n * per), j = 0;
+  list.forEach(function (L) {
+    var x = L[0], y = L[1], z = L[2];
+    P[3 * j] = x; P[3 * j + 1] = y; P[3 * j + 2] = z - 0.05; SZ[j] = 2.4; AL[j] = 1.0; j++;      // the halo round the head
+    for (var s = 1; s <= CONE_STEPS; s++) {                                                      // the cone, down to the ground
+      var u = s / CONE_STEPS, zz = z - 0.25 - u * (z - 0.6);
+      P[3 * j] = x; P[3 * j + 1] = y; P[3 * j + 2] = zz;
+      SZ[j] = 0.7 + u * 0.95 * z;           // wider as it goes down (about the lamp's height across at the ground)
+      AL[j] = 0.10 * (1 - 0.75 * u); j++;
+    }
+  });
+  var g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.BufferAttribute(P, 3));
+  g.setAttribute("size", new THREE.BufferAttribute(SZ, 1));
+  g.setAttribute("alpha", new THREE.BufferAttribute(AL, 1));
+  pts = new THREE.Points(g, ptsMat); pts.frustumCulled = false; pts.renderOrder = 5; pts.userData.mine = true;
+  S.root.add(pts);
+  var pg = new THREE.PlaneGeometry(1, 1);
+  pools = new THREE.InstancedMesh(pg, poolMat, n); pools.frustumCulled = false; pools.renderOrder = 4; pools.userData.mine = true;
+  var m = new THREE.Matrix4();
+  list.forEach(function (L, i) { var d = Math.max(6, 1.6 * L[2]); m.makeScale(d, d, 1); m.setPosition(L[0], L[1], 0.2); pools.setMatrixAt(i, m); });
+  pools.instanceMatrix.needsUpdate = true;
+  S.root.add(pools);
+  for (var k = 0; k < NEAR_LIGHTS; k++) {
+    var sp = new THREE.SpotLight(COLOR.getHex(), 0, 32, 1.0, 0.65, 1.3); sp.castShadow = false;
+    sp.position.set(0, 0, -100); sp.target.position.set(0, 0, -101);
+    S.root.add(sp); S.root.add(sp.target); spots.push(sp);
+  }
+  if (toast && toast.parentNode) toast.parentNode.removeChild(toast);
+  console.log("street lamps: " + n);
+}
+var camL = new THREE.Vector3();
+function placeSpots() {
+  if (!lamps.length) return;
+  S.camera.getWorldPosition(camL); S.root.worldToLocal(camL);
+  var near = lamps.map(function (L, i) { var dx = L[0] - camL.x, dy = L[1] - camL.y; return [dx * dx + dy * dy, i]; })
+    .sort(function (a, b) { return a[0] - b[0]; }).slice(0, NEAR_LIGHTS);
+  spots.forEach(function (sp, k) {
+    var L = near[k] && lamps[near[k][1]]; if (!L) { sp.intensity = 0; return; }
+    sp.position.set(L[0], L[1], L[2] - 0.1); sp.target.position.set(L[0], L[1], 0);
+    sp.target.updateMatrixWorld();
+  });
+}
+S.on("data", function () {});
+S.on("step", function (dt) {
+  acc += dt || 0.016;
+  if (!built) {
+    if (acc < 1) return; acc = 0;
+    var site = latestSite();
+    if (site && site.lamps && site.lamps.length) build(site.lamps);
+    else if (site && !site.lamps && !toast && S.el) {
+      toast = document.createElement("div");
+      toast.style.cssText = "position:absolute;right:10px;bottom:10px;z-index:4;padding:5px 10px;border-radius:8px;background:rgba(10,14,22,.7);color:#e6e9ef;font:12px Inter,system-ui,sans-serif;pointer-events:none";
+      toast.textContent = "Street lamps: restart the drive to find them";
+      S.el.appendChild(toast);
+      setTimeout(function () { if (toast && toast.parentNode) toast.parentNode.removeChild(toast); }, 8000);
+    }
+    return;
+  }
+  var day = S.scene.userData.dayF; if (day == null) day = 1;
+  var want = 1 - Math.max(0, Math.min(1, (day - 0.25) / 0.45));     // on at dusk, full at night
+  nightF += (want - nightF) * Math.min(1, (dt || 0.016) * 0.8);
+  var h = (S.renderer.domElement.height || 800);
+  ptsMat.uniforms.scale.value = h / (2 * Math.tan((S.camera.fov || 50) * Math.PI / 360));
+  ptsMat.uniforms.k.value = nightF * 1.4;
+  poolMat.opacity = nightF * 0.55;
+  pts.visible = pools.visible = nightF > 0.01;
+  if (acc >= 0.5) { acc = 0; placeSpots(); }
+  spots.forEach(function (sp) { sp.intensity = 140 * nightF; });   // (always present: a light count change recompiles every material)
+});
+S.on("stop", function () {
+  [pts, pools].forEach(function (o) { if (o && o.parent) o.parent.remove(o); });
+  spots.forEach(function (sp) { if (sp.parent) sp.parent.remove(sp); if (sp.target.parent) sp.target.parent.remove(sp.target); });
+});

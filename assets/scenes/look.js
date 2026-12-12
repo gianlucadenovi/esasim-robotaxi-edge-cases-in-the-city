@@ -60,7 +60,7 @@ function light(dt) {
   }
 }
 // ---- shadows fitted to the view
-var corners = [], tmp = new V3(), lm = new THREE.Matrix4(), lmi = new THREE.Matrix4();
+var corners = [], tmp = new V3(), lm = new THREE.Matrix4(), lmi = new THREE.Matrix4(), sdir = new V3();
 for (var i = 0; i < 8; i++) corners.push(new V3());
 function fitShadow() {
   var sun = S.sun, cam = S.camera; if (!sun || !sun.shadow || !sun.castShadow) return;
@@ -75,22 +75,20 @@ function fitShadow() {
   // shadow map's texels are smaller (a few centimetres) and the cabin's shadows sharp
   var carObj = S.root.getObjectByName("car"), inCar = false;
   if (carObj) { var lp = carObj.worldToLocal(cam.getWorldPosition(tmp.set(0, 0, 0))); inCar = Math.abs(lp.x) < 1.1 && Math.abs(lp.y) < 2.6 && lp.z > 0.3 && lp.z < 2.1; }
-  var far = Math.min(inCar ? 80 : shadowFar, cam.far), near = Math.max(cam.near, 0.05);
-  var tanV = Math.tan(cam.fov * Math.PI / 360), tanH = tanV * cam.aspect, n = 0;
-  [near, far].forEach(function (d) { [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(function (c) { corners[n++].set(c[0] * tanH * d, c[1] * tanV * d, -d).applyMatrix4(cam.matrixWorld); }); });
-  // into the sun's frame (looking along the light)
-  var ctr = new V3(); corners.forEach(function (p) { ctr.add(p); }); ctr.multiplyScalar(1 / 8);
-  lm.lookAt(new V3(0, 0, 0), lightDir.clone().negate(), Math.abs(lightDir.y) > 0.99 ? new V3(0, 0, 1) : new V3(0, 1, 0));
+  // a box of fixed size (it does not grow and shrink as the camera turns, which made the shadows crawl), round a point
+  // ahead of the camera, its centre snapped to whole shadow-map texels; the sun's direction for the shadows is moved on
+  // only in small steps (a tenth of a degree, about every half second), so the shadows hold still between them
+  var R = inCar ? 40 : 115;
+  if (sdir.lengthSq() === 0 || sdir.angleTo(lightDir) > 0.0018) sdir.copy(lightDir);
+  var vd = cam.getWorldDirection(new V3()); vd.y = 0; if (vd.lengthSq() < 1e-6) vd.set(0, 0, -1); vd.normalize();   // (the world is y-up)
+  var ctrW = cam.getWorldPosition(new V3()).addScaledVector(vd, R * 0.55); ctrW.y = S.root.getWorldPosition(new V3()).y;
+  lm.lookAt(new V3(0, 0, 0), sdir.clone().negate(), Math.abs(sdir.y) > 0.99 ? new V3(0, 0, 1) : new V3(0, 1, 0));
   lmi.copy(lm).invert();
-  var lo = new V3(1e9, 1e9, 1e9), hi = new V3(-1e9, -1e9, -1e9);
-  corners.forEach(function (p) { tmp.copy(p).applyMatrix4(lmi); lo.min(tmp); hi.max(tmp); });
-  // a square box, its side snapped up, its centre snapped to whole texels (steady shadows)
-  var side = Math.max(hi.x - lo.x, hi.y - lo.y) * 1.02; side = Math.pow(2, Math.ceil(Math.log2(Math.max(side, 8)) * 4) / 4);
-  var texel = side / size, cx = (lo.x + hi.x) / 2, cy = (lo.y + hi.y) / 2;
-  cx = Math.round(cx / texel) * texel; cy = Math.round(cy / texel) * texel;
-  var c = new V3(cx, cy, (lo.z + hi.z) / 2).applyMatrix4(lm);
+  var side = 2 * R, texel = side / size, cl = ctrW.clone().applyMatrix4(lmi);
+  cl.x = Math.round(cl.x / texel) * texel; cl.y = Math.round(cl.y / texel) * texel;
+  var c = cl.applyMatrix4(lm), lo = { z: -R }, hi = { z: R };
   // (the sun and its target may hang under a rotated parent: their positions go in their parents' frames)
-  var pw = c.clone().addScaledVector(lightDir, dist);
+  var pw = c.clone().addScaledVector(sdir, dist);
   if (sun.target.parent) { sun.target.parent.updateMatrixWorld(); sun.target.position.copy(sun.target.parent.worldToLocal(c.clone())); } else sun.target.position.copy(c);
   sun.target.updateMatrixWorld();
   if (sun.parent) { sun.parent.updateMatrixWorld(); sun.position.copy(sun.parent.worldToLocal(pw)); } else sun.position.copy(pw);
@@ -106,7 +104,11 @@ var THRESHOLD = 1.0, STRENGTH = 0.55, RADIUS = 0.4, comp = null, bloom = null;
 function composer() {
   if (comp || !A || !A.EffectComposer || !A.UnrealBloomPass) return comp;
   var r = S.renderer, sz = r.getSize(new THREE.Vector2());
-  comp = new A.EffectComposer(r);
+  // antialiasing: drawing through the bloom passes skips the canvas's own multisampling, so the composer draws into a
+  // 4x multisampled target instead (smooth edges on buildings, poles and the car, at little cost on a desktop GPU)
+  var pr = r.getPixelRatio(), maxS = (r.capabilities && r.capabilities.maxSamples) || 4;
+  var rt = new THREE.WebGLRenderTarget(Math.max(1, sz.x * pr), Math.max(1, sz.y * pr), { type: THREE.HalfFloatType, samples: Math.min(4, maxS) });
+  try { comp = new A.EffectComposer(r, rt); } catch (e) { comp = new A.EffectComposer(r); }
   comp.addPass(new A.RenderPass(S.scene, S.camera));
   bloom = new A.UnrealBloomPass(new THREE.Vector2(Math.max(64, sz.x / 2), Math.max(64, sz.y / 2)), STRENGTH, RADIUS, THRESHOLD);
   comp.addPass(bloom);

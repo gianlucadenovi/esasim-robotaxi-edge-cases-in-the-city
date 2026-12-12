@@ -14,7 +14,7 @@
         {
             "name": "2 · Drive the city",
             "file": "blueprints/2-drive-the-city.json",
-            "published_version": 4,
+            "published_version": 5,
             "nodes": 7
         },
         {
@@ -27,7 +27,7 @@
     "blocks": [
         {
             "id": "ws-motional-ioniq-5-robotaxi",
-            "version": 14,
+            "version": 17,
             "name": "Motional IONIQ 5 robotaxi"
         },
         {

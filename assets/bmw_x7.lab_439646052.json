@@ -1,0 +1,19 @@
+{
+ "format": "esasim.robot-lab/1",
+ "id": "bmw_x7",
+ "title": "BMW X7 xDrive40i (G07, 2019)",
+ "kind": "wheeled",
+ "model": "bmw_x7_439646052.xml",
+ "profile": "bmw_x7_439646052.profile.json",
+ "floating": true,
+ "mass_kg": 2395.0,
+ "joints": 10,
+ "origin": "2019_bmw_x7_xdrive40i.glb (project owner); mesh by \"2019 BMW X7 xDrive40i\" by [Ddiaz Design](https://sketchfab.com/ddiaz-design) (https://sketchfab.com/ddiaz-design), CC BY-NC-SA 4.0",
+ "notes": [
+  "a car on four sprung corners: steer_fl, steer_fr (steering), wheel_fl..rr (wheel spin, driven), susp_fl..rr (suspension, passive)",
+  "look: the model as authored (paint, chrome, glass, the textured interior); the calipers steer with the wheels, the discs and rims spin",
+  "checked in MuJoCo (a test driver's engine, gearbox and ABS): 0-100 km/h 6.34 s (BMW 6.1 s), 100-0 km/h 40.2 m, turning circle 13.07 m (13.0 m)",
+  "Robot Lab: no scenarios (wheeled vehicles)"
+ ],
+ "curriculum": []
+}

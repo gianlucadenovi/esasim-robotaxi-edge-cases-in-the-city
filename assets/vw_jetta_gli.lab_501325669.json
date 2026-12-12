@@ -1,0 +1,19 @@
+{
+ "format": "esasim.robot-lab/1",
+ "id": "vw_jetta_gli",
+ "title": "Volkswagen Jetta GLI (2025)",
+ "kind": "wheeled",
+ "model": "vw_jetta_gli_501325669.xml",
+ "profile": "vw_jetta_gli_501325669.profile.json",
+ "floating": true,
+ "mass_kg": 1502.0,
+ "joints": 10,
+ "origin": "volkswagen_jetta_gli_2025.glb (project owner); mesh by \"Volkswagen Jetta GLI (2025)\" by [geyges](https://sketchfab.com/geyges) (https://sketchfab.com/geyges), Sketchfab Standard licence",
+ "notes": [
+  "a car on four sprung corners: steer_fl, steer_fr (steering), wheel_fl..rr (wheel spin, driven), susp_fl..rr (suspension, passive)",
+  "look: the model's exterior as authored (grey-blue metallic paint, black roof, the GLI trim); the cabin left out of the MuJoCo visuals (dark glass instead), kept in the GLB; the calipers steer with the wheels, the discs and rims spin",
+  "checked in MuJoCo (a test driver's engine, gearbox, traction control and ABS): 0-60 mph 6.10 s (tested 5.6-6.0 s), 100-0 km/h 39.7 m, turning circle 10.90 m (VW 10.9 m)",
+  "Robot Lab: no scenarios (wheeled vehicles)"
+ ],
+ "curriculum": []
+}

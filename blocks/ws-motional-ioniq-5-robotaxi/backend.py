@@ -1,5 +1,5 @@
 # ── EsaSim block ──────────────────────────────────────────────────────
-# Motional IONIQ 5 robotaxi (ws-motional-ioniq-5-robotaxi) · version 14 · worker block, Python: def run(ctx)
+# Motional IONIQ 5 robotaxi (ws-motional-ioniq-5-robotaxi) · version 17 · worker block, Python: def run(ctx)
 # Hyundai IONIQ 5 (AWD, 77.4 kWh) with Motional's sensor suite; parts from Ouster, Level 4 robotaxi, 4,655 x 1,890 mm, 3,000 mm wheelbase, ~2,180 kg with the sensor kit
 # The robotaxi as a system of parts (VLS-128 + 2 QT128 lidars, FLR4+ and 10 corner radars, 13 cameras, GVPM, E-GMP drive units, ABS brakes, R-MDPS steering, 77.4 kWh pack): Robot Lab files, a MuJoCo tes
 # Workspace: Gianluca De Novi's workspace · Author: Gianluca De Novi
@@ -1097,6 +1097,87 @@ def ground_heights(rays, V, F, K, cell=0.2, top=4.0):
 WORLD = {}            # the city's ground for the next CityCar: {"H", "x0", "y0", "cell"}
 
 
+def find_lamps(rays, Hm, x0, y0, cell, top=14.0):
+    """the street lamps of the city's models, for the night: their poles are merged into the city's big meshes, so they are
+    found by shape. Rays straight down from `top` m: a lamp head (with its arm) is a small patch of something 4.6-13.5 m
+    up with open ground under it (the ground map is low there). Its pole: horizontal rays 3 m up across the patch meet
+    something at most 0.6 m thick. Tree crowns are much bigger patches; awnings, wires and building edges have no pole under
+    them. Returns [[x, y, z], ...], the lamp heads (the end of the arm farthest from the pole), and counts for the log."""
+    import numpy as np
+    import open3d as o3d
+    from scipy.ndimage import label, find_objects
+    ny, nx = Hm.shape
+    xs = x0 + np.arange(nx) * cell
+    ys = y0 + np.arange(ny) * cell
+    H = np.zeros((ny, nx), np.float32)
+    for j0 in range(0, ny, 256):
+        j1 = min(ny, j0 + 256)
+        X, Y = np.meshgrid(xs, ys[j0:j1])
+        R = np.zeros((X.size, 6), np.float32)
+        R[:, 0], R[:, 1], R[:, 2], R[:, 5] = X.ravel(), Y.ravel(), top, -1.0
+        t = rays.cast_rays(o3d.core.Tensor(R))["t_hit"].numpy()
+        H[j0:j1] = np.where(np.isfinite(t), top - t, 0.0).reshape(j1 - j0, nx)
+    over = (H > 4.6) & (H < 13.5) & (Hm < 1.0)
+    lab, n = label(over)
+    lamps, patches, poled = [], 0, 0
+    for k, sl in enumerate(find_objects(lab)):
+        if sl is None:
+            continue
+        m = lab[sl] == k + 1
+        area = float(m.sum()) * cell * cell
+        ext = max(sl[0].stop - sl[0].start, sl[1].stop - sl[1].start) * cell
+        if area < 0.04 or area > 3.5 or ext > 7.0:
+            continue
+        patches += 1
+        jj, ii = np.nonzero(m)
+        jj = jj + sl[0].start
+        ii = ii + sl[1].start
+        px_, py_, hz = x0 + ii * cell, y0 + jj * cell, H[jj, ii]
+        # the pole: horizontal rays 3 m up across the patch (and 1 m round it), from both sides; a thing they meet that is
+        # at most 0.6 m thick is a pole (a building wall is not; a tree's crown was too big a patch already)
+        bx0, bx1 = px_.min() - 1.0, px_.max() + 1.0
+        by0, by1 = py_.min() - 1.0, py_.max() + 1.0
+        pts = []
+        for axis in (0, 1):
+            lo_, hi_ = (bx0, bx1) if axis == 0 else (by0, by1)
+            rows = np.arange(by0, by1, 0.1) if axis == 0 else np.arange(bx0, bx1, 0.1)
+            L = hi_ - lo_
+            R = np.zeros((2 * len(rows), 6), np.float32)
+            R[:, 2] = 3.0
+            if axis == 0:
+                R[:len(rows), 0], R[:len(rows), 1], R[:len(rows), 3] = lo_, rows, 1.0
+                R[len(rows):, 0], R[len(rows):, 1], R[len(rows):, 3] = hi_, rows, -1.0
+            else:
+                R[:len(rows), 1], R[:len(rows), 0], R[:len(rows), 4] = lo_, rows, 1.0
+                R[len(rows):, 1], R[len(rows):, 0], R[len(rows):, 4] = hi_, rows, -1.0
+            t = rays.cast_rays(o3d.core.Tensor(R))["t_hit"].numpy()
+            ta, tb = t[:len(rows)], t[len(rows):]
+            ok = np.isfinite(ta) & np.isfinite(tb) & (ta < L) & (tb < L)
+            a_, b_ = lo_ + ta, hi_ - tb
+            thick = b_ - a_
+            sel = ok & (thick >= 0) & (thick <= 0.6)
+            for r_, c_ in zip(rows[sel], (a_[sel] + b_[sel]) / 2):
+                pts.append((c_, r_) if axis == 0 else (r_, c_))
+        if not pts:
+            continue
+        pa = np.array(pts)
+        pc = np.median(pa, axis=0)
+        if np.abs(pa - pc).max() > 0.8:          # more than one thin thing: keep those round the middle one
+            pa = pa[np.abs(pa - pc).max(axis=1) < 0.5]
+            if not len(pa):
+                continue
+        poled += 1
+        p = (float(pa[:, 0].mean()), float(pa[:, 1].mean()))
+        far = int(np.argmax((px_ - p[0]) ** 2 + (py_ - p[1]) ** 2))
+        near = (px_ - px_[far]) ** 2 + (py_ - py_[far]) ** 2 < 0.5 ** 2       # the head: the patch's end, half a metre of it
+        lamps.append([round(float(px_[near].mean()), 2), round(float(py_[near].mean()), 2), round(float(hz[near].min()) - 0.1, 2)])
+    out = []
+    for q in lamps:
+        if all((q[0] - o[0]) ** 2 + (q[1] - o[1]) ** 2 > 2.0 ** 2 for o in out):
+            out.append(q)
+    return out, {"poles": poled, "patches": patches}
+
+
 def _city_world(xml, scenario):
     """the car's world in the city: the city's height map instead of the flat road (group 0: the parts' own MuJoCo rays
     are not used in the city; the lidars and radars cast on the city's triangles)"""
@@ -1137,6 +1218,21 @@ class CityCar(Car):
         self.hull_gids = {g for g in range(self.m.ngeom) if int(self.m.geom_bodyid[g]) != 0 and g not in self.tyre_gids}
         self.rays_scene = rays
         d = self.d
+        d.qpos[0], d.qpos[1] = x, y
+        d.qpos[2] += self.ground_at(x, y)
+        d.qpos[3:7] = [math.cos(yaw / 2), 0.0, 0.0, math.sin(yaw / 2)]
+        mujoco.mj_forward(self.m, d)
+        self.v_prev = d.qvel[:3].copy()
+
+    def place(self, x, y, yaw):
+        """puts the car back on the street at (x, y), heading yaw, standing still with its wheels straight (the reset)"""
+        import mujoco
+        d = self.d
+        d.qpos[:] = self.m.qpos0
+        d.qvel[:] = 0.0
+        if self.m.na:
+            d.act[:] = 0.0
+        d.ctrl[:] = 0.0
         d.qpos[0], d.qpos[1] = x, y
         d.qpos[2] += self.ground_at(x, y)
         d.qpos[3:7] = [math.cos(yaw / 2), 0.0, 0.0, math.sin(yaw / 2)]
@@ -1206,6 +1302,269 @@ def _quat_mul(a, b):   # (w, x, y, z)
 SUSP_AT = {"fl": (0.879, 0.384, 1.463), "fr": (-0.882, 0.384, 1.460), "rl": (0.863, 0.384, -1.527), "rr": (-0.864, 0.384, -1.528)}
 
 
+
+
+
+# ── Traffic: other cars that drive and park round the robotaxi ───────────────────────────────────────────────────────
+TRAFFIC_MODELS = 4          # the view's car models: 0 VW Golf GTI, 1 VW Jetta GLI, 2 Kia Carnival, 3 BMW X7
+TRAFFIC_LEN = [4.29, 4.79, 5.16, 5.15]
+TRAFFIC_W = [1.79, 1.80, 1.995, 2.0]
+
+
+class Traffic:
+    """cars that give the city life, only round the robotaxi (they appear 60-180 m away and leave past 230 m):
+      - driving ones, on the streets' right-hand lanes as the robotaxi drives (the same lane lines and corners), each on a
+        random way through the grid; they keep their distance from the car ahead (the robotaxi too), stop at red and
+        yellow lights and before anything in their way across an intersection, and pull away again (a simple
+        car-following driver, IDM)
+      - parked ones, along the kerbs where the street is wide enough for a parking lane beside the traffic lane, away
+        from the intersections and from anything standing on the street
+    Kinematic: they are not in the physics; the robotaxi sees them through its lidar (points on their bodies, added to
+    what the lidars see) and drives with them as with any car."""
+
+    def __init__(self, roads, signals, rng, n_drive=14, n_park=26):
+        import numpy as np
+        self.np, self.roads, self.signals, self.rng = np, roads, signals, rng
+        self.n_drive, self.n_park = n_drive, n_park
+        self.cars, self.next_id = [], 1
+        self.spots = self._parking_spots()
+        self.parked, self.park_ctr = [], None
+
+    # ---- the parking spots: along each street, past the traffic lane, where the kerb is far enough
+    def _parking_spots(self):
+        np = self.np
+        R, out = self.roads, []
+        W_ = WORLD
+        H = W_.get("H")
+        for a, nb in R.adj.items():
+            for b in nb:
+                A, B = np.array(R.nodes[a], float), np.array(R.nodes[b], float)
+                L = float(np.linalg.norm(B - A))
+                if L < 50:
+                    continue
+                d = (B - A) / L
+                rt = np.array([d[1], -d[0]])
+                # how far the kerb is on this side, at a few places along the street
+                kerb = []
+                for f in (0.3, 0.5, 0.7):
+                    p = A + d * L * f
+                    k = None
+                    for off in np.arange(2.0, 12.0, 0.2):
+                        q = p + rt * off
+                        if H is not None and self._h(q[0], q[1]) > 0.07:
+                            k = off
+                            break
+                    kerb.append(k if k is not None else 0.0)
+                kd = min(kerb)
+                if kd < LANE_W + 2.3:            # no room for a parking lane beside the traffic lane
+                    continue
+                off = kd - 1.15
+                yaw = math.atan2(d[1], d[0])
+                s = 22.0
+                while s < L - 22.0:
+                    if self.rng.random() < 0.55:
+                        q = A + d * s + rt * off
+                        if self._free(q, d, rt):
+                            out.append((float(q[0]), float(q[1]), yaw))
+                    s += float(self.rng.uniform(6.2, 9.0))
+        return out
+
+    def _h(self, x, y):
+        W_ = WORLD
+        H = W_["H"]
+        i = int(round((x - W_["x0"]) / W_["cell"])); j = int(round((y - W_["y0"]) / W_["cell"]))
+        if j < 0 or i < 0 or j >= H.shape[0] or i >= H.shape[1]:
+            return 9.0
+        return float(H[j, i])
+
+    def _free(self, q, d, rt):                   # nothing standing where the parked car would be
+        for u in (-2.4, -1.2, 0.0, 1.2, 2.4):
+            for v in (-0.85, 0.0, 0.85):
+                p = q + d * u + rt * v
+                if self._h(p[0], p[1]) > 0.12:
+                    return False
+        return True
+
+    # ---- a driving car: a random way of a few intersections, starting near the robotaxi
+    def _spawn(self, ex, ey, t):
+        np = self.np
+        R = self.roads
+        nodes = list(R.adj.keys())
+        for _ in range(30):
+            a = int(self.rng.choice(nodes))
+            pa = np.array(R.nodes[a])
+            dist = float(np.hypot(pa[0] - ex, pa[1] - ey))
+            if not 50.0 < dist < 200.0 or not R.adj[a]:
+                continue
+            seq = [int(self.rng.choice(R.adj[a]))]
+            seq.insert(0, a)
+            while len(seq) < 9:
+                nb = [n for n in R.adj[seq[-1]] if n != seq[-2]]
+                if not nb:
+                    break
+                seq.append(int(self.rng.choice(nb)))
+            if len(seq) < 3:
+                continue
+            try:
+                pts, stops = lane_path(R, seq)
+            except Exception:
+                continue
+            if len(pts) < 20:
+                continue
+            seg = np.linalg.norm(np.diff(pts[:, :2], axis=0), axis=1)
+            s = np.r_[0, np.cumsum(seg)]
+            s0 = float(self.rng.uniform(0, min(40.0, s[-1] * 0.3)))
+            p0 = self._at(pts, s, s0)
+            if np.hypot(p0[0] - ex, p0[1] - ey) < 45.0:     # not right next to the robotaxi: it would pop up in view
+                continue
+            if any(np.hypot(p0[0] - c["x"], p0[1] - c["y"]) < 12.0 for c in self.cars):
+                continue
+            for st in stops:                     # does it turn at this intersection? (its heading 25 m on)
+                h0 = self._at(pts, s, st["s"])[2]; h1 = self._at(pts, s, st["s"] + 25.0)[2]
+                st["turn"] = abs((h1 - h0 + math.pi) % (2 * math.pi) - math.pi) > 0.5
+            m = int(self.rng.integers(TRAFFIC_MODELS))
+            car = {"id": self.next_id, "m": m, "pts": pts, "s_": s, "stops": stops, "s": s0, "v": float(min(8.0, pts[0, 2])),
+                   "x": p0[0], "y": p0[1], "yaw": p0[2], "brake": 0, "steer": 0.0, "wait": 0.0,
+                   "len": TRAFFIC_LEN[m], "vmax": float(self.rng.uniform(0.85, 1.05)), "gap": float(self.rng.uniform(1.6, 2.6))}
+            self.next_id += 1
+            self.cars.append(car)
+            return True
+        return False
+
+    def _at(self, pts, s, q):
+        np = self.np
+        q = max(0.0, min(float(s[-1]) - 1e-3, q))
+        i = int(np.searchsorted(s, q) - 1)
+        i = max(0, min(len(s) - 2, i))
+        f = (q - s[i]) / max(s[i + 1] - s[i], 1e-6)
+        x = pts[i, 0] + f * (pts[i + 1, 0] - pts[i, 0])
+        y = pts[i, 1] + f * (pts[i + 1, 1] - pts[i, 1])
+        return float(x), float(y), math.atan2(pts[i + 1, 1] - pts[i, 1], pts[i + 1, 0] - pts[i, 0])
+
+    def update(self, dt, t, ego):
+        """ego: (x, y, heading, speed) of the robotaxi"""
+        np = self.np
+        ex, ey, eh, ev = ego
+        # leave when far, then fill up again
+        self.cars = [c for c in self.cars if c["s"] < c["s_"][-1] - 2.0 and math.hypot(c["x"] - ex, c["y"] - ey) < 230.0]
+        tries = 0
+        while len(self.cars) < self.n_drive and tries < 3:
+            self._spawn(ex, ey, t); tries += 1
+        others = [(c["x"], c["y"], c["yaw"], c["v"], c["len"], c["id"]) for c in self.cars] + [(ex, ey, eh, ev, 4.66, 0)]
+        # who is inside which intersection now (within 12 m of its middle): a car goes in only when no one inside crosses
+        # its way, and once inside it minds only what is ahead going its way (so two cars inside never wait for each other)
+        R = self.roads
+        box = {}
+        for c in self.cars:
+            c["inbox"] = None
+            for st in c["stops"]:
+                if -14.0 < c["s"] - st["s"] < 26.0:
+                    nx_, ny_ = R.nodes[st["node"]]
+                    if math.hypot(c["x"] - nx_, c["y"] - ny_) < 12.0:
+                        c["inbox"] = st["node"]; box.setdefault(st["node"], []).append((c["id"], c["yaw"], st.get("turn", False)))
+                    break
+        def conflict(yaw, turn, oyaw, oturn):
+            dd = abs((oyaw - yaw + math.pi) % (2 * math.pi) - math.pi)
+            if dd < 0.5:
+                return False                     # going the same way
+            if dd > 2.6:
+                return turn or oturn             # oncoming: only a turn across it conflicts
+            return True
+        for c in self.cars:
+            ch, sh = math.cos(c["yaw"]), math.sin(c["yaw"])
+            # what is ahead in its lane: the nearest car (or the robotaxi) in a corridor ahead of it
+            gap, vlead = 1e9, 0.0
+            for (ox, oy, oyaw, ov, olen, oid) in others:
+                if oid == c["id"]:
+                    continue
+                dx, dy = ox - c["x"], oy - c["y"]
+                fx, fy = dx * ch + dy * sh, -dx * sh + dy * ch
+                if fx <= 0 or fx > 60.0:
+                    continue
+                same = math.cos(oyaw - c["yaw"]) > 0.5
+                if c["inbox"] is not None and not same and oid != 0:
+                    continue                     # inside an intersection: cross traffic was cleared before going in
+                half = 1.5 if same else 1.9 + (0.0 if fx > 14 else 0.6)
+                if abs(fy) < half:
+                    g = fx - (c["len"] + olen) / 2
+                    if g < gap:
+                        gap, vlead = g, (ov * math.cos(oyaw - c["yaw"]) if same else 0.0)
+            # the next stop line with a red or yellow light (stops where it still can, goes on when it cannot)
+            for st in c["stops"]:
+                ds = st["s"] - c["s"] - c["len"] / 2
+                if ds < -0.5 or ds > 70.0:
+                    continue
+                stt = self.signals.state(st["node"], t)
+                if stt is None:
+                    break
+                col = stt.get(st["dir"])
+                hold = col == "red" or (col == "yellow" and ds > c["v"] ** 2 / (2 * 3.5))
+                if not hold and c["inbox"] != st["node"] and ds < 8.0:
+                    # about to go in: wait while someone inside crosses its way (a turn across oncoming traffic too)
+                    for (oid, oyaw, oturn) in box.get(st["node"], []):
+                        if oid != c["id"] and conflict(c["yaw"], st.get("turn", False), oyaw, oturn):
+                            hold = True; break
+                    nx_, ny_ = R.nodes[st["node"]]
+                    if not hold and math.hypot(ex - nx_, ey - ny_) < 12.0 and conflict(c["yaw"], st.get("turn", False), eh, True):
+                        hold = True
+                if not hold and c["inbox"] != st["node"] and ds < 8.0:
+                    # it goes in: it holds the intersection from now on, so a car checked after it in this same step waits
+                    box.setdefault(st["node"], []).append((c["id"], c["yaw"], st.get("turn", False)))
+                    c["inbox"] = st["node"]
+                if hold:
+                    if ds - 1.0 < gap:
+                        gap, vlead = max(0.0, ds - 1.0), 0.0
+                break
+            # the speed it wants here: the lane's limit and corners, a little slower or faster as drivers are
+            i = int(np.searchsorted(c["s_"], c["s"]))
+            i = max(0, min(len(c["pts"]) - 1, i))
+            v0 = float(c["pts"][i, 2]) * c["vmax"]
+            # IDM
+            a_max, b_c, T = 1.6, 2.2, 1.3
+            s_star = c["gap"] + max(0.0, c["v"] * T + c["v"] * (c["v"] - vlead) / (2 * math.sqrt(a_max * b_c)))
+            acc = a_max * (1 - (c["v"] / max(v0, 0.5)) ** 4 - (s_star / max(gap, 0.1)) ** 2)
+            acc = max(-7.0, min(a_max, acc))
+            c["v"] = max(0.0, c["v"] + acc * dt)
+            c["brake"] = 1 if (acc < -0.6 or c["v"] < 0.3) else 0
+            c["s"] += c["v"] * dt
+            x, y, yaw = self._at(c["pts"], c["s_"], c["s"])
+            dyaw = (yaw - c["yaw"] + math.pi) % (2 * math.pi) - math.pi
+            c["steer"] = max(-0.6, min(0.6, math.atan2(2.7 * dyaw, max(c["v"] * dt, 1e-3)))) if c["v"] > 0.2 else c["steer"] * 0.9
+            c["x"], c["y"], c["yaw"] = x, y, yaw
+            c["wheel"] = (c.get("wheel", 0.0) + c["v"] * dt / 0.33) % (2 * math.pi)
+        # the parked cars: the spots within 160 m (redone as the robotaxi moves on)
+        if self.park_ctr is None or math.hypot(ex - self.park_ctr[0], ey - self.park_ctr[1]) > 25.0:
+            self.park_ctr = (ex, ey)
+            near = sorted(range(len(self.spots)), key=lambda k: (self.spots[k][0] - ex) ** 2 + (self.spots[k][1] - ey) ** 2)[:self.n_park]
+            near = [k for k in near if math.hypot(self.spots[k][0] - ex, self.spots[k][1] - ey) < 160.0]
+            self.parked = [(k, self.spots[k]) for k in near]
+
+    def message(self):
+        r = lambda v, n=2: round(float(v), n)
+        return {"c": [[c["id"], c["m"], r(c["x"]), r(c["y"]), r(c["yaw"], 3), r(c["v"], 1), c["brake"], r(c["steer"], 3), r(c.get("wheel", 0.0), 2)] for c in self.cars],
+                "p": [[100000 + k, k % TRAFFIC_MODELS, r(sp[0]), r(sp[1]), r(sp[2], 3)] for k, sp in self.parked]}
+
+    def points(self, Rb, pb, ground):
+        """lidar points on the other cars' bodies (their sides facing the robotaxi), in the robotaxi's frame"""
+        np = self.np
+        boxes = [(c["x"], c["y"], c["yaw"], c["len"], TRAFFIC_W[c["m"]]) for c in self.cars] + \
+                [(sp[0], sp[1], sp[2], TRAFFIC_LEN[k % TRAFFIC_MODELS], TRAFFIC_W[k % TRAFFIC_MODELS]) for k, sp in self.parked]
+        out = []
+        for (x, y, yaw, L, W) in boxes:
+            if math.hypot(x - pb[0], y - pb[1]) > 75.0:
+                continue
+            ch, sh = math.cos(yaw), math.sin(yaw)
+            us = np.linspace(-L / 2, L / 2, 9)
+            vs = np.linspace(-W / 2, W / 2, 5)
+            edge = [(u, -W / 2) for u in us] + [(u, W / 2) for u in us] + [(-L / 2, v) for v in vs] + [(L / 2, v) for v in vs]
+            for (u, v) in edge:
+                wx, wy = x + u * ch - v * sh, y + u * sh + v * ch
+                for z in (0.45, 0.9, 1.3):
+                    out.append((wx, wy, ground + z))
+        if not out:
+            return None
+        P = np.array(out, float)
+        return (P - pb) @ Rb
 
 
 class Trip:
@@ -1360,6 +1719,22 @@ def drive_city(ctx):
     WORLD.update({"H": Hm, "x0": gx0, "y0": gy0, "cell": gcell})
     ctx.log("Ground for the physics: %d x %d cells of %.1f m (streets, kerbs, sidewalks, posts, buildings), in %.1f s; kerb tops %.2f m (median of the sidewalk)."
             % (Hm.shape[1], Hm.shape[0], gcell, time.time() - t_g, float(np.median(Hm[(Hm > 0.05) & (Hm < 0.4)])) if ((Hm > 0.05) & (Hm < 0.4)).any() else 0.0))
+    lamps = []
+    try:
+        t_l = time.time()
+        lamps, lst = find_lamps(rays, Hm, gx0, gy0, gcell)
+        ctx.log("Street lamps found on the city's poles: %d (%d with a pole, of %d small high patches over open ground), in %.1f s."
+                % (len(lamps), lst["poles"], lst["patches"], time.time() - t_l))
+    except Exception as e:
+        ctx.log("Street lamps: not found (%s)." % e)
+    traffic = None
+    try:
+        t_tr = time.time()
+        traffic = Traffic(roads, signals, rng)
+        ctx.log("Traffic: %d cars driving round the robotaxi, %d parking spots along the kerbs (%d parked at a time near it), in %.1f s."
+                % (traffic.n_drive, len(traffic.spots), traffic.n_park, time.time() - t_tr))
+    except Exception as e:
+        ctx.log("Traffic: none (%s)." % e)
     big = [i for i, a in roads.adj.items() if len(a) >= 3]
     ctx.log("City: %d triangles; %d intersections, %d street segments, %d with traffic lights. Built in %.1f s."
             % (len(F), len(roads.nodes), nseg, len(signals.nodes), time.time() - t_build))
@@ -1422,7 +1797,7 @@ def drive_city(ctx):
 
     def site_msg():
         return {"lights": light_xy, "roads": segs, "names": labels, "route": [round(float(v), 1) for v in trip.pts[::8, :2].ravel()],
-                "dest": trip.dest, "dest_name": trip.dest_name, "origin": [LAT0, LON0], "length_m": round(trip.L, 1), "trip": trips}
+                "dest": trip.dest, "dest_name": trip.dest_name, "origin": [LAT0, LON0], "length_m": round(trip.L, 1), "trip": trips, "lamps": lamps}
 
     th = None
     trips = 1
@@ -1461,6 +1836,8 @@ def drive_city(ctx):
     reversing, backed_for = None, None
     skid = 0.0
     on_kerb, last_hit_t, events = set(), -1e9, []
+    last_touch_t, reset_req = -1e9, False
+    last_traf = -1e9
 
     def new_trip(goal_node, x, y, s_car):
         """a new ride from where the car is to goal_node: on from the next intersection it can still turn at"""
@@ -1509,6 +1886,27 @@ def drive_city(ctx):
                     hard_until = car.t + 3.0             # a test: a full emergency stop
                 elif c in ("swerve", "swerve right", "kerb"):
                     swerve_until = car.t + 1.4           # a test: the car veers toward the kerb on its right
+                elif c in ("reset", "reset the car"):
+                    reset_req = True
+                elif c == "view_error":                  # a script of the 3D view failed: its message, for the log
+                    txt = str(v)[:400]
+                    if txt not in why_logged and len(why_logged) < 200:
+                        why_logged.add(txt)
+                        ctx.log("3D view script error: " + txt)
+        if reset_req:                                    # the reset: back on the route a little ahead, standing still
+            reset_req = False
+            s_r = route.nearest(x, y) + 3.0
+            xr, yr, hr, _ = route.at(float(s_r))
+            car.place(float(xr), float(yr), float(hr))
+            reversing, backed_for, seen_block, block_since, bypass_end = None, None, None, None, -1.0
+            hard_until, swerve_until = -1.0, -1.0
+            on_kerb, last_hit_t, last_touch_t = set(), car.t, car.t
+            ev = "the car was reset onto the route at (%.1f, %.1f)" % (xr, yr)
+            events.append((car.t, ev)); send(car.t, "event", {"text": ev, "kind": "reset"})
+            ctx.log("t %.0f s: %s." % (car.t, ev))
+            pose, v_est = car.pose()
+            x, y, hd = pose
+            s_car = route.nearest(x, y)
         if goal_req is not None:
             g = random_goal(trip.seq[-1]) if goal_req == -1 else goal_req
             if new_trip(g, x, y, s_car):
@@ -1527,8 +1925,27 @@ def drive_city(ctx):
                 pl = pl[sel]
                 if len(pl) > 3000:
                     pl = pl[rng.choice(len(pl), 3000, replace=False)]
-            D.perceive(pl, radar, pose, route)
             last_pl = pl
+            if traffic is not None:                       # the other cars, as the lidars see them
+                try:
+                    tp = traffic.points(car.R_body(), d.xpos[car.cid].copy(), car.ground_at(x, y))
+                    if tp is not None and len(tp):
+                        tp = tp[(tp[:, 0] > front) & (tp[:, 0] < 70.0) & (np.abs(tp[:, 1]) < 18.0)]
+                        if len(tp):
+                            pl = tp if pl is None or not len(pl) else np.vstack([pl, tp])
+                except Exception:
+                    pass
+            D.perceive(pl, radar, pose, route)
+        if traffic is not None and k % 5 == 0:
+            try:
+                traffic.update(5 * car.dt, car.t, (x, y, hd, v_est))
+            except Exception as e:
+                if "traffic" not in why_logged:
+                    why_logged.add("traffic"); ctx.log("Traffic stopped: %s" % e)
+                traffic = None
+            if traffic is not None and live > 0 and car.t - last_traf >= 0.2 - 1e-6:
+                last_traf = car.t
+                send(car.t, "traffic", traffic.message())
         # ---- something standing still in the lane (a block, a barrier, debris): the car stops before it, as it must; if
         # the thing stays where it is and the other lane is free beside it, the car goes round it slowly, the way a driver
         # would (a smooth sidestep into the opposite lane, then back), instead of waiting for ever
@@ -1658,8 +2075,13 @@ def drive_city(ctx):
                 ev = "%s wheel back down at %.0f km/h" % ({"fl": "front left", "fr": "front right", "rl": "rear left", "rr": "rear right"}[w], abs(v_est) * 3.6)
                 events.append((car.t, ev)); send(car.t, "event", {"text": ev, "kind": "kerb_down", "v": round(abs(v_est), 2)})
             on_kerb = up
-            if body and car.t - last_hit_t > 1.5:
-                F_ = max(b_[3] for b_ in body)
+            # a hit is the moment the body strikes something: not again while it stays pressed against it (a car stuck
+            # against a post would otherwise "hit" it every second and a half); a new hit needs 0.6 s free of contact first
+            F_ = max(b_[3] for b_ in body) if body else 0.0
+            fresh = car.t - last_touch_t > 0.6
+            if F_ > 200:
+                last_touch_t = car.t
+            if body and fresh and car.t - last_hit_t > 1.5:
                 if F_ > 600:
                     last_hit_t = car.t
                     bx, by, bz, _ = max(body, key=lambda b_: b_[3])

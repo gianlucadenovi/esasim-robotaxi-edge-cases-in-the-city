@@ -34,6 +34,17 @@ S.on("step", function (dt) {
   var b = findBar();
   if (b && (b !== bar || !sel || !sel.parentNode)) build(b);
   if (b && b.style.display !== "none") b.style.display = "none";
-  var c = current(); if (sel && c && c !== last) { last = c; sel.value = c; }
+  var c = current(); if (sel && c && c !== last) { if (c === "free") freeAt = 2; last = c; sel.value = c; }
+});
+// The free camera starts next to the car (behind it and a little up, looking at it), wherever the car is in the city,
+// instead of at a fixed place far away; from there it flies as usual. (Two frames after the switch, after the engine.)
+var freeAt = 0, V = S.THREE.Vector3;
+S.on("step", function () {
+  if (!freeAt || --freeAt > 0) return;
+  var car = S.root.getObjectByName("car"); if (!car) return;
+  car.updateMatrixWorld(true);
+  var target = car.localToWorld(new V(0, 0, 0.9)), eye = car.localToWorld(new V(3.5, 8.5, 3.2));
+  S.camera.position.copy(eye); S.camera.lookAt(target);
+  if (S.controls && S.controls.target) { S.controls.target.copy(target); if (S.controls.update) S.controls.update(); }
 });
 S.on("stop", function () { if (sel && sel.parentNode) sel.parentNode.removeChild(sel); });

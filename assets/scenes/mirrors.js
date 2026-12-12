@@ -3,7 +3,7 @@
 // drawn into a texture about 15 times a second and laid, left-right flipped as a mirror shows it, on the mirror's glass.
 // The glass is found on the model (its parts named "mirror"); where it is not, at the usual places of the IONIQ 5's.
 // They are drawn only while the view is from the driver's seat (or another camera inside the car).
-var THREE = S.THREE;
+var THREE = S.THREE, KEEP = new WeakMap();
 var host = null, mirrors = [], tries = 0, info = "";
 // [name, centre x, y, z in the car's frame (x left, y back, z up), width, height, yaw outward (deg), pitch (deg)]
 var DEFAULTS = [
@@ -39,7 +39,7 @@ function find() {
       for (var i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i).applyMatrix4(M); bb.expandByPoint(v); }
       for (i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i).applyMatrix4(M); uv[2 * i] = (bb.max.x - v.x) / Math.max(1e-4, bb.max.x - bb.min.x); uv[2 * i + 1] = (v.z - bb.min.z) / Math.max(1e-4, bb.max.z - bb.min.z); }
       g.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
-      m.userData.orig = m.material; m.userData.origGeo = m.geometry; m.userData.mirGeo = g; m.userData.mine = true;
+      KEEP.set(m, { mat: m.material, geo: m.geometry, mirGeo: g }); m.userData.mine = true;   // (kept outside userData: a clone of the car copies userData as JSON)
       glass.push(m); box.union(bb); src = "model";
     });
     var w = d[4], h = d[5], cx = d[1], cy = d[2], cz = d[3];
@@ -71,7 +71,7 @@ S.on("step", function (dt) {
   if (!mirrors.length) { if (tries++ % 30 === 0) find(); if (!mirrors.length) return; }
   var show = inside();
   // outside the car the model's own glass is shown (the live picture is for the driver); added planes are hidden
-  mirrors.forEach(function (m) { m.glass.forEach(function (g) { if (g.userData.orig) { g.material = show ? m.mat : g.userData.orig; g.geometry = show ? g.userData.mirGeo : g.userData.origGeo; } else g.visible = show; }); });
+  mirrors.forEach(function (m) { m.glass.forEach(function (g) { var kp = KEEP.get(g); if (kp) { g.material = show ? m.mat : kp.mat; g.geometry = show ? kp.mirGeo : kp.geo; } else g.visible = show; }); });
   if (!show) return;
   acc += dt || 0.016; if (acc < 1 / 15) return; acc = 0;
   var r = S.renderer, prevT = r.getRenderTarget(), prevS = r.shadowMap.autoUpdate;

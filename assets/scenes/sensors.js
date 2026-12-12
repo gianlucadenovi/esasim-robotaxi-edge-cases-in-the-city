@@ -89,7 +89,7 @@ var NICE = {
 };
 function hex(c) { return "#" + ("00000" + c.toString(16)).slice(-6); }
 var ITEMS = [], GROUPS = [["points", "Lidar points"], ["lidar", "Lidars"], ["radar", "Radars"], ["cam", "Cameras"], ["pos", "Position"]];
-ITEMS.push({ id: "points", group: "points", label: "Live point cloud", note: "the three lidars, coloured by height", color: "#5aa0ff", on: true });
+ITEMS.push({ id: "points", group: "points", label: "Live point cloud", note: "the three lidars, coloured by height", color: "#5aa0ff", on: false });
 SEN.lidars.forEach(function (l) { ITEMS.push({ id: l.name, group: "lidar", label: NICE[l.name][0], note: NICE[l.name][1], color: hex(l.kind === "VLS-128" ? 0xffd34d : 0xff9a3c), make: function () { return lidar(l); } }); });
 SEN.radars.forEach(function (r) { ITEMS.push({ id: r.name, group: "radar", label: NICE[r.name][0], note: NICE[r.name][1], color: hex(r.kind === "FLR4+" ? 0xff4d6d : 0xff6f91), make: function () { return radar(r); } }); });
 SEN.cams.forEach(function (c) { ITEMS.push({ id: c.name, group: "cam", label: NICE[c.name][0], note: Math.round(c.hfov) + "\u00b0 wide" + (NICE[c.name][1] ? " \u00b7 " + NICE[c.name][1] : ""), color: hex(camColor(c.name)), make: function () { return pyramid(c); } }); });
@@ -153,7 +153,7 @@ function sync() {
 }
 sync();
 if (S.el) S.el.appendChild(panel);
-S.scene.userData.lidarPoints = true;
+S.scene.userData.lidarPoints = false;   // off at the start; the panel turns it on
 var pend = true;
 S.on("step", function () { if (pend) { host = S.root.getObjectByName("car"); if (host) { pend = false; ITEMS.forEach(apply); } } });
 S.on("stop", function () { if (panel.parentNode) panel.parentNode.removeChild(panel); ITEMS.forEach(function (it) { if (it.obj && it.obj.parent) it.obj.parent.remove(it.obj); }); });

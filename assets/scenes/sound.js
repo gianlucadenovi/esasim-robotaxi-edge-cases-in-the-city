@@ -60,26 +60,25 @@ function kerb(level) {           // a tyre going up or down a kerb: a soft, low,
   var sg = AC.createGain(); sg.gain.setValueAtTime(0.0001, t); sg.gain.exponentialRampToValueAtTime(0.25 * level, t + 0.015); sg.gain.exponentialRampToValueAtTime(0.001, t + 0.25);
   s.connect(f); f.connect(sg); sg.connect(M); s.start(t, Math.random()); s.stop(t + 0.3);
 }
-function crash(level) {          // the body striking something: a deep bang, crumpling metal, then bits of plastic and glass
+function crash(level) {          // the body striking something: a deep, heavy thud, a low crunch of panels, little else
   if (!ready) return;
-  var t = AC.currentTime, g = AC.createGain(); g.connect(M);
-  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(1.0 * level, t + 0.006); g.gain.exponentialRampToValueAtTime(0.001, t + 0.8);
-  var o = AC.createOscillator(); o.type = "sine"; o.frequency.setValueAtTime(85, t); o.frequency.exponentialRampToValueAtTime(30, t + 0.5);
-  o.connect(g); o.start(t); o.stop(t + 0.9);
-  var s = AC.createBufferSource(); s.buffer = AC.noise; var f = AC.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = 700; f.Q.value = 0.7;
-  var sg = AC.createGain(); sg.gain.setValueAtTime(0.7 * level, t); sg.gain.exponentialRampToValueAtTime(0.001, t + 0.6);
-  s.connect(f); f.connect(sg); sg.connect(M); s.start(t, Math.random()); s.stop(t + 0.7);
-  for (var k = 0; k < 4; k++) {   // metal ringing and crumpling
-    var m = AC.createOscillator(); m.type = "square"; m.frequency.value = 180 + Math.random() * 420;
-    var mf = AC.createBiquadFilter(); mf.type = "bandpass"; mf.frequency.value = 900 + Math.random() * 1200; mf.Q.value = 8;
-    var mg = AC.createGain(), t0 = t + 0.02 + Math.random() * 0.18;
-    mg.gain.setValueAtTime(0.0001, t); mg.gain.setValueAtTime(0.12 * level, t0); mg.gain.exponentialRampToValueAtTime(0.001, t0 + 0.35);
-    m.connect(mf); mf.connect(mg); mg.connect(M); m.start(t); m.stop(t0 + 0.4);
-  }
-  if (level > 0.6) {               // glass and plastic falling
-    var s2 = AC.createBufferSource(); s2.buffer = AC.noise; var h = AC.createBiquadFilter(); h.type = "highpass"; h.frequency.value = 3000;
-    var hg = AC.createGain(); hg.gain.setValueAtTime(0.0001, t); hg.gain.setValueAtTime(0.18 * level, t + 0.08); hg.gain.exponentialRampToValueAtTime(0.001, t + 1.0);
-    s2.connect(h); h.connect(hg); hg.connect(M); s2.start(t, Math.random()); s2.stop(t + 1.1);
+  var t = AC.currentTime, out = AC.createBiquadFilter(); out.type = "lowpass"; out.frequency.value = 1400; out.Q.value = 0.5; out.connect(M);
+  var g = AC.createGain(); g.connect(out);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(1.2 * level, t + 0.008); g.gain.exponentialRampToValueAtTime(0.001, t + 0.9);
+  var o = AC.createOscillator(); o.type = "sine"; o.frequency.setValueAtTime(58, t); o.frequency.exponentialRampToValueAtTime(24, t + 0.55);
+  o.connect(g); o.start(t); o.stop(t + 1.0);
+  var o2 = AC.createOscillator(); o2.type = "triangle"; o2.frequency.setValueAtTime(110, t); o2.frequency.exponentialRampToValueAtTime(45, t + 0.25);
+  var g2 = AC.createGain(); g2.gain.setValueAtTime(0.0001, t); g2.gain.exponentialRampToValueAtTime(0.45 * level, t + 0.006); g2.gain.exponentialRampToValueAtTime(0.001, t + 0.3);
+  o2.connect(g2); g2.connect(out); o2.start(t); o2.stop(t + 0.35);
+  var s = AC.createBufferSource(); s.buffer = AC.noise; var f = AC.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = 320; f.Q.value = 0.8;
+  var sg = AC.createGain(); sg.gain.setValueAtTime(0.9 * level, t); sg.gain.exponentialRampToValueAtTime(0.001, t + 0.5);
+  s.connect(f); f.connect(sg); sg.connect(out); s.start(t, Math.random()); s.stop(t + 0.6);
+  for (var k = 0; k < 3; k++) {   // panels crumpling: low and dull
+    var m = AC.createOscillator(); m.type = "sawtooth"; m.frequency.value = 70 + Math.random() * 110;
+    var mf = AC.createBiquadFilter(); mf.type = "bandpass"; mf.frequency.value = 280 + Math.random() * 380; mf.Q.value = 3;
+    var mg = AC.createGain(), t0 = t + 0.02 + Math.random() * 0.15;
+    mg.gain.setValueAtTime(0.0001, t); mg.gain.setValueAtTime(0.08 * level, t0); mg.gain.exponentialRampToValueAtTime(0.001, t0 + 0.3);
+    m.connect(mf); mf.connect(mg); mg.connect(out); m.start(t); m.stop(t0 + 0.35);
   }
 }
 function tick(hi) {                 // the relay: a short click, "tick" when the lamps light, a lower "tock" when they go out
@@ -134,12 +133,16 @@ S.on("step", function () {
     if (t > now) continue;
     if (now - t < 1.0) {
       var dd = x.data || {};
-      var vv = +dd.v || 3;
-      if (dd.kind === "hit") crash(Math.min(1, 0.35 + (+dd.kn || 1) / 15));
+      var vv = dd.v != null ? +dd.v : 3;
+      if (dd.kind === "hit") {
+        // one crash per strike: a car stuck pressing against something (standing still) makes no new crash
+        if (vv >= 0.5 || t - lastCrashT > 12) { lastCrashT = t; crash(Math.min(1, 0.35 + (+dd.kn || 1) / 15)); }
+      }
       else if (dd.kind === "kerb_up" || dd.kind === "kerb") kerb(Math.min(1, 0.45 + vv / 12));
       else if (dd.kind === "kerb_down") kerb(Math.min(0.85, 0.35 + vv / 15));
     }
   }
   for (i = it.length - 1; i >= 0; i--) { if (it[i].channel === "event" && +it[i].t <= now) { lastEv = Math.max(lastEv, +it[i].t); break; } }
 });
+var lastCrashT = -1e9;
 S.on("stop", function () { if (AC) try { AC.close(); } catch (e) { } });

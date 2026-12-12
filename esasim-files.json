@@ -7,10 +7,31 @@
     "datasets": [],
     "assets": [
         {
+            "path": "LICENSE_224596058",
+            "size": 1216,
+            "sha256": "cdcabaccb2e4bc465d6b4ee6480207b76e4407613cd8eab12529f469cc12dce7",
+            "zip": "assets/LICENSE_224596058",
+            "in": "repo"
+        },
+        {
             "path": "LICENSE_437391185",
             "size": 1193,
             "sha256": "345b61729fb4c8eef514c0f9a70682f0b8a955a3263b2fcd93557f573bdea40d",
             "zip": "assets/LICENSE_437391185",
+            "in": "repo"
+        },
+        {
+            "path": "LICENSE_439646052",
+            "size": 1220,
+            "sha256": "9c43e03bcbd0f1a19455906a2e38cc69b9be2be92141cbb54799ef7e2c40106c",
+            "zip": "assets/LICENSE_439646052",
+            "in": "repo"
+        },
+        {
+            "path": "LICENSE_501325669",
+            "size": 1219,
+            "sha256": "5ce8926669b2ab73a8ce24dad0e5eddf1469a76a9ed19cfd9677e6cc3a44a711",
+            "zip": "assets/LICENSE_501325669",
             "in": "repo"
         },
         {
@@ -35,6 +56,34 @@
             "in": "repo"
         },
         {
+            "path": "LICENSE_938280821",
+            "size": 1230,
+            "sha256": "f5803097a84a86662b1f5bc3849cfe77f36aa426d37a2ce640c5c6a318bc9a29",
+            "zip": "assets/LICENSE_938280821",
+            "in": "repo"
+        },
+        {
+            "path": "README_224596058.md",
+            "size": 3671,
+            "sha256": "a624ed7a3f2212a8006cdc2f5c135543e0d485610d4baacac8810f2e666d573f",
+            "zip": "assets/README_224596058.md",
+            "in": "repo"
+        },
+        {
+            "path": "README_439646052.md",
+            "size": 3587,
+            "sha256": "2debca0440ce387b68f69fb6e01f319ea793107ccf3170e9f081847f67643cc5",
+            "zip": "assets/README_439646052.md",
+            "in": "repo"
+        },
+        {
+            "path": "README_501325669.md",
+            "size": 3758,
+            "sha256": "2e281c76c0c50aaf6ac0f86a2627b50dec189c110c84154b1a1fdbe7c037922f",
+            "zip": "assets/README_501325669.md",
+            "in": "repo"
+        },
+        {
             "path": "README_787685573.md",
             "size": 4890,
             "sha256": "a68c72f642edfa21bb6aa79caba3a4245c0504a3d9defebff371edb896c75786",
@@ -42,10 +91,486 @@
             "in": "repo"
         },
         {
+            "path": "README_938280821.md",
+            "size": 3722,
+            "sha256": "955e4374493c9e8762719f3eabb57f196caa87f83cc48eca0375a94740cc3fb1",
+            "zip": "assets/README_938280821.md",
+            "in": "repo"
+        },
+        {
             "path": "battery-hyundai-e-gmp-77-4-kwh.component_787685573.json",
             "size": 2704,
             "sha256": "941147075dbc9bbce422673e1e54a256796f00e0ebd65d9180f92ea90840d80f",
             "zip": "assets/battery-hyundai-e-gmp-77-4-kwh.component_787685573.json",
+            "in": "repo"
+        },
+        {
+            "path": "bmw_x7.lab_439646052.json",
+            "size": 951,
+            "sha256": "d8d241993a951898d7bdecc4b3181455708d74775b7f5cd6c90ea5f096234249",
+            "zip": "assets/bmw_x7.lab_439646052.json",
+            "in": "repo"
+        },
+        {
+            "path": "bmw_x7_439646052.preview.glb",
+            "size": 13248744,
+            "sha256": "1a06d7c1ef541c4c0f3a4b5e9d65fc727435d7160be3d03e23e8449b0185a9d6",
+            "zip": "assets/bmw_x7_439646052.preview.glb",
+            "in": "repo"
+        },
+        {
+            "path": "bmw_x7_439646052.profile.json",
+            "size": 2464,
+            "sha256": "9e9608a97a1ad88bdb4d90b877bc5aec8764e722ff47b0aea91d72b8604bb75a",
+            "zip": "assets/bmw_x7_439646052.profile.json",
+            "in": "repo"
+        },
+        {
+            "path": "bmw_x7_439646052.xml",
+            "size": 22124,
+            "sha256": "4073d70eca3d8e2fa11bcb4682f843c30e108d5deae5003821e0d407674647f7",
+            "zip": "assets/bmw_x7_439646052.xml",
+            "in": "repo"
+        },
+        {
+            "path": "bmw_x7__Emblema_texture_439646052.png",
+            "size": 56790,
+            "sha256": "0853f61a651b6c4d5f98d10d0e29f264955f8a2cef4e8de8a88f2c8b3632654b",
+            "zip": "assets/bmw_x7__Emblema_texture_439646052.png",
+            "in": "repo"
+        },
+        {
+            "path": "bmw_x7__badges_439646052.png",
+            "size": 7053,
+            "sha256": "496444c38fc3d3b2f57f5331b21aa906d0b3740248ed090774fd9007aea06450",
+            "zip": "assets/bmw_x7__badges_439646052.png",
+            "in": "repo"
+        },
+        {
+            "path": "bmw_x7__baked_Back_lights_439646052.png",
+            "size": 134344,
+            "sha256": "776e704f3797cb530ddb98827ebdf91740fec1c1e33940dbc3dd2bcb7b01c411",
+            "zip": "assets/bmw_x7__baked_Back_lights_439646052.png",
+            "in": "repo"
+        },
+        {
+            "path": "bmw_x7__baked_Back_seat_439646052.png",
+            "size": 461768,
+            "sha256": "649cf4e5e2855e3ee20b5176948e43cb03f700f12e8557561995be0b7d0e685b",
+            "zip": "assets/bmw_x7__baked_Back_seat_439646052.png",
+            "in": "repo"
+        },
+        {
+            "path": "bmw_x7__baked_Potolok_439646052.png",
+            "size": 457981,
+            "sha256": "acbcb3ea838beea32c11fe4d8fba397c1f0b226cc514c5fa3460d947db2757c4",
+            "zip": "assets/bmw_x7__baked_Potolok_439646052.png",
+            "in": "repo"
+        },
+        {
+            "path": "bmw_x7__baked_Tire_439646052.png",
+            "size": 322364,
+            "sha256": "7cba1a706872987acc6a3ae5f4537b6a7a1b90fc07929c615e952d70603fc139",
+            "zip": "assets/bmw_x7__baked_Tire_439646052.png",
+            "in": "repo"
+        },
+        {
+            "path": "bmw_x7__baked_Torpeda_mtl_439646052.png",
+            "size": 485250,
+            "sha256": "3512c113b3719505c0472cd31ff393e3e5cbd622dc466d42fc7837725bf7784f",
+            "zip": "assets/bmw_x7__baked_Torpeda_mtl_439646052.png",
+            "in": "repo"
+        },
+        {
+            "path": "bmw_x7__baked_dveri_439646052.png",
+            "size": 476281,
+            "sha256": "955690d5d8454d7a30ace7cc64bc24ebbbb6b126a7f7dfe51984eb22b6fe9655",
+            "zip": "assets/bmw_x7__baked_dveri_439646052.png",
+            "in": "repo"
+        },
+        {
+            "path": "bmw_x7__baked_front_seats_439646052.png",
+            "size": 532225,
+            "sha256": "36dec06d28e26d57411a75f51f9b098bc847289d6d477a3d7574b48c7caf1ca8",
+            "zip": "assets/bmw_x7__baked_front_seats_439646052.png",
+            "in": "repo"
+        },
+        {
+            "path": "bmw_x7__baked_steering_wheel_tonel_mtl_439646052.png",
+            "size": 551778,
+            "sha256": "b4bb62c320afdb51cfbd9ac1740833227710bffa6addb7baca5bd8426395aa03",
+            "zip": "assets/bmw_x7__baked_steering_wheel_tonel_mtl_439646052.png",
+            "in": "repo"
+        },
+        {
+            "path": "bmw_x7__chassis__Back_lights_emissive_439646052.obj",
+            "size": 101170,
+            "sha256": "bcdb8339a0b1c65f7ff436d9c7890796e29632aa5a0cd83153e2d300f04ae993",
+            "zip": "assets/bmw_x7__chassis__Back_lights_emissive_439646052.obj",
+            "in": "repo"
+        },
+        {
+            "path": "bmw_x7__chassis__Chome_R_439646052.obj",
+            "size": 311057,
+            "sha256": "ec197b567802076f53cb1bc44234cbe99a6e0a19bf8049078fc02ade29c97d34",
+            "zip": "assets/bmw_x7__chassis__Chome_R_439646052.obj",
+            "in": "repo"
+        },
+        {
+            "path": "bmw_x7__chassis__Chrome_S_439646052.obj",
+            "size": 805119,
+            "sha256": "ccf206a19f25a8c133201c4655ff37e38ff74f57fa9117bc6fb6d12fbef726e1",
+            "zip": "assets/bmw_x7__chassis__Chrome_S_439646052.obj",
+            "in": "repo"
+        },
+        {
+            "path": "bmw_x7__chassis__Emblema_texture_439646052.obj",
+            "size": 28648,
+            "sha256": "b9bb5b96f1aa4f489e4eec2ff04c6639d5057f4bd94b19bc6e96277c0b57f92f",
+            "zip": "assets/bmw_x7__chassis__Emblema_texture_439646052.obj",
+            "in": "repo"
+        },
+        {
+            "path": "bmw_x7__chassis__Front_Lights_emissive_439646052.obj",
+            "size": 9429,
+            "sha256": "f18358eed9b8194263b75d7a3a97abd145ff74551b3c02ccc33a176efc1e2ce0",
+            "zip": "assets/bmw_x7__chassis__Front_Lights_emissive_439646052.obj",
+            "in": "repo"
+        },
+        {
+            "path": "bmw_x7__chassis__Front_lights_glass_439646052.obj",
+            "size": 64579,
+            "sha256": "f98cc79bf4a597df6f44574ac0bcce7355322c832fe4862e51235149cf6438f0",
+            "zip": "assets/bmw_x7__chassis__Front_lights_glass_439646052.obj",
+            "in": "repo"
+        },
+        {
+            "path": "bmw_x7__chassis__Front_lights_mat_black_439646052.obj",
+            "size": 185717,
+            "sha256": "d0348438b789798b632ca54238ba881ad0c31c89b04c2a94cc4f2e9c23a57539",
+            "zip": "assets/bmw_x7__chassis__Front_lights_mat_black_439646052.obj",
+            "in": "repo"
+        },
+        {
+            "path": "bmw_x7__chassis__Front_lights_mat_blue_439646052.obj",
+            "size": 83759,
+            "sha256": "d07a7e9e05a428826508936d80fde2694b214813dd25b9efbb33b74ce99175ce",
+            "zip": "assets/bmw_x7__chassis__Front_lights_mat_blue_439646052.obj",
+            "in": "repo"
+        },
+        {
+            "path": "bmw_x7__chassis__Kuzov_1_439646052.obj",
+            "size": 1330031,
+            "sha256": "2420152a58db16e3b4290a922bced95b27c0f343bbce34678bcd49859de401f9",
+            "zip": "assets/bmw_x7__chassis__Kuzov_1_439646052.obj",
+            "in": "repo"
+        },
+        {
+            "path": "bmw_x7__chassis__Kuzov_black_439646052.obj",
+            "size": 217809,
+            "sha256": "b503b29811e14ad513d8ca0ec9b3a2da3a034f4848ab1da4e60bf4e0904ce31e",
+            "zip": "assets/bmw_x7__chassis__Kuzov_black_439646052.obj",
+            "in": "repo"
+        },
+        {
+            "path": "bmw_x7__chassis__MEtal_R_439646052.obj",
+            "size": 66833,
+            "sha256": "a359c45628dd6a63467282a7b16ead63862990c5003fb4bf92a0635a850db7eb",
+            "zip": "assets/bmw_x7__chassis__MEtal_R_439646052.obj",
+            "in": "repo"
+        },
+        {
+            "path": "bmw_x7__chassis__Mirror_439646052.obj",
+            "size": 2884,
+            "sha256": "d1f94fe17ef91873b521a4b5000e3a7a821289a176e6670b35c4cdd5ae435ad5",
+            "zip": "assets/bmw_x7__chassis__Mirror_439646052.obj",
+            "in": "repo"
+        },
+        {
+            "path": "bmw_x7__chassis__Mirror_lights_mat_439646052.obj",
+            "size": 4754,
+            "sha256": "05714bb64ca57d2d0ba1c39f0c174f7667e20964aa68af0e2f7a57a0f0e795a7",
+            "zip": "assets/bmw_x7__chassis__Mirror_lights_mat_439646052.obj",
+            "in": "repo"
+        },
+        {
+            "path": "bmw_x7__chassis__Nomera_439646052.obj",
+            "size": 4072,
+            "sha256": "6e2accb854da227e5de3dac2e1bf2135eb1f959db0d7ad0ca78e0c5a233994ab",
+            "zip": "assets/bmw_x7__chassis__Nomera_439646052.obj",
+            "in": "repo"
+        },
+        {
+            "path": "bmw_x7__chassis__Panarama_glass_439646052.obj",
+            "size": 23751,
+            "sha256": "5da6651ca9858f837f7ecbd6062f44649276f3cd63aef3e8f4ba6e47a4cd8f6a",
+            "zip": "assets/bmw_x7__chassis__Panarama_glass_439646052.obj",
+            "in": "repo"
+        },
+        {
+            "path": "bmw_x7__chassis__Windows_glass_439646052.obj",
+            "size": 86515,
+            "sha256": "ed567bce08605d8fb6378d62fc12abfa621ff4a961842fe38a09d07d08ac5240",
+            "zip": "assets/bmw_x7__chassis__Windows_glass_439646052.obj",
+            "in": "repo"
+        },
+        {
+            "path": "bmw_x7__chassis__badges_439646052.obj",
+            "size": 156137,
+            "sha256": "721c9fdca3f264617fa48eab928989101527054ac32e691d735639fe7b600f5c",
+            "zip": "assets/bmw_x7__chassis__badges_439646052.obj",
+            "in": "repo"
+        },
+        {
+            "path": "bmw_x7__chassis__baked_Back_lights_439646052.obj",
+            "size": 25271,
+            "sha256": "dd322979ea759df3a79caa66863f96198b9c602197b612bb605becd075fbcae2",
+            "zip": "assets/bmw_x7__chassis__baked_Back_lights_439646052.obj",
+            "in": "repo"
+        },
+        {
+            "path": "bmw_x7__chassis__baked_Back_seat_439646052.obj",
+            "size": 127335,
+            "sha256": "419e1b8172bbef7aa72915733f164799479f2f13f56a3a0331dbe7421d4cad00",
+            "zip": "assets/bmw_x7__chassis__baked_Back_seat_439646052.obj",
+            "in": "repo"
+        },
+        {
+            "path": "bmw_x7__chassis__baked_Potolok_439646052.obj",
+            "size": 377773,
+            "sha256": "1d4f3a5fa16e4ade8aef626fbec2cd9a095151218db0638f7634d0c71699f3f1",
+            "zip": "assets/bmw_x7__chassis__baked_Potolok_439646052.obj",
+            "in": "repo"
+        },
+        {
+            "path": "bmw_x7__chassis__baked_Torpeda_mtl_439646052.obj",
+            "size": 151583,
+            "sha256": "db2dc74dfc80cfd22f585fefc29b25b633270d4a8282ca797557320042b93902",
+            "zip": "assets/bmw_x7__chassis__baked_Torpeda_mtl_439646052.obj",
+            "in": "repo"
+        },
+        {
+            "path": "bmw_x7__chassis__baked_dveri_439646052.obj",
+            "size": 693007,
+            "sha256": "29ba32e29af38ca1cba9cd4fea74490b52c7ed75061aa7f06b211a855d7c8d4a",
+            "zip": "assets/bmw_x7__chassis__baked_dveri_439646052.obj",
+            "in": "repo"
+        },
+        {
+            "path": "bmw_x7__chassis__baked_front_seats_439646052.obj",
+            "size": 413523,
+            "sha256": "d6c8f71faff77502843a2db79595a74527f57a3cfdf653ec367da5877bf99722",
+            "zip": "assets/bmw_x7__chassis__baked_front_seats_439646052.obj",
+            "in": "repo"
+        },
+        {
+            "path": "bmw_x7__chassis__baked_steering_wheel_tonel_mtl_439646052.obj",
+            "size": 189588,
+            "sha256": "d8e5c14658609eb2a53a446d5028c42dd229b08e515a50bd78fdcf0809d7d781",
+            "zip": "assets/bmw_x7__chassis__baked_steering_wheel_tonel_mtl_439646052.obj",
+            "in": "repo"
+        },
+        {
+            "path": "bmw_x7__chassis__carpaint_439646052.obj",
+            "size": 1975130,
+            "sha256": "da3e9dee5d72cd8c97b579c789b8acf4bf258ee47e0e16a5d8259c327cae3f55",
+            "zip": "assets/bmw_x7__chassis__carpaint_439646052.obj",
+            "in": "repo"
+        },
+        {
+            "path": "bmw_x7__chassis__chassis_439646052.obj",
+            "size": 438934,
+            "sha256": "d08515255582c141874c0768f0cb06b9873ba96498e743498121e53318836243",
+            "zip": "assets/bmw_x7__chassis__chassis_439646052.obj",
+            "in": "repo"
+        },
+        {
+            "path": "bmw_x7__chassis__light_439646052.obj",
+            "size": 8868,
+            "sha256": "30964732715efa951c138ed424d13b979344bca59beafc867dd5eacc123377a2",
+            "zip": "assets/bmw_x7__chassis__light_439646052.obj",
+            "in": "repo"
+        },
+        {
+            "path": "bmw_x7__chassis__light_glass_439646052.obj",
+            "size": 20462,
+            "sha256": "d04dd31b6145e28947b748ab804791c94e2dde2b0709a746c0425b71228c262d",
+            "zip": "assets/bmw_x7__chassis__light_glass_439646052.obj",
+            "in": "repo"
+        },
+        {
+            "path": "bmw_x7__chassis__red_emiss_439646052.obj",
+            "size": 23052,
+            "sha256": "4724d85618f95ff759c98acf5e6645cff3fb91c46d81e5c17866ecf58abb8ddf",
+            "zip": "assets/bmw_x7__chassis__red_emiss_439646052.obj",
+            "in": "repo"
+        },
+        {
+            "path": "bmw_x7__knuckle_fl__Koleso_support_439646052.obj",
+            "size": 69202,
+            "sha256": "8ad2b6b9d45726e7181cd2cf8291222532efff038bcbc7f1f4577e64f7f0f60c",
+            "zip": "assets/bmw_x7__knuckle_fl__Koleso_support_439646052.obj",
+            "in": "repo"
+        },
+        {
+            "path": "bmw_x7__knuckle_fr__Koleso_support_439646052.obj",
+            "size": 71164,
+            "sha256": "6a7b4547e5395c77995cafef2469b7fc84a6cb8a86fc6791edf2f0b65e2e2846",
+            "zip": "assets/bmw_x7__knuckle_fr__Koleso_support_439646052.obj",
+            "in": "repo"
+        },
+        {
+            "path": "bmw_x7__knuckle_rl__Koleso_support_439646052.obj",
+            "size": 67309,
+            "sha256": "cb6344b5ccb5350dfa59365b7272fcac0437e7b28c4d9a0e6e7e6db0477d67f1",
+            "zip": "assets/bmw_x7__knuckle_rl__Koleso_support_439646052.obj",
+            "in": "repo"
+        },
+        {
+            "path": "bmw_x7__knuckle_rr__Koleso_support_439646052.obj",
+            "size": 69309,
+            "sha256": "05e3c5b1ee80f15c43abb0cb11b84f4c9bff387e8e7a89bb9bd0a2619a57fef8",
+            "zip": "assets/bmw_x7__knuckle_rr__Koleso_support_439646052.obj",
+            "in": "repo"
+        },
+        {
+            "path": "bmw_x7__wheel_fl__Chome_R_439646052.obj",
+            "size": 37086,
+            "sha256": "9421d67949d41680f0c931839144aaf93f7124613961fd31633a69904bfb4b47",
+            "zip": "assets/bmw_x7__wheel_fl__Chome_R_439646052.obj",
+            "in": "repo"
+        },
+        {
+            "path": "bmw_x7__wheel_fl__Emblema_texture_439646052.obj",
+            "size": 14202,
+            "sha256": "ea5a52ee2e1a38a24952f67abdee63bed61781947dce62c4829b55ca8a12f0b2",
+            "zip": "assets/bmw_x7__wheel_fl__Emblema_texture_439646052.obj",
+            "in": "repo"
+        },
+        {
+            "path": "bmw_x7__wheel_fl__Koleso_tormoz_disk_mat_439646052.obj",
+            "size": 3306,
+            "sha256": "0a327a40b346439b3bee21b1070a072fe1773d49e2e18e3fadd2f011a48ba840",
+            "zip": "assets/bmw_x7__wheel_fl__Koleso_tormoz_disk_mat_439646052.obj",
+            "in": "repo"
+        },
+        {
+            "path": "bmw_x7__wheel_fl__MEtal_R_439646052.obj",
+            "size": 251356,
+            "sha256": "381fcc5ea240605c834bd8f630af3a468a46e88150c7962b403d027dd107176e",
+            "zip": "assets/bmw_x7__wheel_fl__MEtal_R_439646052.obj",
+            "in": "repo"
+        },
+        {
+            "path": "bmw_x7__wheel_fl__baked_Tire_439646052.obj",
+            "size": 107450,
+            "sha256": "441c9248f8442fb0f0e5d81cf98f4be869abc44966fbd3ee1570829e2cf31d73",
+            "zip": "assets/bmw_x7__wheel_fl__baked_Tire_439646052.obj",
+            "in": "repo"
+        },
+        {
+            "path": "bmw_x7__wheel_fr__Chome_R_439646052.obj",
+            "size": 38256,
+            "sha256": "8b473d544be0754e200e06a6507639de9ebc68a86c40e6b2c136266e33b7cc86",
+            "zip": "assets/bmw_x7__wheel_fr__Chome_R_439646052.obj",
+            "in": "repo"
+        },
+        {
+            "path": "bmw_x7__wheel_fr__Emblema_texture_439646052.obj",
+            "size": 14482,
+            "sha256": "fac2f08a1d47882fbae1e76f70fa7d8a1458ab199663b75855fc3353614511fb",
+            "zip": "assets/bmw_x7__wheel_fr__Emblema_texture_439646052.obj",
+            "in": "repo"
+        },
+        {
+            "path": "bmw_x7__wheel_fr__Koleso_tormoz_disk_mat_439646052.obj",
+            "size": 3414,
+            "sha256": "64b0196854f1bd5d0f0b6c37191052dff0eb2f36e18e5a25553caeaa7c722894",
+            "zip": "assets/bmw_x7__wheel_fr__Koleso_tormoz_disk_mat_439646052.obj",
+            "in": "repo"
+        },
+        {
+            "path": "bmw_x7__wheel_fr__MEtal_R_439646052.obj",
+            "size": 257681,
+            "sha256": "9211739ad65081d40fc5ad36352cc5e2367172849195e3572c132f1c0ed3eec2",
+            "zip": "assets/bmw_x7__wheel_fr__MEtal_R_439646052.obj",
+            "in": "repo"
+        },
+        {
+            "path": "bmw_x7__wheel_fr__baked_Tire_439646052.obj",
+            "size": 107642,
+            "sha256": "5716c29a7f560f5781c8ff42027f6842bc9a06828d17c53854e02d22a39ea9e6",
+            "zip": "assets/bmw_x7__wheel_fr__baked_Tire_439646052.obj",
+            "in": "repo"
+        },
+        {
+            "path": "bmw_x7__wheel_rl__Chome_R_439646052.obj",
+            "size": 37086,
+            "sha256": "3118874ccf32eb175557d3ddcea97ddbf0262ccae5e20afec43df8659e758e19",
+            "zip": "assets/bmw_x7__wheel_rl__Chome_R_439646052.obj",
+            "in": "repo"
+        },
+        {
+            "path": "bmw_x7__wheel_rl__Emblema_texture_439646052.obj",
+            "size": 14202,
+            "sha256": "fed9886a77247ad1c8e8be0a7e3f54c2ef22032365f7ee75af21cb0ad7849ec9",
+            "zip": "assets/bmw_x7__wheel_rl__Emblema_texture_439646052.obj",
+            "in": "repo"
+        },
+        {
+            "path": "bmw_x7__wheel_rl__Koleso_tormoz_disk_mat_439646052.obj",
+            "size": 3306,
+            "sha256": "8e1459b3deccf6adc7c00b9e8f0cb3d8ecd6e8202ef57ec9d941265239cb1e40",
+            "zip": "assets/bmw_x7__wheel_rl__Koleso_tormoz_disk_mat_439646052.obj",
+            "in": "repo"
+        },
+        {
+            "path": "bmw_x7__wheel_rl__MEtal_R_439646052.obj",
+            "size": 251406,
+            "sha256": "1c5c64a04b57aab296a4336e621b3b214661cd95080d68d6c8fd7458d42083b1",
+            "zip": "assets/bmw_x7__wheel_rl__MEtal_R_439646052.obj",
+            "in": "repo"
+        },
+        {
+            "path": "bmw_x7__wheel_rl__baked_Tire_439646052.obj",
+            "size": 107450,
+            "sha256": "c98066e850d9fc0fb5fc5ed2ec71c5f349882c15c8ea51baad46c93f0bca624d",
+            "zip": "assets/bmw_x7__wheel_rl__baked_Tire_439646052.obj",
+            "in": "repo"
+        },
+        {
+            "path": "bmw_x7__wheel_rr__Chome_R_439646052.obj",
+            "size": 38256,
+            "sha256": "96f95e3032c03ec856211e71cc0325678d235f3390a278e448e0b11d71afd111",
+            "zip": "assets/bmw_x7__wheel_rr__Chome_R_439646052.obj",
+            "in": "repo"
+        },
+        {
+            "path": "bmw_x7__wheel_rr__Emblema_texture_439646052.obj",
+            "size": 14466,
+            "sha256": "0fdbcc1f8fe72964e9a0b5718a5d55f57dab5428997ec9cc4bee5ae15cd59864",
+            "zip": "assets/bmw_x7__wheel_rr__Emblema_texture_439646052.obj",
+            "in": "repo"
+        },
+        {
+            "path": "bmw_x7__wheel_rr__Koleso_tormoz_disk_mat_439646052.obj",
+            "size": 3414,
+            "sha256": "a4a1f55695ec670726d77e06a447740791d65a5cb64fc00bd4b6e4a22f114cc8",
+            "zip": "assets/bmw_x7__wheel_rr__Koleso_tormoz_disk_mat_439646052.obj",
+            "in": "repo"
+        },
+        {
+            "path": "bmw_x7__wheel_rr__MEtal_R_439646052.obj",
+            "size": 257711,
+            "sha256": "0bcc43375ef86c16a4bb894263c73b54444fa2cf85931148a3b15b43664f7c1e",
+            "zip": "assets/bmw_x7__wheel_rr__MEtal_R_439646052.obj",
+            "in": "repo"
+        },
+        {
+            "path": "bmw_x7__wheel_rr__baked_Tire_439646052.obj",
+            "size": 107642,
+            "sha256": "8541d52fbfce04edc65d69851ab2cb1528547d07b2c6c9eb31486f55639bc88b",
+            "zip": "assets/bmw_x7__wheel_rr__baked_Tire_439646052.obj",
             "in": "repo"
         },
         {
@@ -378,10 +903,38 @@
             "in": "repo"
         },
         {
+            "path": "cover_224596058.webp",
+            "size": 25908,
+            "sha256": "ccf63dc9b6918983e5dc69d40d0421e532377e74c3a4f11554e693fbd6474ec1",
+            "zip": "assets/cover_224596058.webp",
+            "in": "repo"
+        },
+        {
+            "path": "cover_439646052.webp",
+            "size": 33098,
+            "sha256": "05c5f2b4ca4135a1d4895f0cb7aee27ed13393b2a20fb948428ab697784eea75",
+            "zip": "assets/cover_439646052.webp",
+            "in": "repo"
+        },
+        {
+            "path": "cover_501325669.webp",
+            "size": 36160,
+            "sha256": "82219ec38c49320c860cdbbd7a9a76d46fa76fe562457a5f76a2d2e9b0859fb4",
+            "zip": "assets/cover_501325669.webp",
+            "in": "repo"
+        },
+        {
             "path": "cover_787685573.webp",
             "size": 37260,
             "sha256": "b77320fa19d235e523b3756ef914398ef50102f5bf0600306218e7875af46989",
             "zip": "assets/cover_787685573.webp",
+            "in": "repo"
+        },
+        {
+            "path": "cover_938280821.webp",
+            "size": 38246,
+            "sha256": "5f2aae3050baacb79c8693038ed457075bd10ef0422922a0a36548f97d79655f",
+            "zip": "assets/cover_938280821.webp",
             "in": "repo"
         },
         {
@@ -424,6 +977,673 @@
             "size": 3157,
             "sha256": "c4e3e6ffbc9e4ff8bf86a7710451941e097d4d16b2efa3cb2050446713a4e08c",
             "zip": "assets/gnss-imu-aptiv-gvpm.component_787685573.json",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival.lab_224596058.json",
+            "size": 1057,
+            "sha256": "a9703a5a9bf0bdcc1cebf4b64906a07f24200b1bd6823f6eb299a78bf3d12e1a",
+            "zip": "assets/kia_carnival.lab_224596058.json",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival_224596058.preview.glb",
+            "size": 23956644,
+            "sha256": "1e8cf371930bbf9111e0614f11bdad6b18e7aafdef59343cb6e0ab89f71fee77",
+            "zip": "assets/kia_carnival_224596058.preview.glb",
+            "in": "release",
+            "tag": "esasim-files",
+            "asset": "asset--kia_carnival_224596058.preview.glb"
+        },
+        {
+            "path": "kia_carnival_224596058.profile.json",
+            "size": 2451,
+            "sha256": "093f99815c0153785adee40871cdbfbf96d191fcdb9a76edc39c5001f649b094",
+            "zip": "assets/kia_carnival_224596058.profile.json",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival_224596058.xml",
+            "size": 29666,
+            "sha256": "8b560dd62c5c389fed34180aa01c847e2c00641996fea82f942204a884bc7f0c",
+            "zip": "assets/kia_carnival_224596058.xml",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__chassis__light_drl_199560345_0_224596058.obj",
+            "size": 26830,
+            "sha256": "0d3964d747f3f71d9519f506e378753a62c07aa13aa9efbe8cf141773b99b8fa",
+            "zip": "assets/kia_carnival__chassis__light_drl_199560345_0_224596058.obj",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__chassis__light_drl_199560345_1_224596058.obj",
+            "size": 7846,
+            "sha256": "c642cf3d32d14d714dea66e3debdbd82db1aa69eb72fc3ae6bc6da929b726f3c",
+            "zip": "assets/kia_carnival__chassis__light_drl_199560345_1_224596058.obj",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__chassis__light_drl_199560345_224596058.obj",
+            "size": 11111,
+            "sha256": "c79a1a1bb05301c79ab0f1fef53c44a11335e1757861892eee208aa2e87a9c22",
+            "zip": "assets/kia_carnival__chassis__light_drl_199560345_224596058.obj",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__chassis__light_drl_199560345_2_224596058.obj",
+            "size": 7846,
+            "sha256": "c642cf3d32d14d714dea66e3debdbd82db1aa69eb72fc3ae6bc6da929b726f3c",
+            "zip": "assets/kia_carnival__chassis__light_drl_199560345_2_224596058.obj",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__chassis__light_drl_199560345_4_224596058.obj",
+            "size": 29696,
+            "sha256": "da6920deedb80fa7e76c154b89592ea6a8b2140cca33c849c1c8aebda5b54b06",
+            "zip": "assets/kia_carnival__chassis__light_drl_199560345_4_224596058.obj",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__chassis__light_drl_199560345_5_224596058.obj",
+            "size": 34626,
+            "sha256": "61c508baf0e6aee69cf615e9478734f8ba425841f30c7c916040fea9b8c8522a",
+            "zip": "assets/kia_carnival__chassis__light_drl_199560345_5_224596058.obj",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__chassis__light_drl_199560345_6_224596058.obj",
+            "size": 14829,
+            "sha256": "b7185365555638191fff9f26a00898f768ee26b8063791e7d5d25a783976667e",
+            "zip": "assets/kia_carnival__chassis__light_drl_199560345_6_224596058.obj",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__chassis__mat_199247464_0_224596058.obj",
+            "size": 317234,
+            "sha256": "1311f9a84ece724c674fefedbda99119f34c2347a36ea67233c9b612ee6ebb08",
+            "zip": "assets/kia_carnival__chassis__mat_199247464_0_224596058.obj",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__chassis__mat_199247464_224596058.obj",
+            "size": 1345271,
+            "sha256": "766440a13524ef0413ad448a8f270a224b3e2e31a3226bfe40c968fff713ac11",
+            "zip": "assets/kia_carnival__chassis__mat_199247464_224596058.obj",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__chassis__mat_199247472_224596058.obj",
+            "size": 954659,
+            "sha256": "277e6c8d66819fb641cfbf2c3cd48ac441f7fe02542538c3bd28cdb546262da4",
+            "zip": "assets/kia_carnival__chassis__mat_199247472_224596058.obj",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__chassis__mat_199247473_224596058.obj",
+            "size": 448785,
+            "sha256": "80e661230a6ccb33429312e1f1a6e68d84e00ccfcc60de406dc013885ccccb67",
+            "zip": "assets/kia_carnival__chassis__mat_199247473_224596058.obj",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__chassis__mat_199247480_224596058.obj",
+            "size": 34967,
+            "sha256": "9e1ad709401304662938a5fb68bdddb1c4b6d5787a78b9a368cc556f70cd4b6c",
+            "zip": "assets/kia_carnival__chassis__mat_199247480_224596058.obj",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__chassis__mat_199247494_224596058.obj",
+            "size": 23193,
+            "sha256": "39bb037043ab6b17135986ce64ddd5518b8e7501510375b3efea1835851fa4c3",
+            "zip": "assets/kia_carnival__chassis__mat_199247494_224596058.obj",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__chassis__mat_199247496_uvless_224596058.obj",
+            "size": 3315,
+            "sha256": "3939c6e97d3045a62f6d80291c19b45372c21541565d294c4bf5b28c1ca5af99",
+            "zip": "assets/kia_carnival__chassis__mat_199247496_uvless_224596058.obj",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__chassis__mat_199247505_224596058.obj",
+            "size": 56065,
+            "sha256": "d606a5697adff782e73c435536007fe2ce29e758f5e55ab4f4a7659095756247",
+            "zip": "assets/kia_carnival__chassis__mat_199247505_224596058.obj",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__chassis__mat_199247512_0_224596058.obj",
+            "size": 4876,
+            "sha256": "201b7326631966f558cd1e8bca4344c5b8b524f0bd3df0a3535a912ecd25c1c4",
+            "zip": "assets/kia_carnival__chassis__mat_199247512_0_224596058.obj",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__chassis__mat_199247512_224596058.obj",
+            "size": 67550,
+            "sha256": "12530c77c192d1fc40dbba6ba6f4aa5a7d9866cca4c6e17a06dcceb666673d54",
+            "zip": "assets/kia_carnival__chassis__mat_199247512_224596058.obj",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__chassis__mat_199247514_224596058.obj",
+            "size": 2172,
+            "sha256": "0fdbf35cf7763803cdab82176b3ee37c3358f49e7382879f85e64c4823a0ee47",
+            "zip": "assets/kia_carnival__chassis__mat_199247514_224596058.obj",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__chassis__mat_199247537_224596058.obj",
+            "size": 23576,
+            "sha256": "1f67bdee8e6499230e1b795d9b0266a51c882ba14fd9d80b6539f849eb809651",
+            "zip": "assets/kia_carnival__chassis__mat_199247537_224596058.obj",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__chassis__mat_199247542_0_224596058.obj",
+            "size": 29967,
+            "sha256": "07f77f6231129231a11854176fb6384855c047b8904da9bc38b51304362830d6",
+            "zip": "assets/kia_carnival__chassis__mat_199247542_0_224596058.obj",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__chassis__mat_199247542_1_224596058.obj",
+            "size": 44583,
+            "sha256": "a8dcee9aec62bcada6cce135c2335c8cda73fb470c47da82726d71d7833654ca",
+            "zip": "assets/kia_carnival__chassis__mat_199247542_1_224596058.obj",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__chassis__mat_199247542_224596058.obj",
+            "size": 42247,
+            "sha256": "653d9fdcb92c9a9d3d9554df5d2b6cfa442cdc77e640d081364b52307fba8450",
+            "zip": "assets/kia_carnival__chassis__mat_199247542_224596058.obj",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__chassis__mat_199247542_28_224596058.obj",
+            "size": 19144,
+            "sha256": "c861c50d31bd722a73626ef6e3a5ca3e4be77d05b645db86c788304bf514e6eb",
+            "zip": "assets/kia_carnival__chassis__mat_199247542_28_224596058.obj",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__chassis__mat_199247542_29_224596058.obj",
+            "size": 5444,
+            "sha256": "961e1af5084032373dfe5706b8e887a4745a7a0aae28bc6c9c29b87bfa6698b5",
+            "zip": "assets/kia_carnival__chassis__mat_199247542_29_224596058.obj",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__chassis__mat_199247542_2_224596058.obj",
+            "size": 11111,
+            "sha256": "c79a1a1bb05301c79ab0f1fef53c44a11335e1757861892eee208aa2e87a9c22",
+            "zip": "assets/kia_carnival__chassis__mat_199247542_2_224596058.obj",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__chassis__mat_199247542_30_224596058.obj",
+            "size": 5635,
+            "sha256": "5286293cf4ec39390588d2c235989ce4d7c91c619d855ae805a1c2220ea004c2",
+            "zip": "assets/kia_carnival__chassis__mat_199247542_30_224596058.obj",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__chassis__mat_199247542_31_224596058.obj",
+            "size": 65106,
+            "sha256": "a1075643737f49078b7d9aa76d5cc1f8e6499ca22038666b25df06e0cd15eb1d",
+            "zip": "assets/kia_carnival__chassis__mat_199247542_31_224596058.obj",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__chassis__mat_199247542_32_224596058.obj",
+            "size": 14829,
+            "sha256": "b7185365555638191fff9f26a00898f768ee26b8063791e7d5d25a783976667e",
+            "zip": "assets/kia_carnival__chassis__mat_199247542_32_224596058.obj",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__chassis__mat_199247542_3_224596058.obj",
+            "size": 180002,
+            "sha256": "75ec1891f28111d0e82aef0867d6e63d731e09190c231805e9453bacda0329fc",
+            "zip": "assets/kia_carnival__chassis__mat_199247542_3_224596058.obj",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__chassis__mat_199247542_4_224596058.obj",
+            "size": 25346,
+            "sha256": "c19203037fd956fd3698b0115259c206c9e80e9d965ef448c3bdfd5668c9f375",
+            "zip": "assets/kia_carnival__chassis__mat_199247542_4_224596058.obj",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__chassis__mat_199247542_5_224596058.obj",
+            "size": 58569,
+            "sha256": "269aade63e9fcfa91e42c1c6e5404f9d34023c3f3a7cd340c238edaaf1db1e91",
+            "zip": "assets/kia_carnival__chassis__mat_199247542_5_224596058.obj",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__chassis__mat_199247542_6_224596058.obj",
+            "size": 11311,
+            "sha256": "81c9d87e086fa2c9593ec83d4e0ceadf719f319ae5c8898aeb5a04ee6b18ff5f",
+            "zip": "assets/kia_carnival__chassis__mat_199247542_6_224596058.obj",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__chassis__mat_199247542_7_224596058.obj",
+            "size": 2133,
+            "sha256": "f06e56619dad80e8117dcdfa5012972e76113d2955dabcca9ac13edaa25b2e21",
+            "zip": "assets/kia_carnival__chassis__mat_199247542_7_224596058.obj",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__chassis__mat_199247542_8_224596058.obj",
+            "size": 26830,
+            "sha256": "0d3964d747f3f71d9519f506e378753a62c07aa13aa9efbe8cf141773b99b8fa",
+            "zip": "assets/kia_carnival__chassis__mat_199247542_8_224596058.obj",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__chassis__mat_199247542_9_224596058.obj",
+            "size": 7846,
+            "sha256": "c642cf3d32d14d714dea66e3debdbd82db1aa69eb72fc3ae6bc6da929b726f3c",
+            "zip": "assets/kia_carnival__chassis__mat_199247542_9_224596058.obj",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__chassis__mat_199247547_224596058.obj",
+            "size": 38296,
+            "sha256": "6e262af23997aa513772ea80526001a19092a37e56078bd641a05e59a7832d03",
+            "zip": "assets/kia_carnival__chassis__mat_199247547_224596058.obj",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__chassis__mat_199247551_224596058.obj",
+            "size": 140284,
+            "sha256": "1543c6a6ef3b6bc6c598890b6240f538db7d64209e11e3cb2ef0c223ae63c384",
+            "zip": "assets/kia_carnival__chassis__mat_199247551_224596058.obj",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__chassis__mat_199651213_224596058.obj",
+            "size": 434633,
+            "sha256": "1b10c6963256fdefdc86fc4a2cb4ed0c9c0c674f88c119d6bffb2fae4de0f365",
+            "zip": "assets/kia_carnival__chassis__mat_199651213_224596058.obj",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__chassis__mat_200102849_uvless_0_224596058.obj",
+            "size": 1947221,
+            "sha256": "eace78a9e36bf3c6739921cedea2dd3ee1219f2a8d8df825233b915721a5612d",
+            "zip": "assets/kia_carnival__chassis__mat_200102849_uvless_0_224596058.obj",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__chassis__mat_200102849_uvless_1_224596058.obj",
+            "size": 1517165,
+            "sha256": "25ec8e1b936fcd30aa36b164d8f9aa6fd3001edfc2bc1a3ec8545a7fa25540b5",
+            "zip": "assets/kia_carnival__chassis__mat_200102849_uvless_1_224596058.obj",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__chassis__mat_200102849_uvless_224596058.obj",
+            "size": 4435910,
+            "sha256": "2e8c1e161b6bda1e4e45021739ef5763c392486eca3b533c30f123eb1d7923c9",
+            "zip": "assets/kia_carnival__chassis__mat_200102849_uvless_224596058.obj",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__chassis__mat_203703430_224596058.obj",
+            "size": 1068942,
+            "sha256": "171ecfe695c4c581e5c92dcfb5f2b5079674fedb0d9722fa1e138c9d8a14ff8a",
+            "zip": "assets/kia_carnival__chassis__mat_203703430_224596058.obj",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__knuckle_fl__mat_199247470_224596058.obj",
+            "size": 86138,
+            "sha256": "7285696191135ba19d60d9b19ff41f89711019c6652b38fa05fe24ae48e8eccd",
+            "zip": "assets/kia_carnival__knuckle_fl__mat_199247470_224596058.obj",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__knuckle_fr__mat_199247470_224596058.obj",
+            "size": 87742,
+            "sha256": "33ffa1ba8470251e4459527a45a049055b9cdb0cffdea446aed37a62b6b57d49",
+            "zip": "assets/kia_carnival__knuckle_fr__mat_199247470_224596058.obj",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__knuckle_rl__mat_199247470_224596058.obj",
+            "size": 42152,
+            "sha256": "cce26acf11a732c2b23aa50020c93549bf0303e79f3f406012b9543f4598130b",
+            "zip": "assets/kia_carnival__knuckle_rl__mat_199247470_224596058.obj",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__knuckle_rr__mat_199247470_224596058.obj",
+            "size": 42954,
+            "sha256": "48e42e45a958f1476be33ec1e36c8dee0d3b8f889cd0cd0f147ff21e651df32d",
+            "zip": "assets/kia_carnival__knuckle_rr__mat_199247470_224596058.obj",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__light_drl_199560345_0_224596058.png",
+            "size": 2959,
+            "sha256": "87b2a53f73688878b6687a98482389d8dd1306bc0f9e5ea5bf77f45d5159a51b",
+            "zip": "assets/kia_carnival__light_drl_199560345_0_224596058.png",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__light_drl_199560345_1_224596058.png",
+            "size": 1702,
+            "sha256": "47f7b4ff6e9bcbc05eaf2975707cc8d5397a7d6af4d680a7b798345565d20fa5",
+            "zip": "assets/kia_carnival__light_drl_199560345_1_224596058.png",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__light_drl_199560345_224596058.png",
+            "size": 2003,
+            "sha256": "3097dfd1e66afec242661e291df8459d9a79b6c477ed3f996cf7bff7e1b6b6c7",
+            "zip": "assets/kia_carnival__light_drl_199560345_224596058.png",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__light_drl_199560345_2_224596058.png",
+            "size": 39820,
+            "sha256": "17b2fbddb6a0dcb8e994502aa1635d34ca3e1699433d8038e1c7d74ef23ff3d5",
+            "zip": "assets/kia_carnival__light_drl_199560345_2_224596058.png",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__light_drl_199560345_4_224596058.png",
+            "size": 53390,
+            "sha256": "16cf8cb96916e9b7741940741d075982c3a342d6b25603b663ad947000fd0ebf",
+            "zip": "assets/kia_carnival__light_drl_199560345_4_224596058.png",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__light_drl_199560345_5_224596058.png",
+            "size": 202946,
+            "sha256": "7f940e150d6129211f5a91a9f9996e7fb2825f0ceaf2b19af4a0d27fc1e8e4f6",
+            "zip": "assets/kia_carnival__light_drl_199560345_5_224596058.png",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__light_drl_199560345_6_224596058.png",
+            "size": 4263,
+            "sha256": "b6b6b51cb5307a911715c4cb62f2037ed24f71bfa75a111c1e22a37640c7733e",
+            "zip": "assets/kia_carnival__light_drl_199560345_6_224596058.png",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__mat_199247542_0_224596058.png",
+            "size": 48770,
+            "sha256": "aa4d042b5438e095d734dc2c1f53c17e2e1870d3baeee45a9060a1c0d88b11f8",
+            "zip": "assets/kia_carnival__mat_199247542_0_224596058.png",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__mat_199247542_1_224596058.png",
+            "size": 50404,
+            "sha256": "8597139db8ddd8366e2ca4b8a06c8cfd786c3a41265dff45576449c561060aea",
+            "zip": "assets/kia_carnival__mat_199247542_1_224596058.png",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__mat_199247542_224596058.png",
+            "size": 52317,
+            "sha256": "8a9096e5858775105f877886994b429110f90ed7be19ad120466990631927322",
+            "zip": "assets/kia_carnival__mat_199247542_224596058.png",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__mat_199247542_28_224596058.png",
+            "size": 9346,
+            "sha256": "35648feff521d80029fb66f847f143f65875bd8edb3cbc4f361e6e632dc88625",
+            "zip": "assets/kia_carnival__mat_199247542_28_224596058.png",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__mat_199247542_29_224596058.png",
+            "size": 2176,
+            "sha256": "8e97f747e8aab1d1770caf63e3dd61c10506e0861a3dd42e0e88599767924de9",
+            "zip": "assets/kia_carnival__mat_199247542_29_224596058.png",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__mat_199247542_2_224596058.png",
+            "size": 13280,
+            "sha256": "6881d5985f18e5fee91bd133e1af6ef104b0e7f9f5176cc21b7f2e41fca15f32",
+            "zip": "assets/kia_carnival__mat_199247542_2_224596058.png",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__mat_199247542_30_224596058.png",
+            "size": 3682,
+            "sha256": "97b3fed327480324de48448a2082a55c98de820894e757cdc7daad17d73b5b51",
+            "zip": "assets/kia_carnival__mat_199247542_30_224596058.png",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__mat_199247542_31_224596058.png",
+            "size": 45514,
+            "sha256": "3078873a73715c7aa918b8c10c6a9d8ac2f30d326735cc90655f89fbcf1e65b1",
+            "zip": "assets/kia_carnival__mat_199247542_31_224596058.png",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__mat_199247542_32_224596058.png",
+            "size": 3979,
+            "sha256": "b34c169e469804053b8e198c8222e403b4b4892613c2d9d9acf2de43d4639266",
+            "zip": "assets/kia_carnival__mat_199247542_32_224596058.png",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__mat_199247542_3_224596058.png",
+            "size": 79923,
+            "sha256": "62aa851532b324a115e2bf57bca095fc40e69190153686dc0e407238cf549dc6",
+            "zip": "assets/kia_carnival__mat_199247542_3_224596058.png",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__mat_199247542_4_224596058.png",
+            "size": 63037,
+            "sha256": "38139ecf9b740acbadaf2fa008650aae276f0611fae0504b4434eb18a93fb44d",
+            "zip": "assets/kia_carnival__mat_199247542_4_224596058.png",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__mat_199247542_5_224596058.png",
+            "size": 41346,
+            "sha256": "c7352971dd0ffe3e72d127b0f20e0c1c93f47be048f441a97776a0135bee79fe",
+            "zip": "assets/kia_carnival__mat_199247542_5_224596058.png",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__mat_199247542_6_224596058.png",
+            "size": 15071,
+            "sha256": "9d1e94ba85770c0ed1918ada4ba880ed2da8248081b584223cd63f8f1b69f0f9",
+            "zip": "assets/kia_carnival__mat_199247542_6_224596058.png",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__mat_199247542_7_224596058.png",
+            "size": 27975,
+            "sha256": "3e251d2cb56b17095a6dbbc9705bec2d71657bd006f7a2bc8dda1513955f329f",
+            "zip": "assets/kia_carnival__mat_199247542_7_224596058.png",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__mat_199247542_8_224596058.png",
+            "size": 2575,
+            "sha256": "b72b8952b8044c8c7e0ee2626dc7e57f54eb8cc4f9ed42e1788b583a4617149c",
+            "zip": "assets/kia_carnival__mat_199247542_8_224596058.png",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__mat_199247542_9_224596058.png",
+            "size": 15490,
+            "sha256": "72debad6e91e61e1eb6fc0edd7c33c6ce7ea4f64626a801fa4f2d01b8ff91072",
+            "zip": "assets/kia_carnival__mat_199247542_9_224596058.png",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__mat_200102849_uvless_0_224596058.png",
+            "size": 101946,
+            "sha256": "fe55f94e7021284a10200cc5694521dfc82c85f382c3bace05a2736314e6a38e",
+            "zip": "assets/kia_carnival__mat_200102849_uvless_0_224596058.png",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__mat_200102849_uvless_224596058.png",
+            "size": 394898,
+            "sha256": "6fd07808118f2bf2cad480b62fbc6e4ec791fbb481d23d67ed35e75c0d131a7b",
+            "zip": "assets/kia_carnival__mat_200102849_uvless_224596058.png",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__wheel_fl__mat_199247458_224596058.obj",
+            "size": 18444,
+            "sha256": "aeb21f652761e9cc45ce23056b37f4c3cf3dfb602f982e729b84a0dc3cff6a7c",
+            "zip": "assets/kia_carnival__wheel_fl__mat_199247458_224596058.obj",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__wheel_fl__mat_199247472_224596058.obj",
+            "size": 7410,
+            "sha256": "f04ed665e021986ee7152fa747d14f08874be30316fc3cb64dcec953fd007d6a",
+            "zip": "assets/kia_carnival__wheel_fl__mat_199247472_224596058.obj",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__wheel_fl__mat_199247473_224596058.obj",
+            "size": 14217,
+            "sha256": "155457668345f48ef0905db0f6be411072cbf53579854ee78f8da54ed7cc650d",
+            "zip": "assets/kia_carnival__wheel_fl__mat_199247473_224596058.obj",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__wheel_fl__mat_199247542_29_224596058.obj",
+            "size": 2672,
+            "sha256": "b65acdd65a350c022ddcb35399b4a38e47185c6283e1f5342e2138c8a39ea6b7",
+            "zip": "assets/kia_carnival__wheel_fl__mat_199247542_29_224596058.obj",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__wheel_fl__mat_199550083_224596058.obj",
+            "size": 11478,
+            "sha256": "daf4bc7a30038cbb974cb5ccfb8e5a1144b12d18d660262b1e71941208b7782c",
+            "zip": "assets/kia_carnival__wheel_fl__mat_199550083_224596058.obj",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__wheel_fl__mat_200102849_uvless_1_224596058.obj",
+            "size": 231557,
+            "sha256": "5b70a65d0675fd59d7e8d2060255ccd975ae8415280401d64e6c4250696a8d95",
+            "zip": "assets/kia_carnival__wheel_fl__mat_200102849_uvless_1_224596058.obj",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__wheel_fr__mat_199247458_224596058.obj",
+            "size": 18408,
+            "sha256": "67b3253e055aafce17b2fd04635e483f7a3459b97de380087cf09fc05b572214",
+            "zip": "assets/kia_carnival__wheel_fr__mat_199247458_224596058.obj",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__wheel_fr__mat_199247472_224596058.obj",
+            "size": 7570,
+            "sha256": "8b9aec773b39b8b24ea183c958e388c06d0a598818947cac456d192764bbb72e",
+            "zip": "assets/kia_carnival__wheel_fr__mat_199247472_224596058.obj",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__wheel_fr__mat_199247473_224596058.obj",
+            "size": 14342,
+            "sha256": "2bf632c36c410b9dc0af3d6c7b3c10fa82876daa1042f6c247139028df110a84",
+            "zip": "assets/kia_carnival__wheel_fr__mat_199247473_224596058.obj",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__wheel_fr__mat_199247542_29_224596058.obj",
+            "size": 2712,
+            "sha256": "5fea6b3e1fc3a09af07bf4f569a2be5b629e629429c7cda60459cd5ebaa65e2e",
+            "zip": "assets/kia_carnival__wheel_fr__mat_199247542_29_224596058.obj",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__wheel_fr__mat_199550083_224596058.obj",
+            "size": 11795,
+            "sha256": "d63a00fd4e9016be625e7293fb2bc78944338265a04ecbbc22e31854df3c3c9c",
+            "zip": "assets/kia_carnival__wheel_fr__mat_199550083_224596058.obj",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__wheel_fr__mat_200102849_uvless_1_224596058.obj",
+            "size": 235703,
+            "sha256": "8c27f61eb0724849abde7774eaa8d127274a3a3b2218ddeebe17c55a4c1f3581",
+            "zip": "assets/kia_carnival__wheel_fr__mat_200102849_uvless_1_224596058.obj",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__wheel_rl__mat_199247458_224596058.obj",
+            "size": 18422,
+            "sha256": "464d8cc1c05fd4f682a922fc78f3a10d0a7c50c95a0388b5f1b3eeef002e3be6",
+            "zip": "assets/kia_carnival__wheel_rl__mat_199247458_224596058.obj",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__wheel_rl__mat_199247473_224596058.obj",
+            "size": 14190,
+            "sha256": "c365ca01838247057c753baaf64e4952cf3b59066bcecc8983344f7ac1505508",
+            "zip": "assets/kia_carnival__wheel_rl__mat_199247473_224596058.obj",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__wheel_rl__mat_199550083_224596058.obj",
+            "size": 11475,
+            "sha256": "ebd57a4afea1c7e6e7ed5fb452a522a59bf345d96a676555800fb455e0218367",
+            "zip": "assets/kia_carnival__wheel_rl__mat_199550083_224596058.obj",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__wheel_rl__mat_200102849_uvless_1_224596058.obj",
+            "size": 231505,
+            "sha256": "1aa59c598c2c4b6d325dc90bb8d1af1704181179978016d88353c31eee54eef2",
+            "zip": "assets/kia_carnival__wheel_rl__mat_200102849_uvless_1_224596058.obj",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__wheel_rr__mat_199247458_224596058.obj",
+            "size": 18386,
+            "sha256": "19f08abc43e7818dd5229e81a668ccdb721f9dab142e6f809e4c9f697f8f0b53",
+            "zip": "assets/kia_carnival__wheel_rr__mat_199247458_224596058.obj",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__wheel_rr__mat_199247473_224596058.obj",
+            "size": 14315,
+            "sha256": "9940249ba3dd10746a5437cb81d4a01f7a3d7501caecf4587fa40b3c379eb2a1",
+            "zip": "assets/kia_carnival__wheel_rr__mat_199247473_224596058.obj",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__wheel_rr__mat_199550083_224596058.obj",
+            "size": 11792,
+            "sha256": "ff4e3068f1d88d166f865cf7f76650da0801de7ae3ef72d94d38502da47d7ead",
+            "zip": "assets/kia_carnival__wheel_rr__mat_199550083_224596058.obj",
+            "in": "repo"
+        },
+        {
+            "path": "kia_carnival__wheel_rr__mat_200102849_uvless_1_224596058.obj",
+            "size": 235651,
+            "sha256": "aba301bbb4fa7b7818bb439dd33846ff267bda6fc91fcb5b22aab474bbbe6884",
+            "zip": "assets/kia_carnival__wheel_rr__mat_200102849_uvless_1_224596058.obj",
             "in": "repo"
         },
         {
@@ -1171,22 +2391,22 @@
         },
         {
             "path": "scenes/blinkers.js",
-            "size": 5294,
-            "sha256": "d94d9e15687d43fab0d688f063f1fc4c71a777a1a029fc655bc1340d8fcc317f",
+            "size": 16404,
+            "sha256": "da5aac77b13fb891099283776e8e633a16f0c9f9170142f2d7f750d214c07d27",
             "zip": "assets/scenes/blinkers.js",
             "in": "repo"
         },
         {
             "path": "scenes/cams.js",
-            "size": 2511,
-            "sha256": "0641b8b2f8a23219818e5f8fb35f713b4ff05d6a80f13903af55ab774e6ed281",
+            "size": 3251,
+            "sha256": "e24d977975b8716554b58ea9cc3d37c67508c90b06f99023b7a7bb3f09590052",
             "zip": "assets/scenes/cams.js",
             "in": "repo"
         },
         {
             "path": "scenes/city.scene.json",
-            "size": 7745,
-            "sha256": "5fc3f158b2a942a4b285400c12bc6ef506a69e5b3a016dada2d9b4d17f3d8142",
+            "size": 10538,
+            "sha256": "927c0f4c3b6e60a912830736d0707fdaf20a81a5b23aa938b66462117c9b5be7",
             "zip": "assets/scenes/city.scene.json",
             "in": "repo"
         },
@@ -1195,6 +2415,13 @@
             "size": 14770,
             "sha256": "6e04a9802e510a7248d78b61336507f683609341e8cdedaa6b95b82842539a27",
             "zip": "assets/scenes/dash.js",
+            "in": "repo"
+        },
+        {
+            "path": "scenes/errors.js",
+            "size": 2838,
+            "sha256": "300d6a667c049e0ec3df4eaa7d09e56fbce62d46b1653b3acff1c8be1a961a65",
+            "zip": "assets/scenes/errors.js",
             "in": "repo"
         },
         {
@@ -1220,29 +2447,29 @@
         },
         {
             "path": "scenes/look.js",
-            "size": 13951,
-            "sha256": "793305c81b38fcf7e4b21cec03bfd35434069803e82fabc1f7727d25049e5a12",
+            "size": 14338,
+            "sha256": "17f2402e68d44849b085812113239a73ff60194b2318d432ab00a4cdda5caf55",
             "zip": "assets/scenes/look.js",
             "in": "repo"
         },
         {
             "path": "scenes/mirrors.js",
-            "size": 6393,
-            "sha256": "b72ebab77d421e816988d9694c884ea4f8a69f2709bd869e1a458cf36b6b6fa0",
+            "size": 6444,
+            "sha256": "c919ee182376a9b84928c3cf5cf6e41afe670f6cc08734541ac4042dc4cb51d9",
             "zip": "assets/scenes/mirrors.js",
             "in": "repo"
         },
         {
             "path": "scenes/sensors.js",
-            "size": 18513,
-            "sha256": "3e06c72ba1101053acfbdd864ef342718a21d2c4897856170b5bef6176081ce3",
+            "size": 18560,
+            "sha256": "f9feb0e6ff8a6064a5b0427acd178a6492a7be5da37b8147f9e20c5d3639cfc1",
             "zip": "assets/scenes/sensors.js",
             "in": "repo"
         },
         {
             "path": "scenes/sound.js",
-            "size": 11393,
-            "sha256": "d758cffa21b0f71063fd21ac523f6b290de4d29518050fc53e1ce84d93550f82",
+            "size": 11667,
+            "sha256": "b9dafc557ad0d54eff6794997be7e48505fca65d91c889f8244301ac5f21ee44",
             "zip": "assets/scenes/sound.js",
             "in": "repo"
         },
@@ -1255,15 +2482,15 @@
         },
         {
             "path": "scenes/streetlights.js",
-            "size": 6795,
-            "sha256": "244b5f54ca2f149873f1ca2792b073a503f722f8c55b6b30153b560aa82ac1a2",
+            "size": 7196,
+            "sha256": "c7b090b26b8edc6cd3b5def0219d15fe98f213ea0e7fb44c5c984cc0618b8339",
             "zip": "assets/scenes/streetlights.js",
             "in": "repo"
         },
         {
             "path": "scenes/taillights.js",
-            "size": 7877,
-            "sha256": "b79247ede37cc52e5e639d0b26d76f1b6ee3e4cc080ad590efc8b31f65d8b57d",
+            "size": 9565,
+            "sha256": "a7b0907cf8d8170560cb9793ed632e07f41c09163fd9c7439141d178ac3fa68d",
             "zip": "assets/scenes/taillights.js",
             "in": "repo"
         },
@@ -1275,12 +2502,639 @@
             "in": "repo"
         },
         {
+            "path": "scenes/traffic.js",
+            "size": 4003,
+            "sha256": "5becb0a80543a44e4d5347365cfd2f00b4d593b02bfc07aa3e46721fa80935a3",
+            "zip": "assets/scenes/traffic.js",
+            "in": "repo"
+        },
+        {
             "path": "steering-hyundai-r-mdps.component_787685573.json",
             "size": 2392,
             "sha256": "55a1edd8967082e58c4a18aab7b25767520d728337accc12e8482660e3f54b2e",
             "zip": "assets/steering-hyundai-r-mdps.component_787685573.json",
             "in": "repo"
+        },
+        {
+            "path": "vw_golf_gti.lab_938280821.json",
+            "size": 1069,
+            "sha256": "c436a2eed927c58faf000eab3f6cf9a13f8996d6d59c4f29d69046662fa10dd0",
+            "zip": "assets/vw_golf_gti.lab_938280821.json",
+            "in": "repo"
+        },
+        {
+            "path": "vw_golf_gti_938280821.preview.glb",
+            "size": 28851664,
+            "sha256": "af3ab2862c83fab59dd0c458d45f32627683b571b698f5d034b2c8f10ac0aa32",
+            "zip": "assets/vw_golf_gti_938280821.preview.glb",
+            "in": "release",
+            "tag": "esasim-files",
+            "asset": "asset--vw_golf_gti_938280821.preview.glb"
+        },
+        {
+            "path": "vw_golf_gti_938280821.profile.json",
+            "size": 2500,
+            "sha256": "6ba10250acda10b274c1ab349da07803004156dfbb902fb614fe494aa32f288e",
+            "zip": "assets/vw_golf_gti_938280821.profile.json",
+            "in": "repo"
+        },
+        {
+            "path": "vw_golf_gti_938280821.xml",
+            "size": 18379,
+            "sha256": "68c001d67f34140c9d3984a77eea8017b596db8449c87dfc741a31b4f523e1c7",
+            "zip": "assets/vw_golf_gti_938280821.xml",
+            "in": "repo"
+        },
+        {
+            "path": "vw_golf_gti__Grid_Triangles_Red_Golf_R_7g0n4swh_938280821.png",
+            "size": 459,
+            "sha256": "c8a6379d5004c92207e7f93845985ed0841c55fceea2409e11bf6edac04963b4",
+            "zip": "assets/vw_golf_gti__Grid_Triangles_Red_Golf_R_7g0n4swh_938280821.png",
+            "in": "repo"
+        },
+        {
+            "path": "vw_golf_gti__Material_Atlas_6e44401f897gd6h7_938280821.png",
+            "size": 1881,
+            "sha256": "3a09ed4c69872c8c1139f4aeb039101d4ae59edabcf555d84a6a7c8c217682d7",
+            "zip": "assets/vw_golf_gti__Material_Atlas_6e44401f897gd6h7_938280821.png",
+            "in": "repo"
+        },
+        {
+            "path": "vw_golf_gti__Material_Atlas_6e44401f_938280821.png",
+            "size": 1881,
+            "sha256": "3a09ed4c69872c8c1139f4aeb039101d4ae59edabcf555d84a6a7c8c217682d7",
+            "zip": "assets/vw_golf_gti__Material_Atlas_6e44401f_938280821.png",
+            "in": "repo"
+        },
+        {
+            "path": "vw_golf_gti__Material_Atlas_Taillight_AR_43358280897gd6h7_938280821.png",
+            "size": 8646,
+            "sha256": "8dd03d1cc61220561fe23ddb8a023a80898ce8111219f22b33b98101b3e9788c",
+            "zip": "assets/vw_golf_gti__Material_Atlas_Taillight_AR_43358280897gd6h7_938280821.png",
+            "in": "repo"
+        },
+        {
+            "path": "vw_golf_gti__Tires_5eb91d561f1d8000160fbc56be9eb77d_938280821.png",
+            "size": 176241,
+            "sha256": "a3850486a880f31b16f308e67f5fda53b83adaa8c6cb905c4b4ac4e951b2504f",
+            "zip": "assets/vw_golf_gti__Tires_5eb91d561f1d8000160fbc56be9eb77d_938280821.png",
+            "in": "repo"
+        },
+        {
+            "path": "vw_golf_gti__Wheelhouse_Shadow_f6977457_938280821.png",
+            "size": 6993,
+            "sha256": "dc97a73d1df725d7d7179f157c1874fdaa41c18bf10e92ae1c7cb794d7f53bfb",
+            "zip": "assets/vw_golf_gti__Wheelhouse_Shadow_f6977457_938280821.png",
+            "in": "repo"
+        },
+        {
+            "path": "vw_golf_gti__chassis__Chrome_Lines_a4448bef_938280821.obj",
+            "size": 1784,
+            "sha256": "a77b20c2e0931092b618037f290905aed975c0eb1de0a4f7c1ee2037ff06ea26",
+            "zip": "assets/vw_golf_gti__chassis__Chrome_Lines_a4448bef_938280821.obj",
+            "in": "repo"
+        },
+        {
+            "path": "vw_golf_gti__chassis__Chrome_Lines_a4448befywgy181b_938280821.obj",
+            "size": 10194,
+            "sha256": "34a83b0b0dfbef4ce0553ce17e29e8676d2f252fd67f2d5dbad2740467a4b9d3",
+            "zip": "assets/vw_golf_gti__chassis__Chrome_Lines_a4448befywgy181b_938280821.obj",
+            "in": "repo"
+        },
+        {
+            "path": "vw_golf_gti__chassis__Chrome_Squares_77d51b93897gd6h7_938280821.obj",
+            "size": 19481,
+            "sha256": "a440c43d88421d1f1fdbf94836fd342affc3495b188a979b7209f5438d17ab56",
+            "zip": "assets/vw_golf_gti__chassis__Chrome_Squares_77d51b93897gd6h7_938280821.obj",
+            "in": "repo"
+        },
+        {
+            "path": "vw_golf_gti__chassis__Glass_Clear_HDR_1684b13c_938280821.obj",
+            "size": 114083,
+            "sha256": "2c2809d9cbaa5771f59efd65600f88edca0df580b3b652f45c086e13d878cfed",
+            "zip": "assets/vw_golf_gti__chassis__Glass_Clear_HDR_1684b13c_938280821.obj",
+            "in": "repo"
+        },
+        {
+            "path": "vw_golf_gti__chassis__Glass_Red_ece4412d_938280821.obj",
+            "size": 44060,
+            "sha256": "bb816d08743f983d75c271f3f7f493a9b2d2cab9ffb3d0f5420e860a25789a0a",
+            "zip": "assets/vw_golf_gti__chassis__Glass_Red_ece4412d_938280821.obj",
+            "in": "repo"
+        },
+        {
+            "path": "vw_golf_gti__chassis__Grid_Triangles_Red_Golf_R_7g0n4swh_938280821.obj",
+            "size": 10859,
+            "sha256": "3bd360a255312b498c8e2b29a22d669688c4e78af429fa09dc692bba7e47d9fc",
+            "zip": "assets/vw_golf_gti__chassis__Grid_Triangles_Red_Golf_R_7g0n4swh_938280821.obj",
+            "in": "repo"
+        },
+        {
+            "path": "vw_golf_gti__chassis__Material_Atlas_6e44401f897gd6h7_938280821.obj",
+            "size": 1502285,
+            "sha256": "71be132f1fbb38585bcc847f353c0287ecb1755af35a22cde7e0c6ef05e2a4a3",
+            "zip": "assets/vw_golf_gti__chassis__Material_Atlas_6e44401f897gd6h7_938280821.obj",
+            "in": "repo"
+        },
+        {
+            "path": "vw_golf_gti__chassis__Material_Atlas_6e44401f_938280821.obj",
+            "size": 4128772,
+            "sha256": "d073c891a3bcf8a11a3f612414010605fa5019c8d0d61d0f8af15926a431ab51",
+            "zip": "assets/vw_golf_gti__chassis__Material_Atlas_6e44401f_938280821.obj",
+            "in": "repo"
+        },
+        {
+            "path": "vw_golf_gti__chassis__Material_Atlas_Taillight_AR_43358280897gd6h7_938280821.obj",
+            "size": 43860,
+            "sha256": "705dd6c6a7dd690f55891fe27acb08ff643092de9d488c26c745da774a980e5b",
+            "zip": "assets/vw_golf_gti__chassis__Material_Atlas_Taillight_AR_43358280897gd6h7_938280821.obj",
+            "in": "repo"
+        },
+        {
+            "path": "vw_golf_gti__chassis__Plastic_Stripes_Rough_Black_617fca70897gd6h7_938280821.obj",
+            "size": 11703,
+            "sha256": "2a3ebd4757bedfececf2a73a7a71346c658844752e8ded063a4d14bb9b29b15e",
+            "zip": "assets/vw_golf_gti__chassis__Plastic_Stripes_Rough_Black_617fca70897gd6h7_938280821.obj",
+            "in": "repo"
+        },
+        {
+            "path": "vw_golf_gti__chassis__Reflector_Red_Dark_gx8xlbus_938280821.obj",
+            "size": 6396,
+            "sha256": "fcb887e168e0acbe0d61819b859630905b8fc82137113172c2b2bb36b3dae0c4",
+            "zip": "assets/vw_golf_gti__chassis__Reflector_Red_Dark_gx8xlbus_938280821.obj",
+            "in": "repo"
+        },
+        {
+            "path": "vw_golf_gti__chassis__Reflector_White_107dfbaa897gd6h7_938280821.obj",
+            "size": 18997,
+            "sha256": "d30187996a707f5adf1a4896b0f54da9e280e229c1e31a5d714fdf4d8e2d966b",
+            "zip": "assets/vw_golf_gti__chassis__Reflector_White_107dfbaa897gd6h7_938280821.obj",
+            "in": "repo"
+        },
+        {
+            "path": "vw_golf_gti__chassis__Rojo_Kings_wyf5mjqd_938280821.obj",
+            "size": 1379775,
+            "sha256": "b228ee7b2b4380c8ead34c9723e67f3c2e555a38b684efd557542a18892432cd",
+            "zip": "assets/vw_golf_gti__chassis__Rojo_Kings_wyf5mjqd_938280821.obj",
+            "in": "repo"
+        },
+        {
+            "path": "vw_golf_gti__chassis__Wheelhouse_Shadow_f6977457_938280821.obj",
+            "size": 5149,
+            "sha256": "cc988decb7178d87ccc2740a5bfb61c34f9b34899e92a78f1e074ffc839df5e6",
+            "zip": "assets/vw_golf_gti__chassis__Wheelhouse_Shadow_f6977457_938280821.obj",
+            "in": "repo"
+        },
+        {
+            "path": "vw_golf_gti__chassis__Windows_Ext_Clear_e3220bc7_938280821.obj",
+            "size": 9231,
+            "sha256": "b8946f5d8dee262faee2242b55191e16785412fd8710b198740c9211ae1993af",
+            "zip": "assets/vw_golf_gti__chassis__Windows_Ext_Clear_e3220bc7_938280821.obj",
+            "in": "repo"
+        },
+        {
+            "path": "vw_golf_gti__chassis__Windows_Ext_Tinted_b8d3cd2c_938280821.obj",
+            "size": 27433,
+            "sha256": "1d4b1cfb553f45142dd2d0aaed1a9b9c9e430c48c8e5d5824573eea0406edeb2",
+            "zip": "assets/vw_golf_gti__chassis__Windows_Ext_Tinted_b8d3cd2c_938280821.obj",
+            "in": "repo"
+        },
+        {
+            "path": "vw_golf_gti__knuckle_fl__Material_Atlas_6e44401f_938280821.obj",
+            "size": 84904,
+            "sha256": "5f0fa9b543a0b2d6c9e56271d3ecc0a4418a76344a8e315103245845f16666ad",
+            "zip": "assets/vw_golf_gti__knuckle_fl__Material_Atlas_6e44401f_938280821.obj",
+            "in": "repo"
+        },
+        {
+            "path": "vw_golf_gti__knuckle_fr__Material_Atlas_6e44401f_938280821.obj",
+            "size": 84924,
+            "sha256": "460fede504b3bb7ba052e1cb016724bb26dc71c32bed91dddcb57a4dba080720",
+            "zip": "assets/vw_golf_gti__knuckle_fr__Material_Atlas_6e44401f_938280821.obj",
+            "in": "repo"
+        },
+        {
+            "path": "vw_golf_gti__knuckle_rl__Material_Atlas_6e44401f_938280821.obj",
+            "size": 372127,
+            "sha256": "ad652387c308f48b9eb53e44fd963b27184c5bc5388cd05e24207510cbddd606",
+            "zip": "assets/vw_golf_gti__knuckle_rl__Material_Atlas_6e44401f_938280821.obj",
+            "in": "repo"
+        },
+        {
+            "path": "vw_golf_gti__knuckle_rr__Material_Atlas_6e44401f_938280821.obj",
+            "size": 372613,
+            "sha256": "9b33f5817e2c31122e65a86fb2de558ee7aefe6d932db706b5937d3ce37728db",
+            "zip": "assets/vw_golf_gti__knuckle_rr__Material_Atlas_6e44401f_938280821.obj",
+            "in": "repo"
+        },
+        {
+            "path": "vw_golf_gti__wheel_fl__Brake_Rotor_e487b460_938280821.obj",
+            "size": 4777,
+            "sha256": "890b9cbbd7b2a9d3a11df62ece4861e05fd938b206e2b5cb6ce68a9a02266808",
+            "zip": "assets/vw_golf_gti__wheel_fl__Brake_Rotor_e487b460_938280821.obj",
+            "in": "repo"
+        },
+        {
+            "path": "vw_golf_gti__wheel_fl__Material_Atlas_6e44401f_938280821.obj",
+            "size": 413878,
+            "sha256": "4a4daac6f23b42623d8d1680f81b6972087ae2a024080fd196c4aaf7a81c6e3f",
+            "zip": "assets/vw_golf_gti__wheel_fl__Material_Atlas_6e44401f_938280821.obj",
+            "in": "repo"
+        },
+        {
+            "path": "vw_golf_gti__wheel_fl__Tires_5eb91d561f1d8000160fbc56be9eb77d_938280821.obj",
+            "size": 109497,
+            "sha256": "50d6849205a2a8243f37facfa45a51b8d352e5eb75d0eaa538e60924dea5f3dd",
+            "zip": "assets/vw_golf_gti__wheel_fl__Tires_5eb91d561f1d8000160fbc56be9eb77d_938280821.obj",
+            "in": "repo"
+        },
+        {
+            "path": "vw_golf_gti__wheel_fr__Brake_Rotor_e487b460_938280821.obj",
+            "size": 4781,
+            "sha256": "00627f05c2f55e68757498d36f151a587204c5a35a7c31384dc47a6307182e09",
+            "zip": "assets/vw_golf_gti__wheel_fr__Brake_Rotor_e487b460_938280821.obj",
+            "in": "repo"
+        },
+        {
+            "path": "vw_golf_gti__wheel_fr__Material_Atlas_6e44401f_938280821.obj",
+            "size": 417889,
+            "sha256": "cf1d2551acf08d6871c1c6790a24e5c4d366a4bcca89ff13d737530061ad714f",
+            "zip": "assets/vw_golf_gti__wheel_fr__Material_Atlas_6e44401f_938280821.obj",
+            "in": "repo"
+        },
+        {
+            "path": "vw_golf_gti__wheel_fr__Tires_5eb91d561f1d8000160fbc56be9eb77d_938280821.obj",
+            "size": 109563,
+            "sha256": "46fe4171640e47e5103dd2b71446a707f0992861db7609428f924eeff48393bb",
+            "zip": "assets/vw_golf_gti__wheel_fr__Tires_5eb91d561f1d8000160fbc56be9eb77d_938280821.obj",
+            "in": "repo"
+        },
+        {
+            "path": "vw_golf_gti__wheel_rl__Brake_Rotor_e487b460_938280821.obj",
+            "size": 4719,
+            "sha256": "dc4e09e52d0bfbefc2e8ce51439e2ece9dbe854a2afe34f190c5bb0e24fb1a3b",
+            "zip": "assets/vw_golf_gti__wheel_rl__Brake_Rotor_e487b460_938280821.obj",
+            "in": "repo"
+        },
+        {
+            "path": "vw_golf_gti__wheel_rl__Material_Atlas_6e44401f_938280821.obj",
+            "size": 405618,
+            "sha256": "d24cf85d2b3940056d5b8d3a95736b019613c8e4e05c9c5acac925b0022e7bac",
+            "zip": "assets/vw_golf_gti__wheel_rl__Material_Atlas_6e44401f_938280821.obj",
+            "in": "repo"
+        },
+        {
+            "path": "vw_golf_gti__wheel_rl__Tires_5eb91d561f1d8000160fbc56be9eb77d_938280821.obj",
+            "size": 109497,
+            "sha256": "1270ed68b7a8a8199b652a488b80822e72f3b1af9350151bf86037a59ad39089",
+            "zip": "assets/vw_golf_gti__wheel_rl__Tires_5eb91d561f1d8000160fbc56be9eb77d_938280821.obj",
+            "in": "repo"
+        },
+        {
+            "path": "vw_golf_gti__wheel_rr__Brake_Rotor_e487b460_938280821.obj",
+            "size": 4847,
+            "sha256": "5f685d1e45010427c05d40cc73af5bee09d116035aa7fc22d5ce234fe60fc000",
+            "zip": "assets/vw_golf_gti__wheel_rr__Brake_Rotor_e487b460_938280821.obj",
+            "in": "repo"
+        },
+        {
+            "path": "vw_golf_gti__wheel_rr__Material_Atlas_6e44401f_938280821.obj",
+            "size": 409818,
+            "sha256": "a010367104136ac83507b71500d160aef823698b7115876cea88c3f9bf0c986d",
+            "zip": "assets/vw_golf_gti__wheel_rr__Material_Atlas_6e44401f_938280821.obj",
+            "in": "repo"
+        },
+        {
+            "path": "vw_golf_gti__wheel_rr__Tires_5eb91d561f1d8000160fbc56be9eb77d_938280821.obj",
+            "size": 109563,
+            "sha256": "45cd4b898f3fb265e6672aafe30f3a525747dbd4255905539b8e20e9fae5529a",
+            "zip": "assets/vw_golf_gti__wheel_rr__Tires_5eb91d561f1d8000160fbc56be9eb77d_938280821.obj",
+            "in": "repo"
+        },
+        {
+            "path": "vw_jetta_gli.lab_501325669.json",
+            "size": 1095,
+            "sha256": "4505d2c52ed2fdb4e992e0d44a88e5212ebeda82e89a12ccb690dd9ffd06f841",
+            "zip": "assets/vw_jetta_gli.lab_501325669.json",
+            "in": "repo"
+        },
+        {
+            "path": "vw_jetta_gli_501325669.preview.glb",
+            "size": 24872484,
+            "sha256": "3ce8885560d811f415ccdcd3db158c0c7bdb3083dbad436e2893f9e4e2fe0159",
+            "zip": "assets/vw_jetta_gli_501325669.preview.glb",
+            "in": "release",
+            "tag": "esasim-files",
+            "asset": "asset--vw_jetta_gli_501325669.preview.glb"
+        },
+        {
+            "path": "vw_jetta_gli_501325669.profile.json",
+            "size": 2518,
+            "sha256": "4c504c99fa90d8c1aa532bb4b71a71c25f89db11271f526e768cf79096fc4a06",
+            "zip": "assets/vw_jetta_gli_501325669.profile.json",
+            "in": "repo"
+        },
+        {
+            "path": "vw_jetta_gli_501325669.xml",
+            "size": 20029,
+            "sha256": "e651e53e3e19f2993966bde47d9768d485ed5961edf08d7b18197404e688df99",
+            "zip": "assets/vw_jetta_gli_501325669.xml",
+            "in": "repo"
+        },
+        {
+            "path": "vw_jetta_gli__Material_Atlas_6e44401f_501325669.png",
+            "size": 1881,
+            "sha256": "3a09ed4c69872c8c1139f4aeb039101d4ae59edabcf555d84a6a7c8c217682d7",
+            "zip": "assets/vw_jetta_gli__Material_Atlas_6e44401f_501325669.png",
+            "in": "repo"
+        },
+        {
+            "path": "vw_jetta_gli__Material_Atlas_6e44401fpzvvxt3s_501325669.png",
+            "size": 1881,
+            "sha256": "3a09ed4c69872c8c1139f4aeb039101d4ae59edabcf555d84a6a7c8c217682d7",
+            "zip": "assets/vw_jetta_gli__Material_Atlas_6e44401fpzvvxt3s_501325669.png",
+            "in": "repo"
+        },
+        {
+            "path": "vw_jetta_gli__Material_Atlas_Dark_yclpk4xz_501325669.png",
+            "size": 1881,
+            "sha256": "3a09ed4c69872c8c1139f4aeb039101d4ae59edabcf555d84a6a7c8c217682d7",
+            "zip": "assets/vw_jetta_gli__Material_Atlas_Dark_yclpk4xz_501325669.png",
+            "in": "repo"
+        },
+        {
+            "path": "vw_jetta_gli__Material_Atlas_Taillight_AR_43358280pzvvxt3s_501325669.png",
+            "size": 8646,
+            "sha256": "8dd03d1cc61220561fe23ddb8a023a80898ce8111219f22b33b98101b3e9788c",
+            "zip": "assets/vw_jetta_gli__Material_Atlas_Taillight_AR_43358280pzvvxt3s_501325669.png",
+            "in": "repo"
+        },
+        {
+            "path": "vw_jetta_gli__Tires_5eb91d561f1d8000160fbc56be9eb77d_501325669.png",
+            "size": 176241,
+            "sha256": "a3850486a880f31b16f308e67f5fda53b83adaa8c6cb905c4b4ac4e951b2504f",
+            "zip": "assets/vw_jetta_gli__Tires_5eb91d561f1d8000160fbc56be9eb77d_501325669.png",
+            "in": "repo"
+        },
+        {
+            "path": "vw_jetta_gli__Wheelhouse_Shadow_f6977457_501325669.png",
+            "size": 6993,
+            "sha256": "dc97a73d1df725d7d7179f157c1874fdaa41c18bf10e92ae1c7cb794d7f53bfb",
+            "zip": "assets/vw_jetta_gli__Wheelhouse_Shadow_f6977457_501325669.png",
+            "in": "repo"
+        },
+        {
+            "path": "vw_jetta_gli__chassis__Chrome_Lines_a4448befpzvvxt3s_501325669.obj",
+            "size": 18233,
+            "sha256": "d231ed64b796025b98500c34192e9b1bea77e9b8280d49b81dff9fdf1b0e08c2",
+            "zip": "assets/vw_jetta_gli__chassis__Chrome_Lines_a4448befpzvvxt3s_501325669.obj",
+            "in": "repo"
+        },
+        {
+            "path": "vw_jetta_gli__chassis__Chrome_Squares_77d51b93pzvvxt3s_501325669.obj",
+            "size": 40548,
+            "sha256": "a44419c152b111f8969e60548f8052bbc9944e7cfa2f63a25aa9261c9ca5f8e7",
+            "zip": "assets/vw_jetta_gli__chassis__Chrome_Squares_77d51b93pzvvxt3s_501325669.obj",
+            "in": "repo"
+        },
+        {
+            "path": "vw_jetta_gli__chassis__Glass_Clear_HDR_1684b13c_501325669.obj",
+            "size": 37365,
+            "sha256": "5fe14ed0c0b7c8fb5636f39627bd4cdd82fc92962110a25e717d3f70b3d326ac",
+            "zip": "assets/vw_jetta_gli__chassis__Glass_Clear_HDR_1684b13c_501325669.obj",
+            "in": "repo"
+        },
+        {
+            "path": "vw_jetta_gli__chassis__Glass_Clear_HDR_Darker_nrr1733g_501325669.obj",
+            "size": 16991,
+            "sha256": "239efab1053226b4aecce27cbfb00d1cfc61e9444e4ca10e49523b7a31992bf5",
+            "zip": "assets/vw_jetta_gli__chassis__Glass_Clear_HDR_Darker_nrr1733g_501325669.obj",
+            "in": "repo"
+        },
+        {
+            "path": "vw_jetta_gli__chassis__Glass_Red_ece4412d_501325669.obj",
+            "size": 37798,
+            "sha256": "670326a7914a28d87aa45fb04ac9958296b1c9a89ef046eed945d30497dafc01",
+            "zip": "assets/vw_jetta_gli__chassis__Glass_Red_ece4412d_501325669.obj",
+            "in": "repo"
+        },
+        {
+            "path": "vw_jetta_gli__chassis__Glow_DRL_5eba9a6d1f1d8000160fbc98_501325669.obj",
+            "size": 7633,
+            "sha256": "15c6c96be98c954bc36f1a715d7764da567bae086faf71d04aeeb4aba2d82155",
+            "zip": "assets/vw_jetta_gli__chassis__Glow_DRL_5eba9a6d1f1d8000160fbc98_501325669.obj",
+            "in": "repo"
+        },
+        {
+            "path": "vw_jetta_gli__chassis__Glow_Plate_Lights_7965987f_501325669.obj",
+            "size": 1712,
+            "sha256": "9b2182dbaabfac44587d9ade5c8b5e01752ad9e4946ab958f86f047a3997dc0e",
+            "zip": "assets/vw_jetta_gli__chassis__Glow_Plate_Lights_7965987f_501325669.obj",
+            "in": "repo"
+        },
+        {
+            "path": "vw_jetta_gli__chassis__Glow_Red_Darker_kbvi9n5s_501325669.obj",
+            "size": 779,
+            "sha256": "0943f3137b23c942482a1cbd8128e0a20ef71c460eb4819340b61e8abd1e599e",
+            "zip": "assets/vw_jetta_gli__chassis__Glow_Red_Darker_kbvi9n5s_501325669.obj",
+            "in": "repo"
+        },
+        {
+            "path": "vw_jetta_gli__chassis__Glow_Red_aba90434_501325669.obj",
+            "size": 16034,
+            "sha256": "77369033fabc9b62ba5e39598fa5c439acf7ab51db1b1b986dadee948de3156e",
+            "zip": "assets/vw_jetta_gli__chassis__Glow_Red_aba90434_501325669.obj",
+            "in": "repo"
+        },
+        {
+            "path": "vw_jetta_gli__chassis__Gris_Franela_mciyg2wz_501325669.obj",
+            "size": 2002307,
+            "sha256": "e2e01fc37356b485253b8c7ddb6396f4c5d6b841dd0c3dc802f54d5efc1aebd9",
+            "zip": "assets/vw_jetta_gli__chassis__Gris_Franela_mciyg2wz_501325669.obj",
+            "in": "repo"
+        },
+        {
+            "path": "vw_jetta_gli__chassis__Material_Atlas_6e44401f_501325669.obj",
+            "size": 5076820,
+            "sha256": "e592e96bf4e0be3579c4e0bf5d23bdcd30e445b28336237df98df6e3903f6135",
+            "zip": "assets/vw_jetta_gli__chassis__Material_Atlas_6e44401f_501325669.obj",
+            "in": "repo"
+        },
+        {
+            "path": "vw_jetta_gli__chassis__Material_Atlas_6e44401fpzvvxt3s_501325669.obj",
+            "size": 882244,
+            "sha256": "34fdf0bcd90201e28783be1fb266f89a74c6471c18439ac75880d27f0b99cd6d",
+            "zip": "assets/vw_jetta_gli__chassis__Material_Atlas_6e44401fpzvvxt3s_501325669.obj",
+            "in": "repo"
+        },
+        {
+            "path": "vw_jetta_gli__chassis__Material_Atlas_Dark_yclpk4xz_501325669.obj",
+            "size": 104118,
+            "sha256": "4c3a7ec12cc0675bc20817587aa5eccfdcc4f422c1a9dad2ed1fe80d5032cc1c",
+            "zip": "assets/vw_jetta_gli__chassis__Material_Atlas_Dark_yclpk4xz_501325669.obj",
+            "in": "repo"
+        },
+        {
+            "path": "vw_jetta_gli__chassis__Material_Atlas_Taillight_AR_43358280pzvvxt3s_501325669.obj",
+            "size": 531544,
+            "sha256": "fac7e695ec33588f91070a8d0142e775ed444b85b3a3414eaca763bfbadd6009",
+            "zip": "assets/vw_jetta_gli__chassis__Material_Atlas_Taillight_AR_43358280pzvvxt3s_501325669.obj",
+            "in": "repo"
+        },
+        {
+            "path": "vw_jetta_gli__chassis__Reflector_Orange_d091cdb6pzvvxt3s_501325669.obj",
+            "size": 4049,
+            "sha256": "a5c5858329781417bf0f4ec5261c5ce4f756f6461c40f87a7401c9653d9af7f4",
+            "zip": "assets/vw_jetta_gli__chassis__Reflector_Orange_d091cdb6pzvvxt3s_501325669.obj",
+            "in": "repo"
+        },
+        {
+            "path": "vw_jetta_gli__chassis__Reflector_Red_Dark_gx8xlbus_501325669.obj",
+            "size": 1317,
+            "sha256": "a7f8ee2c1201344761c0de46f617db9b5e01dfa0c42d56f143a1945627d0c2c7",
+            "zip": "assets/vw_jetta_gli__chassis__Reflector_Red_Dark_gx8xlbus_501325669.obj",
+            "in": "repo"
+        },
+        {
+            "path": "vw_jetta_gli__chassis__Reflector_White_107dfbaapzvvxt3s_501325669.obj",
+            "size": 4431,
+            "sha256": "4a2c989678dc069547ed213357ff6fb46e1b77ddfd61cef731d86e9810f0cbb4",
+            "zip": "assets/vw_jetta_gli__chassis__Reflector_White_107dfbaapzvvxt3s_501325669.obj",
+            "in": "repo"
+        },
+        {
+            "path": "vw_jetta_gli__chassis__Wheelhouse_Shadow_f6977457_501325669.obj",
+            "size": 68484,
+            "sha256": "44fe99bed67647667554fa066a68e3fd61e226a9b22c8d3654eecc659ad00987",
+            "zip": "assets/vw_jetta_gli__chassis__Wheelhouse_Shadow_f6977457_501325669.obj",
+            "in": "repo"
+        },
+        {
+            "path": "vw_jetta_gli__chassis__Windows_Ext_Clear_e3220bc7_501325669.obj",
+            "size": 12648,
+            "sha256": "5f70b3fe7b1b961e66de71c6273e2385c618211231993defe09bd6102bad76ea",
+            "zip": "assets/vw_jetta_gli__chassis__Windows_Ext_Clear_e3220bc7_501325669.obj",
+            "in": "repo"
+        },
+        {
+            "path": "vw_jetta_gli__chassis__Windows_Ext_Tinted_Light_tgw4jlj8_501325669.obj",
+            "size": 14807,
+            "sha256": "19bbfcf6184211f212513a03042d048fe1cb06a05be850b1b878751cfa5079d4",
+            "zip": "assets/vw_jetta_gli__chassis__Windows_Ext_Tinted_Light_tgw4jlj8_501325669.obj",
+            "in": "repo"
+        },
+        {
+            "path": "vw_jetta_gli__knuckle_fl__Material_Atlas_6e44401f_501325669.obj",
+            "size": 85441,
+            "sha256": "14fdbf6beb9e302c01388de2804344e3f675fba10d32e987c0f31a75d65e5808",
+            "zip": "assets/vw_jetta_gli__knuckle_fl__Material_Atlas_6e44401f_501325669.obj",
+            "in": "repo"
+        },
+        {
+            "path": "vw_jetta_gli__knuckle_fr__Material_Atlas_6e44401f_501325669.obj",
+            "size": 105974,
+            "sha256": "5ac0ea1ad146b63cb6e72728cef5d659ca7fc27b024b86078533adfe43f55bff",
+            "zip": "assets/vw_jetta_gli__knuckle_fr__Material_Atlas_6e44401f_501325669.obj",
+            "in": "repo"
+        },
+        {
+            "path": "vw_jetta_gli__knuckle_rl__Material_Atlas_6e44401f_501325669.obj",
+            "size": 97031,
+            "sha256": "e5b331d9d7783f0f0dc405cb1b374621c5eb0f0f0e4cca0f0f84dc459cfe0bb4",
+            "zip": "assets/vw_jetta_gli__knuckle_rl__Material_Atlas_6e44401f_501325669.obj",
+            "in": "repo"
+        },
+        {
+            "path": "vw_jetta_gli__knuckle_rr__Material_Atlas_6e44401f_501325669.obj",
+            "size": 98179,
+            "sha256": "67da491f47d905296f47daab6dcb8fb9970b6f9de513f6e7be54dfe7f5cecbb9",
+            "zip": "assets/vw_jetta_gli__knuckle_rr__Material_Atlas_6e44401f_501325669.obj",
+            "in": "repo"
+        },
+        {
+            "path": "vw_jetta_gli__wheel_fl__Brake_Rotor_Dark_6gflyhnk_501325669.obj",
+            "size": 2314,
+            "sha256": "470fa8f45acb5bc2c2c4239d2a2bb635eb622d175fb6d81ddcc63ac2ce0a7d99",
+            "zip": "assets/vw_jetta_gli__wheel_fl__Brake_Rotor_Dark_6gflyhnk_501325669.obj",
+            "in": "repo"
+        },
+        {
+            "path": "vw_jetta_gli__wheel_fl__Material_Atlas_6e44401f_501325669.obj",
+            "size": 388772,
+            "sha256": "e7befcdbb72baf0159acfb975f04b5f7201058fe3d12abea214eb4b1d3a95005",
+            "zip": "assets/vw_jetta_gli__wheel_fl__Material_Atlas_6e44401f_501325669.obj",
+            "in": "repo"
+        },
+        {
+            "path": "vw_jetta_gli__wheel_fl__Tires_5eb91d561f1d8000160fbc56be9eb77d_501325669.obj",
+            "size": 109497,
+            "sha256": "ba6f332339d018dabcded2acd4171953caa04881d23f31ecb755d97f45c15933",
+            "zip": "assets/vw_jetta_gli__wheel_fl__Tires_5eb91d561f1d8000160fbc56be9eb77d_501325669.obj",
+            "in": "repo"
+        },
+        {
+            "path": "vw_jetta_gli__wheel_fr__Brake_Rotor_Dark_6gflyhnk_501325669.obj",
+            "size": 2374,
+            "sha256": "e5a16763e2e10ea3ba35b534a7a009f78b358818220f1646e0cda9e4d4ba0f81",
+            "zip": "assets/vw_jetta_gli__wheel_fr__Brake_Rotor_Dark_6gflyhnk_501325669.obj",
+            "in": "repo"
+        },
+        {
+            "path": "vw_jetta_gli__wheel_fr__Material_Atlas_6e44401f_501325669.obj",
+            "size": 391831,
+            "sha256": "0d8bfba6f2c6dc4848c4949f88c86df4ae8f290f2ac17d7cec1b236182d2e341",
+            "zip": "assets/vw_jetta_gli__wheel_fr__Material_Atlas_6e44401f_501325669.obj",
+            "in": "repo"
+        },
+        {
+            "path": "vw_jetta_gli__wheel_fr__Tires_5eb91d561f1d8000160fbc56be9eb77d_501325669.obj",
+            "size": 109563,
+            "sha256": "1b54b443e0a95bf813562c817143498db2bc4b39807679eeede41ec4f62e7a13",
+            "zip": "assets/vw_jetta_gli__wheel_fr__Tires_5eb91d561f1d8000160fbc56be9eb77d_501325669.obj",
+            "in": "repo"
+        },
+        {
+            "path": "vw_jetta_gli__wheel_rl__Brake_Rotor_Dark_6gflyhnk_501325669.obj",
+            "size": 2314,
+            "sha256": "4cb4b8b7f7655da42db36599cb6fd9fc2714068b453c61df370242e7342db7eb",
+            "zip": "assets/vw_jetta_gli__wheel_rl__Brake_Rotor_Dark_6gflyhnk_501325669.obj",
+            "in": "repo"
+        },
+        {
+            "path": "vw_jetta_gli__wheel_rl__Material_Atlas_6e44401f_501325669.obj",
+            "size": 370317,
+            "sha256": "8a15405da1634b10adf124a02a516c13734755799d5885821c37d6b707f08740",
+            "zip": "assets/vw_jetta_gli__wheel_rl__Material_Atlas_6e44401f_501325669.obj",
+            "in": "repo"
+        },
+        {
+            "path": "vw_jetta_gli__wheel_rl__Tires_5eb91d561f1d8000160fbc56be9eb77d_501325669.obj",
+            "size": 109563,
+            "sha256": "5c53aa4b5a66e1a1a963a3e20ad4cce287e487e102cda188ca48e8da07c87670",
+            "zip": "assets/vw_jetta_gli__wheel_rl__Tires_5eb91d561f1d8000160fbc56be9eb77d_501325669.obj",
+            "in": "repo"
+        },
+        {
+            "path": "vw_jetta_gli__wheel_rr__Brake_Rotor_Dark_6gflyhnk_501325669.obj",
+            "size": 2374,
+            "sha256": "f1d89717bbe8f5686449f54eab1646952cd4d2fb42355a925c4761317d58ef31",
+            "zip": "assets/vw_jetta_gli__wheel_rr__Brake_Rotor_Dark_6gflyhnk_501325669.obj",
+            "in": "repo"
+        },
+        {
+            "path": "vw_jetta_gli__wheel_rr__Material_Atlas_6e44401f_501325669.obj",
+            "size": 373678,
+            "sha256": "8c2925540c6af1d40fc7cca35877d63dbba5f8b20a14c0369c3ae05f87f1a44d",
+            "zip": "assets/vw_jetta_gli__wheel_rr__Material_Atlas_6e44401f_501325669.obj",
+            "in": "repo"
+        },
+        {
+            "path": "vw_jetta_gli__wheel_rr__Tires_5eb91d561f1d8000160fbc56be9eb77d_501325669.obj",
+            "size": 109563,
+            "sha256": "1814511d1a6a93bd9dcde0470cf43310beee19fbd644c5bdcec83b3e6983528b",
+            "zip": "assets/vw_jetta_gli__wheel_rr__Tires_5eb91d561f1d8000160fbc56be9eb77d_501325669.obj",
+            "in": "repo"
         }
     ],
-    "saved": "2026-12-12T03:52:57+00:00"
+    "saved": "2026-12-12T06:15:55+00:00"
 }

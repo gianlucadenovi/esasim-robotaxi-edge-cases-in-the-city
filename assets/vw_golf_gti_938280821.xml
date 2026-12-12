@@ -1,0 +1,190 @@
+<mujoco model="vw_golf_gti">
+  <!-- Volkswagen Golf GTI (Mk8.5, 2025). Mesh: "Volkswagen Golf GTI (2025)" by geyges (sketchfab.com/geyges), Sketchfab
+       Standard licence; wheels rigged by EsaSim (the cabin is left out here: it is in the GLB).
+       Units: metres, kilograms, seconds. Frame: x forward, y left, z up; origin on the ground at mid-wheelbase. -->
+  <compiler angle="radian" meshdir="." texturedir="." autolimits="true"/>
+  <option timestep="0.002" integrator="implicitfast" cone="elliptic" impratio="2"/>
+  <size memory="200M"/>
+  <visual><global offwidth="1600" offheight="900"/><quality shadowsize="4096"/><map znear="0.02" zfar="2000"/></visual>
+  <default>
+    <default class="visual"><geom type="mesh" contype="0" conaffinity="0" group="2" mass="0"/></default>
+    <default class="tyre"><geom group="3" contype="2" conaffinity="1" mass="0" friction="1.08 0.02 0.002" condim="6" solref="0.008 1" solimp="0.95 0.99 0.002" priority="1" rgba="0.1 0.1 0.1 1"/></default>
+    <default class="hull"><geom type="box" group="3" contype="4" conaffinity="1" mass="0" friction="0.5" rgba="0.8 0.3 0.3 0.3"/></default>
+  </default>
+  <asset>
+    <texture name="t_Grid_Triangles_Red_Golf_R_7g0n4swh" type="2d" file="vw_golf_gti__Grid_Triangles_Red_Golf_R_7g0n4swh_938280821.png"/>
+    <texture name="t_Material_Atlas_6e44401f" type="2d" file="vw_golf_gti__Material_Atlas_6e44401f_938280821.png"/>
+    <texture name="t_Material_Atlas_6e44401f897gd6h7" type="2d" file="vw_golf_gti__Material_Atlas_6e44401f897gd6h7_938280821.png"/>
+    <texture name="t_Material_Atlas_Taillight_AR_43358280897gd6h7" type="2d" file="vw_golf_gti__Material_Atlas_Taillight_AR_43358280897gd6h7_938280821.png"/>
+    <texture name="t_Wheelhouse_Shadow_f6977457" type="2d" file="vw_golf_gti__Wheelhouse_Shadow_f6977457_938280821.png"/>
+    <texture name="t_Tires_5eb91d561f1d8000160fbc56be9eb77d" type="2d" file="vw_golf_gti__Tires_5eb91d561f1d8000160fbc56be9eb77d_938280821.png"/>
+    <material name="m_Chrome_Lines_a4448bef" rgba="1.0000 1.0000 1.0000 1.0000" specular="0.80" shininess="0.70" reflectance="0.00"/>
+    <material name="m_Chrome_Lines_a4448befywgy181b" rgba="1.0000 1.0000 1.0000 1.0000" specular="0.80" shininess="0.70" reflectance="0.00"/>
+    <material name="m_Chrome_Squares_77d51b93897gd6h7" rgba="0.8092 0.8092 0.8092 1.0000" specular="0.70" shininess="0.70" reflectance="0.00"/>
+    <material name="m_Glass_Clear_HDR_1684b13c" rgba="1.0000 1.0000 1.0000 0.0800" specular="0.30" shininess="0.96" reflectance="0.00"/>
+    <material name="m_Glass_Red_ece4412d" rgba="1.0000 0.0498 0.0498 0.1800" specular="0.30" shininess="0.96" reflectance="0.00"/>
+    <material name="m_Grid_Triangles_Red_Golf_R_7g0n4swh" texture="t_Grid_Triangles_Red_Golf_R_7g0n4swh" rgba="1.0000 1.0000 1.0000 1.0000" specular="1.00" shininess="1.00" reflectance="0.10"/>
+    <material name="m_Material_Atlas_6e44401f" texture="t_Material_Atlas_6e44401f" rgba="1.0000 1.0000 1.0000 1.0000" specular="0.80" shininess="0.05" reflectance="0.00"/>
+    <material name="m_Material_Atlas_6e44401f897gd6h7" texture="t_Material_Atlas_6e44401f897gd6h7" rgba="1.0000 1.0000 1.0000 1.0000" specular="0.80" shininess="0.05" reflectance="0.00"/>
+    <material name="m_Material_Atlas_Taillight_AR_43358280897gd6h7" texture="t_Material_Atlas_Taillight_AR_43358280897gd6h7" rgba="1.0000 1.0000 1.0000 1.0000" specular="0.80" shininess="0.05" reflectance="0.00"/>
+    <material name="m_Plastic_Stripes_Rough_Black_617fca70897gd6h7" rgba="0.1809 0.1809 0.1809 1.0000" specular="0.30" shininess="0.70" reflectance="0.00"/>
+    <material name="m_Reflector_Red_Dark_gx8xlbus" rgba="0.4376 0.0000 0.0000 1.0000" specular="0.80" shininess="0.55" reflectance="0.00"/>
+    <material name="m_Reflector_White_107dfbaa897gd6h7" rgba="0.8964 0.8964 0.8964 1.0000" specular="0.80" shininess="0.55" reflectance="0.00"/>
+    <material name="m_Rojo_Kings_wyf5mjqd" rgba="0.8205 0.0849 0.0849 1.0000" specular="0.90" shininess="0.95" reflectance="0.12"/>
+    <material name="m_Wheelhouse_Shadow_f6977457" texture="t_Wheelhouse_Shadow_f6977457" rgba="1.0000 1.0000 1.0000 1.0000" specular="0.30" shininess="0.50" reflectance="0.00"/>
+    <material name="m_Windows_Ext_Clear_e3220bc7" rgba="0.1591 0.1942 0.1942 0.8500" specular="1.00" shininess="1.00" reflectance="0.10"/>
+    <material name="m_Windows_Ext_Tinted_b8d3cd2c" rgba="0.0499 0.0656 0.0656 0.8500" specular="1.00" shininess="1.00" reflectance="0.10"/>
+    <material name="m_Brake_Rotor_e487b460" rgba="0.9122 0.9122 0.9122 1.0000" specular="0.80" shininess="0.05" reflectance="0.00"/>
+    <material name="m_Tires_5eb91d561f1d8000160fbc56be9eb77d" texture="t_Tires_5eb91d561f1d8000160fbc56be9eb77d" rgba="1.0000 1.0000 1.0000 1.0000" specular="0.30" shininess="0.30" reflectance="0.00"/>
+    <mesh name="chassis__Chrome_Lines_a4448bef" file="vw_golf_gti__chassis__Chrome_Lines_a4448bef_938280821.obj" inertia="shell"/>
+    <mesh name="chassis__Chrome_Lines_a4448befywgy181b" file="vw_golf_gti__chassis__Chrome_Lines_a4448befywgy181b_938280821.obj" inertia="shell"/>
+    <mesh name="chassis__Chrome_Squares_77d51b93897gd6h7" file="vw_golf_gti__chassis__Chrome_Squares_77d51b93897gd6h7_938280821.obj" inertia="shell"/>
+    <mesh name="chassis__Glass_Clear_HDR_1684b13c" file="vw_golf_gti__chassis__Glass_Clear_HDR_1684b13c_938280821.obj" inertia="shell"/>
+    <mesh name="chassis__Glass_Red_ece4412d" file="vw_golf_gti__chassis__Glass_Red_ece4412d_938280821.obj" inertia="shell"/>
+    <mesh name="chassis__Grid_Triangles_Red_Golf_R_7g0n4swh" file="vw_golf_gti__chassis__Grid_Triangles_Red_Golf_R_7g0n4swh_938280821.obj" inertia="shell"/>
+    <mesh name="chassis__Material_Atlas_6e44401f" file="vw_golf_gti__chassis__Material_Atlas_6e44401f_938280821.obj" inertia="shell"/>
+    <mesh name="chassis__Material_Atlas_6e44401f897gd6h7" file="vw_golf_gti__chassis__Material_Atlas_6e44401f897gd6h7_938280821.obj" inertia="shell"/>
+    <mesh name="chassis__Material_Atlas_Taillight_AR_43358280897gd6h7" file="vw_golf_gti__chassis__Material_Atlas_Taillight_AR_43358280897gd6h7_938280821.obj" inertia="shell"/>
+    <mesh name="chassis__Plastic_Stripes_Rough_Black_617fca70897gd6h7" file="vw_golf_gti__chassis__Plastic_Stripes_Rough_Black_617fca70897gd6h7_938280821.obj" inertia="shell"/>
+    <mesh name="chassis__Reflector_Red_Dark_gx8xlbus" file="vw_golf_gti__chassis__Reflector_Red_Dark_gx8xlbus_938280821.obj" inertia="shell"/>
+    <mesh name="chassis__Reflector_White_107dfbaa897gd6h7" file="vw_golf_gti__chassis__Reflector_White_107dfbaa897gd6h7_938280821.obj" inertia="shell"/>
+    <mesh name="chassis__Rojo_Kings_wyf5mjqd" file="vw_golf_gti__chassis__Rojo_Kings_wyf5mjqd_938280821.obj" inertia="shell"/>
+    <mesh name="chassis__Wheelhouse_Shadow_f6977457" file="vw_golf_gti__chassis__Wheelhouse_Shadow_f6977457_938280821.obj" inertia="shell"/>
+    <mesh name="chassis__Windows_Ext_Clear_e3220bc7" file="vw_golf_gti__chassis__Windows_Ext_Clear_e3220bc7_938280821.obj" inertia="shell"/>
+    <mesh name="chassis__Windows_Ext_Tinted_b8d3cd2c" file="vw_golf_gti__chassis__Windows_Ext_Tinted_b8d3cd2c_938280821.obj" inertia="shell"/>
+    <mesh name="knuckle_fl__Material_Atlas_6e44401f" file="vw_golf_gti__knuckle_fl__Material_Atlas_6e44401f_938280821.obj" inertia="shell"/>
+    <mesh name="knuckle_fr__Material_Atlas_6e44401f" file="vw_golf_gti__knuckle_fr__Material_Atlas_6e44401f_938280821.obj" inertia="shell"/>
+    <mesh name="knuckle_rl__Material_Atlas_6e44401f" file="vw_golf_gti__knuckle_rl__Material_Atlas_6e44401f_938280821.obj" inertia="shell"/>
+    <mesh name="knuckle_rr__Material_Atlas_6e44401f" file="vw_golf_gti__knuckle_rr__Material_Atlas_6e44401f_938280821.obj" inertia="shell"/>
+    <mesh name="wheel_fl__Brake_Rotor_e487b460" file="vw_golf_gti__wheel_fl__Brake_Rotor_e487b460_938280821.obj" inertia="shell"/>
+    <mesh name="wheel_fl__Material_Atlas_6e44401f" file="vw_golf_gti__wheel_fl__Material_Atlas_6e44401f_938280821.obj" inertia="shell"/>
+    <mesh name="wheel_fl__Tires_5eb91d561f1d8000160fbc56be9eb77d" file="vw_golf_gti__wheel_fl__Tires_5eb91d561f1d8000160fbc56be9eb77d_938280821.obj" inertia="shell"/>
+    <mesh name="wheel_fr__Brake_Rotor_e487b460" file="vw_golf_gti__wheel_fr__Brake_Rotor_e487b460_938280821.obj" inertia="shell"/>
+    <mesh name="wheel_fr__Material_Atlas_6e44401f" file="vw_golf_gti__wheel_fr__Material_Atlas_6e44401f_938280821.obj" inertia="shell"/>
+    <mesh name="wheel_fr__Tires_5eb91d561f1d8000160fbc56be9eb77d" file="vw_golf_gti__wheel_fr__Tires_5eb91d561f1d8000160fbc56be9eb77d_938280821.obj" inertia="shell"/>
+    <mesh name="wheel_rl__Brake_Rotor_e487b460" file="vw_golf_gti__wheel_rl__Brake_Rotor_e487b460_938280821.obj" inertia="shell"/>
+    <mesh name="wheel_rl__Material_Atlas_6e44401f" file="vw_golf_gti__wheel_rl__Material_Atlas_6e44401f_938280821.obj" inertia="shell"/>
+    <mesh name="wheel_rl__Tires_5eb91d561f1d8000160fbc56be9eb77d" file="vw_golf_gti__wheel_rl__Tires_5eb91d561f1d8000160fbc56be9eb77d_938280821.obj" inertia="shell"/>
+    <mesh name="wheel_rr__Brake_Rotor_e487b460" file="vw_golf_gti__wheel_rr__Brake_Rotor_e487b460_938280821.obj" inertia="shell"/>
+    <mesh name="wheel_rr__Material_Atlas_6e44401f" file="vw_golf_gti__wheel_rr__Material_Atlas_6e44401f_938280821.obj" inertia="shell"/>
+    <mesh name="wheel_rr__Tires_5eb91d561f1d8000160fbc56be9eb77d" file="vw_golf_gti__wheel_rr__Tires_5eb91d561f1d8000160fbc56be9eb77d_938280821.obj" inertia="shell"/>
+  </asset>
+  <worldbody>
+  <body name="chassis" pos="0 0 0">
+    <freejoint name="root"/>
+    <inertial pos="0.37 0.0 0.52" mass="1282.0" diaginertia="480.0 1900.0 2050.0"/>
+    <geom class="visual" mesh="chassis__Chrome_Lines_a4448bef" material="m_Chrome_Lines_a4448bef"/>
+    <geom class="visual" mesh="chassis__Chrome_Lines_a4448befywgy181b" material="m_Chrome_Lines_a4448befywgy181b"/>
+    <geom class="visual" mesh="chassis__Chrome_Squares_77d51b93897gd6h7" material="m_Chrome_Squares_77d51b93897gd6h7"/>
+    <geom class="visual" mesh="chassis__Glass_Clear_HDR_1684b13c" material="m_Glass_Clear_HDR_1684b13c"/>
+    <geom class="visual" mesh="chassis__Glass_Red_ece4412d" material="m_Glass_Red_ece4412d"/>
+    <geom class="visual" mesh="chassis__Grid_Triangles_Red_Golf_R_7g0n4swh" material="m_Grid_Triangles_Red_Golf_R_7g0n4swh"/>
+    <geom class="visual" mesh="chassis__Material_Atlas_6e44401f" material="m_Material_Atlas_6e44401f"/>
+    <geom class="visual" mesh="chassis__Material_Atlas_6e44401f897gd6h7" material="m_Material_Atlas_6e44401f897gd6h7"/>
+    <geom class="visual" mesh="chassis__Material_Atlas_Taillight_AR_43358280897gd6h7" material="m_Material_Atlas_Taillight_AR_43358280897gd6h7"/>
+    <geom class="visual" mesh="chassis__Plastic_Stripes_Rough_Black_617fca70897gd6h7" material="m_Plastic_Stripes_Rough_Black_617fca70897gd6h7"/>
+    <geom class="visual" mesh="chassis__Reflector_Red_Dark_gx8xlbus" material="m_Reflector_Red_Dark_gx8xlbus"/>
+    <geom class="visual" mesh="chassis__Reflector_White_107dfbaa897gd6h7" material="m_Reflector_White_107dfbaa897gd6h7"/>
+    <geom class="visual" mesh="chassis__Rojo_Kings_wyf5mjqd" material="m_Rojo_Kings_wyf5mjqd"/>
+    <geom class="visual" mesh="chassis__Wheelhouse_Shadow_f6977457" material="m_Wheelhouse_Shadow_f6977457"/>
+    <geom class="visual" mesh="chassis__Windows_Ext_Clear_e3220bc7" material="m_Windows_Ext_Clear_e3220bc7"/>
+    <geom class="visual" mesh="chassis__Windows_Ext_Tinted_b8d3cd2c" material="m_Windows_Ext_Tinted_b8d3cd2c"/>
+    <!-- what the body collides with: the body and the cabin (wheels touch the road, the body only in a crash) -->
+    <geom name="hull_body" class="hull" pos="0.05 0 0.55" size="2.12 0.88 0.38"/>
+    <geom name="hull_cabin" class="hull" pos="-0.35 0 1.17" size="1.15 0.70 0.28"/>
+    <site name="imu" pos="0 0 0.45" size="0.02" rgba="1 0.5 0 1" group="4"/>
+    <site name="gnss" pos="-0.5 0 1.46" size="0.02" rgba="1 0.5 0 1" group="4"/>
+    <camera name="driver" pos="-0.15 0.37 1.12" xyaxes="0 -1 0 0.05 0 1" fovy="60"/>
+    <camera name="chase" pos="-7.5 0 2.6" xyaxes="0 -1 0 0.3 0 1" fovy="45" mode="track"/>
+    <body name="corner_fl" pos="1.3154 0.7648 0.3281">
+      <joint name="susp_fl" type="slide" axis="0 0 1" range="-0.08 0.08" stiffness="41502" springref="-0.0971" damping="2890" armature="1"/>
+      <inertial pos="0 0 0" mass="12.0" diaginertia="0.7 0.7 0.7"/>
+      <body name="knuckle_fl">
+        <joint name="steer_fl" type="hinge" axis="0 0 1" range="-0.6807 0.6807" damping="60" armature="0.5"/>
+        <inertial pos="0 0 0" mass="9" diaginertia="0.1 0.1 0.1"/>
+  <geom class="visual" mesh="knuckle_fl__Material_Atlas_6e44401f" material="m_Material_Atlas_6e44401f"/>
+          <body name="wheel_fl">
+            <joint name="wheel_fl" type="hinge" axis="0 1 0" damping="0.5" armature="1.0"/>
+            <inertial pos="0 0 0" mass="21.0" diaginertia="0.723 1.365 0.723"/>
+            <geom name="tyre_fl" class="tyre" type="cylinder" size="0.3281 0.1012" quat="0.7071068 0.7071068 0 0"/>
+            <geom class="visual" mesh="wheel_fl__Brake_Rotor_e487b460" material="m_Brake_Rotor_e487b460"/>
+            <geom class="visual" mesh="wheel_fl__Material_Atlas_6e44401f" material="m_Material_Atlas_6e44401f"/>
+            <geom class="visual" mesh="wheel_fl__Tires_5eb91d561f1d8000160fbc56be9eb77d" material="m_Tires_5eb91d561f1d8000160fbc56be9eb77d"/>
+          </body>
+      </body>
+    </body>
+    <body name="corner_fr" pos="1.3159 -0.7648 0.3281">
+      <joint name="susp_fr" type="slide" axis="0 0 1" range="-0.08 0.08" stiffness="41502" springref="-0.0971" damping="2890" armature="1"/>
+      <inertial pos="0 0 0" mass="12.0" diaginertia="0.7 0.7 0.7"/>
+      <body name="knuckle_fr">
+        <joint name="steer_fr" type="hinge" axis="0 0 1" range="-0.6807 0.6807" damping="60" armature="0.5"/>
+        <inertial pos="0 0 0" mass="9" diaginertia="0.1 0.1 0.1"/>
+  <geom class="visual" mesh="knuckle_fr__Material_Atlas_6e44401f" material="m_Material_Atlas_6e44401f"/>
+          <body name="wheel_fr">
+            <joint name="wheel_fr" type="hinge" axis="0 1 0" damping="0.5" armature="1.0"/>
+            <inertial pos="0 0 0" mass="21.0" diaginertia="0.723 1.365 0.723"/>
+            <geom name="tyre_fr" class="tyre" type="cylinder" size="0.3281 0.1012" quat="0.7071068 0.7071068 0 0"/>
+            <geom class="visual" mesh="wheel_fr__Brake_Rotor_e487b460" material="m_Brake_Rotor_e487b460"/>
+            <geom class="visual" mesh="wheel_fr__Material_Atlas_6e44401f" material="m_Material_Atlas_6e44401f"/>
+            <geom class="visual" mesh="wheel_fr__Tires_5eb91d561f1d8000160fbc56be9eb77d" material="m_Tires_5eb91d561f1d8000160fbc56be9eb77d"/>
+          </body>
+      </body>
+    </body>
+    <body name="corner_rl" pos="-1.3156 0.7480 0.3281">
+      <joint name="susp_rl" type="slide" axis="0 0 1" range="-0.08 0.08" stiffness="27851" springref="-0.0811" damping="1773" armature="1"/>
+      <inertial pos="0 0 0" mass="21.0" diaginertia="0.7 0.7 0.7"/>
+  <geom class="visual" mesh="knuckle_rl__Material_Atlas_6e44401f" material="m_Material_Atlas_6e44401f"/>
+        <body name="wheel_rl">
+          <joint name="wheel_rl" type="hinge" axis="0 1 0" damping="0.5" armature="0.0"/>
+          <inertial pos="0 0 0" mass="21.0" diaginertia="0.723 1.365 0.723"/>
+          <geom name="tyre_rl" class="tyre" type="cylinder" size="0.3281 0.1012" quat="0.7071068 0.7071068 0 0"/>
+          <geom class="visual" mesh="wheel_rl__Brake_Rotor_e487b460" material="m_Brake_Rotor_e487b460"/>
+          <geom class="visual" mesh="wheel_rl__Material_Atlas_6e44401f" material="m_Material_Atlas_6e44401f"/>
+          <geom class="visual" mesh="wheel_rl__Tires_5eb91d561f1d8000160fbc56be9eb77d" material="m_Tires_5eb91d561f1d8000160fbc56be9eb77d"/>
+        </body>
+    </body>
+    <body name="corner_rr" pos="-1.3151 -0.7480 0.3281">
+      <joint name="susp_rr" type="slide" axis="0 0 1" range="-0.08 0.08" stiffness="27851" springref="-0.0811" damping="1773" armature="1"/>
+      <inertial pos="0 0 0" mass="21.0" diaginertia="0.7 0.7 0.7"/>
+  <geom class="visual" mesh="knuckle_rr__Material_Atlas_6e44401f" material="m_Material_Atlas_6e44401f"/>
+        <body name="wheel_rr">
+          <joint name="wheel_rr" type="hinge" axis="0 1 0" damping="0.5" armature="0.0"/>
+          <inertial pos="0 0 0" mass="21.0" diaginertia="0.723 1.365 0.723"/>
+          <geom name="tyre_rr" class="tyre" type="cylinder" size="0.3281 0.1012" quat="0.7071068 0.7071068 0 0"/>
+          <geom class="visual" mesh="wheel_rr__Brake_Rotor_e487b460" material="m_Brake_Rotor_e487b460"/>
+          <geom class="visual" mesh="wheel_rr__Material_Atlas_6e44401f" material="m_Material_Atlas_6e44401f"/>
+          <geom class="visual" mesh="wheel_rr__Tires_5eb91d561f1d8000160fbc56be9eb77d" material="m_Tires_5eb91d561f1d8000160fbc56be9eb77d"/>
+        </body>
+    </body>
+  </body>
+  </worldbody>
+  <actuator>
+    <!-- wheel torques (N m at the wheel): the engine through the front wheels, and the brakes, act through these -->
+    <motor name="wheel_fl" joint="wheel_fl" ctrlrange="-8000 8000"/>
+    <motor name="wheel_fr" joint="wheel_fr" ctrlrange="-8000 8000"/>
+    <motor name="wheel_rl" joint="wheel_rl" ctrlrange="-8000 8000"/>
+    <motor name="wheel_rr" joint="wheel_rr" ctrlrange="-8000 8000"/>
+    <!-- steering: the rack sets each front wheel's angle (Ackermann from the controller) -->
+    <position name="steer_fl" joint="steer_fl" kp="60000" kv="1500" ctrlrange="-0.6807 0.6807"/>
+    <position name="steer_fr" joint="steer_fr" kp="60000" kv="1500" ctrlrange="-0.6807 0.6807"/>
+  </actuator>
+  <sensor>
+    <accelerometer name="imu_acc" site="imu"/>
+    <gyro name="imu_gyro" site="imu"/>
+    <framepos name="gnss_pos" objtype="site" objname="gnss"/>
+    <velocimeter name="gnss_vel" site="gnss"/>
+    <jointvel name="wheel_speed_fl" joint="wheel_fl"/>
+    <jointvel name="wheel_speed_fr" joint="wheel_fr"/>
+    <jointvel name="wheel_speed_rl" joint="wheel_rl"/>
+    <jointvel name="wheel_speed_rr" joint="wheel_rr"/>
+    <jointpos name="steer_angle_fl" joint="steer_fl"/>
+    <jointpos name="steer_angle_fr" joint="steer_fr"/>
+    <jointpos name="susp_fl" joint="susp_fl"/>
+    <jointpos name="susp_fr" joint="susp_fr"/>
+    <jointpos name="susp_rl" joint="susp_rl"/>
+    <jointpos name="susp_rr" joint="susp_rr"/>
+  </sensor>
+  <keyframe>
+    <key name="parked" qpos="0 0 0.003 1 0 0 0 0 0 0 0 0 0 0 0 0 0"/>
+  </keyframe>
+</mujoco>

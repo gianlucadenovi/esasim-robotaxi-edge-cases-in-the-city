@@ -3,6 +3,7 @@
 //   position lights (always on): each lamp block shows its outline in pixels, and a thin red line runs under it
 //   braking ("car.brake"): the blocks fill in bright red, and two smaller blocks light up toward the middle
 //   direction lights ("car.blink" l, r, h): the bottom row under each side's red blocks flashes amber
+//   reversing ("car.gear" R): a small block of white pixels just inside the red blocks on each side
 // The strip is found on the model at start: rays from behind the car find the dark band of the tailgate and its width,
 // and the texture is laid on a ribbon that follows the surface, 4 mm out from it.
 var THREE = S.THREE;
@@ -20,7 +21,7 @@ function find() {
     rc.set(o, t.sub(o).normalize()); rc.far = 9;
     var h = rc.intersectObjects(ms, false)[0]; if (!h) return null;
     var p = host.worldToLocal(h.point.clone()), m = Array.isArray(h.object.material) ? h.object.material[h.face.materialIndex] : h.object.material;
-    return { y: p.y, dark: lum(m) < 0.12 || /lamp|light|tail|glass|black|dark/i.test((m && m.name || "") + " " + h.object.name), name: (m && m.name) || h.object.name };
+    return { y: p.y, obj: h.object, dark: lum(m) < 0.12 || /lamp|light|tail|glass|black|dark/i.test((m && m.name || "") + " " + h.object.name), name: (m && m.name) || h.object.name };
   }
   // the lamp strip: the dark band across the tailgate under the Hyundai badge (the one with the IONIQ 5 lettering), between
   // 0.80 and 1.10 m high, a little off the middle; the rear window's dark glass above it is not it
@@ -37,9 +38,30 @@ function find() {
   if (best) { z0 = best[0] - 0.0025; z1 = best[1] + 0.0025; src = "found"; }
   if (z1 - z0 > 0.12) { var mm = (z0 + z1) / 2; z0 = mm - 0.06; z1 = mm + 0.06; }
   var zm = (z0 + z1) / 2, xe = 0.3;
-  for (var x = 0.3; x <= 1.05; x += 0.01) { var hx = hit(x, zm); if (hx && hx.y > ymax - 0.6) xe = x; else break; }
-  xe = Math.max(0.5, xe - 0.02);
-  info = "rear lamps " + src + ": z " + z0.toFixed(3) + "-" + z1.toFixed(3) + " m, half width " + xe.toFixed(2) + " m; dark bands " + bands.map(function (bd) { return bd[0].toFixed(2) + "-" + bd[1].toFixed(2); }).join(" ");
+  // the bar runs along the whole black band, nearly to the sides of the tailgate: it ends where the band does (the surface
+  // is no longer dark there), wherever the band curves
+  var h0 = hit(0.3, zm), yref = h0 ? h0.y : ymax;
+  for (var x = 0.3; x <= 1.0; x += 0.01) { var hx = hit(x, zm); if (hx && hx.dark && hx.y > yref - 0.30) xe = x; else break; }
+  xe = Math.max(0.55, Math.min(0.92, xe - 0.01));
+  // the tailgate's seam: the gap between the tailgate and the body, just under the band (a ray there goes deeper into the
+  // gap, or meets another part); the gap between each side's two lamp blocks sits on it, as on the real car
+  var seam = null, zs = z0 - 0.025, prev = null;
+  for (var xs = 0.35; xs <= xe - 0.05; xs += 0.003) {
+    var hs = hit(xs, zs);
+    if (prev && (!hs || hs.y < prev.y - 0.008 || hs.obj !== prev.obj)) {     // a candidate; the outermost that fits wins
+      var uc = (xe - xs) / (2 * xe) - 0.0036 - 0.005; if (uc > 0.05 && uc < 0.2) seam = xs;
+    }
+    prev = hs || prev;
+  }
+  if (seam !== null) {
+    var us = (xe - seam) / (2 * xe), gap = 0.0036, w = us - gap - 0.005;
+    {
+      BLOCKS = [[0.005, us - gap], [us + gap, us + gap + w]];
+      var e = us + gap + w;
+      REV = [e + 0.004, e + 0.040]; MID = [e + 0.046, e + 0.098];
+    }
+  }
+  info = "rear lamps (seam " + (seam === null ? "not found" : seam.toFixed(3) + " m") + ") " + src + ": z " + z0.toFixed(3) + "-" + z1.toFixed(3) + " m, half width " + xe.toFixed(2) + " m; dark bands " + bands.map(function (bd) { return bd[0].toFixed(2) + "-" + bd[1].toFixed(2); }).join(" ");
   // the ribbon on the surface
   var N = 48, pos = [], uv = [], idx = [];
   for (var i = 0; i <= N; i++) {
@@ -64,9 +86,10 @@ function find() {
 // the pixel layout, in fractions of the bar's width (left half; the right half mirrors it)
 var P = 0.0072;                               // one pixel's pitch, as a fraction of the width
 var BLOCKS = [[0.005, 0.135], [0.142, 0.262]];  // the two lamp blocks on each side
-var MID = [0.300, 0.352];                     // the small brake block toward the middle (2 rows)
+var MID = [0.308, 0.360];                     // the small brake block toward the middle (2 rows)
+var REV = [0.266, 0.302];                     // the reversing lamp: white pixels just inside the red blocks (2 rows)
 function px(g, u, row, col) { var x = u * CW, w = P * CW, y = 8 + row * ((CH - 22) / 5); g.fillStyle = col; g.fillRect(x + 1.5, y + 1.5, w - 3, (CH - 22) / 5 - 3); }
-function draw(brake, bl, br, flash) {
+function draw(brake, bl, br, flash, rev) {
   var g = ctx2; g.fillStyle = "#050505"; g.fillRect(0, 0, CW, CH);
   var DIM = "#b0140a", RED = "#ff3a22", OFF = "#141414", AMB = "#ffa21a";   // position: clearly lit; brake: full and brighter
   [0, 1].forEach(function (side) {             // 0: the left of the bar (car's left), 1: the right
@@ -87,6 +110,8 @@ function draw(brake, bl, br, flash) {
     });
     var nm = Math.floor((MID[1] - MID[0]) / P);
     for (var c2 = 0; c2 < nm; c2++) for (var r2 = 1; r2 < 3; r2++) px(g, U(MID[0] + c2 * P), r2, brake ? RED : OFF);
+    var nr = Math.floor((REV[1] - REV[0]) / P);
+    for (var c3 = 0; c3 < nr; c3++) for (var r4 = 1; r4 < 3; r4++) px(g, U(REV[0] + c3 * P), r4, rev ? "#ffffff" : OFF);
   });
   // the middle: dark pixels behind the badge
   for (var u2 = 0.36; u2 < 0.64; u2 += P) for (var r3 = 0; r3 < 5; r3++) px(g, u2, r3, "#121212");
@@ -105,7 +130,8 @@ S.on("step", function () {
   var brake = onBrake && (decel > 0.6 || kmh < 0.5), b = String(S.value("car.blink") || ""), flash = (now * 1.5) % 1 < 0.5;
   if (mesh) mesh.material.emissiveIntensity = brake ? 4.2 : 2.6;
   var bl = b === "l" || b === "h", br = b === "r" || b === "h";
-  var key = (brake ? 1 : 0) + "" + (bl ? 1 : 0) + (br ? 1 : 0) + (flash ? 1 : 0);
-  if (key !== last) { last = key; draw(brake, bl, br, flash); }
+  var rev = String(S.value("car.gear") || "") === "R";
+  var key = (brake ? 1 : 0) + "" + (bl ? 1 : 0) + (br ? 1 : 0) + (flash ? 1 : 0) + (rev ? 1 : 0);
+  if (key !== last) { last = key; draw(brake, bl, br, flash, rev); }
 });
 S.on("stop", function () { if (mesh && mesh.parent) mesh.parent.remove(mesh); });

@@ -1,0 +1,19 @@
+{
+ "format": "esasim.robot-lab/1",
+ "id": "vw_golf_gti",
+ "title": "Volkswagen Golf GTI (Mk8.5, 2025)",
+ "kind": "wheeled",
+ "model": "vw_golf_gti_938280821.xml",
+ "profile": "vw_golf_gti_938280821.profile.json",
+ "floating": true,
+ "mass_kg": 1450.0,
+ "joints": 10,
+ "origin": "volkswagen_golf_gti_2025.glb (project owner); mesh by \"Volkswagen Golf GTI (2025)\" by [geyges](https://sketchfab.com/geyges) (https://sketchfab.com/geyges), Sketchfab Standard licence",
+ "notes": [
+  "a car on four sprung corners: steer_fl, steer_fr (steering), wheel_fl..rr (wheel spin, driven), susp_fl..rr (suspension, passive)",
+  "look: the model's exterior as authored (Kings Red paint, the GTI trim); the cabin left out of the MuJoCo visuals (dark glass instead), kept in the GLB; the calipers steer with the wheels, the discs and rims spin",
+  "checked in MuJoCo (a test driver's engine, gearbox, traction control and ABS): 0-100 km/h 5.82 s (VW 5.9 s), 100-0 km/h 39.4 m, turning circle 11.00 m (VW 10.9 m)",
+  "Robot Lab: no scenarios (wheeled vehicles)"
+ ],
+ "curriculum": []
+}

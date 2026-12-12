@@ -1,0 +1,83 @@
+{
+ "format": "esasim.robot-profile/1",
+ "name": "Volkswagen Golf GTI (Mk8.5, 2025)",
+ "model": "vw_golf_gti_938280821.xml",
+ "kind": "wheeled",
+ "source": {
+  "from": "volkswagen_golf_gti_2025.glb (supplied by the project owner), https://sketchfab.com/3d-models/volkswagen-golf-gti-2025-84fe6c2b9feb4c8a854d16f3daf33eab",
+  "license": "mesh: \"Volkswagen Golf GTI (2025)\" by [geyges](https://sketchfab.com/geyges) (https://sketchfab.com/geyges), Sketchfab Standard licence (use in projects; not to be redistributed as a stand-alone asset); wheels rigged by EsaSim; vehicle figures from Volkswagen's published specifications and Auto Bild's test; some values assumed (see README)",
+  "credit": "mesh: \"Volkswagen Golf GTI (2025)\" by [geyges](https://sketchfab.com/geyges) (https://sketchfab.com/geyges), Sketchfab Standard licence"
+ },
+ "base": "chassis",
+ "body": {
+  "torso": "chassis",
+  "standing_height": "auto",
+  "fall_height": 0.2,
+  "wheels": [
+   "wheel_fl",
+   "wheel_fr",
+   "wheel_rl",
+   "wheel_rr"
+  ]
+ },
+ "joint_groups": {
+  "steering": "steer_fl|steer_fr",
+  "wheels": "wheel_fl|wheel_fr|wheel_rl|wheel_rr",
+  "suspension": "susp_fl|susp_fr|susp_rl|susp_rr"
+ },
+ "default_pose": {
+  "steer_fl": 0.0,
+  "steer_fr": 0.0
+ },
+ "actuators": [
+  {
+   "group": "wheels",
+   "type": "motor",
+   "effort": 8000.0,
+   "note": "wheel torque, N m: the engine through the front wheels, and the brakes, act through it"
+  },
+  {
+   "group": "steering",
+   "type": "position",
+   "kp": 60000.0,
+   "kv": 1500.0,
+   "note": "each front wheel's angle (Ackermann from the controller)"
+  }
+ ],
+ "control": {
+  "rate_hz": 50,
+  "note": "A car: give wheel torques and front wheel angles. Robot Lab's legged-robot scenarios do not apply."
+ },
+ "sensors": [
+  {
+   "id": "imu",
+   "type": "imu",
+   "mount": {
+    "link": "chassis",
+    "site": "imu"
+   }
+  },
+  {
+   "id": "gnss",
+   "type": "gnss",
+   "mount": {
+    "link": "chassis",
+    "site": "gnss"
+   }
+  },
+  {
+   "id": "driver",
+   "type": "camera",
+   "mount": {
+    "link": "chassis",
+    "camera": "driver"
+   }
+  }
+ ],
+ "notes": [
+  "Front is +x, y to the left, z up; the origin is on the ground at mid-wheelbase.",
+  "Mass 1450 kg (kerb 1,435-1,455 kg, DSG); unsprung 42 kg a corner.",
+  "Suspension: a vertical slide at each corner, 1.60 Hz front, 1.75 Hz rear, damping ratio 0.35, +-80 mm travel. Tyres: cylinders, friction 1.08.",
+  "Steering: steer_fl, steer_fr, up to 39.0 deg (inner wheel): 11.00 m turning circle (VW 10.9 m)."
+ ]
+}

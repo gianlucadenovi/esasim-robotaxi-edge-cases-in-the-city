@@ -44,12 +44,12 @@ An [EsaSim](https://esacode.com/) project of the workspace Gianluca De Novi's wo
 
 ### Blueprints in this repository
 
-- [2 · Drive the city](blueprints/2-drive-the-city.json) · 7 blocks · version 4
+- [2 · Drive the city](blueprints/2-drive-the-city.json) · 7 blocks · version 5
 - [Maintenance · Probe the city](blueprints/maintenance-probe-the-city.json) · 2 blocks · version 1
 
 ### Workspace blocks it uses
 
-- [Motional IONIQ 5 robotaxi](blocks/ws-motional-ioniq-5-robotaxi) · version 14
+- [Motional IONIQ 5 robotaxi](blocks/ws-motional-ioniq-5-robotaxi) · version 17
 - [City map · click to go](blocks/ws-city-map-click-to-go) · version 4
 - [City probe (meshes and rays)](blocks/ws-city-probe-meshes-and-rays) · version 2
 
@@ -57,66 +57,66 @@ An [EsaSim](https://esacode.com/) project of the workspace Gianluca De Novi's wo
 
 The files the project's views draw with (3D models, textures, sounds), in [assets/](assets/); the large ones are files of the release `esasim-files`:
 
+- [LICENSE_224596058](assets/LICENSE_224596058) · 1.2 KB
 - [LICENSE_437391185](assets/LICENSE_437391185) · 1.2 KB
+- [LICENSE_439646052](assets/LICENSE_439646052) · 1.2 KB
+- [LICENSE_501325669](assets/LICENSE_501325669) · 1.2 KB
 - [LICENSE_581303388](assets/LICENSE_581303388) · 1.2 KB
 - [LICENSE_787685573](assets/LICENSE_787685573) · 1.2 KB
 - [LICENSE_885498901](assets/LICENSE_885498901) · 1.2 KB
+- [LICENSE_938280821](assets/LICENSE_938280821) · 1.2 KB
+- [README_224596058.md](assets/README_224596058.md) · 3.6 KB
+- [README_439646052.md](assets/README_439646052.md) · 3.5 KB
+- [README_501325669.md](assets/README_501325669.md) · 3.7 KB
 - [README_787685573.md](assets/README_787685573.md) · 4.8 KB
+- [README_938280821.md](assets/README_938280821.md) · 3.6 KB
 - [battery-hyundai-e-gmp-77-4-kwh.component_787685573.json](assets/battery-hyundai-e-gmp-77-4-kwh.component_787685573.json) · 2.6 KB
-- [brakes-hyundai-ioniq-5-with-abs.component_787685573.json](assets/brakes-hyundai-ioniq-5-with-abs.component_787685573.json) · 2.7 KB
-- [camera-automotive-8-mp-cam-bumper-left.component_787685573.json](assets/camera-automotive-8-mp-cam-bumper-left.component_787685573.json) · 1.8 KB
-- [camera-automotive-8-mp-cam-bumper-right.component_787685573.json](assets/camera-automotive-8-mp-cam-bumper-right.component_787685573.json) · 1.9 KB
-- [camera-automotive-8-mp-cam-fender-left.component_787685573.json](assets/camera-automotive-8-mp-cam-fender-left.component_787685573.json) · 1.8 KB
-- [camera-automotive-8-mp-cam-fender-right.component_787685573.json](assets/camera-automotive-8-mp-cam-fender-right.component_787685573.json) · 1.9 KB
-- [camera-automotive-8-mp-cam-front-mid.component_787685573.json](assets/camera-automotive-8-mp-cam-front-mid.component_787685573.json) · 1.8 KB
-- [camera-automotive-8-mp-cam-front-narrow.component_787685573.json](assets/camera-automotive-8-mp-cam-front-narrow.component_787685573.json) · 1.8 KB
-- [camera-automotive-8-mp-cam-front-wide.component_787685573.json](assets/camera-automotive-8-mp-cam-front-wide.component_787685573.json) · 1.8 KB
-- [camera-automotive-8-mp-cam-left-front.component_787685573.json](assets/camera-automotive-8-mp-cam-left-front.component_787685573.json) · 1.8 KB
-- [camera-automotive-8-mp-cam-left-rear.component_787685573.json](assets/camera-automotive-8-mp-cam-left-rear.component_787685573.json) · 1.8 KB
-- [camera-automotive-8-mp-cam-rear-left.component_787685573.json](assets/camera-automotive-8-mp-cam-rear-left.component_787685573.json) · 1.8 KB
-- [camera-automotive-8-mp-cam-rear-right.component_787685573.json](assets/camera-automotive-8-mp-cam-rear-right.component_787685573.json) · 1.8 KB
-- [camera-automotive-8-mp-cam-right-front.component_787685573.json](assets/camera-automotive-8-mp-cam-right-front.component_787685573.json) · 1.8 KB
-- [camera-automotive-8-mp-cam-right-rear.component_787685573.json](assets/camera-automotive-8-mp-cam-right-rear.component_787685573.json) · 1.8 KB
-- [cmp_battery_hyundai_e_gmp_77_4_kwh_787685573.py](assets/cmp_battery_hyundai_e_gmp_77_4_kwh_787685573.py) · 4.4 KB
-- [cmp_brakes_hyundai_ioniq_5_with_abs_787685573.py](assets/cmp_brakes_hyundai_ioniq_5_with_abs_787685573.py) · 5.7 KB
-- [cmp_camera_automotive_8_mp__cam_bumper_left_787685573.py](assets/cmp_camera_automotive_8_mp__cam_bumper_left_787685573.py) · 3.9 KB
-- [cmp_camera_automotive_8_mp__cam_bumper_right_787685573.py](assets/cmp_camera_automotive_8_mp__cam_bumper_right_787685573.py) · 3.9 KB
-- [cmp_camera_automotive_8_mp__cam_fender_left_787685573.py](assets/cmp_camera_automotive_8_mp__cam_fender_left_787685573.py) · 3.9 KB
-- [cmp_camera_automotive_8_mp__cam_fender_right_787685573.py](assets/cmp_camera_automotive_8_mp__cam_fender_right_787685573.py) · 3.9 KB
-- [cmp_camera_automotive_8_mp__cam_front_mid_787685573.py](assets/cmp_camera_automotive_8_mp__cam_front_mid_787685573.py) · 3.9 KB
-- [cmp_camera_automotive_8_mp__cam_front_narrow_787685573.py](assets/cmp_camera_automotive_8_mp__cam_front_narrow_787685573.py) · 3.9 KB
-- [cmp_camera_automotive_8_mp__cam_front_wide_787685573.py](assets/cmp_camera_automotive_8_mp__cam_front_wide_787685573.py) · 3.9 KB
-- [cmp_camera_automotive_8_mp__cam_left_front_787685573.py](assets/cmp_camera_automotive_8_mp__cam_left_front_787685573.py) · 3.9 KB
-- [cmp_camera_automotive_8_mp__cam_left_rear_787685573.py](assets/cmp_camera_automotive_8_mp__cam_left_rear_787685573.py) · 3.9 KB
-- [cmp_camera_automotive_8_mp__cam_rear_left_787685573.py](assets/cmp_camera_automotive_8_mp__cam_rear_left_787685573.py) · 3.9 KB
-- [cmp_camera_automotive_8_mp__cam_rear_right_787685573.py](assets/cmp_camera_automotive_8_mp__cam_rear_right_787685573.py) · 3.9 KB
-- [cmp_camera_automotive_8_mp__cam_right_front_787685573.py](assets/cmp_camera_automotive_8_mp__cam_right_front_787685573.py) · 3.9 KB
-- [cmp_camera_automotive_8_mp__cam_right_rear_787685573.py](assets/cmp_camera_automotive_8_mp__cam_right_rear_787685573.py) · 3.9 KB
-- [cmp_drive_unit_hyundai_e_gmp__drive_front_787685573.py](assets/cmp_drive_unit_hyundai_e_gmp__drive_front_787685573.py) · 7.6 KB
-- [cmp_drive_unit_hyundai_e_gmp__drive_rear_787685573.py](assets/cmp_drive_unit_hyundai_e_gmp__drive_rear_787685573.py) · 7.6 KB
-- [cmp_gnss_imu_aptiv_gvpm_787685573.py](assets/cmp_gnss_imu_aptiv_gvpm_787685573.py) · 5.7 KB
-- [cmp_lidar_hesai_qt128__lidar_fender_left_787685573.py](assets/cmp_lidar_hesai_qt128__lidar_fender_left_787685573.py) · 6.0 KB
-- [cmp_lidar_hesai_qt128__lidar_fender_right_787685573.py](assets/cmp_lidar_hesai_qt128__lidar_fender_right_787685573.py) · 6.0 KB
-- [cmp_lidar_ouster_alpha_prime_vls_128_787685573.py](assets/cmp_lidar_ouster_alpha_prime_vls_128_787685573.py) · 6.0 KB
-- [cmp_radar_aptiv_corner_radar_srr_class__radar_fender_left_787685573.py](assets/cmp_radar_aptiv_corner_radar_srr_class__radar_fender_left_787685573.py) · 6.7 KB
-- [cmp_radar_aptiv_corner_radar_srr_class__radar_fender_right_787685573.py](assets/cmp_radar_aptiv_corner_radar_srr_class__radar_fender_right_787685573.py) · 6.7 KB
-- [cmp_radar_aptiv_corner_radar_srr_class__radar_front_left_787685573.py](assets/cmp_radar_aptiv_corner_radar_srr_class__radar_front_left_787685573.py) · 6.7 KB
-- [cmp_radar_aptiv_corner_radar_srr_class__radar_front_right_787685573.py](assets/cmp_radar_aptiv_corner_radar_srr_class__radar_front_right_787685573.py) · 6.7 KB
-- [cmp_radar_aptiv_corner_radar_srr_class__radar_rear_787685573.py](assets/cmp_radar_aptiv_corner_radar_srr_class__radar_rear_787685573.py) · 6.7 KB
-- [cmp_radar_aptiv_corner_radar_srr_class__radar_rear_left_787685573.py](assets/cmp_radar_aptiv_corner_radar_srr_class__radar_rear_left_787685573.py) · 6.7 KB
-- [cmp_radar_aptiv_corner_radar_srr_class__radar_rear_right_787685573.py](assets/cmp_radar_aptiv_corner_radar_srr_class__radar_rear_right_787685573.py) · 6.7 KB
-- [cmp_radar_aptiv_corner_radar_srr_class__radar_roof_left_787685573.py](assets/cmp_radar_aptiv_corner_radar_srr_class__radar_roof_left_787685573.py) · 6.7 KB
-- [cmp_radar_aptiv_corner_radar_srr_class__radar_roof_rear_787685573.py](assets/cmp_radar_aptiv_corner_radar_srr_class__radar_roof_rear_787685573.py) · 6.7 KB
-- [cmp_radar_aptiv_corner_radar_srr_class__radar_roof_right_787685573.py](assets/cmp_radar_aptiv_corner_radar_srr_class__radar_roof_right_787685573.py) · 6.7 KB
-- [cmp_radar_aptiv_flr4_imaging_787685573.py](assets/cmp_radar_aptiv_flr4_imaging_787685573.py) · 6.7 KB
-- [cmp_steering_hyundai_r_mdps_787685573.py](assets/cmp_steering_hyundai_r_mdps_787685573.py) · 4.9 KB
-- [cover_787685573.webp](assets/cover_787685573.webp) · 36 KB
-- [demo_787685573.json](assets/demo_787685573.json) · 175 KB
-- [drive-unit-hyundai-e-gmp-drive-front.component_787685573.json](assets/drive-unit-hyundai-e-gmp-drive-front.component_787685573.json) · 4.2 KB
-- [drive-unit-hyundai-e-gmp-drive-rear.component_787685573.json](assets/drive-unit-hyundai-e-gmp-drive-rear.component_787685573.json) · 4.2 KB
-- [drive_787685573.csv](assets/drive_787685573.csv) · 185 KB
-- [drive_787685573.png](assets/drive_787685573.png) · 85 KB
-- [gnss-imu-aptiv-gvpm.component_787685573.json](assets/gnss-imu-aptiv-gvpm.component_787685573.json) · 3.1 KB
-- and 121 more
+- [bmw_x7.lab_439646052.json](assets/bmw_x7.lab_439646052.json) · 951 B
+- [bmw_x7_439646052.preview.glb](assets/bmw_x7_439646052.preview.glb) · 13 MB
+- [bmw_x7_439646052.profile.json](assets/bmw_x7_439646052.profile.json) · 2.4 KB
+- [bmw_x7_439646052.xml](assets/bmw_x7_439646052.xml) · 22 KB
+- [bmw_x7__Emblema_texture_439646052.png](assets/bmw_x7__Emblema_texture_439646052.png) · 55 KB
+- [bmw_x7__badges_439646052.png](assets/bmw_x7__badges_439646052.png) · 6.9 KB
+- [bmw_x7__baked_Back_lights_439646052.png](assets/bmw_x7__baked_Back_lights_439646052.png) · 131 KB
+- [bmw_x7__baked_Back_seat_439646052.png](assets/bmw_x7__baked_Back_seat_439646052.png) · 451 KB
+- [bmw_x7__baked_Potolok_439646052.png](assets/bmw_x7__baked_Potolok_439646052.png) · 447 KB
+- [bmw_x7__baked_Tire_439646052.png](assets/bmw_x7__baked_Tire_439646052.png) · 315 KB
+- [bmw_x7__baked_Torpeda_mtl_439646052.png](assets/bmw_x7__baked_Torpeda_mtl_439646052.png) · 474 KB
+- [bmw_x7__baked_dveri_439646052.png](assets/bmw_x7__baked_dveri_439646052.png) · 465 KB
+- [bmw_x7__baked_front_seats_439646052.png](assets/bmw_x7__baked_front_seats_439646052.png) · 520 KB
+- [bmw_x7__baked_steering_wheel_tonel_mtl_439646052.png](assets/bmw_x7__baked_steering_wheel_tonel_mtl_439646052.png) · 539 KB
+- [bmw_x7__chassis__Back_lights_emissive_439646052.obj](assets/bmw_x7__chassis__Back_lights_emissive_439646052.obj) · 99 KB
+- [bmw_x7__chassis__Chome_R_439646052.obj](assets/bmw_x7__chassis__Chome_R_439646052.obj) · 304 KB
+- [bmw_x7__chassis__Chrome_S_439646052.obj](assets/bmw_x7__chassis__Chrome_S_439646052.obj) · 786 KB
+- [bmw_x7__chassis__Emblema_texture_439646052.obj](assets/bmw_x7__chassis__Emblema_texture_439646052.obj) · 28 KB
+- [bmw_x7__chassis__Front_Lights_emissive_439646052.obj](assets/bmw_x7__chassis__Front_Lights_emissive_439646052.obj) · 9.2 KB
+- [bmw_x7__chassis__Front_lights_glass_439646052.obj](assets/bmw_x7__chassis__Front_lights_glass_439646052.obj) · 63 KB
+- [bmw_x7__chassis__Front_lights_mat_black_439646052.obj](assets/bmw_x7__chassis__Front_lights_mat_black_439646052.obj) · 181 KB
+- [bmw_x7__chassis__Front_lights_mat_blue_439646052.obj](assets/bmw_x7__chassis__Front_lights_mat_blue_439646052.obj) · 82 KB
+- [bmw_x7__chassis__Kuzov_1_439646052.obj](assets/bmw_x7__chassis__Kuzov_1_439646052.obj) · 1.3 MB
+- [bmw_x7__chassis__Kuzov_black_439646052.obj](assets/bmw_x7__chassis__Kuzov_black_439646052.obj) · 213 KB
+- [bmw_x7__chassis__MEtal_R_439646052.obj](assets/bmw_x7__chassis__MEtal_R_439646052.obj) · 65 KB
+- [bmw_x7__chassis__Mirror_439646052.obj](assets/bmw_x7__chassis__Mirror_439646052.obj) · 2.8 KB
+- [bmw_x7__chassis__Mirror_lights_mat_439646052.obj](assets/bmw_x7__chassis__Mirror_lights_mat_439646052.obj) · 4.6 KB
+- [bmw_x7__chassis__Nomera_439646052.obj](assets/bmw_x7__chassis__Nomera_439646052.obj) · 4.0 KB
+- [bmw_x7__chassis__Panarama_glass_439646052.obj](assets/bmw_x7__chassis__Panarama_glass_439646052.obj) · 23 KB
+- [bmw_x7__chassis__Windows_glass_439646052.obj](assets/bmw_x7__chassis__Windows_glass_439646052.obj) · 84 KB
+- [bmw_x7__chassis__badges_439646052.obj](assets/bmw_x7__chassis__badges_439646052.obj) · 152 KB
+- [bmw_x7__chassis__baked_Back_lights_439646052.obj](assets/bmw_x7__chassis__baked_Back_lights_439646052.obj) · 25 KB
+- [bmw_x7__chassis__baked_Back_seat_439646052.obj](assets/bmw_x7__chassis__baked_Back_seat_439646052.obj) · 124 KB
+- [bmw_x7__chassis__baked_Potolok_439646052.obj](assets/bmw_x7__chassis__baked_Potolok_439646052.obj) · 369 KB
+- [bmw_x7__chassis__baked_Torpeda_mtl_439646052.obj](assets/bmw_x7__chassis__baked_Torpeda_mtl_439646052.obj) · 148 KB
+- [bmw_x7__chassis__baked_dveri_439646052.obj](assets/bmw_x7__chassis__baked_dveri_439646052.obj) · 677 KB
+- [bmw_x7__chassis__baked_front_seats_439646052.obj](assets/bmw_x7__chassis__baked_front_seats_439646052.obj) · 404 KB
+- [bmw_x7__chassis__baked_steering_wheel_tonel_mtl_439646052.obj](assets/bmw_x7__chassis__baked_steering_wheel_tonel_mtl_439646052.obj) · 185 KB
+- [bmw_x7__chassis__carpaint_439646052.obj](assets/bmw_x7__chassis__carpaint_439646052.obj) · 1.9 MB
+- [bmw_x7__chassis__chassis_439646052.obj](assets/bmw_x7__chassis__chassis_439646052.obj) · 429 KB
+- [bmw_x7__chassis__light_439646052.obj](assets/bmw_x7__chassis__light_439646052.obj) · 8.7 KB
+- [bmw_x7__chassis__light_glass_439646052.obj](assets/bmw_x7__chassis__light_glass_439646052.obj) · 20 KB
+- [bmw_x7__chassis__red_emiss_439646052.obj](assets/bmw_x7__chassis__red_emiss_439646052.obj) · 23 KB
+- [bmw_x7__knuckle_fl__Koleso_support_439646052.obj](assets/bmw_x7__knuckle_fl__Koleso_support_439646052.obj) · 68 KB
+- [bmw_x7__knuckle_fr__Koleso_support_439646052.obj](assets/bmw_x7__knuckle_fr__Koleso_support_439646052.obj) · 69 KB
+- [bmw_x7__knuckle_rl__Koleso_support_439646052.obj](assets/bmw_x7__knuckle_rl__Koleso_support_439646052.obj) · 66 KB
+- and 385 more
 
 Keys pasted in blocks (secret settings) are not saved here, nor are the team and the results of runs.
