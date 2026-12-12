@@ -4,10 +4,13 @@
 // plane (the plane of least spread), and every triangle of the cabin that lies inside the wheel's disc (within the rim's
 // radius of the centre, and within a few centimetres of its plane) is moved, whole meshes or cut out of larger ones, onto
 // one pivot at the hub that turns about the column. The column and the dashboard behind stay where they are.
-// Steering-wheel angle = the front wheels' mean angle x 13.5 (about 2.5 turns lock to lock; an estimate, Hyundai does
-// not publish the IONIQ 5's ratio). Positive: a left turn, the wheel anticlockwise as the driver sees it.
+// Steering-wheel angle: the IONIQ 5's own steering, rack-mounted electric power steering with an overall ratio of 14.26:1
+// and 2.67 turns lock to lock (Hyundai's 2022 IONIQ 5 specifications): the steering wheel turns 14.26 times the road
+// wheels' angle, up to 480 degrees each way. The road wheels' angle is the one of the equivalent single front wheel (the
+// "bicycle" angle) from the two front wheels, which steer by Ackermann, the inner one more than the outer:
+// cot(d) = (cot(d_left) + cot(d_right)) / 2. Positive: a left turn, the wheel anticlockwise as the driver sees it.
 var THREE = S.THREE;
-var RATIO = 13.5;
+var RATIO = 14.26, LOCK = 480;
 var pivot = null, axis = null, tries = 0, done = false;
 function findCar() { var car = null; S.root.traverse(function (o) { if (!car && o.name === "car") car = o; }); return car; }
 function setup() {
@@ -35,6 +38,39 @@ function setup() {
   if (n.z > 0) n.negate();                                    // toward the driver (behind the wheel: -z)
   var rad = pts.map(function (p) { var d = p.clone().sub(C); return d.sub(n.clone().multiplyScalar(d.dot(n))).length(); }).sort(function (a, b) { return a - b; });
   var R = rad[rad.length - 1] + 0.025;                       // the rim's outermost point, and a little more
+  // 1b. the true centre: the named pieces sit mostly low in the wheel (hub, lower spokes), so their mean is below the
+  // column. The rim itself is a circle: take every cabin vertex in the wheel's slab out to R + 6 cm, keep the outermost one
+  // in each of 48 sectors round the first guess, fit a circle to them in the wheel's plane, and move the centre there
+  // (twice). The pivot then sits on the column, between the two spokes.
+  var e1 = new THREE.Vector3(1, 0, 0).sub(n.clone().multiplyScalar(n.x)).normalize(), e2 = new THREE.Vector3().crossVectors(n, e1);
+  var allV = [];
+  car.traverse(function (o) {
+    if (!o.isMesh || !o.geometry || !o.geometry.attributes.position) return;
+    var M = new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld), g = o.geometry; if (!g.boundingSphere) g.computeBoundingSphere();
+    var bs = g.boundingSphere.clone().applyMatrix4(M); if (bs.center.distanceTo(C) > bs.radius + R + 0.1) return;
+    var pos = g.attributes.position, v = new THREE.Vector3();
+    for (var i = 0; i !== pos.count; i++) { v.fromBufferAttribute(pos, i).applyMatrix4(M); var d = v.clone().sub(C), al = d.dot(n); if (al < 0.11 && al > -0.06) allV.push(v.clone()); }
+  });
+  for (var pass = 0; pass !== 2 && allV.length > 50; pass++) {
+    var bins = [];
+    allV.forEach(function (p) {
+      var d = p.clone().sub(C), u = d.dot(e1), w = d.dot(e2), r = Math.hypot(u, w); if (r > R + 0.06 || r < 0.05) return;
+      var b = Math.floor((Math.atan2(w, u) + Math.PI) / (2 * Math.PI) * 48) % 48;
+      if (!bins[b] || r > bins[b][2]) bins[b] = [u, w, r];
+    });
+    var A = [], B = []; bins.forEach(function (q) { if (q) { A.push([q[0], q[1], 1]); B.push(q[0] * q[0] + q[1] * q[1]); } });
+    if (A.length < 12) break;
+    // least squares for u^2 + w^2 = a u + b w + c: centre (a/2, b/2)
+    var N = [[0, 0, 0], [0, 0, 0], [0, 0, 0]], Y = [0, 0, 0];
+    A.forEach(function (row, k) { for (var i = 0; i !== 3; i++) { Y[i] += row[i] * B[k]; for (var j = 0; j !== 3; j++) N[i][j] += row[i] * row[j]; } });
+    var det = function (m) { return m[0][0] * (m[1][1] * m[2][2] - m[1][2] * m[2][1]) - m[0][1] * (m[1][0] * m[2][2] - m[1][2] * m[2][0]) + m[0][2] * (m[1][0] * m[2][1] - m[1][1] * m[2][0]); };
+    var D0 = det(N); if (Math.abs(D0) < 1e-12) break;
+    var sol = [0, 1, 2].map(function (c) { var m = N.map(function (r, i) { return r.map(function (x, j) { return j === c ? Y[i] : x; }); }); return det(m) / D0; });
+    var du = sol[0] / 2, dw = sol[1] / 2, rr = Math.sqrt(Math.max(0, sol[2] + du * du + dw * dw));
+    if (Math.hypot(du, dw) > 0.12 || rr < 0.12 || rr > 0.25) break;          // not a believable wheel: keep the first guess
+    C.add(e1.clone().multiplyScalar(du)).add(e2.clone().multiplyScalar(dw));
+    R = rr + 0.03;
+  }
   // 2. every cabin triangle inside the wheel's disc goes on the pivot
   pivot = new THREE.Group(); pivot.name = "steering_pivot"; pivot.position.copy(C); frame.add(pivot); pivot.updateMatrixWorld(true);
   axis = n.clone();
@@ -72,5 +108,11 @@ function setup() {
 S.on("step", function () {
   if (!done) { if (tries++ % 30 === 0) done = setup(); if (!done) return; }
   var l = +S.value("car.steer_l") || 0, r = +S.value("car.steer_r") || 0;
-  pivot.quaternion.setFromAxisAngle(axis, (l + r) / 2 * RATIO * Math.PI / 180);
+  var d = 0;
+  if (Math.abs(l) > 1e-3 && Math.abs(r) > 1e-3 && l * r > 0) {
+    var cl = 1 / Math.tan(l * Math.PI / 180), cr = 1 / Math.tan(r * Math.PI / 180);
+    d = Math.atan(2 / (cl + cr)) * 180 / Math.PI;
+  } else d = (l + r) / 2;
+  var sw = Math.max(-LOCK, Math.min(LOCK, d * RATIO));
+  pivot.quaternion.setFromAxisAngle(axis, sw * Math.PI / 180);
 });

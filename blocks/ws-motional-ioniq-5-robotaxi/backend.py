@@ -1,9 +1,9 @@
 # ── EsaSim block ──────────────────────────────────────────────────────
-# Motional IONIQ 5 robotaxi (ws-motional-ioniq-5-robotaxi) · version 12 · worker block, Python: def run(ctx)
+# Motional IONIQ 5 robotaxi (ws-motional-ioniq-5-robotaxi) · version 14 · worker block, Python: def run(ctx)
 # Hyundai IONIQ 5 (AWD, 77.4 kWh) with Motional's sensor suite; parts from Ouster, Level 4 robotaxi, 4,655 x 1,890 mm, 3,000 mm wheelbase, ~2,180 kg with the sensor kit
 # The robotaxi as a system of parts (VLS-128 + 2 QT128 lidars, FLR4+ and 10 corner radars, 13 cameras, GVPM, E-GMP drive units, ABS brakes, R-MDPS steering, 77.4 kWh pack): Robot Lab files, a MuJoCo tes
 # Workspace: Gianluca De Novi's workspace · Author: Gianluca De Novi
-# Saved: 2026-12-11
+# Saved: 2026-12-12
 #
 # Inputs   ctx.inputs["id"] is a list of files: .path .name .size .read_text() .read_json()
 #   model       Files (xml, obj, png)     Model · several · optional · Simulate, Drive the city: motional_ioniq5.xml, its .obj meshes and the logo .png
@@ -793,9 +793,9 @@ class Roads:
 
 
 # ── the car's path along a route: the right-hand lane, round the corners, with a speed at each point ────────────────
-def lane_path(roads, seq, a_lat=1.8, a_brake=1.6, r_right=7.5, r_left=12.0, step=0.5):
+def lane_path(roads, seq, a_lat=1.8, a_brake=1.6, r_right=9.5, r_left=12.0, step=0.5):
     """points (x, y, speed limit) every `step` m along the route's right-hand lane; the corners are arcs (a right turn
-    tight round the kerb, a left turn wide across the intersection); the speed is the limit, slowed for each corner
+    round the kerb, wide enough that the rear wheel clears it, a left turn wide across the intersection); the speed is the limit, slowed for each corner
     (lateral acceleration a_lat) and for the braking before it. Also the stop lines: for each intersection the car goes
     through, the distance along the path of its stop line and the way it comes in (north-south or east-west)."""
     import numpy as np
@@ -1216,6 +1216,10 @@ class Trip:
         import numpy as np
         self.seq = list(seq)
         self.pts, self.stops = lane_path(roads, self.seq)
+        self.zones = []
+        if WORLD.get("H") is not None:
+            self.pts, self.zones = _avoid_fixed(self.pts)
+            self.avoid_note = _AVOID_NOTE[0]
         self.route = Route(self.pts)
         if x is not None:                      # the driver's search starts where the car is, not at the path's start
             self.route.last = int(((self.route.xy[:-1] - np.array([x, y])) ** 2).sum(1).argmin())
@@ -1223,6 +1227,65 @@ class Trip:
         self.L = float(self.route.s[-1])
         self.dest = [round(float(self.pts[-1, 0]), 1), round(float(self.pts[-1, 1]), 1)]
         self.dest_name = roads.street_of(self.seq[-2], self.seq[-1])
+
+
+_AVOID_NOTE = [""]
+
+
+def _avoid_fixed(pts):
+    """the path round what stands still in the lane and is part of the city (blocks, barriers, bollards, debris on the
+    road): found on the city's height map along the path's straight parts, in a corridor the car's width and a margin
+    (1.15 m each side of the path); each one gets a smooth sidestep to the left, just enough to clear it, planned with the
+    trip, so the car does not have to stop for it. Returns the new points and the sidesteps' [start, end] along the path."""
+    import numpy as np
+    W_ = WORLD; H = W_["H"]; x0, y0, cell = W_["x0"], W_["y0"], W_["cell"]
+    P = np.asarray(pts, float)
+    if len(P) < 10:
+        return P, []
+    seg = np.diff(P[:, :2], axis=0); L = np.linalg.norm(seg, axis=1); s = np.r_[0, np.cumsum(L)]
+    hd = np.unwrap(np.r_[np.arctan2(seg[:, 1], seg[:, 0]), math.atan2(seg[-1, 1], seg[-1, 0])])
+    def h_at(x, y):
+        i = int(round((x - x0) / cell)); j = int(round((y - y0) / cell))
+        if 0 <= j < H.shape[0] and 0 <= i < H.shape[1]:
+            return float(H[j, i])
+        return 0.0
+    def clear(i, off):
+        nx, ny = -math.sin(hd[i]), math.cos(hd[i])
+        for o in np.arange(off - 1.15, off + 1.151, 0.25):
+            if h_at(P[i, 0] + nx * o, P[i, 1] + ny * o) > 0.22:
+                return False
+        return True
+    straight = np.zeros(len(P), bool)
+    for i in range(len(P)):
+        a = np.searchsorted(s, s[i] - 3.0); b = min(len(P) - 1, np.searchsorted(s, s[i] + 3.0))
+        straight[i] = abs(hd[b] - hd[a]) < 0.6           # not in the tightest part of a corner (where the corridor sweeps the kerb)
+    bad = [i for i in range(len(P)) if straight[i] and s[i] > 6.0 and s[i] < s[-1] - 4.0 and not clear(i, 0.0)]
+    _AVOID_NOTE[0] = ""
+    if not bad:
+        return P, []
+    runs, cur = [], [bad[0], bad[0]]
+    for i in bad[1:]:
+        if s[i] - s[cur[1]] < 3.0:
+            cur[1] = i
+        else:
+            runs.append(cur); cur = [i, i]
+    runs.append(cur)
+    route = Route(P); zones = []
+    for a, b in runs:
+        need = None
+        for off in np.arange(0.4, 3.61, 0.2):
+            if all(clear(i, off) for i in range(a, b + 1)):
+                need = float(off) + 0.2; break
+        if need is None:                        # the street is blocked across: leave it to the car (it stops before it)
+            _AVOID_NOTE[0] += "blocked across at (%.0f, %.0f); " % (P[a, 0], P[a, 1])
+            continue
+        s_a, s_b = float(s[a]), float(s[b])
+        s0 = max(1.0, s_a - 16.0); s_full = max(s0 + 3.0, s_a - 2.0); s_back = s_b + 1.0; s_end = min(float(s[-1]) - 1.0, s_back + 12.0)
+        P = _bypass_route(route, s0, s_full, s_back, s_end, need, slow=6.0)
+        route = Route(P)
+        zones.append([s0, s_end])
+        _AVOID_NOTE[0] += "sidestep %.1f m at (%.0f, %.0f); " % (need, route.xy[min(a, len(route.xy) - 1), 0], route.xy[min(a, len(route.xy) - 1), 1])
+    return P, zones
 
 
 def _segments(roads):
@@ -1452,7 +1515,7 @@ def drive_city(ctx):
                 if arrived_at is None:
                     stats["rides_redirected"] += 1
                 arrived_at = None
-                ctx.log("t %.0f s: new destination %s (%.0f m)." % (car.t, trip.dest_name, trip.L))
+                ctx.log("t %.0f s: new destination %s (%.0f m).%s" % (car.t, trip.dest_name, trip.L, (" Fixed things in the lane: " + trip.avoid_note) if getattr(trip, "avoid_note", "") else ""))
                 send(car.t, "site", site_msg()); last_site = car.t
                 route = trip.route
                 s_car = route.nearest(x, y)
@@ -1469,7 +1532,8 @@ def drive_city(ctx):
         # ---- something standing still in the lane (a block, a barrier, debris): the car stops before it, as it must; if
         # the thing stays where it is and the other lane is free beside it, the car goes round it slowly, the way a driver
         # would (a smooth sidestep into the opposite lane, then back), instead of waiting for ever
-        if k % perceive_every == 0 and last_pl is not None and len(last_pl) and s_car > bypass_end and arrived_at is None:
+        in_zone = any(z0 - 30.0 < s_car < z1 for z0, z1 in getattr(trip, "zones", []))
+        if k % perceive_every == 0 and last_pl is not None and len(last_pl) and s_car > bypass_end and arrived_at is None and not in_zone:
             P_ = last_pl
             lane = P_[(np.abs(P_[:, 1]) < 1.5) & (P_[:, 0] > front) & (P_[:, 0] < front + 35.0)]
             if len(lane) >= 3:
@@ -1477,8 +1541,11 @@ def drive_city(ctx):
                 blob = lane[lane[:, 0] < x_min + 6.0]
                 Rb_ = car.R_body(); pb_ = d.xpos[car.cid].copy()
                 wpos = Rb_ @ np.array([x_min, float(np.median(blob[:, 1])), 0.0]) + pb_
-                if seen_block is None or math.hypot(wpos[0] - seen_block[0], wpos[1] - seen_block[1]) > 0.5:
-                    seen_block, block_since = (float(wpos[0]), float(wpos[1])), car.t
+                if seen_block is None or math.hypot(wpos[0] - seen_block[0], wpos[1] - seen_block[1]) > 1.2:
+                    keep_t = block_since is not None and block_since < car.t - 9.0 and backed_for is not None and math.hypot(backed_for[0] - wpos[0], backed_for[1] - wpos[1]) < 2.5
+                    seen_block = (float(wpos[0]), float(wpos[1]))
+                    if not keep_t:
+                        block_since = car.t
                 elif car.t - block_since > (1.0 if v_est < 0.5 else 2.5):
                     # it stays put: is there room beside it?
                     all_ = P_[(P_[:, 0] > front) & (P_[:, 0] < front + 50.0)]
@@ -1557,8 +1624,10 @@ def drive_city(ctx):
         if car.t < swerve_until:                         # the swerve test: a steer to the right on top of the driver's
             o = dict(o, steer=o["steer"] - 0.16, mode="swerve test: toward the kerb")
         if reversing is not None:                        # backing up before going round something in the lane
-            if math.hypot(x - reversing["x"], y - reversing["y"]) > 5.0 or car.t - reversing["t"] > 9.0:
-                reversing = None; seen_block = None
+            moved = math.hypot(x - reversing["x"], y - reversing["y"])
+            if moved > 5.0 or car.t - reversing["t"] > 9.0 or (car.t - reversing["t"] > 3.0 and moved < 0.2):
+                # backed up, or the car does not back up: go round from here at once (the thing has been seen standing still)
+                reversing = None; seen_block = None; block_since = car.t - 10.0
                 o = dict(o, drive=0.0, brake=1.0)
             else:
                 o = dict(o, drive=-0.22, brake=0.0, steer=0.0, mode="backing up to go round an obstacle")

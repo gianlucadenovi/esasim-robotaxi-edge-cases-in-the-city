@@ -1,54 +1,185 @@
-// The city's light. The engine's "day" sky is set for open scenes (exposure 0.62, the sky's own light at 0.9 and a strong
-// sun): the city kit's pale concrete, glass and white paint blow out under it. Here: a camera exposure about two thirds of
-// it, half the sky's fill light (the street canyons are in shade), a warmer sun, and less flat hemisphere light.
+// The city's light: a day of 24 minutes (one hour a minute of the drive), starting at noon when the drive starts.
+//  - the sun: where it is over Manhattan (40.7 degrees north, late April) at that hour, its colour and strength from its
+//    height, the sky drawn for it, and the light the sky gives (its environment) redone every few seconds
+//  - shadows: the sun's shadow is fitted every frame to what the camera sees (out to 230 m; 80 m from inside the car), in the
+//    sun's own frame, so everything in view casts and gets shadows, the inside of the car included; the fit is snapped to
+//    the shadow map's texels so the shadows do not shimmer as the camera moves
+//  - bloom: the bright parts of the picture spill a soft halo
+//  - a lens flare when the sun itself is in view and not hidden behind a building
 // The "Brightness" slider scales the exposure (1 = this setting).
-// The sun's shadows: the engine keeps three.js's default shadow box (10 m across, the sun 60 m away), so buildings shaded
-// the street only in a square round the car, a dark rectangle that followed it. Here the box is 260 m across and the sun
-// 700 m away, so every building near the car casts its shadow, and the edge of the box is far out of the picture.
-var EXPOSURE = 0.4, ENV = 0.45, SUN = 2.1, HEMI = 0.12, BOX = 130, DIST = 700;
-var k = 1, t = 0;
-function shadows() {
-  var sun = S.sun; if (!sun || !sun.shadow) return;
-  var cam = sun.shadow.camera;
-  if (cam.right !== BOX) {
-    cam.left = -BOX; cam.right = BOX; cam.top = BOX; cam.bottom = -BOX; cam.near = 10; cam.far = DIST + 400;
-    cam.updateProjectionMatrix();
-    sun.shadow.normalBias = 0.06; sun.shadow.bias = -0.0004;
+var THREE = S.THREE, A = S.A;
+var LAT = 40.7 * Math.PI / 180, DECL = 13 * Math.PI / 180;          // Manhattan, late April
+var DAY_START = 12, MIN_PER_HOUR = 1;                              // noon at the start; 24 minutes a day
+var k = 1, dist = 900, shadowFar = 230, mapDone = false;
+var V3 = THREE.Vector3;
+function hourNow() { var t = +S.time() || 0; return (DAY_START + t / (60 * MIN_PER_HOUR)) % 24; }
+function sunDirRoot(h) {                 // the direction to the sun in the city's frame (x east, y north, z up)
+  var H = (h - 12) * 15 * Math.PI / 180;
+  var sinEl = Math.sin(LAT) * Math.sin(DECL) + Math.cos(LAT) * Math.cos(DECL) * Math.cos(H), el = Math.asin(sinEl);
+  var az = Math.atan2(Math.sin(H), Math.cos(H) * Math.sin(LAT) - Math.tan(DECL) * Math.cos(LAT)) + Math.PI;   // from north, clockwise
+  return { el: el, v: new V3(Math.sin(az) * Math.cos(el), Math.cos(az) * Math.cos(el), Math.sin(el)) };
+}
+function smooth(a, b, x) { var t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); }
+var rootQ = new THREE.Quaternion(), dirScene = new V3(0, 1, 0), lightDir = new V3(0, 1, 0), elev = 1, dayF = 1, moon = false;
+var sky = null, envT = 0, envTex = null, fogDay = new THREE.Color("#b8c3cf"), fogNight = new THREE.Color("#0c1220");
+function findSky() { if (sky) return sky; S.scene.traverse(function (o) { if (!sky && o.material && o.material.uniforms && o.material.uniforms.sunPosition) sky = o; }); return sky; }
+function light(dt) {
+  var s = sunDirRoot(hourNow());
+  S.root.getWorldQuaternion(rootQ); dirScene.copy(s.v).applyQuaternion(rootQ).normalize();
+  elev = s.el * 180 / Math.PI; dayF = smooth(-7, 8, elev); S.scene.userData.dayF = dayF;
+  var sunUp = smooth(-1, 6, elev);
+  moon = sunUp < 0.02;
+  if (S.sun) {
+    if (!moon) {
+      S.sun.intensity = 2.1 * sunUp;
+      var warm = smooth(2, 25, elev);                                 // low sun: orange; high: warm white
+      S.sun.color.setRGB(1.0, 0.62 + 0.28 * warm, 0.38 + 0.4 * warm);
+    } else {                                                          // at night the moon, high in the opposite sky: faint, blue
+      S.sun.intensity = 0.45; S.sun.color.setRGB(0.62, 0.72, 1.0);
+    }
+    S.sun.castShadow = true;
   }
-  var d = sun.position.clone().sub(sun.target.position), L = d.length();
-  if (L > 1e-6 && Math.abs(L - DIST) > 1) sun.position.copy(sun.target.position).add(d.multiplyScalar(DIST / L));
+  if (moon) { lightDir.set(-dirScene.x, Math.max(0.5, -dirScene.y), -dirScene.z).normalize(); } else lightDir.copy(dirScene);
+  if (S.hemi) S.hemi.intensity = 0.12 + 0.05 * dayF;
+  S.scene.environmentIntensity = 0.16 + 0.3 * dayF;
+  S.renderer.toneMappingExposure = 0.4 * k * (1 + 0.9 * (1 - dayF));
+  if (S.scene.fog) S.scene.fog.color.copy(fogNight).lerp(fogDay, dayF);
+  var sk = findSky();
+  if (sk) sk.material.uniforms.sunPosition.value.copy(dirScene);
+  // the light from the sky: redone every 6 s (the sun moves 1.5 degrees in that time)
+  envT -= dt || 0.016;
+  if (sk && A && A.Sky && S.pmrem && envT <= 0) {
+    envT = 6;
+    try {
+      var es = new THREE.Scene(), s2 = new A.Sky(); s2.scale.setScalar(3000);
+      var u = sk.material.uniforms; Object.keys(u).forEach(function (n) { var w = s2.material.uniforms[n]; if (!w) return; if (u[n].value && u[n].value.clone) w.value.copy(u[n].value); else w.value = u[n].value; });
+      es.add(s2); var t = S.pmrem.fromScene(es).texture;
+      if (envTex) envTex.dispose(); envTex = t; S.scene.environment = t;
+      s2.geometry.dispose(); s2.material.dispose();
+    } catch (e) { }
+  }
 }
-function apply() {
-  S.renderer.toneMappingExposure = EXPOSURE * k;
-  S.scene.environmentIntensity = ENV;
-  if (S.sun) { S.sun.intensity = SUN; S.sun.color.setHex(0xffe6c8); }
-  if (S.hemi) S.hemi.intensity = HEMI;
+// ---- shadows fitted to the view
+var corners = [], tmp = new V3(), lm = new THREE.Matrix4(), lmi = new THREE.Matrix4();
+for (var i = 0; i < 8; i++) corners.push(new V3());
+function fitShadow() {
+  var sun = S.sun, cam = S.camera; if (!sun || !sun.shadow || !sun.castShadow) return;
+  if (!mapDone) {           // a 4096 x 4096 shadow map (the engine's is 2048 at this quality)
+    mapDone = true;
+    try { var mx = S.renderer.capabilities.maxTextureSize || 4096; sun.shadow.mapSize.set(Math.min(4096, mx), Math.min(4096, mx)); if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; } } catch (e) { }
+  }
+  var sc = sun.shadow.camera, size = sun.shadow.mapSize.x || 2048;
+  // the camera's view, cut at shadowFar (or less when the fog closes in), as 8 corners in the world
+  cam.updateMatrixWorld();
+  // from inside the car (the driver's seat, the car's own cameras) the shadows near matter most: a shorter reach, so the
+  // shadow map's texels are smaller (a few centimetres) and the cabin's shadows sharp
+  var carObj = S.root.getObjectByName("car"), inCar = false;
+  if (carObj) { var lp = carObj.worldToLocal(cam.getWorldPosition(tmp.set(0, 0, 0))); inCar = Math.abs(lp.x) < 1.1 && Math.abs(lp.y) < 2.6 && lp.z > 0.3 && lp.z < 2.1; }
+  var far = Math.min(inCar ? 80 : shadowFar, cam.far), near = Math.max(cam.near, 0.05);
+  var tanV = Math.tan(cam.fov * Math.PI / 360), tanH = tanV * cam.aspect, n = 0;
+  [near, far].forEach(function (d) { [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(function (c) { corners[n++].set(c[0] * tanH * d, c[1] * tanV * d, -d).applyMatrix4(cam.matrixWorld); }); });
+  // into the sun's frame (looking along the light)
+  var ctr = new V3(); corners.forEach(function (p) { ctr.add(p); }); ctr.multiplyScalar(1 / 8);
+  lm.lookAt(new V3(0, 0, 0), lightDir.clone().negate(), Math.abs(lightDir.y) > 0.99 ? new V3(0, 0, 1) : new V3(0, 1, 0));
+  lmi.copy(lm).invert();
+  var lo = new V3(1e9, 1e9, 1e9), hi = new V3(-1e9, -1e9, -1e9);
+  corners.forEach(function (p) { tmp.copy(p).applyMatrix4(lmi); lo.min(tmp); hi.max(tmp); });
+  // a square box, its side snapped up, its centre snapped to whole texels (steady shadows)
+  var side = Math.max(hi.x - lo.x, hi.y - lo.y) * 1.02; side = Math.pow(2, Math.ceil(Math.log2(Math.max(side, 8)) * 4) / 4);
+  var texel = side / size, cx = (lo.x + hi.x) / 2, cy = (lo.y + hi.y) / 2;
+  cx = Math.round(cx / texel) * texel; cy = Math.round(cy / texel) * texel;
+  var c = new V3(cx, cy, (lo.z + hi.z) / 2).applyMatrix4(lm);
+  // (the sun and its target may hang under a rotated parent: their positions go in their parents' frames)
+  var pw = c.clone().addScaledVector(lightDir, dist);
+  if (sun.target.parent) { sun.target.parent.updateMatrixWorld(); sun.target.position.copy(sun.target.parent.worldToLocal(c.clone())); } else sun.target.position.copy(c);
+  sun.target.updateMatrixWorld();
+  if (sun.parent) { sun.parent.updateMatrixWorld(); sun.position.copy(sun.parent.worldToLocal(pw)); } else sun.position.copy(pw);
+  sun.updateMatrixWorld();
+  sc.left = -side / 2; sc.right = side / 2; sc.top = side / 2; sc.bottom = -side / 2;
+  sc.near = 1; sc.far = dist + (hi.z - lo.z) / 2 + 300;                   // tall buildings out of view still cast into it
+  sc.updateProjectionMatrix();
+  sun.shadow.normalBias = Math.max(0.015, texel * 0.5); sun.shadow.bias = -0.0002;
 }
-// the engine hands its data list to the scripts only when one of them listens for data: the dashboard, the lights and
-// the lidar read it (S.stream()), so listen here
-S.on("data", function () {});
-S.on("control", function (name, value) { if (name === "brightness") { k = Math.max(0.3, Math.min(2.5, +value || 1)); apply(); } });
-// the engine sets its sky after the scripts start: hold this look for the first seconds, then once a second
-S.on("step", function (dt) {
-  var t0 = t; t += dt || 0.016;
-  if (t < 6 || Math.floor(t) !== Math.floor(t0)) apply();
-  shadows();
-});
-
-// Bloom: the bright parts of the picture (lit signal lamps, headlights, the sun on glass) spill a soft halo. The view is
-// drawn through a composer: the scene, then the bloom of what is brighter than THRESHOLD, then the tone mapping and colour.
-var THRESHOLD = 1.0, STRENGTH = 0.55, RADIUS = 0.4;
-var A = S.A, comp = null, bloom = null;
+var DBG = "", DBG2 = "", HELP = null, TESTMODE = false;
+// ---- bloom
+var THRESHOLD = 1.0, STRENGTH = 0.55, RADIUS = 0.4, comp = null, bloom = null;
 function composer() {
   if (comp || !A || !A.EffectComposer || !A.UnrealBloomPass) return comp;
-  var r = S.renderer, sz = r.getSize(new S.THREE.Vector2());
+  var r = S.renderer, sz = r.getSize(new THREE.Vector2());
   comp = new A.EffectComposer(r);
   comp.addPass(new A.RenderPass(S.scene, S.camera));
-  bloom = new A.UnrealBloomPass(new S.THREE.Vector2(Math.max(64, sz.x / 2), Math.max(64, sz.y / 2)), STRENGTH, RADIUS, THRESHOLD);
+  bloom = new A.UnrealBloomPass(new THREE.Vector2(Math.max(64, sz.x / 2), Math.max(64, sz.y / 2)), STRENGTH, RADIUS, THRESHOLD);
   comp.addPass(bloom);
   if (A.OutputPass) comp.addPass(new A.OutputPass());
   comp.setPixelRatio(r.getPixelRatio()); comp.setSize(sz.x, sz.y);
   return comp;
 }
+// ---- lens flare: a glow on the sun and a row of soft rings and discs along the line through the middle of the picture;
+// shown only when the sun is in front of the camera and the picture at its place is bright sky (not a building)
+var flare = new THREE.Scene(), ortho = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), pieces = [], fl = 0, seen = 0;
+function flareTex(kind) {
+  var c = document.createElement("canvas"); c.width = c.height = 128; var g = c.getContext("2d"), r = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  if (kind === "ring") { r.addColorStop(0, "rgba(255,255,255,0)"); r.addColorStop(0.72, "rgba(255,255,255,0)"); r.addColorStop(0.86, "rgba(255,255,255,0.55)"); r.addColorStop(1, "rgba(255,255,255,0)"); }
+  else if (kind === "disc") { r.addColorStop(0, "rgba(255,255,255,0.5)"); r.addColorStop(0.8, "rgba(255,255,255,0.35)"); r.addColorStop(1, "rgba(255,255,255,0)"); }
+  else { r.addColorStop(0, "rgba(255,255,255,1)"); r.addColorStop(0.12, "rgba(255,250,235,0.85)"); r.addColorStop(0.4, "rgba(255,230,190,0.18)"); r.addColorStop(1, "rgba(255,220,180,0)"); }
+  g.fillStyle = r; g.fillRect(0, 0, 128, 128); var t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+var TEX = { glow: flareTex("glow"), ring: flareTex("ring"), disc: flareTex("disc") };
+// [kind, place along the line (0 the sun, 1 the middle, 2 the mirror point), size (fraction of the picture's height), colour, strength]
+[["glow", 0, 0.55, 0xfff3dd, 0.9], ["disc", 0.45, 0.05, 0x9fd0ff, 0.35], ["ring", 0.7, 0.16, 0xffc58a, 0.3], ["disc", 1.1, 0.03, 0xb3ff9e, 0.35],
+ ["disc", 1.35, 0.09, 0x7fb4ff, 0.25], ["ring", 1.6, 0.3, 0xd2a8ff, 0.18], ["disc", 1.85, 0.06, 0xffd27f, 0.3]].forEach(function (p) {
+  var m = new THREE.Sprite(new THREE.SpriteMaterial({ map: TEX[p[0]], color: p[3], transparent: true, blending: THREE.AdditiveBlending, depthTest: false, depthWrite: false, toneMapped: false }));
+  m.userData = { at: p[1], size: p[2], k: p[4] }; flare.add(m); pieces.push(m);
+});
+var px = new Uint8Array(4 * 9);
+function drawFlare() {
+  var r = S.renderer, cam = S.camera, gl = r.getContext();
+  var sp = cam.position.clone().addScaledVector(dirScene, 5000).project(cam);
+  var front = dirScene.dot(cam.getWorldDirection(tmp)) > 0 && Math.abs(sp.x) < 1.15 && Math.abs(sp.y) < 1.15 && elev > -1;
+  var want = 0;
+  if (front && Math.abs(sp.x) < 0.99 && Math.abs(sp.y) < 0.99) {
+    // the picture at the sun's place (3 x 3 pixels): bright sky means it is in view
+    var w = r.domElement.width, h = r.domElement.height, x = Math.round((sp.x + 1) / 2 * w) - 1, y = Math.round((sp.y + 1) / 2 * h) - 1;
+    try { gl.readPixels(x, y, 3, 3, gl.RGBA, gl.UNSIGNED_BYTE, px); var s = 0; for (var i = 0; i < 9; i++) s += px[4 * i] + px[4 * i + 1] + px[4 * i + 2]; want = s / 27 > 225 ? 1 : 0; } catch (e) { want = 0; }
+  }
+  seen += (want - seen) * 0.15; fl = seen * smooth(-1, 4, elev);
+  if (fl < 0.01) return;
+  var asp = cam.aspect; ortho.left = -asp; ortho.right = asp; ortho.top = 1; ortho.bottom = -1; ortho.updateProjectionMatrix();
+  var sx = sp.x * asp, sy = sp.y;
+  pieces.forEach(function (m) {
+    var a = m.userData.at; m.position.set(sx * (1 - a), sy * (1 - a), -0.5); m.scale.set(2 * m.userData.size, 2 * m.userData.size, 1);
+    m.material.opacity = fl * m.userData.k * (a === 0 ? 1 : 0.6 + 0.4 * (1 - Math.min(1, Math.hypot(sx, sy))));
+  });
+  var ac = r.autoClear; r.autoClear = false; r.render(flare, ortho); r.autoClear = ac;
+}
+// ---- the clock, top middle of the view
+var clock = document.createElement("div");
+clock.style.cssText = "position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:4;pointer-events:none;padding:4px 12px;border-radius:8px;" +
+  "background:rgba(10,14,22,.7);color:#e6e9ef;font:600 13px Inter,system-ui,sans-serif;letter-spacing:.03em";
+if (S.el) S.el.appendChild(clock);
+var lastClock = "";
+function showClock() {
+  var h = hourNow(), hh = Math.floor(h), mm = Math.floor((h - hh) * 60), txt = (hh < 10 ? "0" : "") + hh + ":" + (mm < 10 ? "0" : "") + mm + (elev > 0 ? "  ☀ " + Math.round(elev) + "°" : "  ☾");
+   if (txt !== lastClock) { lastClock = txt; clock.textContent = txt; }
+}
+// the engine hands its data list to the scripts only when one of them listens for data: the dashboard, the lights and
+// the lidar read it (S.stream()), so listen here
+S.on("data", function () {});
+S.on("control", function (name, value) { if (name === "brightness") { k = Math.max(0.3, Math.min(2.5, +value || 1)); } });
+S.on("step", function (dt) { light(dt); showClock(); });
 S.on("resize", function (w, h) { if (comp) { comp.setPixelRatio(S.renderer.getPixelRatio()); comp.setSize(w, h); bloom.resolution.set(Math.max(64, w / 2), Math.max(64, h / 2)); } });
-S.on("draw", function () { var c = composer(); if (!c) return false; c.render(); return true; });
+S.on("draw", function () {
+  S.renderer.shadowMap.autoUpdate = true; S.renderer.shadowMap.needsUpdate = true;
+  if (S.sun && S.sun.shadow) { S.sun.shadow.autoUpdate = true; S.sun.shadow.needsUpdate = true; }
+  if (S.renderer.shadowMap.type !== THREE.PCFSoftShadowMap) {   // soft PCF shadows (the engine's VSM ones wash out at city scale)
+    S.renderer.shadowMap.type = THREE.PCFSoftShadowMap; S.renderer.shadowMap.needsUpdate = true;
+    if (S.sun && S.sun.shadow.map) { S.sun.shadow.map.dispose(); S.sun.shadow.map = null; }
+    S.scene.traverse(function (o) { if (o.material) [].concat(o.material).forEach(function (m) { m.needsUpdate = true; }); });
+  }
+  fitShadow();
+  var c = TESTMODE ? null : composer();
+  if (c) c.render(); else S.renderer.render(S.scene, S.camera);
+  drawFlare();
+  return true;
+});
+S.on("stop", function () { if (clock.parentNode) clock.parentNode.removeChild(clock); if (envTex) envTex.dispose(); });

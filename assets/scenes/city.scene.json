@@ -16,7 +16,9 @@
   "scenes/sensors.js",
   "scenes/cams.js",
   "scenes/blinkers.js",
-  "scenes/sound.js"
+  "scenes/taillights.js",
+  "scenes/sound.js",
+  "scenes/mirrors.js"
  ],
  "data": {
   "smooth": 0.12,
@@ -195,6 +197,18 @@
    ],
    "lag": 0.35,
    "fov": 32
+  },
+  {
+   "id": "close behind",
+   "type": "follow",
+   "target": "car",
+   "offset": [
+    0,
+    6.0,
+    1.5
+   ],
+   "lag": 0.25,
+   "fov": 30
   },
   {
    "id": "high",
@@ -528,18 +542,6 @@
    "name": "sound",
    "label": "Sound",
    "value": true
-  },
-  {
-   "type": "toggle",
-   "name": "lidar",
-   "label": "Lidar",
-   "value": true
-  },
-  {
-   "type": "toggle",
-   "name": "sensors",
-   "label": "Sensors",
-   "value": false
   },
   {
    "type": "toggle",

@@ -27,12 +27,12 @@
     "blocks": [
         {
             "id": "ws-motional-ioniq-5-robotaxi",
-            "version": 12,
+            "version": 14,
             "name": "Motional IONIQ 5 robotaxi"
         },
         {
             "id": "ws-city-map-click-to-go",
-            "version": 3,
+            "version": 4,
             "name": "City map · click to go"
         },
         {

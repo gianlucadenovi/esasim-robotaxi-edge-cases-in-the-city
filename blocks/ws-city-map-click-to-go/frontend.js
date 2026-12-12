@@ -1,8 +1,8 @@
 // ── EsaSim block ──────────────────────────────────────────────────────
-// City map · click to go (ws-city-map-click-to-go) · version 3 · view, JavaScript: function render(ctx)
+// City map · click to go (ws-city-map-click-to-go) · version 4 · view, JavaScript: function render(ctx)
 // A live map of a driving simulation's city (streets, lights, route, car): click a street to send the vehicle there.
 // Workspace: Gianluca De Novi's workspace · Author: Gianluca De Novi
-// Saved: 2026-12-11
+// Saved: 2026-12-12
 //
 // Inputs   ctx.input("id") gives { files, stream }; ctx.rows("id"), ctx.json("id"), ctx.text("id")
 //   data        Stream                    Data · the drive's live channels: site, car, lights, nav
@@ -37,16 +37,21 @@ function render(ctx) {
   // the same moment, so its car and its traffic lights agree with what the cameras show.
   var DELAY = 3.5;
   function read() {
+    // for each channel, the item of the latest time at or before that moment (not merely the last one received: after a
+    // reconnection the stream can bring older items again at its end)
     var st = (ctx.input("data") || {}).stream || [];
-    var seen = {}, tmax = -1e9;
-    for (var j = st.length - 1; j >= 0 && j >= st.length - 400; j--) if (+st[j].t > tmax) tmax = +st[j].t;
-    var cut = tmax - DELAY;
-    for (var i = st.length - 1; i >= 0; i--) {
-      var it = st[i], ch = it.channel; if (!ch || seen[ch]) continue;
-      if (ch !== "site" && +it.t > cut) continue;
-      if (ch === "site" || ch === "car" || ch === "lights" || ch === "nav") { D[ch] = it.data; seen[ch] = 1; }
-      if (seen.site && seen.car && seen.lights && seen.nav) break;
+    var tmax = -1e9, j0 = Math.max(0, st.length - 3000);
+    for (var j = st.length - 1; j >= j0; j--) if (+st[j].t > tmax) tmax = +st[j].t;
+    var cut = tmax - DELAY, best = {}, first = null;
+    for (var i = st.length - 1; i >= j0; i--) {
+      var it = st[i], ch = it.channel, t = +it.t;
+      if (ch !== "site" && ch !== "car" && ch !== "lights" && ch !== "nav") continue;
+      if (ch === "site" && (!first || t < first.t)) first = { t: t, d: it.data };
+      if (t > cut) continue;
+      if (!best[ch] || t > best[ch].t) best[ch] = { t: t, d: it.data };
     }
+    if (!best.site && first) best.site = first;
+    ["site", "car", "lights", "nav"].forEach(function (k) { if (best[k]) D[k] = best[k].d; });
   }
   function fit() {
     var r = D.site && D.site.roads; if (!r || !r.length) return;

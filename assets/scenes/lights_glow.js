@@ -53,14 +53,14 @@ function signal(n) {
   });
   return g;
 }
-function latest(ch, now) {
-  var it = S.stream(), best = null;
-  for (var i = it.length - 1; i >= 0; i--) {
-    var x = it[i]; if (x.channel !== ch) continue;
-    if (now == null || !(+x.t > now)) { best = x.data; break; }
-    if (!best) best = x.data;
+function latest(ch, nowArg) {        // the item of the latest time at or before the view's moment (not just the last received)
+  var now = nowArg === undefined ? S.time() : nowArg, it = S.stream(), best = null, bt = -1e18, early = null, et = 1e18;
+  for (var i = it.length - 1; i >= 0 && i >= it.length - 4000; i--) {
+    var x = it[i]; if (x.channel !== ch) continue; var t = +x.t;
+    if ((now == null || t <= now) && t > bt) { bt = t; best = x.data; }
+    if (t < et) { et = t; early = x.data; }
   }
-  return best;
+  return best || early;
 }
 function build(site) {
   groups.forEach(function (g) { S.root.remove(g); }); groups = []; heads = [];

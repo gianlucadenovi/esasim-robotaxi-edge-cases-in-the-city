@@ -28,10 +28,14 @@ function make() {
   return true;
 }
 function v(path, d) { var x = S.value(path); return x == null || x === "" ? d : x; }
-function latest(ch) {
-  var now = S.time(), it = S.stream(), best = null;
-  for (var i = it.length - 1; i >= 0; i--) { var x = it[i]; if (x.channel !== ch) continue; if (!(+x.t > now)) return x.data; if (!best) best = x.data; }
-  return best;
+function latest(ch, nowArg) {        // the item of the latest time at or before the view's moment (not just the last received)
+  var now = nowArg === undefined ? S.time() : nowArg, it = S.stream(), best = null, bt = -1e18, early = null, et = 1e18;
+  for (var i = it.length - 1; i >= 0 && i >= it.length - 4000; i--) {
+    var x = it[i]; if (x.channel !== ch) continue; var t = +x.t;
+    if ((now == null || t <= now) && t > bt) { bt = t; best = x.data; }
+    if (t < et) { et = t; early = x.data; }
+  }
+  return best || early;
 }
 function fmtTime(s) { s = Math.max(0, Math.round(+s || 0)); var h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60; return h + ":" + (m < 10 ? "0" : "") + m; }
 var FONT = "Inter, Segoe UI, Arial, sans-serif";
@@ -142,17 +146,7 @@ function nav(g) {
   var rt = site.route || []; g.strokeStyle = "#2f8cff"; g.lineWidth = 6; g.beginPath();
   for (i = 0; i + 1 < rt.length; i += 2) { var q = P(rt[i], rt[i + 1]); if (i) g.lineTo(q[0], q[1]); else g.moveTo(q[0], q[1]); } g.stroke();
   if (site.dest) { var dd = P(site.dest[0], site.dest[1]); g.fillStyle = "#ff4d5a"; g.beginPath(); g.arc(dd[0], dd[1] - 14, 10, 0, 7); g.fill(); g.beginPath(); g.moveTo(dd[0] - 7, dd[1] - 9); g.lineTo(dd[0], dd[1]); g.lineTo(dd[0] + 7, dd[1] - 9); g.fill(); }
-  // the traffic lights near
-  var L = latest("lights"), ls = site.lights || [];
-  // each intersection: the north-south signals' colour on its north and south sides, the east-west signals' on its east
-  // and west sides (as on the city map), so the light the car faces is the one on the car's side of the crossing
-  function lc(c) { return c === "g" ? "#38d39f" : c === "y" ? "#ffb000" : "#ff3b2a"; }
-  if (L && L.s) ls.forEach(function (xy, k) {
-    var a2 = P(xy[0], xy[1]); if (a2[0] < 0 || a2[0] > W || a2[1] < 0 || a2[1] > H) return;
-    [[0, 9, 0], [0, -9, 0], [9, 0, 1], [-9, 0, 1]].forEach(function (o) {
-      var q = P(xy[0] + o[0], xy[1] + o[1]); g.fillStyle = lc(L.s.charAt(2 * k + o[2])); g.beginPath(); g.arc(q[0], q[1], 5, 0, 7); g.fill();
-    });
-  });
+  // (no traffic lights on the navigator: a GPS map does not know them)
   // street names
   g.font = "16px " + FONT; g.fillStyle = "#aeb8c8"; g.textAlign = "center";
   (site.names || []).forEach(function (nm) { var a3 = P(nm[0], nm[1]); if (a3[0] > 380 && a3[0] < W - 20 && a3[1] > 20 && a3[1] < H - 20) g.fillText(nm[2], a3[0], a3[1]); });

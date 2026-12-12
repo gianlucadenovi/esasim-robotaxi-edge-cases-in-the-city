@@ -1,10 +1,10 @@
 // The robotaxi's sounds, made in the browser (Web Audio), from the drive's data:
 //  - the electric motor: the inverter and gear whine, a tone that rises with the motor's speed (the IONIQ 5's rear motor
 //    turns about 7,900 rpm at 100 km/h: 10.65:1 reduction, 0.36 m tyres), louder under power and under regenerative braking;
-//    plus the tyres on the road, a rumble growing with speed, and the car's pedestrian warning hum (below 30 km/h, as the law asks)
+//    one tone, as loud as the car is fast (silent at a stop); plus the tyres on the road, a rumble growing with speed
 //  - the kerb: a soft, low thump each time a tyre goes up or comes down a kerb; a crash when the body hits something
 //  - the tyres squealing when they slide (hard braking, a skid)
-//  - the direction lights: the tick and tock of the relay, in step with the lamps
+//  - the direction lights: the tick and tock of the relay, in step with the lamps, heard from inside the car only
 // The "Sound" button turns them all off and on. Browsers start sound only after a click in the page: the first click in the
 // view (or on the button) starts it.
 var AC = null, M = null, on = true, ready = false, lastEv = -1, lastBlink = false;
@@ -19,7 +19,7 @@ function start() {
   var wg = AC.createGain(); wg.gain.value = 0; wg.connect(M);
   var bp = AC.createBiquadFilter(); bp.type = "bandpass"; bp.Q.value = 2.5; bp.connect(wg);
   var o1 = AC.createOscillator(); o1.type = "sine"; o1.connect(bp); o1.start();
-  var o2 = AC.createOscillator(); o2.type = "triangle"; var g2 = AC.createGain(); g2.gain.value = 0.35; o2.connect(g2); g2.connect(bp); o2.start();
+  var o2 = AC.createOscillator(); o2.type = "triangle"; var g2 = AC.createGain(); g2.gain.value = 0; o2.connect(g2); g2.connect(bp); o2.start();
   // tyre and road rumble: filtered noise
   var rs = AC.createBufferSource(); rs.buffer = n; rs.loop = true;
   var rl = AC.createBiquadFilter(); rl.type = "lowpass"; rl.frequency.value = 420;
@@ -34,6 +34,17 @@ function start() {
   var qs = AC.createBufferSource(); qs.buffer = n; qs.loop = true; var qn = AC.createBiquadFilter(); qn.type = "bandpass"; qn.frequency.value = 1500; qn.Q.value = 3;
   var qg = AC.createGain(); qg.gain.value = 0; q1.connect(qf); qf.connect(qg); qs.connect(qn); qn.connect(qg); qg.connect(M); q1.start(); qs.start();
   AC.parts = { o1: o1, o2: o2, bp: bp, wg: wg, rl: rl, rg: rg, av: av, ag: ag, q1: q1, qg: qg };
+  // a recorded tyre squeal, when the project has one (an asset named tyre_squeal or tire_squeal, .wav .mp3 or .ogg, in
+  // the project's files or its sounds folder): it replaces the synthesized one, looped, its level from the tyres' slip
+  try {
+    var A = S.ctx && S.ctx.assets, found = null;
+    if (A && A.find) ["tyre_squeal", "tire_squeal"].forEach(function (b) { ["", "sounds/", "scenes/"].forEach(function (d) { [".wav", ".mp3", ".ogg"].forEach(function (e) { if (!found) { try { found = A.find(d + b + e) || null; } catch (x) { } } }); }); });
+    if (found && A.buffer) A.buffer(found).then(function (b) { return AC.decodeAudioData(b.slice(0)); }).then(function (buf) {
+      var src = AC.createBufferSource(); src.buffer = buf; src.loop = true;
+      var g = AC.createGain(); g.gain.value = 0; src.connect(g); g.connect(M); src.start();
+      AC.parts.rec = { src: src, g: g }; AC.parts.q1.disconnect(); 
+    }).catch(function () { });
+  } catch (e) { }
   ready = true;
 }
 function kerb(level) {           // a tyre going up or down a kerb: a soft, low, rubbery thump (no click, no hiss)
@@ -78,6 +89,13 @@ function tick(hi) {                 // the relay: a short click, "tick" when the
   var g = AC.createGain(); g.gain.setValueAtTime(0.9, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.03);
   s.connect(f); f.connect(g); g.connect(M); s.start(t, Math.random()); s.stop(t + 0.05);
 }
+var _cv = null;
+function inCabin() {
+  var car = S.root.getObjectByName("car"); if (!car || !S.camera) return false;
+  _cv = _cv || new S.THREE.Vector3();
+  var p = car.worldToLocal(S.camera.getWorldPosition(_cv));
+  return Math.abs(p.x) < 1.0 && Math.abs(p.y) < 2.0 && p.z > 0.4 && p.z < 1.55;
+}
 function set(p, v, tc) { p.setTargetAtTime(v, AC.currentTime, tc || 0.08); }
 if (S.el) S.el.addEventListener("pointerdown", function () { if (on) start(); }, true);
 S.on("control", function (name, value) {
@@ -89,17 +107,24 @@ S.on("control", function (name, value) {
 S.on("step", function () {
   if (!ready || !on) return;
   var P = AC.parts, kmh = Math.abs(+S.value("car.kmh") || 0), kw = +S.value("car.kw") || 0, v = kmh / 3.6;
-  var rpm = v / 0.36 * 10.65 * 60 / (2 * Math.PI), f = Math.max(30, rpm / 60 * 8);   // 4 pole pairs, x2
-  set(P.o1.frequency, f); set(P.o2.frequency, f * 2); set(P.bp.frequency, Math.max(200, f * 1.4));
-  var load = Math.min(1, Math.abs(kw) / 60);
-  set(P.wg.gain, kmh < 0.5 ? 0 : 0.018 + 0.07 * load + 0.025 * Math.min(1, kmh / 60));
+  // the motor's electrical tone (4 pole pairs, x2), but never below 170 Hz: under 5 km/h the real tone is a few tens of
+  // hertz, which speakers cannot play; what you hear of a creeping EV is the inverter's whine and its warning sound
+  var rpm = v / 0.36 * 10.65 * 60 / (2 * Math.PI), f = Math.max(170 + 20 * kmh, rpm / 60 * 8);
+  // one motor sound: a single tone, its loudness in proportion to the speed (silent when stopped, fading in as it rolls),
+  // a little louder under load
+  set(P.o1.frequency, f); set(P.bp.frequency, Math.max(200, f * 1.4));
+  var load = Math.min(1, Math.abs(kw) / 60), sp = Math.min(1, kmh / 60);
+  set(P.wg.gain, 0.11 * sp * (0.75 + 0.5 * load), 0.12);
   var sk = +S.value("car.skid") || 0;
-  set(P.qg.gain, kmh > 4 ? 0.22 * Math.min(1, sk) : 0, 0.05); set(P.q1.frequency, 1050 + 300 * sk);
+  if (P.rec) { set(P.rec.g.gain, kmh > 4 ? 0.8 * Math.min(1, sk) : 0, 0.05); set(P.rec.src.playbackRate, 0.9 + 0.25 * sk); set(P.qg.gain, 0); }
+  else { set(P.qg.gain, kmh > 4 ? 0.22 * Math.min(1, sk) : 0, 0.05); set(P.q1.frequency, 1050 + 300 * sk); }
   set(P.rg.gain, Math.min(0.35, 0.004 * kmh)); set(P.rl.frequency, 250 + 8 * kmh);
-  set(P.av.frequency, 110 + 3 * kmh); set(P.ag.gain, kmh > 0.3 && kmh < 30 ? 0.022 : 0);
+  // the pedestrian warning sound: clearly heard when creeping, fading out toward 30 km/h (as the rules ask)
+  set(P.ag.gain, 0);           // no separate warning hum: the motor's one sound covers the low speeds
   // the direction lights' relay
   var b = String(S.value("car.blink") || ""), lit = b !== "" && ((S.time() || 0) * 1.5) % 1 < 0.5;
-  if (b !== "" && lit !== lastBlink) tick(lit);
+  // the relay's tick is heard inside the car only: from the driver's seat (or a camera in the cabin), not from outside
+  if (b !== "" && lit !== lastBlink && inCabin()) tick(lit);
   lastBlink = lit;
   // kerb and impact events since the last frame
   var it = S.stream(), now = S.time();

@@ -1171,8 +1171,8 @@
         },
         {
             "path": "scenes/blinkers.js",
-            "size": 2602,
-            "sha256": "c2fbbc6e9bc2faa59e8fe5298909ea4687f10521083d97a3e9c63e56e6cd4ff1",
+            "size": 5294,
+            "sha256": "d94d9e15687d43fab0d688f063f1fc4c71a777a1a029fc655bc1340d8fcc317f",
             "zip": "assets/scenes/blinkers.js",
             "in": "repo"
         },
@@ -1185,22 +1185,22 @@
         },
         {
             "path": "scenes/city.scene.json",
-            "size": 7728,
-            "sha256": "317093dffd70233b19f73b910d58507d4e9d6e4ba9764abd432fdac061cc3750",
+            "size": 7745,
+            "sha256": "5fc3f158b2a942a4b285400c12bc6ef506a69e5b3a016dada2d9b4d17f3d8142",
             "zip": "assets/scenes/city.scene.json",
             "in": "repo"
         },
         {
             "path": "scenes/dash.js",
-            "size": 15184,
-            "sha256": "d89d9282eda15d653c72270f89b9eea343682a7525a729d0ba751305073b704f",
+            "size": 14770,
+            "sha256": "6e04a9802e510a7248d78b61336507f683609341e8cdedaa6b95b82842539a27",
             "zip": "assets/scenes/dash.js",
             "in": "repo"
         },
         {
             "path": "scenes/lidar.js",
-            "size": 1967,
-            "sha256": "ecbe0eaac7b365514e1da1337496cbc671ce18317fd6f7083716c1e37c874696",
+            "size": 2121,
+            "sha256": "e440d36d193847480b63d3f5a9cd9914d5bd2a03d68789cfc791852b9750e321",
             "zip": "assets/scenes/lidar.js",
             "in": "repo"
         },
@@ -1213,43 +1213,64 @@
         },
         {
             "path": "scenes/lights_glow.js",
-            "size": 5790,
-            "sha256": "950b3157d761d9c82cb826003bb88d2d0a3b37ed4ab7cc1c3f1b1ff629388fa7",
+            "size": 6046,
+            "sha256": "5a60267ea18acae996604b5010dc26cdaf913e6c7bbda27cdf23552ac3b225b0",
             "zip": "assets/scenes/lights_glow.js",
             "in": "repo"
         },
         {
             "path": "scenes/look.js",
-            "size": 3363,
-            "sha256": "87320aaed13f6e101ae1f992c092b5868848fd3c8af3ff4e2b7751e2182a377e",
+            "size": 13951,
+            "sha256": "793305c81b38fcf7e4b21cec03bfd35434069803e82fabc1f7727d25049e5a12",
             "zip": "assets/scenes/look.js",
             "in": "repo"
         },
         {
+            "path": "scenes/mirrors.js",
+            "size": 6393,
+            "sha256": "b72ebab77d421e816988d9694c884ea4f8a69f2709bd869e1a458cf36b6b6fa0",
+            "zip": "assets/scenes/mirrors.js",
+            "in": "repo"
+        },
+        {
             "path": "scenes/sensors.js",
-            "size": 11113,
-            "sha256": "21c6db5240adac9fa9d571fd2ca710c37ee4edcb0d57328b6a2fbc37c6357fc1",
+            "size": 18513,
+            "sha256": "3e06c72ba1101053acfbdd864ef342718a21d2c4897856170b5bef6176081ce3",
             "zip": "assets/scenes/sensors.js",
             "in": "repo"
         },
         {
             "path": "scenes/sound.js",
-            "size": 9352,
-            "sha256": "fb34b936737f055e83bf4749f8943ef86a6b8435eb4c19bca1ed21d03e55a288",
+            "size": 11393,
+            "sha256": "d758cffa21b0f71063fd21ac523f6b290de4d29518050fc53e1ce84d93550f82",
             "zip": "assets/scenes/sound.js",
             "in": "repo"
         },
         {
             "path": "scenes/steering.js",
-            "size": 6140,
-            "sha256": "d27f31d8bb161b7174a7333f1849b6e760d63668e349591ba5f94dcfb5ad1ccd",
+            "size": 9547,
+            "sha256": "77f2f05dd75d09a77759357ef389e45e78cd6ef022041dfe424da5c92e8843bc",
             "zip": "assets/scenes/steering.js",
             "in": "repo"
         },
         {
+            "path": "scenes/streetlights.js",
+            "size": 6795,
+            "sha256": "244b5f54ca2f149873f1ca2792b073a503f722f8c55b6b30153b560aa82ac1a2",
+            "zip": "assets/scenes/streetlights.js",
+            "in": "repo"
+        },
+        {
+            "path": "scenes/taillights.js",
+            "size": 7877,
+            "sha256": "b79247ede37cc52e5e639d0b26d76f1b6ee3e4cc080ad590efc8b31f65d8b57d",
+            "zip": "assets/scenes/taillights.js",
+            "in": "repo"
+        },
+        {
             "path": "scenes/tiles.js",
-            "size": 1507,
-            "sha256": "449cf635a1533ec0ba85ae6049032c152c8bbfea1f52aeb76dd1b236930b434c",
+            "size": 3134,
+            "sha256": "4ed3abb3595b025139fb12284282c98498c2576cd76dd779d5434c20a1ce7dd8",
             "zip": "assets/scenes/tiles.js",
             "in": "repo"
         },
@@ -1261,5 +1282,5 @@
             "in": "repo"
         }
     ],
-    "saved": "2026-12-11T22:47:56+00:00"
+    "saved": "2026-12-12T03:52:57+00:00"
 }

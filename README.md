@@ -49,8 +49,8 @@ An [EsaSim](https://esacode.com/) project of the workspace Gianluca De Novi's wo
 
 ### Workspace blocks it uses
 
-- [Motional IONIQ 5 robotaxi](blocks/ws-motional-ioniq-5-robotaxi) · version 12
-- [City map · click to go](blocks/ws-city-map-click-to-go) · version 3
+- [Motional IONIQ 5 robotaxi](blocks/ws-motional-ioniq-5-robotaxi) · version 14
+- [City map · click to go](blocks/ws-city-map-click-to-go) · version 4
 - [City probe (meshes and rays)](blocks/ws-city-probe-meshes-and-rays) · version 2
 
 ### Assets
@@ -117,6 +117,6 @@ The files the project's views draw with (3D models, textures, sounds), in [asset
 - [drive_787685573.csv](assets/drive_787685573.csv) · 185 KB
 - [drive_787685573.png](assets/drive_787685573.png) · 85 KB
 - [gnss-imu-aptiv-gvpm.component_787685573.json](assets/gnss-imu-aptiv-gvpm.component_787685573.json) · 3.1 KB
-- and 118 more
+- and 121 more
 
 Keys pasted in blocks (secret settings) are not saved here, nor are the team and the results of runs.
