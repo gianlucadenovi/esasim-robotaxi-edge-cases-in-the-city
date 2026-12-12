@@ -73,7 +73,7 @@ S.on("step", function (dt) {
   // outside the car the model's own glass is shown (the live picture is for the driver); added planes are hidden
   mirrors.forEach(function (m) { m.glass.forEach(function (g) { var kp = KEEP.get(g); if (kp) { g.material = show ? m.mat : kp.mat; g.geometry = show ? kp.mirGeo : kp.geo; } else g.visible = show; }); });
   if (!show) return;
-  acc += dt || 0.016; if (acc < 1 / 15) return; acc = 0;
+  // every mirror, every frame (drawing them in turns made their pictures stutter, plainly, for little gain)
   var r = S.renderer, prevT = r.getRenderTarget(), prevS = r.shadowMap.autoUpdate;
   r.shadowMap.autoUpdate = false;
   host.updateMatrixWorld(true);
@@ -83,7 +83,7 @@ S.on("step", function (dt) {
     var bx = new THREE.Box3(); m.glass.forEach(function (g) { bx.expandByObject(g); });
     m.skip = !bx.isEmpty() && !fr.intersectsBox(bx);
   });
-  mirrors.forEach(function (m) {
+  mirrors.forEach(function (m, mi) {
     if (m.skip) return;
     m.glass.forEach(function (g) { g.visible = false; });
     m.cam.position.copy(host.localToWorld(tmp.copy(m.eye)));
@@ -95,6 +95,6 @@ S.on("step", function (dt) {
   r.setRenderTarget(prevT); r.shadowMap.autoUpdate = prevS;
   mirrors.forEach(function (m) { m.glass.forEach(function (g) { g.visible = true; }); });
 });
-var told = false;
+var told = false, turn = 0;
 S.on("step", function () { if (!told && info) { told = true; console.log(info); } });
 S.on("stop", function () { mirrors.forEach(function (m) { m.rt.dispose(); }); });

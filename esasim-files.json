@@ -2414,8 +2414,8 @@
         },
         {
             "path": "scenes/blinkers.js",
-            "size": 16404,
-            "sha256": "da5aac77b13fb891099283776e8e633a16f0c9f9170142f2d7f750d214c07d27",
+            "size": 16431,
+            "sha256": "b6117e45c5dd8843f350e5aa6d2f1d1e41192910f378582f9ab924bb04db1577",
             "zip": "assets/scenes/blinkers.js",
             "in": "repo"
         },
@@ -2428,8 +2428,8 @@
         },
         {
             "path": "scenes/city.scene.json",
-            "size": 10797,
-            "sha256": "6dad54fd9e5f37f78508630c55ac4b5ab6e6a6f11a2fc274b7e6c83e9002da23",
+            "size": 10738,
+            "sha256": "e21b9be2c3f5321dbf4e205adc929209bc7d5a1fbb58cb095c5f1a44f93134df",
             "zip": "assets/scenes/city.scene.json",
             "in": "repo"
         },
@@ -2442,8 +2442,8 @@
         },
         {
             "path": "scenes/errors.js",
-            "size": 5362,
-            "sha256": "c95394242e765df21637e26663a038ca05ff262accb88484f7bb61447da516e6",
+            "size": 5336,
+            "sha256": "02559b7c03e259f751bbf308fdc6da5f67b3669f5a942e10d8c8fb809d8a060f",
             "zip": "assets/scenes/errors.js",
             "in": "repo"
         },
@@ -2463,22 +2463,22 @@
         },
         {
             "path": "scenes/lights_glow.js",
-            "size": 7170,
-            "sha256": "4a52792ded4a7c375d42020bdcef5599720292949ea5612497c40660fc3aa756",
+            "size": 7833,
+            "sha256": "5f6d4e9033ab8a3dde0d356cf849409439145480c37d8e8618b346e4599fecb5",
             "zip": "assets/scenes/lights_glow.js",
             "in": "repo"
         },
         {
             "path": "scenes/look.js",
-            "size": 17093,
-            "sha256": "0bdd55c8f40e4bae3fb5bc663e8b1c8ac9f867d0b0282b5d35db5899d86d7740",
+            "size": 19344,
+            "sha256": "7f05fe9186053c9098ec11d5476c8fabb2bf10dc30d6229549bdf875642d8967",
             "zip": "assets/scenes/look.js",
             "in": "repo"
         },
         {
             "path": "scenes/mirrors.js",
-            "size": 6945,
-            "sha256": "bda54146ee5d2453bf24c4b7f8b226b4fe2be50f6798e8a9184633b3b93de047",
+            "size": 7011,
+            "sha256": "3d6a248426a3fd2604aadc6f4692a6b5d3b051293caa0873579dff826549dd75",
             "zip": "assets/scenes/mirrors.js",
             "in": "repo"
         },
@@ -2491,15 +2491,15 @@
         },
         {
             "path": "scenes/sky.js",
-            "size": 12179,
-            "sha256": "c9c782397f0610245af6bf3f5367fca5b01b08a4805822b093ce932286745c91",
+            "size": 14203,
+            "sha256": "bc1d3f0d16769a76e317eea2dcadfe7cffd6bf975c523ec6bc0a3888b62fe28e",
             "zip": "assets/scenes/sky.js",
             "in": "repo"
         },
         {
             "path": "scenes/sound.js",
-            "size": 27312,
-            "sha256": "3931f77caee9f5d5c5e75abb08b4a49e3f597559395a6d9b9914c4bec23ae0cb",
+            "size": 33271,
+            "sha256": "c0496a9ecaae7dae132f21e39c5ad621063c1af4371e6cd0904cc915c0d70b0a",
             "zip": "assets/scenes/sound.js",
             "in": "repo"
         },
@@ -2512,8 +2512,8 @@
         },
         {
             "path": "scenes/streetlights.js",
-            "size": 8994,
-            "sha256": "a9031901c5fbaa97b7075d7e529e563571f70dd127e5c9c0fbeed2f291a7c7e2",
+            "size": 10106,
+            "sha256": "fd077a100b48fd39659718b0758d96b6cf15c47cba0f4b730b042e278cde2909",
             "zip": "assets/scenes/streetlights.js",
             "in": "repo"
         },
@@ -2526,29 +2526,29 @@
         },
         {
             "path": "scenes/tiles.js",
-            "size": 9653,
-            "sha256": "93800fd496a85509aa69b91bd9896a925fd3e3eb00b38096b3071e99e3ff4cfb",
+            "size": 10856,
+            "sha256": "366b0436a9ac62f2610caa278da68d4af163f09545be19d3376828e782a493c2",
             "zip": "assets/scenes/tiles.js",
             "in": "repo"
         },
         {
             "path": "scenes/traffic.js",
-            "size": 9975,
-            "sha256": "e85abad26238700a26f2f9553fcd0b61ec1097aae8756d1bcaf5757eab698f04",
+            "size": 11058,
+            "sha256": "14ba85cdfddc8251a8de5112339c8a8690a78b3d8f207942773d3b804a7f66ec",
             "zip": "assets/scenes/traffic.js",
             "in": "repo"
         },
         {
             "path": "scenes/weather.js",
-            "size": 17348,
-            "sha256": "3a07499bbd3d8eb950050257af1a0e0d03286e39629b8fb87b1ce9dcb80afc1c",
+            "size": 26280,
+            "sha256": "23d312cd9eb1e287842a0f7b2397860d62d48510baff98b9602b7b971ec19c29",
             "zip": "assets/scenes/weather.js",
             "in": "repo"
         },
         {
             "path": "scenes/windshield.js",
-            "size": 13901,
-            "sha256": "519fb6fac03a2a9948db5f6db6ea6b79752674e98088099957803112a6bb5721",
+            "size": 22478,
+            "sha256": "d48458accec1e347ccecf9bd8703960bb8506b83c26fc8805c072cc93b77f9e8",
             "zip": "assets/scenes/windshield.js",
             "in": "repo"
         },
@@ -3198,5 +3198,5 @@
             "asset": "asset--vw_jetta_gli_lite.glb"
         }
     ],
-    "saved": "2026-12-12T16:32:13+00:00"
+    "saved": "2026-12-12T22:21:39+00:00"
 }

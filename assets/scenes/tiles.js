@@ -146,7 +146,27 @@ function copyTiles() {
   copied = true;
 }
 var allDone = false, waited = 0;
+// ---- the grass beds round the trees lie almost on the sidewalk: the two fought in the depth buffer (flickering, the
+// grass coming and going). Raise each grass piece 3 cm. (Looked for again now and then: the copies come later.)
+var liftT = 2, upW = new THREE.Vector3(), a0 = new THREE.Vector3(), a1 = new THREE.Vector3();
+function liftGrass() {
+  S.root.traverse(function (o) {
+    if (!o.isMesh || o.userData.lifted || !o.parent) return;
+    var ms = [].concat(o.material);
+    if (!ms.some(function (m) { return m && /grass/i.test(m.name || ""); })) return;
+    if (ms.length > 1 && !ms.every(function (m) { return m && /grass/i.test(m.name || ""); })) return;   // shared with other surfaces: leave it
+    o.userData.lifted = true;
+    // 3 cm up in the world, expressed in the frame of the piece's parent
+    o.parent.updateMatrixWorld(true);
+    upW.set(0, 0, 0.03).transformDirection(S.root.matrixWorld).multiplyScalar(0.03);
+    a0.set(0, 0, 0); o.parent.localToWorld(a0); a1.copy(a0).add(upW);
+    o.parent.worldToLocal(a0); o.parent.worldToLocal(a1);
+    o.position.add(a1.sub(a0));
+    o.updateMatrixWorld(true);
+  });
+}
 S.on("step", function (dt) {
+  liftT -= dt || 0.016; if (liftT <= 0) { liftT = 5; liftGrass(); }
   if (copied) return;
   waited += dt || 0.016;
   if (!allDone) { allDone = work(); if (!allDone) return; }

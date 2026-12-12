@@ -2,6 +2,13 @@
 // horizon all round (the near one darker, the far one paler in the haze) and, at night, the lights of far towns at
 // their feet. Reads the hour's light from look.js (the sun, the haze colour) and the weather from weather.js.
 var THREE = S.THREE;
+// the view draws with a logarithmic depth buffer (a city kilometres deep): a shader of ours must write its depth the
+// same way, or it is hidden behind everything (or shows through)
+function logDepth(m) {
+  m.vertexShader = "#include <common>\n#include <logdepthbuf_pars_vertex>\n" + m.vertexShader.replace(/\}\s*$/, "\n#include <logdepthbuf_vertex>\n}");
+  m.fragmentShader = "#include <logdepthbuf_pars_fragment>\n" + m.fragmentShader.replace(/void main\(\)\s*\{/, "void main(){\n  #include <logdepthbuf_fragment>\n");
+  return m;
+}
 var CLOUD_K = 1.0;                                     // how bright the clouds are by day (1: like a sunlit white wall)
 var CX = 150, CY = -60;                                // the middle of the city (its frame: x east, y north, z up)
 var TONE = "\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n";
@@ -19,11 +26,11 @@ var cloudMat = new THREE.ShaderMaterial({
   uniforms: {
     uTime: { value: 0 }, uCover: { value: 0.3 }, uRain: { value: 0 }, uDay: { value: 1 },
     uSunDir: { value: new THREE.Vector3(0, 1, 0) }, uSunCol: { value: new THREE.Color(1, 1, 1) }, uSunI: { value: 1 },
-    uAmb: { value: new THREE.Color(0.6, 0.65, 0.7) }, uK: { value: CLOUD_K }
+    uAmb: { value: new THREE.Color(0.6, 0.65, 0.7) }, uK: { value: CLOUD_K }, uFogC: { value: new THREE.Color() }, uFogK: { value: 0 }
   },
-  vertexShader: "varying vec3 vDir; void main(){ vDir = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+  vertexShader: "varying vec3 vDir; void main(){ vDir = mat3(modelMatrix) * position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
   fragmentShader: [
-    "uniform float uTime, uCover, uRain, uDay, uSunI, uK; uniform vec3 uSunDir, uSunCol, uAmb; varying vec3 vDir;",
+    "uniform float uTime, uCover, uRain, uDay, uSunI, uK, uFogK; uniform vec3 uSunDir, uSunCol, uAmb, uFogC; varying vec3 vDir;",
     NOISE,
     "void main(){",
     "  vec3 d = normalize(vDir);",
@@ -54,14 +61,19 @@ var cloudMat = new THREE.ShaderMaterial({
     "  }",
     "  vec3 outC = col * a + vec3(0.9, 0.93, 1.0) * st * 1.6;",
     "  float outA = max(a, st);",
-    "  gl_FragColor = vec4(outA > 0.0 ? outC / outA : col, outA);",
+    "  vec3 res = outA > 0.0 ? outC / outA : col;",
+    // in fog the sky is only the fog: its colour all round, a little lighter overhead (the sun or the city glow above it)
+    "  float fk = uFogK * (1.0 - 0.25 * smoothstep(0.2, 1.0, d.y) * (1.0 - uFogK));",
+    "  res = mix(res, uFogC * (1.0 + 0.12 * smoothstep(0.0, 1.0, d.y)), fk); outA = mix(outA, 1.0, fk);",
+    "  gl_FragColor = vec4(res, outA);",
     TONE,
     "}"].join("\n"),
   transparent: true, depthWrite: false, side: THREE.BackSide, fog: false
 });
+logDepth(cloudMat);
 var dome = new THREE.Mesh(new THREE.SphereGeometry(2400, 48, 24), cloudMat);
 dome.frustumCulled = false; dome.renderOrder = -10; dome.userData.mine = true; dome.name = "clouds";
-S.scene.add(dome);
+S.root.add(dome);                                     // (under the city's root; its shader turns it to the world)
 
 // ---- the land beyond the city's ground, out to the mountains (it is all in the haze: the haze's colour)
 var far = new THREE.Mesh(new THREE.RingGeometry(1850, 3600, 128, 1), new THREE.MeshBasicMaterial({ color: 0x4a5a44, fog: true }));
@@ -92,6 +104,7 @@ var mtnMat = new THREE.ShaderMaterial({
     "  gl_FragColor = vec4(mix(uRock * (0.8 + 0.4 * vT), uFog, h), 1.0);" + TONE + "}",
   fog: false
 });
+logDepth(mtnMat);
 function mountains(radius, hMin, hMax, seed, haze) {
   var n = 1440, H = ridge(n, seed, [[5, 1.0], [11, 0.55], [27, 0.3], [61, 0.16], [140, 0.08], [300, 0.04]]);
   var pos = new Float32Array((n + 1) * 2 * 3), tt = new Float32Array((n + 1) * 2), idx = [];
@@ -124,6 +137,7 @@ var townMat = new THREE.ShaderMaterial({
     "  gl_FragColor = vec4(vC.rgb * (vK > 0.5 && vK < 1.5 ? 1.0 : 3.0), a * vC.a * uNight * uVis);", TONE, "}"].join("\n"),
   transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false
 });
+logDepth(townMat);
 (function towns() {
   var R = rnd(4242), P = [], C = [], Sz = [], K = [];
   var nT = 16;
@@ -150,15 +164,16 @@ var townMat = new THREE.ShaderMaterial({
 })();
 
 // ---- every frame: follow the camera, the hour and the weather
-var camP = new THREE.Vector3(), sunW = new THREE.Vector3(), rock = new THREE.Color(), clk = 0;
+var camP = new THREE.Vector3(), sunW = new THREE.Vector3(), rock = new THREE.Color(), clk = 0, hazeN = new THREE.Color(), hazeC = new THREE.Color();
 S.on("step", function (dt) {
   clk += Math.min(0.2, dt || 0.016);
   var W = S.scene.userData.weather || { cover: 0.3, rain: 0, wet: 0 };
   var day = S.scene.userData.dayF == null ? 1 : S.scene.userData.dayF;
-  S.camera.getWorldPosition(camP); dome.position.copy(camP);
+  S.camera.getWorldPosition(camP); dome.position.copy(S.root.worldToLocal(camP));
   var u = cloudMat.uniforms;
   u.uTime.value = +S.time() || 0;                                      // the clouds drift with the drive's clock
   u.uCover.value = W.cover; u.uRain.value = W.rain; u.uDay.value = day;
+  var fogK = Math.min(1, (W.fog || 0) * 1.25); u.uFogK.value = fogK; if (S.scene.fog) u.uFogC.value.copy(S.scene.fog.color);
   if (S.sun) {
     sunW.copy(S.sun.position); if (S.sun.target) sunW.sub(S.sun.target.position); sunW.normalize();
     u.uSunDir.value.copy(sunW); u.uSunCol.value.copy(S.sun.color); u.uSunI.value = S.sun.intensity;
@@ -167,13 +182,19 @@ S.on("step", function (dt) {
   var fogC = S.scene.fog ? S.scene.fog.color : rock.setRGB(0.6, 0.65, 0.7);
   rock.setRGB(0.045, 0.055, 0.06).multiplyScalar(0.25 + 0.75 * day);
   if (S.sun) rock.r += 0.03 * S.sun.color.r * day * (1 - W.cover), rock.g += 0.025 * S.sun.color.g * day * (1 - W.cover);
-  ridges.forEach(function (m) { var mu = m.material.uniforms; mu.uFog.value.copy(fogC); mu.uRock.value.copy(rock); mu.uVis.value = 1 - 0.9 * W.rain - 0.25 * Math.max(0, W.cover - 0.6); });
+  // the haze the mountains fade into: by day the haze's own colour; at night the sky's at the horizon (the clouds lit a
+  // little orange from below, as the dome draws them), not the street haze, which the lamps light: hidden in rain, the
+  // mountains then sink into the dark sky instead of standing out grey; in fog, the fog's colour (the dome's too)
+  var thickH = 0.35 + 0.3 * Math.max(0, Math.min(1, (W.cover - 0.7) / 0.3)), cl = 0.6 + 0.4 * W.cover;
+  hazeN.setRGB(0.020 + 0.055 * (0.4 + thickH) * cl, 0.023 + 0.032 * (0.4 + thickH) * cl, 0.032 + 0.016 * (0.4 + thickH) * cl);
+  hazeC.copy(hazeN).lerp(fogC, Math.max(0, Math.min(1, (day - 0.15) / 0.6))).lerp(fogC, fogK);
+  ridges.forEach(function (m) { var mu = m.material.uniforms; mu.uFog.value.copy(hazeC); mu.uRock.value.copy(rock); mu.uVis.value = (1 - 0.9 * W.rain - 0.25 * Math.max(0, W.cover - 0.6)) * (1 - fogK); });
   var tu = townMat.uniforms;
-  tu.uNight.value = Math.max(0, Math.min(1, (0.55 - day) / 0.4)); tu.uTime.value = clk; tu.uVis.value = 1 - 0.8 * W.rain;
+  tu.uNight.value = Math.max(0, Math.min(1, (0.55 - day) / 0.4)); tu.uTime.value = clk; tu.uVis.value = (1 - 0.8 * W.rain) * (1 - fogK);
   tu.uPx.value = (S.renderer.domElement.height || 900) / 1000;
 });
 S.on("stop", function () {
-  [dome].forEach(function (o) { S.scene.remove(o); });
+  if (dome.parent) dome.parent.remove(dome);
   ridges.concat([far]).forEach(function (o) { S.root.remove(o); });
   var gone = []; S.root.traverse(function (o) { if (o.name === "far towns") gone.push(o); });
   gone.forEach(function (o) { o.parent.remove(o); });

@@ -58,6 +58,18 @@ function make(m) {
     k = src.clone(true); k.name = "npc_copy"; k.userData.mine = true;
     k.traverse(function (o) { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
     k.userData.parts = {};
+    // the small parts and the inside of the car (seats, dashboard, badges, bolts, wipers...): hidden when the car is
+    // more than 25 m from the camera, where they are a pixel or less but each one is still a drawing call
+    var det = [];
+    k.traverse(function (o) {
+      if (!o.isMesh || !o.geometry) return;
+      if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere();
+      var nm = (o.name || "") + " " + ((o.material && o.material.name) || "");
+      var small = o.geometry.boundingSphere && o.geometry.boundingSphere.radius * Math.abs(o.matrixWorld.getMaxScaleOnAxis() || 1) < 0.12;
+      var inner = /int_|interior|seat|steer|dash|pedal|belt|carpet|headliner|cabin|console/i.test(nm);
+      if ((small || inner) && !/wheel|tire|tyre|rim|lamp|light|glass|body|paint/i.test(nm)) det.push(o);
+    });
+    k.userData.detail = det; k.userData.detailOn = true;
     ["fl", "fr", "rl", "rr"].forEach(function (c) { k.userData.parts["w" + c] = k.getObjectByName("wheel_" + c); k.userData.parts["s" + c] = k.getObjectByName("steer_" + c); });
     S.root.add(k);
   }
@@ -95,6 +107,8 @@ S.on("step", function (dtStep) {
     if (!k && Object.keys(live).length >= 28) return;            // at most 28 cars drawn at once
     if (!k || k.userData.m !== m) { if (k) drop(id); k = live[id] = make(m); }
     k.position.set(x, y, 0.0);
+    var showDet = Math.hypot(x - camL.x, y - camL.y) < 25;
+    if (k.userData.detailOn !== showDet) { k.userData.detailOn = showDet; k.userData.detail.forEach(function (o) { o.visible = showDet; }); }
     var near = Math.hypot(x - camL.x, y - camL.y) < 45;     // shadows only from the cars near the camera (each shadow is one more drawing of the car)
     if (k.userData.sh !== near) { k.userData.sh = near; k.traverse(function (o) { if (o.isMesh) o.castShadow = near; }); }
     k.quaternion.setFromAxisAngle(zAxis, yaw + YAW[m]);

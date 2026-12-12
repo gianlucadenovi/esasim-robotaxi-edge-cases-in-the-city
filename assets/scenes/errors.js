@@ -81,6 +81,6 @@ S.on("step", function () {
                               function (e) { note("Not sent: " + ((e && e.message) || e), false); });
     } catch (x) { note("Not sent: " + x.message, false); }
   }
-  if (age > 12000) { note("The drive did not answer: is the run going on in this page? (the button reaches the drive only from the run's own page)", false); ack = null; }
+  if (age > 30000) { note("No answer from the drive yet (it may still come: the view runs a few seconds behind the drive)", null); ack = null; }
 });
 S.on("stop", function () { console.error = orig; if (box && box.parentNode) box.parentNode.removeChild(box); });

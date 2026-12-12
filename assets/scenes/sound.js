@@ -81,48 +81,113 @@ function kerb(level) {           // a tyre going up or down a kerb: a soft, low,
   var sg = AC.createGain(); sg.gain.setValueAtTime(0.0001, t); sg.gain.exponentialRampToValueAtTime(0.25 * level, t + 0.015); sg.gain.exponentialRampToValueAtTime(0.001, t + 0.25);
   s.connect(f); f.connect(sg); sg.connect(M); s.start(t, Math.random()); s.stop(t + 0.3);
 }
-// Two cars colliding: a body thump (lighter than hitting a wall, the other car gives), the boom of sheet metal panels
-// (a few low, inharmonic ringing tones that die quickly), the crack of a plastic bumper, and in a harder strike the
-// scrape of metal and a scatter of bits of broken lamp. Through the closed car it is duller.
-function carHit(level, cabin) {
-  if (!ready) return;
-  var t = AC.currentTime, L = Math.max(0.25, Math.min(1, level));
-  var out = AC.createBiquadFilter(); out.type = "lowpass"; out.frequency.value = cabin ? 2200 : 6500; out.connect(M);
-  var bus = AC.createGain(); bus.gain.value = 0.9; bus.connect(out);
-  // the thump
-  var o = AC.createOscillator(); o.type = "sine"; o.frequency.setValueAtTime(85, t); o.frequency.exponentialRampToValueAtTime(38, t + 0.3);
-  var og = AC.createGain(); og.gain.setValueAtTime(0.0001, t); og.gain.exponentialRampToValueAtTime(0.9 * L, t + 0.005); og.gain.exponentialRampToValueAtTime(0.001, t + 0.45);
-  o.connect(og); og.connect(bus); o.start(t); o.stop(t + 0.5);
-  // the panels: inharmonic partials of a struck steel sheet
-  var f0 = 140 + Math.random() * 60;
-  [1, 1.83, 2.71, 3.96, 5.4].forEach(function (r, k) {
-    var p = AC.createOscillator(); p.type = "sine"; p.frequency.value = f0 * r * (0.97 + 0.06 * Math.random());
-    var pg = AC.createGain(), d = 0.35 - 0.05 * k;
-    pg.gain.setValueAtTime(0.0001, t); pg.gain.exponentialRampToValueAtTime(0.22 * L / (1 + 0.4 * k), t + 0.004); pg.gain.exponentialRampToValueAtTime(0.0005, t + d);
-    p.connect(pg); pg.connect(bus); p.start(t); p.stop(t + d + 0.05);
-  });
-  // the bumper's crack: a short burst of bright noise
-  var s = AC.createBufferSource(); s.buffer = AC.noise; var sf = AC.createBiquadFilter(); sf.type = "bandpass"; sf.frequency.value = 1800 + Math.random() * 900; sf.Q.value = 1.2;
-  var sg = AC.createGain(); sg.gain.setValueAtTime(0.0001, t); sg.gain.exponentialRampToValueAtTime(0.8 * L, t + 0.003); sg.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
-  s.connect(sf); sf.connect(sg); sg.connect(bus); s.start(t, Math.random()); s.stop(t + 0.15);
-  // a low crunch of panels folding
-  var c = AC.createBufferSource(); c.buffer = AC.noise; var cf = AC.createBiquadFilter(); cf.type = "bandpass"; cf.frequency.value = 520; cf.Q.value = 0.9;
-  var cg = AC.createGain(); cg.gain.setValueAtTime(0.0001, t); cg.gain.exponentialRampToValueAtTime(0.6 * L, t + 0.01); cg.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
-  c.connect(cf); cf.connect(cg); cg.connect(bus); c.start(t, Math.random()); c.stop(t + 0.3);
-  if (L > 0.5) {
-    // a harder strike: metal scraping, and bits of lamp glass and plastic falling
-    var sc = AC.createBufferSource(); sc.buffer = AC.noise; var scf = AC.createBiquadFilter(); scf.type = "bandpass"; scf.frequency.value = 3200; scf.Q.value = 4;
-    var scg = AC.createGain(); scg.gain.setValueAtTime(0.0001, t + 0.05); scg.gain.linearRampToValueAtTime(0.18 * L, t + 0.1); scg.gain.exponentialRampToValueAtTime(0.001, t + 0.55);
-    sc.connect(scf); scf.connect(scg); scg.connect(bus); sc.start(t + 0.05, Math.random()); sc.stop(t + 0.6);
-    for (var k = 0; k < 9; k++) {
-      var tk = t + 0.12 + Math.random() * 0.6 * L, b = AC.createBufferSource(); b.buffer = AC.noise;
-      var bf = AC.createBiquadFilter(); bf.type = "bandpass"; bf.frequency.value = 3500 + Math.random() * 4500; bf.Q.value = 9;
-      var bg = AC.createGain(); bg.gain.setValueAtTime(0.0001, tk); bg.gain.exponentialRampToValueAtTime(0.25 * L * Math.random(), tk + 0.002); bg.gain.exponentialRampToValueAtTime(0.0005, tk + 0.05);
-      b.connect(bf); bf.connect(bg); bg.connect(bus); b.start(tk, Math.random()); b.stop(tk + 0.07);
-    }
-  }
-  setTimeout(function () { try { out.disconnect(); } catch (e) { } }, 1500);
+// Two cars colliding, with no ringing tones (a struck car body is heavily damped):
+//  - the impact: the mass of the cars meeting, a heavy low punch (a falling 72-26 Hz pulse) and a sub-bass boom
+//  - the panels: big sheet-metal surfaces giving, low damped resonances (85-330 Hz)
+//  - the crumple: plastic and metal folding, a dense shower of small cracks, muffled in the low mids
+//  - harder strikes: a lamp breaking and bits falling, and a low grind of metal, small and soft under the rest
+// all through a little saturation, a gentle top cut (2.6 kHz, 0.9 kHz from inside) and a dull echo off the street's walls
+var CRUNCH_CURVE = (function () { var n = 1024, c = new Float32Array(n); for (var i = 0; i < n; i++) { var x = i / (n - 1) * 2 - 1; c[i] = Math.tanh(3 * x) / Math.tanh(3); } return c; })();
+function burst(dst, t, f, q, gain, dur, rate) {          // a filtered noise burst
+  var s = AC.createBufferSource(); s.buffer = AC.noise; s.playbackRate.value = rate || 1;
+  var bf = AC.createBiquadFilter(); bf.type = "bandpass"; bf.frequency.value = f; bf.Q.value = q;
+  var g = AC.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(gain, t + 0.003);
+  g.gain.exponentialRampToValueAtTime(0.0002, t + dur);
+  s.connect(bf); bf.connect(g); g.connect(dst); s.start(t, Math.random() * 1.5); s.stop(t + dur + 0.02);
 }
+function carHit(level, cabin) {
+  // (deep, not sharp: what carries in a real collision is the weight of two cars meeting, a low, heavy boom felt as much
+  // as heard; the plastic and metal crumple under it, muffled, low-mid; glass and scraping are small and soft)
+  if (!ready) return;
+  var t = AC.currentTime + 0.005, L = Math.max(0.25, Math.min(1, level));
+  var out = AC.createGain(); out.gain.value = 1.15;
+  var lp = AC.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = cabin ? 900 : 2600; lp.Q.value = 0.4; lp.connect(out); out.connect(M);
+  // a short, dull echo off the buildings
+  var dl = AC.createDelay(0.3), dg = AC.createGain(), dlp = AC.createBiquadFilter(); dl.delayTime.value = 0.07 + Math.random() * 0.05; dg.gain.value = 0.2;
+  dlp.type = "lowpass"; dlp.frequency.value = 700; out.connect(dl); dl.connect(dlp); dlp.connect(dg); dg.connect(M);
+  var sat = AC.createWaveShaper(); sat.curve = CRUNCH_CURVE; sat.connect(lp);
+  var bus = AC.createGain(); bus.gain.value = 1.1; bus.connect(sat);
+  // the impact: a heavy, falling low punch (70 -> 26 Hz) with a slower body, and a sub-bass boom of rumbling noise
+  var o = AC.createOscillator(); o.type = "sine"; o.frequency.setValueAtTime(72, t); o.frequency.exponentialRampToValueAtTime(26, t + 0.35);
+  var og = AC.createGain(); og.gain.setValueAtTime(0.0001, t); og.gain.exponentialRampToValueAtTime(0.9 * L, t + 0.006); og.gain.exponentialRampToValueAtTime(0.0005, t + 0.55);
+  o.connect(og); og.connect(lp); o.start(t); o.stop(t + 0.6);
+  var o2 = AC.createOscillator(); o2.type = "triangle"; o2.frequency.setValueAtTime(130, t); o2.frequency.exponentialRampToValueAtTime(48, t + 0.12);
+  var o2g = AC.createGain(); o2g.gain.setValueAtTime(0.0001, t); o2g.gain.exponentialRampToValueAtTime(0.7 * L, t + 0.004); o2g.gain.exponentialRampToValueAtTime(0.0005, t + 0.2);
+  o2.connect(o2g); o2g.connect(lp); o2.start(t); o2.stop(t + 0.25);
+  var bm = AC.createBufferSource(); bm.buffer = brown(); bm.playbackRate.value = 0.7;
+  var bmf = AC.createBiquadFilter(); bmf.type = "lowpass"; bmf.frequency.value = 160; bmf.Q.value = 0.7;
+  var bmg = AC.createGain(); bmg.gain.setValueAtTime(0.0001, t); bmg.gain.exponentialRampToValueAtTime(0.9 * L, t + 0.008); bmg.gain.exponentialRampToValueAtTime(0.0005, t + 0.5 + 0.3 * L);
+  bm.connect(bmf); bmf.connect(bmg); bmg.connect(lp); bm.start(t, Math.random() * 4); bm.stop(t + 0.9);
+  // the body panels giving: low, heavily damped resonances of big sheet-metal surfaces
+  [85, 140, 220, 330].forEach(function (f, i) { burst(bus, t + 0.003 * i, f * (0.9 + 0.2 * Math.random()), 3.5, 0.55 * L / (1 + i * 0.35), 0.16 + 0.05 * i, 0.6); });
+  // the crumple: plastic and metal folding, a dense shower of small cracks, muffled (low-mid bumper hollows)
+  var cr1 = AC.createBiquadFilter(); cr1.type = "bandpass"; cr1.frequency.value = 320 + Math.random() * 120; cr1.Q.value = 1.1; cr1.connect(bus);
+  var cr2 = AC.createBiquadFilter(); cr2.type = "bandpass"; cr2.frequency.value = 800 + Math.random() * 250; cr2.Q.value = 1.3; cr2.connect(bus);
+  var n = Math.floor(70 + 110 * L), span = 0.1 + 0.16 * L;
+  for (var k = 0; k < n; k++) {
+    var u = Math.pow(Math.random(), 2.0), tk = t + 0.004 + u * span;
+    var amp = (0.25 + 0.5 * Math.random()) * L * (1 - 0.8 * u);
+    var c = AC.createBufferSource(); c.buffer = AC.noise; c.playbackRate.value = 0.6 + 0.5 * Math.random();
+    var cg = AC.createGain(); cg.gain.setValueAtTime(0.0001, tk); cg.gain.exponentialRampToValueAtTime(amp, tk + 0.002);
+    cg.gain.exponentialRampToValueAtTime(0.0001, tk + 0.012 + Math.random() * 0.02);
+    c.connect(cg); cg.connect(Math.random() < 0.7 ? cr1 : cr2); c.start(tk, Math.random() * 1.8); c.stop(tk + 0.05);
+  }
+  burst(bus, t, 420, 0.8, 0.5 * L, 0.16 + 0.12 * L, 0.6);       // the crushing under the cracks, low
+  if (L > 0.5) {
+    // a lamp breaking and bits falling: small and soft under the impact
+    for (var g2 = 0; g2 < 12; g2++) {
+      var tg = t + 0.04 + Math.pow(Math.random(), 1.5) * 0.4;
+      burst(lp, tg, 1800 + Math.random() * 1800, 6 + Math.random() * 6, (0.03 + 0.07 * Math.random()) * L, 0.03 + Math.random() * 0.04, 1);
+    }
+    for (var d2 = 0; d2 < 6; d2++) {
+      var td = t + 0.3 + Math.random() * 0.6;
+      burst(lp, td, 700 + Math.random() * 900, 3, 0.04 + 0.06 * Math.random(), 0.04, 0.9);
+    }
+    // a short, low grind of metal as the cars settle
+    var sc = AC.createBufferSource(); sc.buffer = AC.noise; var scf = AC.createBiquadFilter(); scf.type = "bandpass"; scf.frequency.value = 900; scf.Q.value = 2;
+    var scg = AC.createGain(); scg.gain.setValueAtTime(0.0001, t + 0.08); scg.gain.linearRampToValueAtTime(0.06 * L, t + 0.15); scg.gain.exponentialRampToValueAtTime(0.0002, t + 0.5);
+    sc.connect(scf); scf.connect(scg); scg.connect(lp); sc.start(t + 0.08, Math.random()); sc.stop(t + 0.55);
+  }
+  setTimeout(function () { try { out.disconnect(); dg.disconnect(); } catch (e) { } }, 2000);
+}
+// Thunder in a storm: now and then (every 20-80 s in heavy rain) a lightning stroke somewhere 0.4-4 km away; the flash
+// is seen at once (weather.js lights the sky), the thunder heard after the time sound takes to come (3 s a kilometre):
+// a near stroke cracks sharply then rolls, a far one only rumbles, low and long, swelling and fading as the sound comes
+// back from different parts of the stroke and the clouds
+var BROWN = null;
+function brown() {
+  if (BROWN) return BROWN;
+  var n = AC.sampleRate * 8, b = AC.createBuffer(1, n, AC.sampleRate), d = b.getChannelData(0), v = 0;
+  for (var i = 0; i < n; i++) { v = (v + 0.02 * (Math.random() * 2 - 1)) / 1.02; d[i] = v * 3.5; }
+  return (BROWN = b);
+}
+function thunder(km, cabin) {
+  if (!ready) return;
+  var t = AC.currentTime, near = km < 1.2, L = Math.min(1, 1.1 / Math.max(0.4, km));
+  var out = AC.createGain(); out.gain.value = 0.9 * (cabin ? 0.6 : 1); out.connect(M);
+  var lp = AC.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = near ? 900 : 260 - 40 * Math.min(3, km); lp.Q.value = 0.5; lp.connect(out);
+  // the rolling rumble: brown noise, its loudness swelling in a few rolls over 3-8 s
+  var src = AC.createBufferSource(); src.buffer = brown(); src.playbackRate.value = 0.8 + Math.random() * 0.3;
+  var g = AC.createGain(); g.gain.setValueAtTime(0.0001, t); src.connect(g); g.connect(lp);
+  var dur = 3 + Math.random() * 3 + Math.min(3, km), tt = t, peak = 0.9 * L;
+  g.gain.exponentialRampToValueAtTime(peak * (near ? 1 : 0.5), t + (near ? 0.08 : 0.6));
+  var rolls = 2 + Math.floor(Math.random() * 4);
+  for (var k = 0; k < rolls; k++) {
+    tt = t + (k + 1) * dur / (rolls + 1) + (Math.random() - 0.5) * 0.4;
+    g.gain.exponentialRampToValueAtTime(peak * (0.35 + 0.5 * Math.random()), tt - 0.25);
+    g.gain.exponentialRampToValueAtTime(peak * (0.6 + 0.4 * Math.random()) * (1 - k / (rolls + 1) * 0.5), tt);
+  }
+  g.gain.exponentialRampToValueAtTime(0.0005, t + dur);
+  src.start(t, Math.random() * 3); src.stop(t + dur + 0.1);
+  if (near) {     // the crack of a near stroke: a tearing burst, bright, before the roll
+    var c = AC.createBufferSource(); c.buffer = AC.noise; var cf = AC.createBiquadFilter(); cf.type = "highpass"; cf.frequency.value = 400;
+    var cg = AC.createGain(); cg.gain.setValueAtTime(0.0001, t); cg.gain.exponentialRampToValueAtTime(0.7 * L, t + 0.01);
+    cg.gain.exponentialRampToValueAtTime(0.15 * L, t + 0.25); cg.gain.exponentialRampToValueAtTime(0.0005, t + 0.9);
+    c.connect(cf); cf.connect(cg); cg.connect(out); c.start(t, Math.random()); c.stop(t + 1.0);
+  }
+  setTimeout(function () { try { out.disconnect(); } catch (e) { } }, (dur + 2) * 1000);
+}
+var nextStrike = 0, pending = [];
 function crash(level) {          // the body striking something: a deep, heavy thud, a low crunch of panels, little else
   if (!ready) return;
   var t = AC.currentTime, out = AC.createBiquadFilter(); out.type = "lowpass"; out.frequency.value = 1400; out.Q.value = 0.5; out.connect(M);
@@ -294,6 +359,18 @@ S.on("step", function () {
   // the weather: rain on and round the car (inside: the drumming on the roof is what you hear, duller), and the tyres
   // swishing through the water, louder the wetter the street and the faster the car; the other cars' tyres hiss too
   var Wx = S.scene.userData.weather || { rain: 0, wet: 0 }, inC = inCabin();
+  // the storm: strokes only in proper rain (none in a drizzle), the flash now, the thunder later
+  var tnow = AC.currentTime;
+  if (Wx.rain > 0.55) {
+    if (!nextStrike) nextStrike = tnow + 8 + Math.random() * 20;
+    if (tnow > nextStrike) {
+      nextStrike = tnow + 20 + Math.random() * 60 * (1.4 - Wx.rain);
+      var km = 0.4 + Math.pow(Math.random(), 0.7) * 3.6;
+      S.scene.userData.flash = { t: performance.now(), k: Math.min(1, 1.2 / km) };     // weather.js lights the sky
+      pending.push({ at: tnow + km * 2.9, km: km });
+    }
+  } else nextStrike = 0;
+  for (var pi = pending.length - 1; pi >= 0; pi--) if (tnow >= pending[pi].at) { thunder(pending[pi].km, inC); pending.splice(pi, 1); }
   set(P.rnG.gain, 0.16 * Wx.rain * (inC ? 0.5 : 1), 0.5); set(P.nl.frequency, inC ? 2600 : 7500, 0.5);
   set(P.rbG.gain, 0.10 * Wx.rain * (inC ? 1.4 : 0.6), 0.5);
   set(P.swG.gain, 0.12 * Wx.wet * Math.min(1, kmh / 40) * (inC ? 0.5 : 1), 0.2);

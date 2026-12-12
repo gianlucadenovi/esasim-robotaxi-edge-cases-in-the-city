@@ -184,10 +184,6 @@
             0
           ]
         }
-      },
-      "trail": {
-        "length": 60,
-        "color": "#35e0ff"
       }
     },
     {
@@ -589,7 +585,7 @@
       "type": "toggle",
       "name": "route",
       "label": "Route",
-      "value": true
+      "value": false
     },
     {
       "type": "slider",
@@ -608,7 +604,8 @@
         "clear",
         "cloudy",
         "drizzle",
-        "rain"
+        "rain",
+        "fog"
       ],
       "value": "auto"
     },

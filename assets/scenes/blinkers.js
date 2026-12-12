@@ -190,7 +190,7 @@ S.on("step", function (dt) {
   reps.forEach(function (r) {
     var lit = on && (b === r.side || b === "h");
     r.mesh.material.emissiveIntensity = lit ? 7 : 0;
-    r.mesh.material.color.copy(lit ? AMB_DIM : r.white);
+    if (r.mesh.material.color) r.mesh.material.color.copy(lit ? AMB_DIM : r.white);
     r.glow.material.opacity = lit ? 0.9 : 0;
   });
   heads.forEach(function (h) { h.intensity = 260 * headLevel; });

@@ -12,7 +12,10 @@ var LAT = 40.7 * Math.PI / 180, DECL = 13 * Math.PI / 180;          // Manhattan
 var DAY_START = 12, MIN_PER_HOUR = 1;                              // noon at the start; 24 minutes a day
 var k = 1, dist = 900, shadowFar = 230, mapDone = false;
 var V3 = THREE.Vector3;
-function hourNow() { var t = +S.time() || 0; return (DAY_START + t / (60 * MIN_PER_HOUR)) % 24; }
+var SHIFT = 0;                                                       // hours added by the clock's buttons
+try { SHIFT = +(localStorage.getItem("robotaxi.hourShift") || 0) || 0; } catch (e) { }
+function hourNow() { var t = +S.time() || 0; return (((DAY_START + SHIFT + t / (60 * MIN_PER_HOUR)) % 24) + 24) % 24; }
+S.scene.userData.hourNow = hourNow;
 function sunDirRoot(h) {                 // the direction to the sun in the city's frame (x east, y north, z up)
   var H = (h - 12) * 15 * Math.PI / 180;
   var sinEl = Math.sin(LAT) * Math.sin(DECL) + Math.cos(LAT) * Math.cos(DECL) * Math.cos(H), el = Math.asin(sinEl);
@@ -120,6 +123,7 @@ function fitShadow() {
   sc.updateProjectionMatrix();
   sun.shadow.normalBias = Math.max(0.015, texel * 0.5); sun.shadow.bias = -0.0002;
 }
+var shadowFrame = 0;
 var DBG = "", DBG2 = "", HELP = null, TESTMODE = false;
 // ---- bloom
 var THRESHOLD = 1.0, STRENGTH = 0.55, RADIUS = 0.4, comp = null, bloom = null;
@@ -197,10 +201,27 @@ function drawFlare() {
   var ac = r.autoClear; r.autoClear = false; r.render(flare, ortho); r.autoClear = ac;
 }
 // ---- the clock, top middle of the view
+// with a button each side: an hour earlier, an hour later (held: keeps going); the shift is kept for the next visit
+var clockBox = document.createElement("div");
+clockBox.style.cssText = "position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:4;display:flex;gap:6px;align-items:center;pointer-events:none";
 var clock = document.createElement("div");
-clock.style.cssText = "position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:4;pointer-events:none;padding:4px 12px;border-radius:8px;" +
-  "background:rgba(10,14,22,.7);color:#e6e9ef;font:600 13px Inter,system-ui,sans-serif;letter-spacing:.03em";
-if (S.el) S.el.appendChild(clock);
+clock.style.cssText = "pointer-events:none;padding:4px 12px;border-radius:8px;" +
+  "background:rgba(10,14,22,.7);color:#e6e9ef;font:600 13px Inter,system-ui,sans-serif;letter-spacing:.03em;min-width:96px;text-align:center";
+function hourBtn(label, d, tip) {
+  var b = document.createElement("button"); b.textContent = label; b.title = tip;
+  b.style.cssText = "all:unset;cursor:pointer;pointer-events:auto;padding:4px 9px;border-radius:8px;background:rgba(10,14,22,.7);color:#e6e9ef;" +
+    "font:600 13px Inter,system-ui,sans-serif;user-select:none";
+  var rep = null;
+  function step() { SHIFT = ((SHIFT + d) % 24 + 24) % 24; envT = 0; try { localStorage.setItem("robotaxi.hourShift", String(SHIFT)); } catch (e) { } }
+  b.addEventListener("pointerdown", function (e) { e.stopPropagation(); step(); clearInterval(rep); var n = 0; rep = setInterval(function () { if (++n > 2) step(); }, 180); });
+  ["pointerup", "pointerleave", "pointercancel"].forEach(function (ev) { b.addEventListener(ev, function () { clearInterval(rep); rep = null; }); });
+  b.addEventListener("click", function (e) { e.stopPropagation(); });
+  return b;
+}
+clockBox.appendChild(hourBtn("◀ 1h", -1, "An hour earlier (hold to keep going)"));
+clockBox.appendChild(clock);
+clockBox.appendChild(hourBtn("1h ▶", 1, "An hour later (hold to keep going)"));
+if (S.el) S.el.appendChild(clockBox);
 var lastClock = "";
 function showClock() {
   var h = hourNow(), hh = Math.floor(h), mm = Math.floor((h - hh) * 60), txt = (hh < 10 ? "0" : "") + hh + ":" + (mm < 10 ? "0" : "") + mm + (elev > 0 ? "  ☀ " + Math.round(elev) + "°" : "  ☾");
@@ -213,8 +234,12 @@ S.on("control", function (name, value) { if (name === "brightness") { k = Math.m
 S.on("step", function (dt) { light(dt); showClock(); });
 S.on("resize", function (w, h) { if (comp) { comp.setPixelRatio(S.renderer.getPixelRatio()); comp.setSize(w, h); bloom.resolution.set(Math.max(64, w / 2), Math.max(64, h / 2)); } });
 S.on("draw", function () {
-  S.renderer.shadowMap.autoUpdate = true; S.renderer.shadowMap.needsUpdate = true;
-  if (S.sun && S.sun.shadow) { S.sun.shadow.autoUpdate = true; S.sun.shadow.needsUpdate = true; }
+  // the shadow map (the whole city round the camera drawn once more, from the sun) redone every other frame: the sun
+  // moves a tenth of a degree a minute and the shadow box is fixed on a grid, so only moving cars could show it, by
+  // half a frame (invisible); about a sixth of the frame's work saved
+  shadowFrame = (shadowFrame + 1) % 2;
+  S.renderer.shadowMap.autoUpdate = false; S.renderer.shadowMap.needsUpdate = shadowFrame === 0;
+  if (S.sun && S.sun.shadow) { S.sun.shadow.autoUpdate = false; S.sun.shadow.needsUpdate = shadowFrame === 0; }
   if (S.renderer.shadowMap.type !== THREE.PCFSoftShadowMap) {   // soft PCF shadows (the engine's VSM ones wash out at city scale)
     S.renderer.shadowMap.type = THREE.PCFSoftShadowMap; S.renderer.shadowMap.needsUpdate = true;
     if (S.sun && S.sun.shadow.map) { S.sun.shadow.map.dispose(); S.sun.shadow.map = null; }
@@ -222,8 +247,9 @@ S.on("draw", function () {
   }
   fitShadow();
   var c = TESTMODE ? null : composer();
-  if (c) c.render(); else S.renderer.render(S.scene, S.camera);
+  if (bloom) { var Wb = S.scene.userData.weather, fb = Wb ? (Wb.fog || 0) : 0; bloom.strength = STRENGTH * (1 + 0.7 * fb); bloom.radius = RADIUS + 0.35 * fb; }
+  if (c) { c.render(); S.scene.userData.sceneRT = c.readBuffer; } else S.renderer.render(S.scene, S.camera);
   drawFlare();
   return true;
 });
-S.on("stop", function () { if (clock.parentNode) clock.parentNode.removeChild(clock); if (envTex) envTex.dispose(); });
+S.on("stop", function () { if (clockBox.parentNode) clockBox.parentNode.removeChild(clockBox); if (envTex) envTex.dispose(); });

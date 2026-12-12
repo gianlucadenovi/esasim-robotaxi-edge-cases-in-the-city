@@ -70,7 +70,7 @@ function build(site) {
   for (var i = 0; r.length > i + 1; i += 2) pts.push(new THREE.Vector3(r[i], r[i + 1], 0.06));
   if (pts.length > 1) {
     routeLine = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0x35e0ff, transparent: true, opacity: 0.75, depthWrite: false }));
-    routeLine.renderOrder = 3; routeLine.visible = S.scene.userData.showRoute !== false; S.root.add(routeLine);
+    routeLine.renderOrder = 3; routeLine.visible = S.scene.userData.showRoute === true; S.root.add(routeLine);   // (off unless the Route toggle is on)
   }
   built = (site.lights || []).length;
 }
@@ -106,3 +106,16 @@ S.on("step", function () {
 });
 var camW = new THREE.Vector3(), toCam = new THREE.Vector3();
 S.on("stop", function () { groups.forEach(function (g) { S.root.remove(g); }); if (routeLine) S.root.remove(routeLine); });
+
+// No cyan line on the street but the planned route, and that only with the Route toggle on: any other line of that
+// colour (the car's trail, should a scene file ask for one again) is hidden, checked every couple of seconds
+var cyanT = 0;
+S.on("step", function (dt) {
+  cyanT -= dt || 0.016; if (cyanT > 0) return; cyanT = 2;
+  S.root.traverse(function (o) {
+    if (!o.isLine || o === routeLine || !o.material || !o.material.color) return;
+    var c = o.material.color;
+    if (c.b > 0.6 && c.g > 0.6 && c.r < 0.45) o.visible = false;
+  });
+  if (routeLine) routeLine.visible = S.scene.userData.showRoute === true;
+});

@@ -6,6 +6,13 @@
 //    is under them for real (a few spot lights moved from lamp to lamp as the camera goes)
 // All the halos and cones are one draw, the pools one more, so hundreds of lamps cost little.
 var THREE = S.THREE;
+// the view draws with a logarithmic depth buffer (a city kilometres deep): a shader of ours must write its depth the
+// same way, or it is hidden behind everything (or shows through)
+function logDepth(m) {
+  m.vertexShader = "#include <common>\n#include <logdepthbuf_pars_vertex>\n" + m.vertexShader.replace(/\}\s*$/, "\n#include <logdepthbuf_vertex>\n}");
+  m.fragmentShader = "#include <logdepthbuf_pars_fragment>\n" + m.fragmentShader.replace(/void main\(\)\s*\{/, "void main(){\n  #include <logdepthbuf_fragment>\n");
+  return m;
+}
 var COLOR = new THREE.Color("#ff9a3c"), NEAR_LIGHTS = 6, CONE_STEPS = 9;
 var built = 0, pts = null, pools = null, spots = [], lamps = [], nightF = 0, toast = null, acc = 0;
 function latestSite() {               // the latest "site" the drive sent (it carries the lamps)
@@ -22,14 +29,17 @@ function radial(soft) {
   var t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
 var ptsMat = new THREE.ShaderMaterial({
-  uniforms: { map: { value: radial(false) }, color: { value: new THREE.Color().copy(COLOR) }, k: { value: 0 }, scale: { value: 800 } },
-  vertexShader: "attribute float size; attribute float alpha; varying float vA; uniform float scale;\n" +
+  uniforms: { map: { value: radial(false) }, color: { value: new THREE.Color().copy(COLOR) }, k: { value: 0 }, scale: { value: 800 }, fNear: { value: 1e5 }, fFar: { value: 2e5 }, mist: { value: 0 } },
+  vertexShader: "attribute float size; attribute float alpha; varying float vA; uniform float scale, fNear, fFar, mist;\n" +
     "void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.0); gl_Position = projectionMatrix * mv;\n" +
-    " gl_PointSize = clamp(size * scale / max(0.5, -mv.z), 0.0, 1024.0); vA = alpha; }",
+    // (the haze: a lamp fades out a little beyond where the city does; in fog its halo spreads, wider and softer)
+    " float d = -mv.z, hz = 1.0 - smoothstep(fNear, fFar * 1.25, d);\n" +
+    " gl_PointSize = clamp(size * (1.0 + 2.2 * mist) * scale / max(0.5, d), 0.0, 1024.0); vA = alpha * hz * (1.0 - 0.45 * mist); }",
   fragmentShader: "uniform sampler2D map; uniform vec3 color; uniform float k; varying float vA;\n" +
     "void main(){ vec4 t = texture2D(map, gl_PointCoord); gl_FragColor = vec4(color * t.a * vA * k, 1.0); }",
   transparent: true, depthWrite: false, depthTest: true, blending: THREE.AdditiveBlending, toneMapped: false
 });
+logDepth(ptsMat);
 var poolMat = new THREE.MeshBasicMaterial({ map: radial(true), color: COLOR.clone(), transparent: true, depthWrite: false,
   blending: THREE.AdditiveBlending, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4, toneMapped: false, opacity: 0 });
 function build(list) {
@@ -129,6 +139,9 @@ S.on("step", function (dt) {
   var h = (S.renderer.domElement.height || 800);
   ptsMat.uniforms.scale.value = h / (2 * Math.tan((S.camera.fov || 50) * Math.PI / 360));
   ptsMat.uniforms.k.value = nightF * 1.4;
+  var Wf = S.scene.userData.weather, fgo = S.scene.fog;
+  ptsMat.uniforms.mist.value = Wf ? Math.min(1, (Wf.fog || 0) + 0.3 * (Wf.rain || 0)) : 0;
+  if (fgo) { ptsMat.uniforms.fNear.value = fgo.near; ptsMat.uniforms.fFar.value = fgo.far; }
   poolMat.opacity = nightF * 0.55;
   pts.visible = pools.visible = nightF > 0.01;
   if (acc >= 0.3) { acc = 0; placeSpots(); }

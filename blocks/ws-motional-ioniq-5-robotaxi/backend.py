@@ -1,5 +1,5 @@
 # ── EsaSim block ──────────────────────────────────────────────────────
-# Motional IONIQ 5 robotaxi (ws-motional-ioniq-5-robotaxi) · version 28 · worker block, Python: def run(ctx)
+# Motional IONIQ 5 robotaxi (ws-motional-ioniq-5-robotaxi) · version 37 · worker block, Python: def run(ctx)
 # Hyundai IONIQ 5 (AWD, 77.4 kWh) with Motional's sensor suite; parts from Ouster, Level 4 robotaxi, 4,655 x 1,890 mm, 3,000 mm wheelbase, ~2,180 kg with the sensor kit
 # The robotaxi as a system of parts (VLS-128 + 2 QT128 lidars, FLR4+ and 10 corner radars, 13 cameras, GVPM, E-GMP drive units, ABS brakes, R-MDPS steering, 77.4 kWh pack): Robot Lab files, a MuJoCo tes
 # Workspace: Gianluca De Novi's workspace · Author: Gianluca De Novi
@@ -220,21 +220,37 @@ class Route:
 
     def nearest(self, x, y):
         import numpy as np
+        # (the window's segments in one go: the same arithmetic as one by one, about twenty times faster; it runs a few
+        # hundred times a second)
         lo, hi = max(0, self.last - 20), min(len(self.len), self.last + 60)
-        best, bs = 1e18, 0.0
-        for i in range(lo, hi):
-            a, d = self.xy[i], self.xy[i + 1] - self.xy[i]
-            t = min(1.0, max(0.0, float(np.dot([x - a[0], y - a[1]], d) / max(self.len[i] ** 2, 1e-9))))
-            q = a + t * d
-            e = (q[0] - x) ** 2 + (q[1] - y) ** 2
-            if e < best:
-                best, bs, self.last = e, self.s[i] + t * self.len[i], i
-        return bs
+        if hi <= lo:
+            return 0.0
+        if getattr(self, "_seg", None) is None or len(self._seg) != len(self.len):
+            self._seg = self.xy[1:] - self.xy[:-1]
+            self._l2 = np.maximum(self.len ** 2, 1e-9)
+        A, Dd = self.xy[lo:hi], self._seg[lo:hi]
+        px, py = x - A[:, 0], y - A[:, 1]
+        t = np.clip((px * Dd[:, 0] + py * Dd[:, 1]) / self._l2[lo:hi], 0.0, 1.0)
+        e = (A[:, 0] + t * Dd[:, 0] - x) ** 2 + (A[:, 1] + t * Dd[:, 1] - y) ** 2
+        k = int(np.argmin(e))
+        if not e[k] < 1e18:
+            return 0.0
+        i = lo + k
+        self.last = i
+        return float(self.s[i] + t[k] * self.len[i])
 
     def at(self, s):
         import numpy as np
-        s = min(max(s, 0.0), self.s[-1])
-        i = min(int(np.searchsorted(self.s, s, side="right")) - 1, len(self.len) - 1)
+        # (plain floats and bisect: numpy's searchsorted once failed here on the worker after 12 minutes, taking the
+        # whole drive down)
+        import bisect
+        s = float(s)
+        if s != s:
+            s = 0.0
+        if getattr(self, "_sl", None) is None or len(self._sl) != len(self.s):
+            self._sl = [float(v) for v in self.s]
+        s = min(max(s, 0.0), self._sl[-1])
+        i = max(0, min(bisect.bisect_right(self._sl, s) - 1, len(self.len) - 1))
         t = (s - self.s[i]) / max(self.len[i], 1e-9)
         p = self.xy[i] + t * (self.xy[i + 1] - self.xy[i])
         return float(p[0]), float(p[1]), float(self.hd[i]), float(self.v[i] + t * (self.v[i + 1] - self.v[i]))
@@ -330,6 +346,20 @@ class Car:
     def R_body(self):
         return self.d.xmat[self.cid].reshape(3, 3).copy()
 
+    def _scan_tensors(self, T, key):
+        """each sensor's latest scan (or its rates) as a tensor for the parts: made again only when a new frame was cast
+        (a lidar casts 10 times a second, the physics steps 50: the same scan was copied five times over; the parts only
+        read it)"""
+        out = {}
+        for n, r in self.rays.items():
+            src = r[key]
+            c = r.get("_t_" + key)
+            if c is None or c[0] is not src:
+                c = (src, T(src))
+                r["_t_" + key] = c
+            out[n] = c[1]
+        return out
+
     def cast(self, name):
         np, mj, m, d = self.np, self.mj, self.m, self.d
         r = self.rays[name]
@@ -365,7 +395,7 @@ class Car:
         q = d.qpos[3:7].copy()
         tr = ec.Truth(t=self.t, dt=self.dt, fresh=self.fresh, base_quat=T(q), base_ang_vel_b=T(d.qvel[3:6]),
                       base_lin_vel_w=T(v), base_pos_w=T(d.qpos[:3]), base_lin_acc_b=T(Rb.T @ (acc_w + [0, 0, 9.81])),
-                      scans={n: T(r["last"]) for n, r in self.rays.items()}, scan_rates={n: T(r["rates"]) for n, r in self.rays.items()},
+                      scans=self._scan_tensors(T, "last"), scan_rates=self._scan_tensors(T, "rates"),
                       drive_cmd=T([drive_cmd, drive_cmd]), brake_cmd=T([brake_cmd]), steer_cmd=T([steer_cmd]),
                       wheel_speed=T(w_wheels), speed=T([speed_fwd]), drive_power_w=T([self.pw]))
         tq = np.zeros(4)
@@ -829,23 +859,56 @@ def lane_path(roads, seq, a_lat=1.8, a_brake=1.6, r_right=9.5, r_left=12.0, step
                 pts.append(ctr + r * np.array([math.cos(a0 + q), math.sin(a0 + q)]))
             cur = pts[-1].copy()
             continue
-        r = r_right if turn < 0 else r_left
         # the corner of the two lane lines, and the arc of radius r tangent to both
         # lane line 1: o1 + t d1 ; lane line 2: o2 + u d2 -> their crossing
         A = np.array([d1, -d2]).T
         t, u = np.linalg.solve(A, o2 - o1)
         X = o1 + t * d1
         half = abs(turn) / 2
-        back = r * math.tan(half)
-        p_in, p_out = X - d1 * back, X + d2 * back
-        pts += _line(cur, p_in, step)
         n_in = np.array([-d1[1], d1[0]]) * (1 if turn > 0 else -1)
+        # the radius: the usual one unless the car's body would sweep over the kerb, a post or a railing at this corner
+        # (corners differ: narrow streets, round or square kerbs): then the radius among a few that touches least
+        # a right turn may also swing out a little first, within its own lane (up to 0.8 m: the lane is 3.7 m, the car
+        # 1.9 m), as a driver keeps off a tight corner; the line eases out over LB m before the corner and back after it
+        cands = ([r_right, 8.0, 6.5, 11.0, 7.2] if turn < 0 else [r_left, 10.0, 14.0, 8.5])
+        shifts = [0.0, 0.4, 0.8] if turn < 0 else [0.0]
+        LB = 10.0
+        best = None
+        for w in shifts:
+            Xw = X - right(d1) * w - right(d2) * w if w else X
+            for rc in cands:
+                back_ = rc * math.tan(half)
+                if w and float((Xw - d1 * (back_ + LB) - cur) @ d1) < 0.5:
+                    continue                                    # no room to swing out after the last corner
+                tall, kerb = _corner_hits(Xw, d1, n_in, rc, turn, half)
+                score = 10 * tall + kerb + 1.5 * w + 0.08 * abs(rc - cands[0])
+                if best is None or score < best[0]:
+                    best = (score, rc, w, Xw)
+            if best[0] < 1.5 * (w + 0.4):
+                break                                           # clean enough: no need to swing out (further)
+        _, r, w, Xw = best
+        back = r * math.tan(half)
+        p_in, p_out = Xw - d1 * back, Xw + d2 * back
+        if w:
+            q0 = p_in - d1 * LB + right(d1) * w                  # where it leaves the lane's middle
+            pts += _line(cur, q0, step)
+            for t_ in np.linspace(0, 1, int(LB / step) + 1)[1:]:
+                sm = t_ * t_ * (3 - 2 * t_)
+                pts.append(p_in - d1 * LB * (1 - t_) + right(d1) * w * (1 - sm))
+        else:
+            pts += _line(cur, p_in, step)
         ctr = p_in + n_in * r
         a0 = math.atan2(p_in[1] - ctr[1], p_in[0] - ctr[0])
         n = max(4, int(abs(turn) * r / step))
         for q in np.linspace(0, turn, n + 1)[1:]:
             pts.append(ctr + r * np.array([math.cos(a0 + q), math.sin(a0 + q)]))
-        cur = p_out.copy()
+        if w:
+            for t_ in np.linspace(0, 1, int(LB / step) + 1)[1:]:
+                sm = t_ * t_ * (3 - 2 * t_)
+                pts.append(p_out + d2 * LB * t_ + right(d2) * w * sm)
+            cur = pts[-1].copy()
+        else:
+            cur = p_out.copy()
     end = P[-1] + right(seg_dir(P[-2], P[-1])) * KEEP_RIGHT - seg_dir(P[-2], P[-1]) * 14.0
     pts += _line(cur, end, step)
     Q = np.array(pts)
@@ -868,6 +931,36 @@ def lane_path(roads, seq, a_lat=1.8, a_brake=1.6, r_right=9.5, r_left=12.0, step
         st["s"] = float(s[int(d2.argmin())])
         st["pt"] = [round(float(st["pt"][0]), 2), round(float(st["pt"][1]), 2)]
     return np.c_[Q, v], stops
+
+
+def _corner_hits(X, d1, n_in, r, turn, half):
+    """what the car's body sweeps over along a corner arc of radius r (its sides with a 0.25 m margin, the rear wheel's
+    inner track): (tall, kerb) = the points over something tall (a post, a railing, a bench: over 0.3 m on the city's
+    height map) and over a kerb or sidewalk"""
+    import numpy as np
+    W_ = globals().get("WORLD") or {}
+    H = W_.get("H")
+    if H is None:
+        return 0, 0
+    back = r * math.tan(half)
+    p_in = X - d1 * back
+    ctr = p_in + n_in * r
+    a0 = math.atan2(p_in[1] - ctr[1], p_in[0] - ctr[0])
+    off = r - math.sqrt(max(r * r - 9.0, 0.1))          # the rear wheels' track inside the front's (3 m wheelbase)
+    tall = kerb = 0
+    for q in np.linspace(0, turn, 28):
+        p = ctr + r * np.array([math.cos(a0 + q), math.sin(a0 + q)])
+        ni = (ctr - p) / r
+        for side in (1.2 + off, 0.95 + off, -1.2):      # the inner side with a margin, the inner side, the outer side
+            x, y = p + ni * side
+            ii = int(round((x - W_["x0"]) / W_["cell"])); jj = int(round((y - W_["y0"]) / W_["cell"]))
+            if 0 <= jj < H.shape[0] and 0 <= ii < H.shape[1]:
+                h = H[jj, ii]
+                if h > 0.3:
+                    tall += 1
+                elif h > 0.08:
+                    kerb += 1
+    return tall, kerb
 
 
 def _line(a, b, step):
@@ -1254,15 +1347,22 @@ class CityCar(Car):
         self.v_prev = d.qvel[:3].copy()
 
     def set_traffic(self, boxes):
-        """the traffic's cars in the physics: [(x, y, yaw), ...] (the nearest ones); the rest go under the ground"""
+        """the traffic's cars in the physics: [(x, y, yaw), ...] (the nearest ones); the rest go under the ground
+        (a box is written only when it changed: the parked cars, and the slots left empty, stay as they are)"""
         d = self.d
+        last = getattr(self, "_tbox", None) or [False] * len(self.traffic_mocap)
         for i, mid in enumerate(self.traffic_mocap):
-            if i < len(boxes):
-                x, y, yaw = boxes[i]
+            key = tuple(boxes[i]) if i < len(boxes) else None
+            if key == last[i]:
+                continue
+            last[i] = key
+            if key is not None:
+                x, y, yaw = key
                 d.mocap_pos[mid] = (x, y, self.ground_at(x, y))
                 d.mocap_quat[mid] = (math.cos(yaw / 2), 0.0, 0.0, math.sin(yaw / 2))
             else:
                 d.mocap_pos[mid] = (0.0, 0.0, -30.0 - i)
+        self._tbox = last
 
     def ground_at(self, x, y):
         W_ = WORLD
@@ -1503,7 +1603,7 @@ class Traffic:
         for c in self.cars:
             ch, sh = math.cos(c["yaw"]), math.sin(c["yaw"])
             # what is ahead in its lane: the nearest car (or the robotaxi) in a corridor ahead of it
-            gap, vlead = 1e9, 0.0
+            gap, vlead, by_ego = 1e9, 0.0, False
             for (ox, oy, oyaw, ov, olen, oid) in others:
                 if oid == c["id"]:
                     continue
@@ -1515,7 +1615,7 @@ class Traffic:
                 if c["inbox"] is not None and not same and oid != 0:
                     continue                     # inside an intersection: cross traffic was cleared before going in
                 half = 1.5 if same else 1.9 + (0.0 if fx > 14 else 0.6)
-                if oid == 0 and abs(ev) < 0.5 and not same:
+                if oid == 0 and (abs(ev) < 0.5 or c["inbox"] is not None) and not same:
                     # the robotaxi standing still across its way: it waits only if it would actually touch it (the
                     # robotaxi's four corners against its own path, with a hand's width to spare); a wide berth here had
                     # both waiting for each other in the middle of an intersection
@@ -1528,6 +1628,7 @@ class Traffic:
                             hit_g = qf if hit_g is None else min(hit_g, qf)
                     if hit_g is not None and hit_g - c["len"] / 2 < gap:
                         gap, vlead = hit_g - c["len"] / 2, 0.0
+                        by_ego = True
                     continue
                 if oid == 0 and fx < 16.0:
                     half = max(half, 2.6)        # the robotaxi close ahead (and moving): wide berth, whichever way it faces
@@ -1535,6 +1636,7 @@ class Traffic:
                     g = fx - (c["len"] + olen) / 2
                     if g < gap:
                         gap, vlead = g, (ov * math.cos(oyaw - c["yaw"]) if same else 0.0)
+                        by_ego = oid == 0
             # the next stop line with a red or yellow light (stops where it still can, goes on when it cannot)
             for st in c["stops"]:
                 ds = st["s"] - c["s"] - c["len"] / 2
@@ -1569,6 +1671,30 @@ class Traffic:
             a_max, b_c, T = 1.6, 2.2, 1.3
             s_star = c["gap"] + max(0.0, c["v"] * T + c["v"] * (c["v"] - vlead) / (2 * math.sqrt(a_max * b_c)))
             acc = a_max * (1 - (c["v"] / max(v0, 0.5)) ** 4 - (s_star / max(gap, 0.1)) ** 2)
+            # held up by the robotaxi standing still (after a bump, or across its way) for 6 s: the two would wait for
+            # each other for ever, so this car backs off a few metres along its way (as a driver would), giving both
+            # room; then it tries again. (It never drives through the robotaxi.)
+            if by_ego and c["v"] < 0.2 and abs(ev) < 0.5 and c.get("back", 0.0) <= 0.0:
+                c["ego_wait"] = c.get("ego_wait", 0.0) + dt
+                if c["ego_wait"] > 6.0:
+                    c["back"], c["ego_wait"] = 7.0, 0.0
+            elif c.get("back", 0.0) <= 0.0:
+                c["ego_wait"] = 0.0
+            if c.get("back", 0.0) > 0.0:
+                room = True                       # nothing close behind it (another car, or the robotaxi)
+                for (ox, oy, oyaw, ov, olen, oid) in others:
+                    if oid == c["id"]:
+                        continue
+                    dx, dy = ox - c["x"], oy - c["y"]
+                    fx, fy = dx * ch + dy * sh, -dx * sh + dy * ch
+                    if fx < 0 and abs(fy) < 1.6 and -fx - (c["len"] + olen) / 2 < 1.2:
+                        room = False; break
+                step_b = 0.9 * dt if room else 0.0
+                c["s"] = max(0.0, c["s"] - step_b); c["back"] = c["back"] - step_b if room else 0.0
+                c["v"], c["brake"] = 0.0, 0
+                x, y, yaw = self._at(c["pts"], c["s_"], c["s"])
+                c["x"], c["y"] = x, y
+                continue
             acc = max(-7.0, min(a_max, acc))
             c["v"] = max(0.0, c["v"] + acc * dt)
             c["brake"] = 1 if (acc < -0.6 or c["v"] < 0.3) else 0
@@ -1643,6 +1769,76 @@ class Trip:
 
 
 _AVOID_NOTE = [""]
+
+
+def _fast_perceive(D):
+    """the driver's obstacle check, the same but faster: which route point each lidar and radar return is nearest to,
+    found with a KD-tree instead of a table of every return against every route point (3000 x 240, ten times a
+    second); same results. The driver's own check is kept for the case without a route."""
+    try:
+        from scipy.spatial import cKDTree
+    except Exception:
+        return
+    import numpy as np
+    orig = D.perceive
+
+    def perceive(pts, radar, pose=None, route=None):
+        if pose is None or route is None:
+            return orig(pts, radar, pose, route)
+        s = D.s
+        hw, zmin, front = s["corridor_half_width_m"], s["min_obstacle_height_m"], s["front_overhang_m"]
+        P = np.asarray(pts) if pts is not None and len(pts) else np.zeros((0, 3))
+        P = P[(P[:, 2] > zmin) & (P[:, 2] < 2.5) & (P[:, 0] > front)] if len(P) else P
+        R = np.array([(rx, ry) for (rx, ry, _) in (radar or []) if rx > front]).reshape(-1, 2)
+        Q = np.vstack([P[:, :2], R]) if len(R) else P[:, :2]
+        best = None
+        if len(Q):
+            x, y, hd = pose
+            c, sn = np.cos(hd), np.sin(hd)
+            W = np.c_[x + c * Q[:, 0] - sn * Q[:, 1], y + sn * Q[:, 0] + c * Q[:, 1]]
+            s0 = route.nearest(x, y)
+            ss = s0 + np.arange(0.0, 120.0, 0.5)
+            C = np.array([route.at(v)[:2] for v in ss])
+            lat, j = cKDTree(C).query(W, k=1)
+            on = lat < hw
+            if on.any():
+                best = float((ss[j[on]] - s0).min()) - front
+        now = D.last_t
+        if best is not None:
+            D.seen, D.seen_t = best, now
+        elif D.seen is not None and now - D.seen_t < s["obstacle_hold_s"]:
+            best = D.seen - D.v * (now - D.seen_t)
+        else:
+            D.seen = None
+        D.obs = best
+        return best
+
+    D.perceive = perceive
+
+
+def _wrap(a):
+    return (a + math.pi) % (2 * math.pi) - math.pi
+
+
+K_AHEAD, K_E = 0.2, 1.4
+
+
+def _track_steer(route, x, y, hd, v, wheelbase=2.988):
+    """the steering that keeps the car on its line: the front axle's heading error and its sideways error (a Stanley
+    law). The
+    pure pursuit of the driver aims at a point 6 m or more ahead, which on a 9.5 m corner runs the car about a metre
+    inside its line: on a right turn, over the kerb and into whatever stands on the corner."""
+    fx, fy = x + 0.5 * wheelbase * math.cos(hd), y + 0.5 * wheelbase * math.sin(hd)   # the front axle (the pose is mid-wheelbase)
+    keep = route.last
+    sf = route.nearest(fx, fy)
+    route.last = keep
+    px, py, ph, _ = route.at(sf)
+    e = -(fx - px) * math.sin(ph) + (fy - py) * math.cos(ph)          # left of the line: positive
+    # (measured at the front axle, the heading error already holds the curve's own steering angle; the line's heading
+    # is taken a little ahead, so the steering, which takes a moment to turn, starts into a corner on time)
+    ha = route.at(sf + K_AHEAD * v + 0.3)[2]
+    d = _wrap(ha - hd) + math.atan2(-K_E * e, v + 1.5)
+    return max(-0.62, min(0.62, d))
 
 
 def _avoid_fixed(pts):
@@ -1833,6 +2029,7 @@ def drive_city(ctx):
     d = car.d
     ds = _settings(ctx.parts["driver"])
     D = _fn(ctx.parts["driver"], "Driver")(ds, 2.988, car.mass, drive_force_n=(255 + 350) * 10.65 / 0.372 * 0.95, brake_force_n=2 * (3200 + 1700) / 0.372)
+    _fast_perceive(D)
     front = float(ds.get("front_overhang_m", 2.36))
     stop_gap = float(ds.get("stop_gap_m", 3.0))
     for _ in range(int(1.0 / car.dt)):
@@ -1845,20 +2042,36 @@ def drive_city(ctx):
     # ---- live: items sent when their moment comes, the simulation a little ahead of the clock
     q, qlock, done = collections.deque(), threading.Lock(), [False]
     t_wall0 = [None]
-    LEAD = 2.5
+    LEAD = 4.5
+
+    # the playback clock follows the simulation's own pace: when the physics runs slower than real time (a busy
+    # intersection, many lidar returns), the items would come out late and bunched, then spread, and the view would show
+    # the car speeding up and slowing down. Instead the items go out evenly at a playback rate set from how much the sim
+    # is ahead (a buffer of about AHEAD s absorbs its short stalls), and that rate changes slowly (over ~2 s, by a few
+    # per cent for a short stall), between 0.5 x and 1 x
+    AHEAD, newest, prate = 3.0, [None], [1.0]
 
     def send(t, ch, data):
         if live <= 0:
             return
         with qlock:
-            q.append((t_wall0[0] + t / live, ch, data))
+            q.append((t, ch, data))
 
     def sender():
+        last = time.time()
         while True:
             now = time.time()
+            dtl, last = now - last, now
             batch = []
             with qlock:
-                while q and q[0][0] <= now:
+                if q:
+                    newest[0] = q[-1][0]
+                if newest[0] is not None:
+                    ahead = t_wall0[0] + newest[0] / live - now     # how far the sim is in front of the clock
+                    want = max(0.5, min(1.0, 1.0 - 0.2 * (AHEAD - ahead)))
+                    prate[0] += (want - prate[0]) * min(1.0, dtl / 2.0)
+                    t_wall0[0] += (1.0 - prate[0]) * dtl
+                while q and t_wall0[0] + q[0][0] / live <= now:
                     batch.append(q.popleft())
                 empty = not q
             for _, ch, data in batch:
@@ -1916,6 +2129,8 @@ def drive_city(ctx):
     on_kerb, last_hit_t, events = set(), -1e9, []
     last_touch_t, reset_req = -1e9, False
     last_car_touch, last_car_hit = -1e9, -1e9
+    wait_logged = -1e9
+    stuck_xy, stuck_t, light_note, stuck_last = (1e9, 1e9), 0.0, "", 0.0
     last_traf = -1e9
 
     def new_trip(goal_node, x, y, s_car):
@@ -1972,12 +2187,27 @@ def drive_city(ctx):
                     if txt not in why_logged and len(why_logged) < 200:
                         why_logged.add(txt)
                         ctx.log("3D view script error: " + txt)
+        # stuck: not moved 1.5 m in 45 s (wedged against a post after a bump, or a lane blocked for good), and not
+        # waiting at a red light or at a destination: put it back on the route, on the first clear place ahead, as the
+        # Reset button does
+        # (the time counts only while the light is not red: a red only pauses it, it does not start it again, so a car
+        # stuck at a light that keeps turning red and green is still caught)
+        if arrived_at is not None or math.hypot(x - stuck_xy[0], y - stuck_xy[1]) > 1.5:
+            stuck_xy, stuck_t, stuck_last = (x, y), 0.0, car.t
+        else:
+            if light_note != "red":
+                stuck_t += max(0.0, car.t - stuck_last)
+            stuck_last = car.t
+            if stuck_t > 45.0 and not reset_req:
+                ctx.log("t %.0f s: stuck at (%.1f, %.1f) for %.0f s (not counting red lights): placed back on the route ahead." % (car.t, x, y, stuck_t))
+                reset_req = True
         if reset_req:                                    # the reset: back on the route a little ahead, standing still
+            stuck_xy, stuck_t = (1e9, 1e9), 0.0
             reset_req = False
             # the first clear place on the route ahead: nothing standing there (kerb, post, building), no other car
             # within 8 m, and 12 m of free lane in front, so the car does not land on what had stopped it
             s0 = route.nearest(x, y); Lr = float(route.s[-1]); s_r = min(s0 + 3.0, Lr)
-            for s_try in np.arange(s0 + 4.0, min(s0 + 80.0, Lr - 1.0), 2.0):
+            for s_try in np.arange(s0 + 10.0, min(s0 + 90.0, Lr - 1.0), 2.0):     # (10 m on: past the post or railing it was wedged on)
                 seg = [route.at(float(q))[:2] for q in np.arange(s_try, min(s_try + 12.0, Lr), 1.0)]
                 if len(seg) < 2 or not _start_free(seg, ahead=12.0):
                     continue
@@ -2091,7 +2321,8 @@ def drive_city(ctx):
                         send(car.t, "event", {"text": ev, "kind": "bypass"})
                         send(car.t, "site", site_msg()); last_site = car.t
                         seen_block = None
-                    elif car.t - block_since > 15.0 and int(car.t - block_since) % 30 == 15:
+                    elif car.t - block_since > 15.0 and car.t - wait_logged > 30.0:
+                        wait_logged = car.t
                         ctx.log("t %.0f s: the lane is blocked %.0f m ahead and the other lane is not free beside it: waiting." % (car.t, x_min - front))
             else:
                 seen_block = None
@@ -2120,6 +2351,7 @@ def drive_city(ctx):
         if virt is not None and (D.obs is None or virt < D.obs):
             D.obs = virt
         o = D.step(car.t, pose, v_est, route)
+        o["steer"] = _track_steer(route, x, y, hd, v_est)
         if virt is not None and D.obs == virt:
             o["mode"] = "waiting at the red light" if v_est < 0.3 else "stopping for the light"
         elif o["mode"] == "drive" and light_note == "green" and nxt is not None and nxt["s"] - s_car < 40:
