@@ -1,5 +1,5 @@
 # ── EsaSim block ──────────────────────────────────────────────────────
-# Motional IONIQ 5 robotaxi (ws-motional-ioniq-5-robotaxi) · version 60 · worker block, Python: def run(ctx)
+# Motional IONIQ 5 robotaxi (ws-motional-ioniq-5-robotaxi) · version 63 · worker block, Python: def run(ctx)
 # Hyundai IONIQ 5 (AWD, 77.4 kWh) with Motional's sensor suite; parts from Ouster, Level 4 robotaxi, 4,655 x 1,890 mm, 3,000 mm wheelbase, ~2,180 kg with the sensor kit
 # The robotaxi as a system of parts (VLS-128 + 2 QT128 lidars, FLR4+ and 10 corner radars, 13 cameras, GVPM, E-GMP drive units, ABS brakes, R-MDPS steering, 77.4 kWh pack): Robot Lab files, a MuJoCo tes
 # Workspace: Gianluca De Novi's workspace · Author: Gianluca De Novi
@@ -210,11 +210,11 @@ def _load(ctx):
         if b.startswith(MODEL) and b.endswith(".xml") and ".parts" not in b and ".lab" not in b:
             xml_path = p     # motional_ioniq5.xml, or its copy from the marketplace (motional_ioniq5_<code>.xml)
         elif b.endswith((".obj", ".png", ".stl")):
-            assets[b] = open(p, "rb").read()
+            assets[b] = open(readable_input(p), "rb").read()
     if not xml_path:
         raise RuntimeError("Simulate needs the model: wire the files of lab/%s/robots/%s/ (%s.xml, its .obj meshes and the logo .png) into Model."
                            % (MODEL, MODEL, MODEL))
-    return open(xml_path).read(), assets
+    return open(readable_input(xml_path)).read(), assets
 
 
 class Route:
@@ -2318,6 +2318,13 @@ def drive_city(ctx):
 
     # ---- the record (cameras = record): a training sample every rec_dt seconds, written in shards of samples
     rec, pl_rec, v_prev_rec, rec_every = None, None, None, 10
+    # the teacher's recoveries (record): now and then the car is pushed off its line for a moment (the steering nudged
+    # aside, or a brake let go late) while the teacher's own command is what is recorded; so the record shows how to come
+    # back into the lane and back off from what is ahead, which a teacher that never errs never shows
+    pert = {"until": -1.0, "kind": None, "val": 0.0, "next": 8.0, "after": -1.0, "n": 0}
+    pert_rng = np.random.default_rng(seed + 57)
+    last_reset_t, obs_still = -1e9, 0.0
+    gps_route, route_now = GpsRoute(seed), [None]
     if rig is not None and cam_mode == "record":
         rec = Recorder(ctx, list(CAM_MOUNTS), per_shard=int(P.get("rec_per_shard", 200) or 200))
         rec_every = max(perceive_every, int(round(float(P.get("rec_dt", 0.2) or 0.2) / car.dt / perceive_every)) * perceive_every)
@@ -2330,6 +2337,8 @@ def drive_city(ctx):
     if str(P.get("driver", "teacher") or "teacher").lower().startswith("student"):
         sp_ = [str(f.path) for f in ctx.inputs.get("student", []) or []]
         tsp = next((p_ for p_ in sp_ if p_.endswith("student_ts.pt")), None)
+        if tsp is not None:
+            tsp = readable_input(tsp)
         if tsp is None or rig is None:
             raise RuntimeError("driver = student needs the trained student_ts.pt wired into Student, and cameras check or record")
         import torch as _torch
@@ -2340,6 +2349,7 @@ def drive_city(ctx):
         if hw and (int(hw[0]) != rig.H or int(hw[1]) != rig.W):
             raise RuntimeError("the student learnt from %d x %d pictures: set cam_width %d, cam_height %d" % (hw[1], hw[0], hw[1], hw[0]))
         stud_names = sj.get("cams") or list(CAM_MOUNTS)
+        stud_route = "route" in str(sj.get("inputs", ""))
         stud_bev = Recorder(ctx, stud_names)
         stud_every = max(perceive_every, int(round(float(P.get("rec_dt", 0.2) or 0.2) / car.dt / perceive_every)) * perceive_every)
         ctx.log("Driver: the student (%s, epoch %s), from the car's sensors only, a decision every %.2f s, on %s."
@@ -2364,6 +2374,7 @@ def drive_city(ctx):
         left_m = max(0.0, trip.L - s_car)
         nav = [REC_TURN.get(nt["turn"], 0) if nt is not None else 3, (nt["s"] - s_car) if nt is not None else left_m, left_m]
         ego = [float(v_est), float(d.qvel[5]), float(acc[0]), float(acc[1]), st_ang]
+        route_now[0] = gps_route(route, s_car, x, y, hd, car.t)
         return fr, weather_lidar(pts, WEATHER[wx_mode], wx_rng), ego, nav
     while car.t < T_END:
         if live > 0:     # keep at most LEAD seconds ahead of the clock
@@ -2439,6 +2450,7 @@ def drive_city(ctx):
         if reset_req:                                    # the reset: back on the route a little ahead, standing still
             stuck_xy, stuck_t = (1e9, 1e9), 0.0
             reset_req = False
+            last_reset_t = car.t
             # the first clear place on the route ahead: nothing standing there (kerb, post, building), no other car
             # within 8 m, and 12 m of free lane in front, so the car does not land on what had stopped it
             s0 = route.nearest(x, y); Lr = float(route.s[-1]); s_r = min(s0 + 3.0, Lr)
@@ -2719,7 +2731,17 @@ def drive_city(ctx):
             o = dict(o, drive=0.0, brake=0.3)
         if car.t < hard_until:                           # the emergency stop test: full brakes, no drive
             o = dict(o, drive=0.0, brake=1.0, mode="emergency stop (test)")
-        if rec is not None and k % rec_every == 0:
+        do_pert = rec is not None and stud is None and str(P.get("rec_perturb", "true")).lower() != "false"
+        if do_pert and car.t >= pert["next"] and car.t >= pert["until"] and v_est > 2.0 and arrived_at is None and car.t - last_reset_t > 5.0:
+            late = o["brake"] > 0.1 and pert_rng.random() < 0.35
+            dur = 0.6 if late else float(pert_rng.uniform(0.5, 1.4))
+            pert.update(kind="late brake" if late else "steer", until=car.t + dur, after=car.t + dur + 2.5,
+                        val=float(pert_rng.choice([-1.0, 1.0]) * pert_rng.uniform(0.05, 0.14)), next=car.t + float(pert_rng.uniform(5.0, 11.0)))
+            pert["n"] += 1
+        obs_still = obs_still + car.dt if ("obstacle" in o["mode"] and v_est < 0.3) else 0.0
+        # (not recorded: the first seconds after the car was put back on the route, and a long wait before something in
+        # the lane, which teaches nothing but to stand still)
+        if rec is not None and k % rec_every == 0 and car.t - last_reset_t > 3.0 and obs_still < 6.0:
             try:
                 cpos, cR = cam_model_frame(d, yaw_off)
                 fr = rig.frames(cpos, cR, car.t, traffic, signals, roads)
@@ -2737,10 +2759,14 @@ def drive_city(ctx):
                 nav = [REC_TURN.get(nt["turn"], 0) if nt is not None else 3, (nt["s"] - s_car) if nt is not None else left_m, left_m]
                 ego = [float(v_est), float(d.qvel[5]), float(acc[0]), float(acc[1]), st_ang]
                 act = [float(o["drive"]), float(o["brake"]), float(o["steer"]), float(o.get("target_speed") or 0.0)]
+                rx_, ry_, rh_, _ = route.at(s_car)                # where it is in its lane (a label only, never an input)
+                lat_ = -(x - rx_) * math.sin(rh_) + (y - ry_) * math.cos(rh_)
+                herr_ = (hd - rh_ + math.pi) % (2 * math.pi) - math.pi
                 aux = [REC_LIGHT.get(light_note, 0), float(virt) if virt is not None else -1.0,
-                       float(o["obstacle_m"]) if o.get("obstacle_m") is not None else -1.0]
-                flags = [int(car.t - last_car_hit < rec_every * car.dt + 1e-6), int(bool(on_kerb)), 0]
-                rec.add(car.t, fr, weather_lidar(pts, WEATHER[wx_mode], wx_rng), radar if k % perceive_every == 0 else None, ego, nav, act, aux, [x, y, hd], flags)
+                       float(o["obstacle_m"]) if o.get("obstacle_m") is not None else -1.0, float(lat_), float(herr_)]
+                flags = [int(car.t - last_car_hit < rec_every * car.dt + 1e-6), int(bool(on_kerb)), int(car.t < pert["after"])]
+                rec.add(car.t, fr, weather_lidar(pts, WEATHER[wx_mode], wx_rng), radar if k % perceive_every == 0 else None, ego, nav, act, aux, [x, y, hd], flags,
+                        route=gps_route(route, s_car, x, y, hd, car.t))
                 if car.t - last_cam >= 2.0:                # what is being recorded, live, every 2 s
                     last_cam = car.t
                     lab = ("t %.0f s   %.0f km/h   next: %s in %.0f m   light: %s   teacher: steer %+.1f deg, drive %.2f, brake %.2f, target %.0f km/h   (%d samples)"
@@ -2758,9 +2784,12 @@ def drive_city(ctx):
                     fr_s, pts_s, ego_s, nav_s = sense_now()
                     cams_s = np.stack([fr_s[n_] for n_ in stud_names]).transpose(0, 3, 1, 2)[None]
                     bev_s = stud_bev.bev(pts_s)
+                    args_s = [_torch.as_tensor(cams_s, device=sdev), _torch.as_tensor(bev_s[None], device=sdev),
+                              _torch.tensor([ego_s], dtype=_torch.float32, device=sdev), _torch.tensor([nav_s], dtype=_torch.float32, device=sdev)]
+                    if stud_route:                         # a student that reads the navigation's route ahead
+                        args_s.append(_torch.as_tensor(route_now[0][None], device=sdev))
                     with _torch.no_grad():
-                        outs_s = stud(_torch.as_tensor(cams_s, device=sdev), _torch.as_tensor(bev_s[None], device=sdev),
-                                      _torch.tensor([ego_s], dtype=_torch.float32, device=sdev), _torch.tensor([nav_s], dtype=_torch.float32, device=sdev))
+                        outs_s = stud(*args_s)
                     a_s = outs_s[0] if isinstance(outs_s, (tuple, list)) else outs_s
                     stud_hold = a_s[0].float().cpu().numpy()
                     if isinstance(outs_s, (tuple, list)) and len(outs_s) >= 3 and car.t - last_pv >= 1.0:
@@ -2798,7 +2827,13 @@ def drive_city(ctx):
             if stud_hold is not None:
                 o = dict(o, steer=float(stud_hold[0]), drive=float(stud_hold[1]), brake=float(stud_hold[2]),
                          target_speed=float(stud_hold[3]), mode="the student drives")
-        s = car.step(o["drive"], o["brake"], o["steer"])
+        o_ap = o
+        if do_pert and car.t < pert["until"]:            # the push: applied to the car, not recorded as the teacher's command
+            if pert["kind"] == "steer":
+                o_ap = dict(o, steer=max(-0.62, min(0.62, float(o["steer"]) + pert["val"])))
+            elif o["brake"] > 0.05:
+                o_ap = dict(o, brake=0.0, drive=max(float(o["drive"]), 0.05))
+        s = car.step(o_ap["drive"], o_ap["brake"], o_ap["steer"])
         # the tyres' slip, for their squeal: each wheel's rolling speed against the car's speed over the ground along it,
         # and the car's sideways slide; 0 while the tyres grip, toward 1 when they skid
         if k % 5 == 0:
@@ -2991,8 +3026,10 @@ def drive_city(ctx):
     if rec is not None:
         rec.flush()
         ctx.write_json("result", "dataset.json", rec.meta({"seed": seed, "hour": round(cam_hour, 2), "sample_dt_s": rec_every * car.dt,
-                                                             "camera_px": [rig.W, rig.H], "driven_m": round(odo, 1), "time_s": round(car.t, 1)}))
-        ctx.log("Record: %d samples in %d shards (%.0f MB of camera pictures)." % (rec.total, rec.shards, rec.bytes / 1e6))
+                                                             "camera_px": [rig.W, rig.H], "driven_m": round(odo, 1), "time_s": round(car.t, 1),
+                                                             "weather": wx_mode, "traffic_cars": traffic.n_drive if traffic is not None else 0,
+                                                             "parked_cars": traffic.n_park if traffic is not None else 0}))
+        ctx.log("Record: %d samples in %d shards (%.0f MB of camera pictures); the teacher was pushed off its line %d times to show its recoveries." % (rec.total, rec.shards, rec.bytes / 1e6, pert["n"]))
     if cam_ms:
         rep["cameras_ms_per_10"] = round(float(sum(cam_ms) / len(cam_ms)), 1)
         ctx.log("Cameras: %d moments rendered, %.0f ms for the ten cameras on average (first %.0f ms)." % (len(cam_ms), rep["cameras_ms_per_10"], cam_ms[0]))
@@ -3536,6 +3573,38 @@ def cam_model_frame(d, yaw_off):
 # teacher's, for training only): its drive, brake and steering commands and target speed, and what it knew (the light
 # for its lane, how far the stop line is, the obstacle in its path). The car's place in the city is kept for checking
 # the data, never as an input.
+ROUTE_N, ROUTE_STEP = 8, 5.0     # the navigation's route ahead: 8 points, 5 m apart
+
+
+class GpsRoute:
+    """the route ahead as the car's navigation gives it: the planned route's next ROUTE_N points, ROUTE_STEP m apart, in the
+    car's frame (x ahead, y left) as placed from the car's GNSS/IMU pose, with its error: a position bias that wanders
+    (about half a metre) and a small heading error. Only what a satnav knows: the cameras and lidars still have to keep
+    the car in its lane and off what is on the street."""
+
+    def __init__(self, seed):
+        import numpy as np
+        self.np, self.rng = np, np.random.default_rng(seed + 211)
+        self.b, self.hb, self.t = np.zeros(2), 0.0, None
+
+    def __call__(self, route, s_car, x, y, hd, t):
+        np = self.np
+        dt = 0.2 if self.t is None else max(0.0, min(1.0, t - self.t))
+        self.t = t
+        k = math.exp(-dt / 20.0)                                       # the bias wanders over some 20 s
+        self.b = self.b * k + self.rng.normal(0.0, 0.5 * math.sqrt(max(1e-9, 1 - k * k)), 2)
+        self.hb = self.hb * k + float(self.rng.normal(0.0, math.radians(0.6) * math.sqrt(max(1e-9, 1 - k * k))))
+        gx, gy, gh = x + self.b[0], y + self.b[1], hd + self.hb
+        c, s = math.cos(gh), math.sin(gh)
+        end = float(route.s[-1]) if hasattr(route, "s") else s_car + ROUTE_N * ROUTE_STEP
+        out = np.zeros((ROUTE_N, 2), np.float32)
+        for i in range(ROUTE_N):
+            px, py = route.at(min(end, s_car + ROUTE_STEP * (i + 1)))[:2]
+            dx, dy = px - gx, py - gy
+            out[i] = (c * dx + s * dy, -s * dx + c * dy)
+        return out
+
+
 REC_TURN = {"straight": 0, "left": 1, "right": 2, "arrive": 3}
 REC_LIGHT = {"": 0, "green": 1, "yellow": 2, "red": 3}
 
@@ -3569,7 +3638,7 @@ class Recorder:
         g[1] = np.clip(cnt, 0, 255).astype(np.uint8).reshape(self.n, self.n)
         return g
 
-    def add(self, t, frames, pts, radar, ego, nav, act, aux, world, flags):
+    def add(self, t, frames, pts, radar, ego, nav, act, aux, world, flags, route=None):
         import io
         from PIL import Image
         np = self.np
@@ -3583,7 +3652,8 @@ class Recorder:
         if rd:
             R[:len(rd)] = np.array(rd, np.float16)
         self.rows.append({"t": t, "jpg": jp, "bev": self.bev(pts), "radar": R, "radar_n": len(rd), "ego": ego, "nav": nav,
-                          "act": act, "aux": aux, "world": world, "flags": flags})
+                          "act": act, "aux": aux, "world": world, "flags": flags,
+                          "route": np.zeros((ROUTE_N, 2), np.float32) if route is None else np.asarray(route, np.float32)})
         if len(self.rows) >= self.per_shard:
             self.flush()
 
@@ -3605,6 +3675,7 @@ class Recorder:
                      bev=np.stack([r["bev"] for r in rows]), radar=np.stack([r["radar"] for r in rows]),
                      radar_n=np.array([r["radar_n"] for r in rows], np.int16),
                      ego=np.array([r["ego"] for r in rows], np.float32), nav=np.array([r["nav"] for r in rows], np.float32),
+                     route=np.stack([r["route"] for r in rows]).astype(np.float32),
                      act=np.array([r["act"] for r in rows], np.float32), aux=np.array([r["aux"] for r in rows], np.float32),
                      world=np.array([r["world"] for r in rows], np.float32), flags=np.array([r["flags"] for r in rows], np.uint8))
             os.replace(part, path)
@@ -3620,8 +3691,9 @@ class Recorder:
         return dict(extra, samples=self.total, shards=self.shards, cameras=self.names, bev={"cell_m": self.cell, "n": self.n, "behind_m": self.back,
                     "channels": ["top height above the road, 5 cm a step", "returns in the cell"]},
                     inputs=["jpg (the cameras)", "bev (lidars)", "radar [x ahead, y left, value] and radar_n", "ego [wheel speed m/s, yaw rate rad/s, accel ahead m/s2, accel left m/s2, steering angle rad]",
-                            "nav [next turn: 0 straight 1 left 2 right 3 arrive, m to it, m to the destination]"],
-                    labels=["act [drive -1..1, brake 0..1, steer rad, target speed m/s]", "aux [light for its lane: 0 none 1 green 2 yellow 3 red, m to the stop line (-1 none), m to the obstacle in its path (-1 none)]"],
+                            "nav [next turn: 0 straight 1 left 2 right 3 arrive, m to it, m to the destination]",
+                            "route [the navigation's route ahead: 8 points 5 m apart, x ahead / y left in m, placed from the GNSS/IMU pose with its error]"],
+                    labels=["act [drive -1..1, brake 0..1, steer rad, target speed m/s]", "aux [light for its lane: 0 none 1 green 2 yellow 3 red, m to the stop line (-1 none), m to the obstacle in its path (-1 none), m left of its lane's line, heading error rad]", "flags [a hit, on a kerb, recovering from a push]"],
                     not_inputs=["world [x, y, heading] (for checking)", "flags [hit a car, on a kerb, ran a red light]"])
 
 

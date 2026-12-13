@@ -20,8 +20,8 @@
         {
             "name": "3 · Train the student driver",
             "file": "blueprints/3-train-the-student-driver.json",
-            "published_version": 3,
-            "nodes": 18
+            "published_version": 5,
+            "nodes": 26
         },
         {
             "name": "4 · Test the student driver",
@@ -33,7 +33,7 @@
     "blocks": [
         {
             "id": "ws-motional-ioniq-5-robotaxi",
-            "version": 60,
+            "version": 63,
             "name": "Motional IONIQ 5 robotaxi"
         },
         {
@@ -48,7 +48,7 @@
         },
         {
             "id": "ws-robotaxi-student-driver-trainer",
-            "version": 9,
+            "version": 12,
             "name": "Robotaxi student driver trainer"
         },
         {

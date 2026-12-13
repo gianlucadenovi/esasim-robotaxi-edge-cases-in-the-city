@@ -60,15 +60,15 @@ An [EsaSim](https://esacode.com/) project of the workspace Gianluca De Novi's wo
 ### Blueprints in this repository
 
 - [2 · Drive the city](blueprints/2-drive-the-city.json) · 7 blocks · version 9
-- [3 · Train the student driver](blueprints/3-train-the-student-driver.json) · 18 blocks · version 3
+- [3 · Train the student driver](blueprints/3-train-the-student-driver.json) · 26 blocks · version 5
 - [4 · Test the student driver](blueprints/4-test-the-student-driver.json) · 16 blocks · version 1
 
 ### Workspace blocks it uses
 
-- [Motional IONIQ 5 robotaxi](blocks/ws-motional-ioniq-5-robotaxi) · version 60
+- [Motional IONIQ 5 robotaxi](blocks/ws-motional-ioniq-5-robotaxi) · version 63
 - [City map · click to go](blocks/ws-city-map-click-to-go) · version 4
 - [Robotaxi record check](blocks/ws-robotaxi-record-check) · version 1
-- [Robotaxi student driver trainer](blocks/ws-robotaxi-student-driver-trainer) · version 9
+- [Robotaxi student driver trainer](blocks/ws-robotaxi-student-driver-trainer) · version 12
 - [Robotaxi test ground settings](blocks/ws-robotaxi-test-ground-settings) · version 1
 
 ### Assets

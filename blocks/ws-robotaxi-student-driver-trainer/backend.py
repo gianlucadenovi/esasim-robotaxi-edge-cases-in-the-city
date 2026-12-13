@@ -1,5 +1,5 @@
 # ── EsaSim block ──────────────────────────────────────────────────────
-# Robotaxi student driver trainer (ws-robotaxi-student-driver-trainer) · version 9 · worker block, Python: def run(ctx)
+# Robotaxi student driver trainer (ws-robotaxi-student-driver-trainer) · version 12 · worker block, Python: def run(ctx)
 # Trains a driver network from the robotaxi's own sensors (10 cameras, lidar grid, motion, next turn) by imitating the teacher
 # Workspace: Gianluca De Novi's workspace · Author: Gianluca De Novi
 # Saved: 2026-12-13
@@ -80,6 +80,7 @@ def resnet18(torch, pretrained=True):
     return r
 
 
+ROUTE_N = 8          # the navigation's route ahead: 8 points (x ahead, y left, m), 5 m apart
 TURN_NAMES = ["straight", "left", "right", "arrive"]
 LIGHT_NAMES = ["none", "green", "yellow", "red"]
 
@@ -194,29 +195,34 @@ def build_model(n_cams, torch, pretrained=True):
             self.bev = nn.Sequential(nn.Conv2d(2, 32, 5, 2, 2), nn.ReLU(), nn.Conv2d(32, 64, 3, 2, 1), nn.ReLU(),
                                      nn.Conv2d(64, 128, 3, 2, 1), nn.ReLU(), nn.Conv2d(128, 128, 3, 2, 1), nn.ReLU(),
                                      nn.AdaptiveAvgPool2d((4, 4)), nn.Flatten())                                  # 2048
-            self.ego = nn.Sequential(nn.Linear(5 + TURNS + 2, 128), nn.ReLU(), nn.Linear(128, 128), nn.ReLU())
+            self.ego = nn.Sequential(nn.Linear(5 + TURNS + 2 + 2 * ROUTE_N, 128), nn.ReLU(), nn.Linear(128, 128), nn.ReLU())
             self.cam_red = nn.Linear(128 * 8, 128 * 2)
             self.trunk = nn.Sequential(nn.Linear(n_cams * 256 + 2048 + 128, 1024), nn.ReLU(), nn.Dropout(0.2),
                                        nn.Linear(1024, 512), nn.ReLU())
             self.act = nn.Linear(512, 4)          # steer, drive, brake, target speed
             self.light = nn.Linear(512, LIGHTS)
             self.dist = nn.Linear(512, 2)         # stop line, obstacle (m / 50)
+            self.lane = nn.Linear(512, 2)         # where it is in its lane: m left of the lane's line, heading error (rad); learnt only
+            # its own motion as an input: the wheel speed and the acceleration ahead only. The steering angle, the yaw rate and
+            # the sideways acceleration all tell what it is already steering, which the teacher's next command nearly repeats:
+            # with them the network learns to copy its own steering ("keep doing what I do") instead of looking at the road
+            self.register_buffer("ego_mask", torch.tensor([1.0, 0.0, 1.0, 0.0, 0.0]).view(1, 5))
             self.register_buffer("mean", torch.tensor([0.485, 0.456, 0.406]).view(1, 3, 1, 1))
             self.register_buffer("std", torch.tensor([0.229, 0.224, 0.225]).view(1, 3, 1, 1))
 
-        def forward(self, cams, bev, ego, nav):
+        def forward(self, cams, bev, ego, nav, route):
             B, C = cams.shape[:2]
             x = (cams.flatten(0, 1).float() / 255.0 - self.mean) / self.std        # (B*C, 3, H, W)
             f = self.cam_proj(self.cam(x)).flatten(1).view(B, C, -1) + self.cam_emb  # (B, C, 1024)
             f = torch.relu(self.cam_red(f)).flatten(1)                                # (B, C*256)
             b = self.bev(bev.float() / 64.0)
             turn = torch.nn.functional.one_hot(nav[:, 0].long().clamp(0, TURNS - 1), TURNS).float()
-            e = self.ego(torch.cat([ego, turn, nav[:, 1:3] / 200.0], 1))
+            e = self.ego(torch.cat([ego * self.ego_mask, turn, nav[:, 1:3] / 200.0, route.flatten(1) / 20.0], 1))
             h = self.trunk(torch.cat([f, b, e], 1))
             a = self.act(h)
             act = torch.stack([0.62 * torch.tanh(a[:, 0]), torch.tanh(a[:, 1]), torch.sigmoid(a[:, 2]),
                                torch.nn.functional.softplus(a[:, 3])], 1)
-            return act, self.light(h), self.dist(h)
+            return act, self.light(h), self.dist(h), self.lane(h)
 
     return Student()
 
@@ -242,6 +248,11 @@ def load_record(paths, log):
         for z in parts:
             offs.append(z["jpg_off"] + np.array([pos, 0])); jpg.append(z["jpg"]); pos += len(z["jpg"])
         d = {k: np.concatenate([z[k] for z in parts]) for k in ("t", "bev", "ego", "nav", "act", "aux", "flags", "world")}
+        d["route"] = (np.concatenate([z["route"] for z in parts]).astype(np.float32) if all("route" in z for z in parts)
+                      else np.zeros((len(d["t"]), ROUTE_N, 2), np.float32))
+        d["has_route"] = all("route" in z for z in parts)
+        mp = os.path.join(folder, "dataset.json")
+        d["meta"] = json.load(open(mp)) if os.path.exists(mp) else {}
         d["jpg"], d["jpg_off"], d["cam_names"], d["folder"] = np.concatenate(jpg), np.concatenate(offs), [str(s) for s in parts[0]["cam_names"]], folder
         d["act"] = d["act"][:, [2, 0, 1, 3]]     # recorded as [drive, brake, steer, target]: the network's order is [steer, drive, brake, target]
         drives.append(d)
@@ -264,6 +275,29 @@ def run(ctx):
     if not drives:
         raise RuntimeError("no shard_*.npz in Records: wire the record drives' results")
     rng = np.random.default_rng(int(P.get("seed", 1)))
+
+    def pad_aux(a):                      # [light, stop line m, obstacle m, lane offset m, heading error rad, has lane]
+        a = np.asarray(a, np.float32)
+        if len(a) >= 5:
+            return np.r_[a[:5], 1.0].astype(np.float32)
+        return np.r_[a[:3], 0.0, 0.0, 0.0].astype(np.float32)
+    # how much each sample counts: standing still (mostly at red lights) less, the teacher's recoveries (after it was
+    # pushed off its line while recording) more; a moment with a hit is left out
+    n_rec = 0
+    for d in drives:
+        n = len(d["t"])
+        w = np.ones(n, np.float32)
+        still = (np.abs(d["ego"][:, 0]) < 0.3) & (d["act"][:, 3] < 0.3)
+        w[still] = float(P.get("still_weight", 0.3))
+        fl = d.get("flags")
+        if fl is not None and fl.shape[1] >= 3:
+            rec_ = fl[:, 2] > 0
+            w[rec_] *= float(P.get("recovery_weight", 2.0)); n_rec += int(rec_.sum())
+            w[fl[:, 0] > 0] = 0.0
+        d["w"] = w
+    ctx.log("Sample weights: %d standing still (x%.1f), %d recovering from a push (x%.1f)"
+            % (sum(int(((np.abs(d["ego"][:, 0]) < 0.3) & (d["act"][:, 3] < 0.3)).sum()) for d in drives), float(P.get("still_weight", 0.3)),
+               n_rec, float(P.get("recovery_weight", 2.0))))
     nval = max(1, int(round(len(drives) * float(P.get("val_share", 0.2))))) if len(drives) > 1 else 0
     order = rng.permutation(len(drives))
     val_d = [drives[i] for i in order[:nval]]
@@ -272,7 +306,7 @@ def run(ctx):
         d = drives[0]; n = len(d["t"]); cut = int(n * 0.8)
         sl = lambda d, a, b: {k: (v[a:b] if isinstance(v, np.ndarray) and len(v) == n else v) for k, v in d.items()}
         trn_d, val_d = [sl(d, 0, cut)], [sl(d, cut, n)]
-    idx = lambda ds: [(i, j) for i, d in enumerate(ds) for j in range(len(d["t"]))]
+    idx = lambda ds: [(i, j) for i, d in enumerate(ds) for j in range(len(d["t"])) if d["w"][j] > 0]
     trn_i, val_i = idx(trn_d), idx(val_d)
     names = drives[0]["cam_names"]
     o0, l0 = drives[0]["jpg_off"][0, 0]
@@ -283,7 +317,7 @@ def run(ctx):
     ctx.log("Training on %s" % (torch.cuda.get_device_name(0) if dev.type == "cuda" else "the CPU"))
 
     def batch(ds, items, aug):
-        cams, bev, ego, nav, act, aux = [], [], [], [], [], []
+        cams, bev, ego, nav, act, aux, wts, rts = [], [], [], [], [], [], [], []
         for (i, j) in items:
             d = ds[i]
             ims = []
@@ -297,8 +331,9 @@ def run(ctx):
                 ims = np.clip((ims.astype(np.float32) - 128) * c0 + 128 * g, 0, 255) * cast
                 ims = np.clip(ims, 0, 255).astype(np.uint8)
             cams.append(ims.transpose(0, 3, 1, 2)); bev.append(d["bev"][j]); ego.append(d["ego"][j]); nav.append(d["nav"][j])
-            act.append(d["act"][j]); aux.append(d["aux"][j])
+            act.append(d["act"][j]); aux.append(pad_aux(d["aux"][j])); wts.append(d["w"][j]); rts.append(d["route"][j])
         T = lambda a, dt=torch.float32: torch.as_tensor(np.stack(a), dtype=dt, device=dev)
+        batch.last_w = T(wts); batch.last_route = T(rts)
         return T(cams, torch.uint8), T(bev, torch.uint8), T(ego), T(nav), T(act), T(aux)
 
     model = build_model(len(names), torch, pretrained=str(P.get("pretrained", "true")).lower() != "false").to(dev)
@@ -309,14 +344,20 @@ def run(ctx):
     scaler = torch.amp.GradScaler("cuda", enabled=dev.type == "cuda")
     W = torch.tensor([4.0, 1.0, 1.0, 0.2], device=dev)       # steering matters most
 
-    def losses(out, act, aux):
-        a, lg, ds = out
-        l_act = (torch.abs(a - act) * W).sum(1).mean()
+    def losses(out, act, aux, w=None):
+        a, lg, ds = out[0], out[1], out[2]
+        w = torch.ones(len(act), device=act.device) if w is None else w
+        wn = w / w.sum().clamp(min=1e-6)
+        l_act = ((torch.abs(a - act) * W).sum(1) * wn).sum()
         lt = aux[:, 0].long().clamp(0, LIGHTS - 1)
-        l_light = torch.nn.functional.cross_entropy(lg, lt)
+        l_light = (torch.nn.functional.cross_entropy(lg, lt, reduction="none") * wn).sum()
         m = (aux[:, 1:3] >= 0).float()
         tgt = torch.clamp(aux[:, 1:3], 0, 100) / 50.0
         l_dist = (torch.abs(ds - tgt) * m).sum() / m.sum().clamp(min=1.0)
+        if len(out) > 3:                                   # where it is in its lane (when the record has it)
+            ml = aux[:, 5:6]
+            tl = torch.stack([torch.clamp(aux[:, 3], -3, 3), torch.clamp(aux[:, 4], -1, 1) * 3.0], 1)
+            l_dist = l_dist + (torch.abs(out[3] * torch.tensor([1.0, 3.0], device=act.device) - tl) * ml).sum() / ml.sum().clamp(min=1.0)
         return l_act, l_light, l_dist
 
     def evaluate(items=None):
@@ -328,7 +369,7 @@ def run(ctx):
                 it = items[k:k + bs]
                 cams, bev, ego, nav, act, aux = batch(val_d, it, False)
                 with torch.autocast(dev.type, enabled=dev.type == "cuda"):
-                    out = model(cams, bev, ego, nav)
+                    out = model(cams, bev, ego, nav, batch.last_route)
                 la, ll, ld = losses([o.float() for o in out], act, aux)
                 tot += float(la + 0.3 * ll + 0.3 * ld) * len(it); n += len(it)
                 err += (torch.abs(out[0].float() - act)).sum(0).cpu().numpy()
@@ -352,7 +393,7 @@ def run(ctx):
         model.eval()
         with torch.no_grad():
             with torch.autocast(dev.type, enabled=dev.type == "cuda"):
-                out = model(cams, bev, ego, nav)
+                out = model(cams, bev, ego, nav, batch.last_route)
         model.train()
         pa, pl = out[0].float().cpu().numpy(), out[1].float().argmax(1).cpu().numpy()
         rows = []
@@ -388,15 +429,78 @@ def run(ctx):
     val_telemetry(0, 0.0)
     show(0, 0.0)
     model.train()
+    # the curriculum: the easy drives first (an empty street, clear weather), then the ordinary ones, then all (dense traffic,
+    # rain, fog): it learns to keep its lane and follow its route before it has to deal with a crowd and bad weather
+    def level(d):
+        m = d.get("meta") or {}
+        tc, wx = m.get("traffic_cars"), str(m.get("weather", "clear"))
+        if tc is None:
+            return 1
+        if tc <= 2 and wx in ("clear", "cloudy"):
+            return 0
+        if tc >= 20 or wx in ("rain", "fog"):
+            return 2
+        return 1
+    lv = [level(d) for d in trn_d]
+    mode = str(P.get("curriculum", "skills")).lower()
+    # the skills curriculum: the lessons one after another, each drawn more often while it is the lesson (the others stay
+    # in, so nothing learnt is forgotten): 1 keep off what is in the way, 2 keep the lane, 3 follow the route, 4 stop for the
+    # lights, 5 give way at crossings, 6 everything, as it comes. The hard drives (rain, fog, dense traffic) join at lesson 4
+    LESSONS = [("obstacles", "something in its path within 25 m"), ("lane", "off its line, or coming back after a push"),
+               ("route", "turning, or a turn close ahead"), ("lights", "a yellow or red light ahead"),
+               ("give way", "waiting with no red light and nothing in its path"), ("driving", "all, as it comes")]
+
+    def skills(d):
+        a, x, nv, fl = d["act"], np.stack([pad_aux(v) for v in d["aux"]]), d["nav"], d.get("flags")
+        obs = (x[:, 2] >= 0) & (x[:, 2] < 25)
+        lane = (np.abs(x[:, 3]) > 0.3) * (x[:, 5] > 0)
+        if fl is not None and fl.shape[1] >= 3:
+            lane = lane | (fl[:, 2] > 0)
+        route = (np.abs(a[:, 0]) > 0.08) | ((nv[:, 0] == 1) | (nv[:, 0] == 2)) & (nv[:, 1] < 30)
+        lights = ((x[:, 0] == 2) | (x[:, 0] == 3)) & (x[:, 1] >= 0) & (x[:, 1] < 40)
+        give = (a[:, 3] < 0.3) & ~lights & ~obs & (np.abs(d["ego"][:, 0]) < 1.0)
+        return np.stack([obs, lane, route, lights, give]).astype(bool)
+    for d in trn_d:
+        d["skill"] = skills(d)
+    if mode == "skills":
+        tot = np.concatenate([d["skill"] for d in trn_d], 1)
+        ctx.log("Curriculum (skills): samples per lesson: %s" % ", ".join("%s %d" % (LESSONS[k][0], int(tot[k].sum())) for k in range(5)))
+    use_cur = mode in ("true", "levels") and len(set(lv)) > 1
+    if use_cur:
+        ctx.log("Curriculum: drives by level (0 easy, 1 ordinary, 2 hard): %s" % ", ".join("%s:%d" % (os.path.basename(os.path.dirname(d["folder"]))[:12], l) for d, l in zip(trn_d, lv)))
     for ep in range(epochs):
-        perm = rng.permutation(len(trn_i))
+        stage = 2 if not use_cur else (0 if ep < max(1, round(0.25 * epochs)) else 1 if ep < max(2, round(0.5 * epochs)) else 2)
+        if use_cur and not any(l <= stage for l in lv):
+            stage = 2
+        lesson = None
+        if mode == "skills":                               # lessons 1-5 one epoch each (or a share of the epochs), then 6
+            lesson = min(5, int(ep * 6 / max(epochs, 1))) if epochs < 6 else min(5, ep if ep < 5 else 5)
+            stage = 2 if lesson >= 3 or len(set(lv)) == 1 else 1
+        ok_d = set(i for i, l in enumerate(lv) if l <= stage)
+        trn_now = [q for q, (i, j) in enumerate(trn_i) if i in ok_d]
+        if lesson is not None and lesson < 5:              # this lesson's moments drawn 4 times as often
+            pw = np.array([4.0 if trn_d[trn_i[q][0]]["skill"][lesson, trn_i[q][1]] else 1.0 for q in trn_now])
+            pw *= np.array([max(trn_d[trn_i[q][0]]["w"][trn_i[q][1]], 0.05) for q in trn_now])
+            perm = np.array(trn_now)[rng.choice(len(trn_now), size=len(trn_now), replace=True, p=pw / pw.sum())]
+            ctx.log("epoch %d: lesson %d, %s (%s), drawn 4x; %d samples%s" % (ep + 1, lesson + 1, LESSONS[lesson][0], LESSONS[lesson][1], len(trn_now),
+                                                                          "" if stage == 2 else ", hard drives not yet"))
+            try:
+                ctx.telemetry("lesson", {"step": step, "lesson": lesson + 1, "name": LESSONS[lesson][0]})
+            except Exception:
+                pass
+        else:
+            if use_cur:
+                ctx.log("epoch %d: curriculum stage %d (%d samples)" % (ep + 1, stage, len(trn_now)))
+            elif lesson is not None:
+                ctx.log("epoch %d: lesson 6, driving (all, as it comes); %d samples" % (ep + 1, len(trn_now)))
+            perm = np.array(trn_now)[rng.permutation(len(trn_now))]
         run_l, cnt = 0.0, 0
         for k in range(0, len(perm) - bs + 1, bs):
             it = [trn_i[q] for q in perm[k:k + bs]]
             cams, bev, ego, nav, act, aux = batch(trn_d, it, True)
             with torch.autocast(dev.type, enabled=dev.type == "cuda"):
-                out = model(cams, bev, ego, nav)
-            la, ll, ld = losses([o.float() for o in out], act, aux)
+                out = model(cams, bev, ego, nav, batch.last_route)
+            la, ll, ld = losses([o.float() for o in out], act, aux, batch.last_w)
             loss = la + 0.3 * ll + 0.3 * ld
             opt.zero_grad(set_to_none=True)
             scaler.scale(loss).backward()
@@ -435,10 +539,10 @@ def run(ctx):
         model.load_state_dict(ck["state"]); model.eval()
         cams, bev, ego, nav, act, aux = batch(val_d, val_i[:1], False)
         with torch.no_grad():
-            ts = torch.jit.trace(model.float(), (cams, bev, ego, nav), check_trace=False)
+            ts = torch.jit.trace(model.float(), (cams, bev, ego, nav, batch.last_route), check_trace=False)
         ts.save(ctx.output("model", "student_ts.pt"))
         ctx.write_json("model", "student.json", {"cams": names, "img_hw": img_hw, "epoch": ck["epoch"], "val_loss": ck["val_loss"],
-                                                  "inputs": "cams (1, 10, 3, H, W) uint8 RGB in this order; bev (1, 2, 128, 128) uint8; ego (1, 5) float; nav (1, 3) float",
+                                                  "inputs": "cams (1, 10, 3, H, W) uint8 RGB in this order; bev (1, 2, 128, 128) uint8; ego (1, 5) float; nav (1, 3) float; route (1, 8, 2) float",
                                                   "outputs": "act (1, 4): steer rad, drive -1..1, brake 0..1, target m/s; light logits (1, 4); distances (1, 2) /50 m"})
         ctx.log("Student exported as TorchScript (epoch %d)." % ck["epoch"])
         model.to(dev)

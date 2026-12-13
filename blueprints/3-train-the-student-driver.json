@@ -5,8 +5,8 @@
     },
     "name": "3 · Train the student driver",
     "description": "The teacher drives and records (cameras, lidars, radars, motion, next turn + its commands); a network learns to drive from the car's sensors only; a first exam drive on an unseen route",
-    "published_version": 3,
-    "updated": "2026-12-13 05:36:52",
+    "published_version": 5,
+    "updated": "2026-12-13 07:34:41",
     "graph": {
         "nodes": [
             {
@@ -42,16 +42,19 @@
                     "lidar_in_view": "false",
                     "model_yaw_deg": 90,
                     "outside_c": 9,
+                    "traffic_cars": 0,
+                    "parked_cars": 10,
+                    "weather": "clear",
                     "driver": "teacher",
                     "cameras": "record",
                     "cam_hour": -1,
                     "cam_width": 256,
                     "cam_height": 144,
-                    "rec_dt": 0.2,
+                    "rec_dt": 0.3,
                     "rec_per_shard": 200,
                     "seed": 11
                 },
-                "title": "Teacher drive 1 (seed 11, random hour)"
+                "title": "Teacher drive 1 · easy (seed 11, clear, 0 cars)"
             },
             {
                 "id": "rec2",
@@ -66,16 +69,19 @@
                     "lidar_in_view": "false",
                     "model_yaw_deg": 90,
                     "outside_c": 9,
+                    "traffic_cars": 0,
+                    "parked_cars": 26,
+                    "weather": "cloudy",
                     "driver": "teacher",
                     "cameras": "record",
                     "cam_hour": -1,
                     "cam_width": 256,
                     "cam_height": 144,
-                    "rec_dt": 0.2,
+                    "rec_dt": 0.3,
                     "rec_per_shard": 200,
                     "seed": 12
                 },
-                "title": "Teacher drive 2 (seed 12, random hour)"
+                "title": "Teacher drive 2 · easy (seed 12, cloudy, 0 cars)"
             },
             {
                 "id": "rec3",
@@ -90,16 +96,19 @@
                     "lidar_in_view": "false",
                     "model_yaw_deg": 90,
                     "outside_c": 9,
+                    "traffic_cars": 0,
+                    "parked_cars": 26,
+                    "weather": "clear",
                     "driver": "teacher",
                     "cameras": "record",
                     "cam_hour": -1,
                     "cam_width": 256,
                     "cam_height": 144,
-                    "rec_dt": 0.2,
+                    "rec_dt": 0.3,
                     "rec_per_shard": 200,
                     "seed": 13
                 },
-                "title": "Teacher drive 3 (seed 13, random hour)"
+                "title": "Teacher drive 3 · easy (seed 13, clear, 0 cars)"
             },
             {
                 "id": "rec4",
@@ -114,16 +123,235 @@
                     "lidar_in_view": "false",
                     "model_yaw_deg": 90,
                     "outside_c": 9,
+                    "traffic_cars": 0,
+                    "parked_cars": 0,
+                    "weather": "clear",
                     "driver": "teacher",
                     "cameras": "record",
                     "cam_hour": -1,
                     "cam_width": 256,
                     "cam_height": 144,
-                    "rec_dt": 0.2,
+                    "rec_dt": 0.3,
                     "rec_per_shard": 200,
                     "seed": 14
                 },
-                "title": "Teacher drive 4 (seed 14, random hour)"
+                "title": "Teacher drive 4 · easy (seed 14, clear, 0 cars)"
+            },
+            {
+                "id": "rec5",
+                "type": "ws-motional-ioniq-5-robotaxi",
+                "x": -650,
+                "y": -420,
+                "params": {
+                    "use": "Drive the city",
+                    "route_m": 3000,
+                    "drive_min": 8,
+                    "live_speed": 0,
+                    "lidar_in_view": "false",
+                    "model_yaw_deg": 90,
+                    "outside_c": 9,
+                    "traffic_cars": 10,
+                    "parked_cars": 26,
+                    "weather": "clear",
+                    "driver": "teacher",
+                    "cameras": "record",
+                    "cam_hour": -1,
+                    "cam_width": 256,
+                    "cam_height": 144,
+                    "rec_dt": 0.3,
+                    "rec_per_shard": 200,
+                    "seed": 15
+                },
+                "title": "Teacher drive 5 · ordinary (seed 15, clear, 10 cars)"
+            },
+            {
+                "id": "rec6",
+                "type": "ws-motional-ioniq-5-robotaxi",
+                "x": -650,
+                "y": -270,
+                "params": {
+                    "use": "Drive the city",
+                    "route_m": 3000,
+                    "drive_min": 8,
+                    "live_speed": 0,
+                    "lidar_in_view": "false",
+                    "model_yaw_deg": 90,
+                    "outside_c": 9,
+                    "traffic_cars": 12,
+                    "parked_cars": 26,
+                    "weather": "drizzle",
+                    "driver": "teacher",
+                    "cameras": "record",
+                    "cam_hour": -1,
+                    "cam_width": 256,
+                    "cam_height": 144,
+                    "rec_dt": 0.3,
+                    "rec_per_shard": 200,
+                    "seed": 16
+                },
+                "title": "Teacher drive 6 · ordinary (seed 16, drizzle, 12 cars)"
+            },
+            {
+                "id": "rec7",
+                "type": "ws-motional-ioniq-5-robotaxi",
+                "x": -650,
+                "y": -120,
+                "params": {
+                    "use": "Drive the city",
+                    "route_m": 3000,
+                    "drive_min": 8,
+                    "live_speed": 0,
+                    "lidar_in_view": "false",
+                    "model_yaw_deg": 90,
+                    "outside_c": 9,
+                    "traffic_cars": 14,
+                    "parked_cars": 26,
+                    "weather": "cloudy",
+                    "driver": "teacher",
+                    "cameras": "record",
+                    "cam_hour": -1,
+                    "cam_width": 256,
+                    "cam_height": 144,
+                    "rec_dt": 0.3,
+                    "rec_per_shard": 200,
+                    "seed": 17
+                },
+                "title": "Teacher drive 7 · ordinary (seed 17, cloudy, 14 cars)"
+            },
+            {
+                "id": "rec8",
+                "type": "ws-motional-ioniq-5-robotaxi",
+                "x": -650,
+                "y": 30,
+                "params": {
+                    "use": "Drive the city",
+                    "route_m": 3000,
+                    "drive_min": 8,
+                    "live_speed": 0,
+                    "lidar_in_view": "false",
+                    "model_yaw_deg": 90,
+                    "outside_c": 9,
+                    "traffic_cars": 8,
+                    "parked_cars": 20,
+                    "weather": "clear",
+                    "driver": "teacher",
+                    "cameras": "record",
+                    "cam_hour": -1,
+                    "cam_width": 256,
+                    "cam_height": 144,
+                    "rec_dt": 0.3,
+                    "rec_per_shard": 200,
+                    "seed": 18
+                },
+                "title": "Teacher drive 8 · ordinary (seed 18, clear, 8 cars)"
+            },
+            {
+                "id": "rec9",
+                "type": "ws-motional-ioniq-5-robotaxi",
+                "x": -650,
+                "y": 180,
+                "params": {
+                    "use": "Drive the city",
+                    "route_m": 3000,
+                    "drive_min": 8,
+                    "live_speed": 0,
+                    "lidar_in_view": "false",
+                    "model_yaw_deg": 90,
+                    "outside_c": 9,
+                    "traffic_cars": 18,
+                    "parked_cars": 26,
+                    "weather": "rain",
+                    "driver": "teacher",
+                    "cameras": "record",
+                    "cam_hour": -1,
+                    "cam_width": 256,
+                    "cam_height": 144,
+                    "rec_dt": 0.3,
+                    "rec_per_shard": 200,
+                    "seed": 19
+                },
+                "title": "Teacher drive 9 · hard (seed 19, rain, 18 cars)"
+            },
+            {
+                "id": "rec10",
+                "type": "ws-motional-ioniq-5-robotaxi",
+                "x": -650,
+                "y": 330,
+                "params": {
+                    "use": "Drive the city",
+                    "route_m": 3000,
+                    "drive_min": 8,
+                    "live_speed": 0,
+                    "lidar_in_view": "false",
+                    "model_yaw_deg": 90,
+                    "outside_c": 9,
+                    "traffic_cars": 28,
+                    "parked_cars": 26,
+                    "weather": "clear",
+                    "driver": "teacher",
+                    "cameras": "record",
+                    "cam_hour": -1,
+                    "cam_width": 256,
+                    "cam_height": 144,
+                    "rec_dt": 0.3,
+                    "rec_per_shard": 200,
+                    "seed": 20
+                },
+                "title": "Teacher drive 10 · hard (seed 20, clear, 28 cars)"
+            },
+            {
+                "id": "rec11",
+                "type": "ws-motional-ioniq-5-robotaxi",
+                "x": -650,
+                "y": 480,
+                "params": {
+                    "use": "Drive the city",
+                    "route_m": 3000,
+                    "drive_min": 8,
+                    "live_speed": 0,
+                    "lidar_in_view": "false",
+                    "model_yaw_deg": 90,
+                    "outside_c": 9,
+                    "traffic_cars": 14,
+                    "parked_cars": 26,
+                    "weather": "fog",
+                    "driver": "teacher",
+                    "cameras": "record",
+                    "cam_hour": -1,
+                    "cam_width": 256,
+                    "cam_height": 144,
+                    "rec_dt": 0.3,
+                    "rec_per_shard": 200,
+                    "seed": 21
+                },
+                "title": "Teacher drive 11 · hard (seed 21, fog, 14 cars)"
+            },
+            {
+                "id": "rec12",
+                "type": "ws-motional-ioniq-5-robotaxi",
+                "x": -650,
+                "y": 630,
+                "params": {
+                    "use": "Drive the city",
+                    "route_m": 3000,
+                    "drive_min": 8,
+                    "live_speed": 0,
+                    "lidar_in_view": "false",
+                    "model_yaw_deg": 90,
+                    "outside_c": 9,
+                    "traffic_cars": 24,
+                    "parked_cars": 26,
+                    "weather": "cloudy",
+                    "driver": "teacher",
+                    "cameras": "record",
+                    "cam_hour": -1,
+                    "cam_width": 256,
+                    "cam_height": 144,
+                    "rec_dt": 0.3,
+                    "rec_per_shard": 200,
+                    "seed": 22
+                },
+                "title": "Teacher drive 12 · hard (seed 22, cloudy, 24 cars)"
             },
             {
                 "id": "check",
@@ -141,10 +369,10 @@
                 "x": 100,
                 "y": 80,
                 "params": {
-                    "epochs": 15,
+                    "epochs": 8,
                     "batch": 16,
                     "lr": 0.0003,
-                    "val_share": 0.25,
+                    "val_share": 0.17,
                     "pretrained": "true",
                     "seed": 1
                 },
@@ -290,182 +518,6 @@
         ],
         "edges": [
             {
-                "id": "model_in.files>rec1.model",
-                "from": {
-                    "node": "model_in",
-                    "port": "files"
-                },
-                "to": {
-                    "node": "rec1",
-                    "port": "model"
-                }
-            },
-            {
-                "id": "city_in.files>rec1.city",
-                "from": {
-                    "node": "city_in",
-                    "port": "files"
-                },
-                "to": {
-                    "node": "rec1",
-                    "port": "city"
-                }
-            },
-            {
-                "id": "model_in.files>rec2.model",
-                "from": {
-                    "node": "model_in",
-                    "port": "files"
-                },
-                "to": {
-                    "node": "rec2",
-                    "port": "model"
-                }
-            },
-            {
-                "id": "city_in.files>rec2.city",
-                "from": {
-                    "node": "city_in",
-                    "port": "files"
-                },
-                "to": {
-                    "node": "rec2",
-                    "port": "city"
-                }
-            },
-            {
-                "id": "model_in.files>rec3.model",
-                "from": {
-                    "node": "model_in",
-                    "port": "files"
-                },
-                "to": {
-                    "node": "rec3",
-                    "port": "model"
-                }
-            },
-            {
-                "id": "city_in.files>rec3.city",
-                "from": {
-                    "node": "city_in",
-                    "port": "files"
-                },
-                "to": {
-                    "node": "rec3",
-                    "port": "city"
-                }
-            },
-            {
-                "id": "model_in.files>rec4.model",
-                "from": {
-                    "node": "model_in",
-                    "port": "files"
-                },
-                "to": {
-                    "node": "rec4",
-                    "port": "model"
-                }
-            },
-            {
-                "id": "city_in.files>rec4.city",
-                "from": {
-                    "node": "city_in",
-                    "port": "files"
-                },
-                "to": {
-                    "node": "rec4",
-                    "port": "city"
-                }
-            },
-            {
-                "id": "rec1.result>check.record",
-                "from": {
-                    "node": "rec1",
-                    "port": "result"
-                },
-                "to": {
-                    "node": "check",
-                    "port": "record"
-                }
-            },
-            {
-                "id": "rec1.result>train.records",
-                "from": {
-                    "node": "rec1",
-                    "port": "result"
-                },
-                "to": {
-                    "node": "train",
-                    "port": "records"
-                }
-            },
-            {
-                "id": "rec2.result>check.record",
-                "from": {
-                    "node": "rec2",
-                    "port": "result"
-                },
-                "to": {
-                    "node": "check",
-                    "port": "record"
-                }
-            },
-            {
-                "id": "rec2.result>train.records",
-                "from": {
-                    "node": "rec2",
-                    "port": "result"
-                },
-                "to": {
-                    "node": "train",
-                    "port": "records"
-                }
-            },
-            {
-                "id": "rec3.result>check.record",
-                "from": {
-                    "node": "rec3",
-                    "port": "result"
-                },
-                "to": {
-                    "node": "check",
-                    "port": "record"
-                }
-            },
-            {
-                "id": "rec3.result>train.records",
-                "from": {
-                    "node": "rec3",
-                    "port": "result"
-                },
-                "to": {
-                    "node": "train",
-                    "port": "records"
-                }
-            },
-            {
-                "id": "rec4.result>check.record",
-                "from": {
-                    "node": "rec4",
-                    "port": "result"
-                },
-                "to": {
-                    "node": "check",
-                    "port": "record"
-                }
-            },
-            {
-                "id": "rec4.result>train.records",
-                "from": {
-                    "node": "rec4",
-                    "port": "result"
-                },
-                "to": {
-                    "node": "train",
-                    "port": "records"
-                }
-            },
-            {
                 "id": "train.model>keep_student.files",
                 "from": {
                     "node": "train",
@@ -507,50 +559,6 @@
                 "to": {
                     "node": "exam",
                     "port": "city"
-                }
-            },
-            {
-                "id": "rec1.telemetry>v_drives.images",
-                "from": {
-                    "node": "rec1",
-                    "port": "telemetry"
-                },
-                "to": {
-                    "node": "v_drives",
-                    "port": "images"
-                }
-            },
-            {
-                "id": "rec2.telemetry>v_drives.images",
-                "from": {
-                    "node": "rec2",
-                    "port": "telemetry"
-                },
-                "to": {
-                    "node": "v_drives",
-                    "port": "images"
-                }
-            },
-            {
-                "id": "rec3.telemetry>v_drives.images",
-                "from": {
-                    "node": "rec3",
-                    "port": "telemetry"
-                },
-                "to": {
-                    "node": "v_drives",
-                    "port": "images"
-                }
-            },
-            {
-                "id": "rec4.telemetry>v_drives.images",
-                "from": {
-                    "node": "rec4",
-                    "port": "telemetry"
-                },
-                "to": {
-                    "node": "v_drives",
-                    "port": "images"
                 }
             },
             {
@@ -649,6 +657,666 @@
                 },
                 "to": {
                     "node": "v_exam",
+                    "port": "images"
+                }
+            },
+            {
+                "id": "model_in.files>rec1.model",
+                "from": {
+                    "node": "model_in",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "rec1",
+                    "port": "model"
+                }
+            },
+            {
+                "id": "city_in.files>rec1.city",
+                "from": {
+                    "node": "city_in",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "rec1",
+                    "port": "city"
+                }
+            },
+            {
+                "id": "rec1.result>check.record",
+                "from": {
+                    "node": "rec1",
+                    "port": "result"
+                },
+                "to": {
+                    "node": "check",
+                    "port": "record"
+                }
+            },
+            {
+                "id": "rec1.result>train.records",
+                "from": {
+                    "node": "rec1",
+                    "port": "result"
+                },
+                "to": {
+                    "node": "train",
+                    "port": "records"
+                }
+            },
+            {
+                "id": "rec1.telemetry>v_drives.images",
+                "from": {
+                    "node": "rec1",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "v_drives",
+                    "port": "images"
+                }
+            },
+            {
+                "id": "model_in.files>rec2.model",
+                "from": {
+                    "node": "model_in",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "rec2",
+                    "port": "model"
+                }
+            },
+            {
+                "id": "city_in.files>rec2.city",
+                "from": {
+                    "node": "city_in",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "rec2",
+                    "port": "city"
+                }
+            },
+            {
+                "id": "rec2.result>check.record",
+                "from": {
+                    "node": "rec2",
+                    "port": "result"
+                },
+                "to": {
+                    "node": "check",
+                    "port": "record"
+                }
+            },
+            {
+                "id": "rec2.result>train.records",
+                "from": {
+                    "node": "rec2",
+                    "port": "result"
+                },
+                "to": {
+                    "node": "train",
+                    "port": "records"
+                }
+            },
+            {
+                "id": "rec2.telemetry>v_drives.images",
+                "from": {
+                    "node": "rec2",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "v_drives",
+                    "port": "images"
+                }
+            },
+            {
+                "id": "model_in.files>rec3.model",
+                "from": {
+                    "node": "model_in",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "rec3",
+                    "port": "model"
+                }
+            },
+            {
+                "id": "city_in.files>rec3.city",
+                "from": {
+                    "node": "city_in",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "rec3",
+                    "port": "city"
+                }
+            },
+            {
+                "id": "rec3.result>check.record",
+                "from": {
+                    "node": "rec3",
+                    "port": "result"
+                },
+                "to": {
+                    "node": "check",
+                    "port": "record"
+                }
+            },
+            {
+                "id": "rec3.result>train.records",
+                "from": {
+                    "node": "rec3",
+                    "port": "result"
+                },
+                "to": {
+                    "node": "train",
+                    "port": "records"
+                }
+            },
+            {
+                "id": "rec3.telemetry>v_drives.images",
+                "from": {
+                    "node": "rec3",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "v_drives",
+                    "port": "images"
+                }
+            },
+            {
+                "id": "model_in.files>rec4.model",
+                "from": {
+                    "node": "model_in",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "rec4",
+                    "port": "model"
+                }
+            },
+            {
+                "id": "city_in.files>rec4.city",
+                "from": {
+                    "node": "city_in",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "rec4",
+                    "port": "city"
+                }
+            },
+            {
+                "id": "rec4.result>check.record",
+                "from": {
+                    "node": "rec4",
+                    "port": "result"
+                },
+                "to": {
+                    "node": "check",
+                    "port": "record"
+                }
+            },
+            {
+                "id": "rec4.result>train.records",
+                "from": {
+                    "node": "rec4",
+                    "port": "result"
+                },
+                "to": {
+                    "node": "train",
+                    "port": "records"
+                }
+            },
+            {
+                "id": "rec4.telemetry>v_drives.images",
+                "from": {
+                    "node": "rec4",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "v_drives",
+                    "port": "images"
+                }
+            },
+            {
+                "id": "model_in.files>rec5.model",
+                "from": {
+                    "node": "model_in",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "rec5",
+                    "port": "model"
+                }
+            },
+            {
+                "id": "city_in.files>rec5.city",
+                "from": {
+                    "node": "city_in",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "rec5",
+                    "port": "city"
+                }
+            },
+            {
+                "id": "rec5.result>check.record",
+                "from": {
+                    "node": "rec5",
+                    "port": "result"
+                },
+                "to": {
+                    "node": "check",
+                    "port": "record"
+                }
+            },
+            {
+                "id": "rec5.result>train.records",
+                "from": {
+                    "node": "rec5",
+                    "port": "result"
+                },
+                "to": {
+                    "node": "train",
+                    "port": "records"
+                }
+            },
+            {
+                "id": "rec5.telemetry>v_drives.images",
+                "from": {
+                    "node": "rec5",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "v_drives",
+                    "port": "images"
+                }
+            },
+            {
+                "id": "model_in.files>rec6.model",
+                "from": {
+                    "node": "model_in",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "rec6",
+                    "port": "model"
+                }
+            },
+            {
+                "id": "city_in.files>rec6.city",
+                "from": {
+                    "node": "city_in",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "rec6",
+                    "port": "city"
+                }
+            },
+            {
+                "id": "rec6.result>check.record",
+                "from": {
+                    "node": "rec6",
+                    "port": "result"
+                },
+                "to": {
+                    "node": "check",
+                    "port": "record"
+                }
+            },
+            {
+                "id": "rec6.result>train.records",
+                "from": {
+                    "node": "rec6",
+                    "port": "result"
+                },
+                "to": {
+                    "node": "train",
+                    "port": "records"
+                }
+            },
+            {
+                "id": "rec6.telemetry>v_drives.images",
+                "from": {
+                    "node": "rec6",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "v_drives",
+                    "port": "images"
+                }
+            },
+            {
+                "id": "model_in.files>rec7.model",
+                "from": {
+                    "node": "model_in",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "rec7",
+                    "port": "model"
+                }
+            },
+            {
+                "id": "city_in.files>rec7.city",
+                "from": {
+                    "node": "city_in",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "rec7",
+                    "port": "city"
+                }
+            },
+            {
+                "id": "rec7.result>check.record",
+                "from": {
+                    "node": "rec7",
+                    "port": "result"
+                },
+                "to": {
+                    "node": "check",
+                    "port": "record"
+                }
+            },
+            {
+                "id": "rec7.result>train.records",
+                "from": {
+                    "node": "rec7",
+                    "port": "result"
+                },
+                "to": {
+                    "node": "train",
+                    "port": "records"
+                }
+            },
+            {
+                "id": "rec7.telemetry>v_drives.images",
+                "from": {
+                    "node": "rec7",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "v_drives",
+                    "port": "images"
+                }
+            },
+            {
+                "id": "model_in.files>rec8.model",
+                "from": {
+                    "node": "model_in",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "rec8",
+                    "port": "model"
+                }
+            },
+            {
+                "id": "city_in.files>rec8.city",
+                "from": {
+                    "node": "city_in",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "rec8",
+                    "port": "city"
+                }
+            },
+            {
+                "id": "rec8.result>check.record",
+                "from": {
+                    "node": "rec8",
+                    "port": "result"
+                },
+                "to": {
+                    "node": "check",
+                    "port": "record"
+                }
+            },
+            {
+                "id": "rec8.result>train.records",
+                "from": {
+                    "node": "rec8",
+                    "port": "result"
+                },
+                "to": {
+                    "node": "train",
+                    "port": "records"
+                }
+            },
+            {
+                "id": "rec8.telemetry>v_drives.images",
+                "from": {
+                    "node": "rec8",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "v_drives",
+                    "port": "images"
+                }
+            },
+            {
+                "id": "model_in.files>rec9.model",
+                "from": {
+                    "node": "model_in",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "rec9",
+                    "port": "model"
+                }
+            },
+            {
+                "id": "city_in.files>rec9.city",
+                "from": {
+                    "node": "city_in",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "rec9",
+                    "port": "city"
+                }
+            },
+            {
+                "id": "rec9.result>check.record",
+                "from": {
+                    "node": "rec9",
+                    "port": "result"
+                },
+                "to": {
+                    "node": "check",
+                    "port": "record"
+                }
+            },
+            {
+                "id": "rec9.result>train.records",
+                "from": {
+                    "node": "rec9",
+                    "port": "result"
+                },
+                "to": {
+                    "node": "train",
+                    "port": "records"
+                }
+            },
+            {
+                "id": "rec9.telemetry>v_drives.images",
+                "from": {
+                    "node": "rec9",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "v_drives",
+                    "port": "images"
+                }
+            },
+            {
+                "id": "model_in.files>rec10.model",
+                "from": {
+                    "node": "model_in",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "rec10",
+                    "port": "model"
+                }
+            },
+            {
+                "id": "city_in.files>rec10.city",
+                "from": {
+                    "node": "city_in",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "rec10",
+                    "port": "city"
+                }
+            },
+            {
+                "id": "rec10.result>check.record",
+                "from": {
+                    "node": "rec10",
+                    "port": "result"
+                },
+                "to": {
+                    "node": "check",
+                    "port": "record"
+                }
+            },
+            {
+                "id": "rec10.result>train.records",
+                "from": {
+                    "node": "rec10",
+                    "port": "result"
+                },
+                "to": {
+                    "node": "train",
+                    "port": "records"
+                }
+            },
+            {
+                "id": "rec10.telemetry>v_drives.images",
+                "from": {
+                    "node": "rec10",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "v_drives",
+                    "port": "images"
+                }
+            },
+            {
+                "id": "model_in.files>rec11.model",
+                "from": {
+                    "node": "model_in",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "rec11",
+                    "port": "model"
+                }
+            },
+            {
+                "id": "city_in.files>rec11.city",
+                "from": {
+                    "node": "city_in",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "rec11",
+                    "port": "city"
+                }
+            },
+            {
+                "id": "rec11.result>check.record",
+                "from": {
+                    "node": "rec11",
+                    "port": "result"
+                },
+                "to": {
+                    "node": "check",
+                    "port": "record"
+                }
+            },
+            {
+                "id": "rec11.result>train.records",
+                "from": {
+                    "node": "rec11",
+                    "port": "result"
+                },
+                "to": {
+                    "node": "train",
+                    "port": "records"
+                }
+            },
+            {
+                "id": "rec11.telemetry>v_drives.images",
+                "from": {
+                    "node": "rec11",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "v_drives",
+                    "port": "images"
+                }
+            },
+            {
+                "id": "model_in.files>rec12.model",
+                "from": {
+                    "node": "model_in",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "rec12",
+                    "port": "model"
+                }
+            },
+            {
+                "id": "city_in.files>rec12.city",
+                "from": {
+                    "node": "city_in",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "rec12",
+                    "port": "city"
+                }
+            },
+            {
+                "id": "rec12.result>check.record",
+                "from": {
+                    "node": "rec12",
+                    "port": "result"
+                },
+                "to": {
+                    "node": "check",
+                    "port": "record"
+                }
+            },
+            {
+                "id": "rec12.result>train.records",
+                "from": {
+                    "node": "rec12",
+                    "port": "result"
+                },
+                "to": {
+                    "node": "train",
+                    "port": "records"
+                }
+            },
+            {
+                "id": "rec12.telemetry>v_drives.images",
+                "from": {
+                    "node": "rec12",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "v_drives",
                     "port": "images"
                 }
             }
