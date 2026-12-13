@@ -1,13 +1,14 @@
 # ── EsaSim block ──────────────────────────────────────────────────────
-# Motional IONIQ 5 robotaxi (ws-motional-ioniq-5-robotaxi) · version 37 · worker block, Python: def run(ctx)
+# Motional IONIQ 5 robotaxi (ws-motional-ioniq-5-robotaxi) · version 60 · worker block, Python: def run(ctx)
 # Hyundai IONIQ 5 (AWD, 77.4 kWh) with Motional's sensor suite; parts from Ouster, Level 4 robotaxi, 4,655 x 1,890 mm, 3,000 mm wheelbase, ~2,180 kg with the sensor kit
 # The robotaxi as a system of parts (VLS-128 + 2 QT128 lidars, FLR4+ and 10 corner radars, 13 cameras, GVPM, E-GMP drive units, ABS brakes, R-MDPS steering, 77.4 kWh pack): Robot Lab files, a MuJoCo tes
 # Workspace: Gianluca De Novi's workspace · Author: Gianluca De Novi
-# Saved: 2026-12-12
+# Saved: 2026-12-13
 #
 # Inputs   ctx.inputs["id"] is a list of files: .path .name .size .read_text() .read_json()
 #   model       Files (xml, obj, png)     Model · several · optional · Simulate, Drive the city: motional_ioniq5.xml, its .obj meshes and the logo .png
-#   city        Files (glb)               City · several · optional · Drive the city: the city pieces of the marketplace (procedural_city_5*.glb, new_york_city*.glb)
+#   city        Files (glb)               City · several · optional · Drive the city: the city pieces of the marketplace (procedural_city_5*.glb, new_york_city*.glb), and the traffic car models for the cameras
+#   student     Files (pt, json)          Student · several · optional · driver = student: the trained driver (student_ts.pt and student.json from the student driver trainer)
 # Outputs  ctx.output("id", "name.ext") is the path to write; ctx.write_json / ctx.write_text
 #   lab         Files (json, py)          Lab · Its parts for Robot Lab
 #   result      Files (csv, json, png, geojson) Drive · Simulate: drive.csv, report.json, drive.png, demo.json. Drive the city: drive.csv, report.json, route.geojson
@@ -58,12 +59,23 @@
 #   lidar_in_view select    City: lidar points in the view = "true" of true | false
 #   model_yaw_deg number    City: the 3D model's heading = 90
 #   outside_c   number    City: outside temperature = 9
+#   traffic_cars number    City: cars driving = 14
+#   parked_cars number    City: parked cars = 26
+#   weather     select    City: weather = "clear" of clear | cloudy | drizzle | rain | fog
+#   driver      select    City: who drives = "teacher" of teacher | student
+#   cameras     select    City: cameras = "off" of off | check | record
+#   cam_hour    number    City: cameras' hour of the day = 15.5
+#   cam_width   number    City: camera width = 480
+#   cam_height  number    City: camera height = 270
+#   cam_check_s number    City: a camera page every = 15
+#   rec_dt      number    City: a training sample every = 0.2
+#   rec_per_shard number    City: samples a shard = 200
 #   drag_cd     number    Drag coefficient (with the sensor kit) = 0.33
 #   frontal_area_m2 number    Frontal area = 2.75
 #   rolling_resistance number    Rolling resistance = 0.011
 #   seed        number    Seed = 1
 # Runs on  Any worker. Return a dict to fill the "result" output.
-# Packages torch, mujoco>=3.3,<4, numpy, matplotlib, trimesh, open3d, pillow, scipy (installed by the worker with pip when missing)
+# Packages torch, mujoco>=3.3,<4, numpy, matplotlib, trimesh, open3d, pillow, scipy, moderngl (installed by the worker with pip when missing)
 # EsaSim rewrites these lines from the block's definition each time it is saved: change the definition, not them.
 # ── end of EsaSim block header ────────────────────────────────────────
 
@@ -660,6 +672,48 @@ def latlon(x, y):
 
 
 # ── the pieces' meshes ──────────────────────────────────────────────────────────────────────────────────────────────
+PAINT = {}   # the white street paint (stop lines, lane lines): its triangles' corners on the ground, (n, 3, 2), for the stop lines
+
+
+def readable_input(path, wait_s=480.0):
+    """an input file that can be opened now. On a worker running two drives side by side, the copy of an input that a
+    task was given is sometimes held by the system for minutes (Permission denied); the same file given to another task
+    of the run (or of an earlier run) is then used instead, and failing that it waits for it"""
+    import glob
+    t0 = time.time()
+    while True:
+        try:
+            with open(path, "rb") as fh:
+                fh.read(16)
+            return path
+        except PermissionError:
+            pass
+        # ...\jobs\<run>\<task>\inputs\<port>\<node>\<file>: the same file in the other tasks' inputs
+        parts = os.path.normpath(path).split(os.sep)
+        if "inputs" in parts:
+            k = len(parts) - 1 - parts[::-1].index("inputs")
+            run_dir = os.sep.join(parts[:k - 1])
+            rest = os.sep.join(parts[k:])
+            try:
+                want = os.path.getsize(path)
+            except OSError:
+                want = None
+            for q in sorted(glob.glob(os.path.join(run_dir, "*", rest)), reverse=True) + sorted(glob.glob(os.path.join(os.path.dirname(run_dir), "*", "*", rest)), reverse=True):
+                if os.path.normpath(q) == os.path.normpath(path):
+                    continue
+                try:
+                    if want is not None and os.path.getsize(q) != want:
+                        continue
+                    with open(q, "rb") as fh:
+                        fh.read(16)
+                    return q
+                except OSError:
+                    continue
+        if time.time() - t0 > wait_s:
+            raise PermissionError("cannot open %s (held by the system for %.0f s)" % (path, time.time() - t0))
+        time.sleep(3.0)
+
+
 def load_meshes(paths):
     """every triangle of the three pieces in the city's frame: V (n, 3) float32, F (m, 3) uint32, and the material class of
     each triangle: 0 street (asphalt, paint, decals), 1 kerb and sidewalk, 2 everything that stands (buildings, trees, poles)"""
@@ -670,11 +724,11 @@ def load_meshes(paths):
     cache = {}
     for tile in TILES:
         name, X, Y, Z, ang = tile
-        p = [q for q in paths if __import__("os").path.basename(q).startswith(name)]
+        p = sorted((q for q in paths if os.path.basename(q).startswith(name)), key=lambda q: (".preview." in q.lower(), q))
         if not p:
             raise RuntimeError("The city needs %s*.glb in its City input (the marketplace's city pieces)." % name)
         if name not in cache:
-            cache[name] = trimesh.load(p[0], force="scene")
+            cache[name] = trimesh.load(readable_input(p[0]), force="scene")
         sc = cache[name]
         c, s = math.cos(math.radians(ang)), math.sin(math.radians(ang))
         for node in sc.graph.nodes_geometry:
@@ -690,6 +744,8 @@ def load_meshes(paths):
                 continue      # stains and patches painted on the street: the 3D view draws them; a lidar sees the asphalt
                               # under them (some float 0.4 m up in the pieces, and would read as a low wall across the lane)
             k = 0 if ("street" in m or "lanes" in m) else 1 if ("side_walk" in m or "curb" in m) else 2
+            if "lanes_white" in m:
+                PAINT.setdefault("tri", []).append(w[g.faces][:, :, :2].astype(np.float32))
             V.append(w); F.append(g.faces + nv); K.append(np.full(len(g.faces), k, np.uint8)); nv += len(w)
     return np.vstack(V).astype(np.float32), np.vstack(F).astype(np.uint32), np.concatenate(K)
 
@@ -844,9 +900,10 @@ def lane_path(roads, seq, a_lat=1.8, a_brake=1.6, r_right=9.5, r_left=12.0, step
         d1, d2 = seg_dir(a, b), seg_dir(b, c)
         turn = math.atan2(d1[0] * d2[1] - d1[1] * d2[0], float(d1 @ d2))
         o1, o2 = b + right(d1) * KEEP_RIGHT, b + right(d2) * KEEP_RIGHT
-        # stop line: before the crosswalk, 10.5 m before the intersection's centre
+        # where the front bumper stops on red: 1.2 m before the painted stop line of this approach (found on the city's
+        # paint; 13.8 m from the centre where there is none)
         if abs(turn) < 2.8:
-            stops.append({"node": seq[k], "dir": "ns" if abs(d1[1]) > abs(d1[0]) else "ew", "pt": (b - d1 * 10.5 + right(d1) * KEEP_RIGHT)})
+            stops.append({"node": seq[k], "dir": "ns" if abs(d1[1]) > abs(d1[0]) else "ew", "pt": (b - d1 * _stop_dist(b, d1) + right(d1) * KEEP_RIGHT)})
         if abs(turn) < 0.15:  # straight on
             pts += _line(cur, o1 + d1 * 0.0, step); cur = o1
             continue
@@ -931,6 +988,34 @@ def lane_path(roads, seq, a_lat=1.8, a_brake=1.6, r_right=9.5, r_left=12.0, step
         st["s"] = float(s[int(d2.argmin())])
         st["pt"] = [round(float(st["pt"][0]), 2), round(float(st["pt"][1]), 2)]
     return np.c_[Q, v], stops
+
+
+def _stop_dist(b, d1):
+    """how far before the intersection's centre b the front bumper should stop, coming along d1: 1.2 m before the white
+    stop line painted across this approach's lane (a stripe across the lane: wide across, narrow along), the nearest to
+    the centre beyond the crosswalk (6 to 25 m out); 13.8 m when the paint shows none"""
+    import numpy as np
+    T = PAINT.get("all")
+    if T is None and PAINT.get("tri"):
+        T = PAINT["all"] = np.concatenate(PAINT["tri"])
+        PAINT["c"] = T.mean(1)
+    if T is None or not len(T):
+        return 13.8
+    rt = np.array([d1[1], -d1[0]])
+    C = PAINT["c"]
+    rel = C - np.asarray(b, float)
+    a = -(rel @ np.asarray(d1, float))                 # distance before the centre, along the approach
+    sd = rel @ rt                                      # to the right of the street's centre line (the car's lane: + side)
+    sel = np.where((a > 6.0) & (a < 25.0) & (sd > -0.3) & (sd < 4.0))[0]
+    best = None
+    for i in sel:
+        P = T[i] - np.asarray(b, float)
+        al = -(P @ np.asarray(d1, float)); ac = P @ rt
+        if np.ptp(ac) >= 1.0 and np.ptp(al) <= 0.8:     # a stripe across the lane
+            near = float(al.max())                        # its edge on the car's side
+            if best is None or near < best:
+                best = near
+    return 13.8 if best is None else best + 1.2
 
 
 def _corner_hits(X, d1, n_in, r, turn, half):
@@ -1823,6 +1908,22 @@ def _wrap(a):
 K_AHEAD, K_E = 0.2, 1.4
 
 
+class _Ahead:
+    """the route as the driver's speed control sees it: at each point the lower of the speed there and a little ahead
+    (lead m), so it starts braking for a corner or a stop in time instead of a moment late (the speed loop lags); the
+    positions are the route's own"""
+
+    def __init__(self, route, lead):
+        self.r, self.lead = route, lead
+
+    def nearest(self, x, y):
+        return self.r.nearest(x, y)
+
+    def at(self, s):
+        x, y, h, v = self.r.at(s)
+        return x, y, h, min(v, self.r.at(s + self.lead)[3])
+
+
 def _track_steer(route, x, y, hd, v, wheelbase=2.988):
     """the steering that keeps the car on its line: the front axle's heading error and its sideways error (a Stanley
     law). The
@@ -1889,10 +1990,12 @@ def _avoid_fixed(pts):
             _AVOID_NOTE[0] += "blocked across at (%.0f, %.0f); " % (P[a, 0], P[a, 1])
             continue
         s_a, s_b = float(s[a]), float(s[b])
-        s0 = max(1.0, s_a - 16.0); s_full = max(s0 + 3.0, s_a - 2.0); s_back = s_b + 1.0; s_end = min(float(s[-1]) - 1.0, s_back + 12.0)
-        P = _bypass_route(route, s0, s_full, s_back, s_end, need, slow=6.0)
+        # a gentle S: the farther to the side, the longer the way in and out (7 m along for each metre aside), slowly
+        lead = max(16.0, 7.0 * need)
+        s0 = max(1.0, s_a - lead); s_full = max(s0 + 3.0, s_a - 2.0); s_back = s_b + 1.0; s_end = min(float(s[-1]) - 1.0, s_back + max(12.0, 6.0 * need))
+        P = _bypass_route(route, s0, s_full, s_back, s_end, need, slow=4.0)
         route = Route(P)
-        zones.append([s0, s_end])
+        zones.append([s0, s_end, s_a, need])
         _AVOID_NOTE[0] += "sidestep %.1f m at (%.0f, %.0f); " % (need, route.xy[min(a, len(route.xy) - 1), 0], route.xy[min(a, len(route.xy) - 1), 1])
     return P, zones
 
@@ -1940,6 +2043,35 @@ def _bypass_route(route, s0, s_full, s_back, s_end, off, slow=3.0):
             v = min(v, slow)
         out.append((x, y, v))
     return np.array(out)
+
+
+def _oncoming(traffic, x, y, hd, ahead, horizon=9.0):
+    """the teacher's look at the other lane before and during a sidestep: a car facing the robotaxi in the other lane that
+    could meet it within `horizon` s (at its own speed, or at 7 m/s if slower: one waiting at a light moves off when the
+    light turns green), or one standing in the other lane, from 12 m behind to `ahead` m ahead"""
+    ch, sh = math.cos(hd), math.sin(hd)
+    for c in traffic.cars:
+        dx, dy = c["x"] - x, c["y"] - y
+        fx, ly = dx * ch + dy * sh, -dx * sh + dy * ch      # ahead, and to the left
+        toward = math.cos(c["yaw"] - hd) < -0.3
+        if toward and -1.0 < ly < 6.0 and -12.0 < fx < ahead + max(7.0, c["v"]) * horizon + 4.0:   # (one waiting at its light
+            # moves off when ours turns green: it counts at city speed at least)
+            return True
+        if not toward and 1.2 < ly < 6.0 and -12.0 < fx < ahead + 4.0:
+            return True
+    return False
+
+
+def _in_corridor(traffic, x, y, hd, f0, f1, need):
+    """a car, driving or parked, in the way of a sidestep `need` m to the left, from f0 to f1 m ahead of the robotaxi"""
+    ch, sh = math.cos(hd), math.sin(hd)
+    items = [(c["x"], c["y"]) for c in traffic.cars] + [(sp[0], sp[1]) for _, sp in traffic.parked]
+    for (cx, cy) in items:
+        dx, dy = cx - x, cy - y
+        fx, ly = dx * ch + dy * sh, -dx * sh + dy * ch
+        if f0 - 3.0 < fx < f1 + 3.0 and 0.8 < ly < need + 2.4:      # (both half widths and 0.5 m between)
+            return True
+    return False
 
 
 def _start_free(pts, ahead=25.0):
@@ -2000,11 +2132,42 @@ def drive_city(ctx):
     traffic = None
     try:
         t_tr = time.time()
-        traffic = Traffic(roads, signals, np.random.default_rng(seed + 7919))   # its own dice: the robotaxi's start stays the same
+        traffic = Traffic(roads, signals, np.random.default_rng(seed + 7919),   # its own dice: the robotaxi's start stays the same
+                          n_drive=int(P.get("traffic_cars", 14) if P.get("traffic_cars") is not None else 14),
+                          n_park=int(P.get("parked_cars", 26) if P.get("parked_cars") is not None else 26))
         ctx.log("Traffic: %d cars driving round the robotaxi, %d parking spots along the kerbs (%d parked at a time near it), in %.1f s."
                 % (traffic.n_drive, len(traffic.spots), traffic.n_park, time.time() - t_tr))
     except Exception as e:
         ctx.log("Traffic: none (%s)." % e)
+    # ---- the cameras (rendered only when asked: "check" puts the ten pictures on a page every cam_check_s seconds)
+    cam_mode = str(P.get("cameras", "off") or "off").strip().lower()
+    rig, cam_ms, last_cam = None, [], -1e9
+    if cam_mode not in ("off", "none", "false", "0", ""):
+        try:
+            rig = CamRig(paths, int(P.get("cam_width", 480) or 480), int(P.get("cam_height", 270) or 270), log=ctx.log)
+            cam_hour = float(P.get("cam_hour", 15.5) if P.get("cam_hour") is not None else 15.5)
+            if cam_hour < 0:                                    # a random hour of daylight for each drive
+                cam_hour = float(np.random.default_rng(seed + 13).uniform(7.0, 18.5))
+            rig.hour(cam_hour)
+            ctx.log("Cameras: %s, the light of %02d:%02d." % (cam_mode, int(cam_hour), int(round((cam_hour % 1) * 60)) % 60))
+        except Exception as e:
+            ctx.log("Cameras: off (%s)." % e)
+            rig = None
+    # ---- the weather (the cameras' pictures and the lidar returns the student gets; the view is told on "env")
+    wx_mode = str(P.get("weather", "clear") or "clear").strip().lower()
+    if wx_mode not in WEATHER:
+        wx_mode = "clear"
+    wx_rng = np.random.default_rng(seed + 31)
+    if rig is not None:
+        rig.weather(wx_mode)
+    env_hour = [float(cam_hour) if rig is not None else float(P.get("cam_hour", 15.5) or 15.5)]
+    last_env = [-1e9]
+
+    def env_msg():
+        return {"weather": wx_mode, "hour": round(env_hour[0], 2), "traffic_cars": traffic.n_drive if traffic is not None else 0,
+                "parked_cars": traffic.n_park if traffic is not None else 0}
+    if wx_mode != "clear" or traffic is not None:
+        ctx.log("Environment: weather %s, %s cars driving, %s parked." % (wx_mode, env_msg()["traffic_cars"], env_msg()["parked_cars"]))
     big = [i for i, a in roads.adj.items() if len(a) >= 3]
     ctx.log("City: %d triangles; %d intersections, %d street segments, %d with traffic lights. Built in %.1f s."
             % (len(F), len(roads.nodes), nseg, len(signals.nodes), time.time() - t_build))
@@ -2124,6 +2287,7 @@ def drive_city(ctx):
     swerve_until = -1.0
     hard_until = -1.0
     last_pl, seen_block, bypass_end, block_since = None, None, -1.0, None
+    bypass_undo = None
     reversing, backed_for = None, None
     skid = 0.0
     on_kerb, last_hit_t, events = set(), -1e9, []
@@ -2152,6 +2316,55 @@ def drive_city(ctx):
         D.i_err = 0.0
         return True
 
+    # ---- the record (cameras = record): a training sample every rec_dt seconds, written in shards of samples
+    rec, pl_rec, v_prev_rec, rec_every = None, None, None, 10
+    if rig is not None and cam_mode == "record":
+        rec = Recorder(ctx, list(CAM_MOUNTS), per_shard=int(P.get("rec_per_shard", 200) or 200))
+        rec_every = max(perceive_every, int(round(float(P.get("rec_dt", 0.2) or 0.2) / car.dt / perceive_every)) * perceive_every)
+        ctx.log("Record: a sample every %.2f s (the ten cameras %d x %d, the lidars, the radars, the car's motion, the next turn; the teacher's commands)."
+                % (rec_every * car.dt, rig.W, rig.H))
+    # ---- driver = student: a trained network drives, from the car's sensors only (the cameras rendered as for the record,
+    # the lidar grid, the car's motion, the next turn); the teacher still works out what it would do, only to compare
+    stud, stud_hold, stud_every, stud_stats, sense_v = None, None, 10, {"decisions": 0, "steer_diff_deg": 0.0, "ms": 0.0, "kerbs": 0}, [None]
+    last_pv = last_lv = -1e9
+    if str(P.get("driver", "teacher") or "teacher").lower().startswith("student"):
+        sp_ = [str(f.path) for f in ctx.inputs.get("student", []) or []]
+        tsp = next((p_ for p_ in sp_ if p_.endswith("student_ts.pt")), None)
+        if tsp is None or rig is None:
+            raise RuntimeError("driver = student needs the trained student_ts.pt wired into Student, and cameras check or record")
+        import torch as _torch
+        sdev = _torch.device("cuda" if _torch.cuda.is_available() else "cpu")
+        stud = _torch.jit.load(tsp, map_location=sdev).eval()
+        sj = next((json.load(open(p_)) for p_ in sp_ if p_.endswith("student.json")), {})
+        hw = sj.get("img_hw")
+        if hw and (int(hw[0]) != rig.H or int(hw[1]) != rig.W):
+            raise RuntimeError("the student learnt from %d x %d pictures: set cam_width %d, cam_height %d" % (hw[1], hw[0], hw[1], hw[0]))
+        stud_names = sj.get("cams") or list(CAM_MOUNTS)
+        stud_bev = Recorder(ctx, stud_names)
+        stud_every = max(perceive_every, int(round(float(P.get("rec_dt", 0.2) or 0.2) / car.dt / perceive_every)) * perceive_every)
+        ctx.log("Driver: the student (%s, epoch %s), from the car's sensors only, a decision every %.2f s, on %s."
+                % (os.path.basename(tsp), sj.get("epoch", "?"), stud_every * car.dt, sdev))
+
+    def sense_now():
+        """what the car's own sensors give now: the ten pictures, the lidar points (with the other cars'), its motion, the
+        next turn"""
+        cpos, cR = cam_model_frame(d, yaw_off)
+        fr = rig.frames(cpos, cR, car.t, traffic, signals, roads)
+        pts = pl_rec
+        if traffic is not None:
+            tp_ = traffic.points(car.R_body(), d.xpos[car.cid].copy(), car.ground_at(x, y))
+            if tp_ is not None and len(tp_):
+                pts = tp_ if pts is None or not len(pts) else np.vstack([pts, tp_])
+        vb = car.R_body().T @ np.asarray(d.qvel[0:3], float)
+        dts = (car.t - sense_v[0][1]) if sense_v[0] is not None else 0.0
+        acc = (vb - sense_v[0][0]) / dts if dts > 1e-6 else np.zeros(3)
+        sense_v[0] = (vb, car.t)
+        st_ang = 0.5 * (float(d.qpos[car.qadr["steer_fl"]]) + float(d.qpos[car.qadr["steer_fr"]]))
+        nt = next((m_ for m_ in trip.turns if m_["s"] > s_car), None)
+        left_m = max(0.0, trip.L - s_car)
+        nav = [REC_TURN.get(nt["turn"], 0) if nt is not None else 3, (nt["s"] - s_car) if nt is not None else left_m, left_m]
+        ego = [float(v_est), float(d.qvel[5]), float(acc[0]), float(acc[1]), st_ang]
+        return fr, weather_lidar(pts, WEATHER[wx_mode], wx_rng), ego, nav
     while car.t < T_END:
         if live > 0:     # keep at most LEAD seconds ahead of the clock
             while car.t / live > time.time() - t_wall0[0] + LEAD:
@@ -2182,11 +2395,33 @@ def drive_city(ctx):
                     swerve_until = car.t + 1.4           # a test: the car veers toward the kerb on its right
                 elif c in ("reset", "reset the car"):
                     reset_req = True
+                elif c == "weather" and str(v).lower() in WEATHER:            # the test ground's settings, live
+                    wx_mode = str(v).lower()
+                    if rig is not None:
+                        rig.weather(wx_mode)
+                    ctx.log("t %.0f s: the weather is now %s." % (car.t, wx_mode)); last_env[0] = -1e9
+                elif c == "hour" and v is not None:
+                    env_hour[0] = float(v) % 24.0
+                    if rig is not None:
+                        rig.hour(env_hour[0])
+                    ctx.log("t %.0f s: the light of %02d:%02d." % (car.t, int(env_hour[0]), int(round(env_hour[0] % 1 * 60)) % 60)); last_env[0] = -1e9
+                elif c in ("traffic_cars", "parked_cars") and v is not None and traffic is not None:
+                    nv = max(0, min(80, int(round(float(v)))))
+                    if c == "traffic_cars":
+                        traffic.n_drive = nv
+                        if len(traffic.cars) > nv:                 # the farthest ones leave first
+                            traffic.cars = sorted(traffic.cars, key=lambda c_: math.hypot(c_["x"] - x, c_["y"] - y))[:nv]
+                    else:
+                        traffic.n_park, traffic.park_ctr = nv, None
+                    ctx.log("t %.0f s: %s now %d." % (car.t, "cars driving" if c == "traffic_cars" else "parked cars", nv)); last_env[0] = -1e9
                 elif c == "view_error":                  # a script of the 3D view failed: its message, for the log
                     txt = str(v)[:400]
                     if txt not in why_logged and len(why_logged) < 200:
                         why_logged.add(txt)
                         ctx.log("3D view script error: " + txt)
+        if car.t - last_env[0] >= 2.0:
+            last_env[0] = car.t
+            send(car.t, "env", env_msg())
         # stuck: not moved 1.5 m in 45 s (wedged against a post after a bump, or a lane blocked for good), and not
         # waiting at a red light or at a destination: put it back on the route, on the first clear place ahead, as the
         # Reset button does
@@ -2218,6 +2453,7 @@ def drive_city(ctx):
             xr, yr, hr, _ = route.at(float(s_r))
             car.place(float(xr), float(yr), float(hr))
             reversing, backed_for, seen_block, block_since, bypass_end = None, None, None, None, -1.0
+            bypass_undo = None
             hard_until, swerve_until = -1.0, -1.0
             on_kerb, last_hit_t, last_touch_t = set(), car.t, car.t
             ev = "the car was reset onto the route at (%.1f, %.1f)" % (xr, yr)
@@ -2239,6 +2475,8 @@ def drive_city(ctx):
             goal_req = None
         if k % perceive_every == 0:
             pl, radar = car.perception()
+            if rec is not None or stud is not None:
+                pl_rec = None if pl is None else np.array(pl, copy=True)
             if pl is not None and len(pl):
                 sel = (pl[:, 0] > front) & (pl[:, 0] < 70.0) & (np.abs(pl[:, 1]) < 18.0) & (pl[:, 2] > float(ds.get("min_obstacle_height_m", 0.3))) & (pl[:, 2] < 2.5)
                 pl = pl[sel]
@@ -2272,10 +2510,27 @@ def drive_city(ctx):
             if traffic is not None and live > 0 and car.t - last_traf >= 0.5 - 1e-6:     # twice a second: the view moves them smoothly between
                 last_traf = car.t
                 send(car.t, "traffic", traffic.message(car.t))
+        if rig is not None and cam_mode == "check" and k % 5 == 0 and car.t - last_cam >= float(P.get("cam_check_s", 15) or 15):
+            last_cam = car.t
+            try:
+                t_c = time.time()
+                cpos, cR = cam_model_frame(d, yaw_off)
+                fr = rig.frames(cpos, cR, car.t, traffic, signals, roads)
+                cam_ms.append((time.time() - t_c) * 1000.0)
+                lab = "t %.1f s   car %.1f, %.1f   heading %.0f deg   %.0f km/h   lights here: %s   %.0f ms for 10 cameras" % (
+                    car.t, x, y, math.degrees(hd) % 360, v_est * 3.6, light_note or "-", cam_ms[-1])
+                pg = CamRig.sheet(fr, lab)
+                pg.save(ctx.output("result", "cams_%06.1f.jpg" % car.t), quality=88)
+                if stud is None:
+                    cam_live(ctx, pg, "seed %d · t %.0f s · %.0f km/h · the teacher drives" % (seed, car.t, v_est * 3.6), car.t)
+            except Exception as e:
+                import traceback
+                ctx.log("Cameras stopped: %s\n%s" % (e, traceback.format_exc()[-1500:]))
+                rig = None
         # ---- something standing still in the lane (a block, a barrier, debris): the car stops before it, as it must; if
         # the thing stays where it is and the other lane is free beside it, the car goes round it slowly, the way a driver
         # would (a smooth sidestep into the opposite lane, then back), instead of waiting for ever
-        in_zone = any(z0 - 30.0 < s_car < z1 for z0, z1 in getattr(trip, "zones", []))
+        in_zone = any(zn[0] - 30.0 < s_car < zn[1] for zn in getattr(trip, "zones", []))
         if k % perceive_every == 0 and last_pl is not None and len(last_pl) and s_car > bypass_end and arrived_at is None and not in_zone:
             P_ = last_pl
             lane = P_[(np.abs(P_[:, 1]) < 1.5) & (P_[:, 0] > front) & (P_[:, 0] < front + 35.0)]
@@ -2298,17 +2553,35 @@ def drive_city(ctx):
                     need = y_left + 0.95 + 0.6
                     side = all_[(all_[:, 0] > front - 1.0) & (all_[:, 0] < x_far + 14.0) & (all_[:, 1] > y_left + 0.3) & (all_[:, 1] < y_left + 2.6)]
                     close = x_min - front < 7.5
+                    # (the teacher knows where the other cars are: one standing in the lane is a queue, never a block to go
+                    # round; and the oncoming lane must have no car from 12 m behind to 60 m past the thing, moving or not)
+                    # and never while it waits at a red light, nor for something in an intersection (what stands there is
+                    # mostly passing: a car turning, people crossing)
+                    car_ahead = oncoming = False
+                    if traffic is not None:
+                        for c_ in traffic.cars:
+                            rel = Rb_.T @ (np.array([c_["x"], c_["y"], pb_[2]]) - pb_)
+                            if abs(rel[0] - x_min - 2.2) < 3.5 and abs(rel[1]) < 2.2:
+                                car_ahead = True
+                        oncoming = _oncoming(traffic, x, y, hd, x_far + 20.0)
+                    junction = any((roads.nodes[i_][0] - wpos[0]) ** 2 + (roads.nodes[i_][1] - wpos[1]) ** 2 < 18.0 ** 2 for i_ in big) \
+                        and car.t - block_since < 12.0               # (one that stays there 12 s is not passing: go round it)
+                    at_red = light_note in ("red", "yellow")
+                    free = len(side) < 3 and not car_ahead and not oncoming and not junction and not at_red
+                    why_wait = ("a car standing in the lane" if car_ahead else "at a red light" if at_red else "it is in the intersection, maybe passing" if junction
+                                else "a car coming the other way" if oncoming else "the other lane is not free beside it")
                     tried_back = backed_for is not None and math.hypot(backed_for[0] - wpos[0], backed_for[1] - wpos[1]) < 2.0
-                    if need <= 4.4 and len(side) < 3 and close and not tried_back and reversing is None:
+                    if need <= 4.4 and free and close and not tried_back and reversing is None:
                         # too close to steer round it: back up a few metres first, as a driver would
                         reversing = {"x": x, "y": y, "t": car.t}
                         backed_for = (float(wpos[0]), float(wpos[1]))
                         ctx.log("t %.0f s at (%.1f, %.1f): the lane is blocked %.1f m ahead, too close to go round: backing up first." % (car.t, x, y, x_min - front))
                         send(car.t, "event", {"text": "backing up to go round something in the lane", "kind": "reverse"})
-                    elif need <= 4.4 and len(side) < 3 and reversing is None:
+                    elif need <= 4.4 and free and reversing is None:
                         s_o, s_f = s_car + x_min, s_car + x_far
                         s0 = max(s_car + 0.5, s_o - 18.0)
                         s_full = max(s0 + 4.0, s_o - 1.0)
+                        bypass_undo = {"pts": trip.pts, "s_o": s_o}
                         newpts = _bypass_route(route, s0, s_full, s_f + 1.5, s_f + 13.0, need)
                         trip.pts = newpts; trip.route = Route(newpts); route = trip.route
                         route.last = int(((route.xy[:-1] - np.array([x, y])) ** 2).sum(1).argmin())
@@ -2323,18 +2596,43 @@ def drive_city(ctx):
                         seen_block = None
                     elif car.t - block_since > 15.0 and car.t - wait_logged > 30.0:
                         wait_logged = car.t
-                        ctx.log("t %.0f s: the lane is blocked %.0f m ahead and the other lane is not free beside it: waiting." % (car.t, x_min - front))
+                        ctx.log("t %.0f s: the lane is blocked %.0f m ahead (%s): waiting." % (car.t, x_min - front, why_wait))
             else:
                 seen_block = None
+        # a sidestep under way, not yet past the thing: given up if a car now comes the other way (back into the lane; the
+        # car stops behind the thing and looks again)
+        if bypass_undo is not None and k % perceive_every == 0:
+            if s_car > bypass_undo["s_o"] + 1.0 or s_car > bypass_end:
+                bypass_undo = None
+            elif traffic is not None and _oncoming(traffic, x, y, hd, bypass_undo["s_o"] - s_car + 8.0):
+                trip.pts = bypass_undo["pts"]; trip.route = Route(trip.pts); route = trip.route
+                route.last = int(((route.xy[:-1] - np.array([x, y])) ** 2).sum(1).argmin())
+                s_car = route.nearest(x, y)
+                trip.L = float(route.s[-1])
+                bypass_end, bypass_undo, seen_block = -1.0, None, None
+                ctx.log("t %.0f s at (%.1f, %.1f): a car is coming the other way: the sidestep is given up, back into the lane." % (car.t, x, y))
+                send(car.t, "event", {"text": "sidestep given up: a car is coming the other way", "kind": "bypass"})
+                send(car.t, "site", site_msg()); last_site = car.t
         # ---- the traffic light ahead: a stop line not to pass on red (or on yellow when it can stop)
         light_note, virt = "", None
-        nxt = next((st for st in trip.stops if st["s"] - front > s_car - 0.5), None)
+        # (a stop counts as passed only once the car has gone over it on green, or on a yellow it could not stop for: one
+        # that crept a little past its line on red still waits there, it does not forget the light)
+        passed = trip.__dict__.setdefault("passed", set())
+        nxt = next((st for i_, st in enumerate(trip.stops) if i_ not in passed and st["s"] - front > s_car - 6.0), None)
         if nxt is not None:
             gap = nxt["s"] - s_car - front
             stt = signals.state(nxt["node"], car.t)
             if stt is not None and gap < 90.0:
                 col = stt[nxt["dir"]]
                 light_note = col
+                # over the painted line on red: a red light run (counted, for the student's scorecard)
+                i_n = trip.stops.index(nxt)
+                g_prev = trip.__dict__.setdefault("gap_prev", {}).get(i_n)
+                if g_prev is not None and g_prev >= -1.5 and gap < -1.5 and col == "red":
+                    stats["red_lights_run"] = stats.get("red_lights_run", 0) + 1
+                    ctx.log("t %.0f s: over the stop line on red at (%.1f, %.1f)." % (car.t, x, y))
+                    send(car.t, "event", {"text": "over the stop line on red", "kind": "red_light"})
+                trip.gap_prev[i_n] = gap
                 stop = col == "red"
                 if col == "yellow":
                     if nxt["node"] not in yellow_choice:
@@ -2345,15 +2643,50 @@ def drive_city(ctx):
                     stop = yellow_choice[nxt["node"]] == "stop"
                 elif col == "green":
                     yellow_choice.pop(nxt["node"], None)
-                if stop and gap > -0.5:
-                    virt = gap + stop_gap
+                if stop:
+                    virt = max(gap, 0.0) + stop_gap
+                elif gap < 0.0:
+                    passed.add(trip.stops.index(nxt))
+            elif gap < 0.0:
+                passed.add(trip.stops.index(nxt))
+        # a sidestep planned round a fixed thing in the lane (a road plate, a barrier) takes the other lane for a moment:
+        # while a car comes the other way the robotaxi waits before the sidestep starts, as at a red light
+        zone_hold = False
+        if traffic is not None:
+            for zn in getattr(trip, "zones", []):
+                gap_z = zn[0] - s_car - front
+                za = zn[2] if len(zn) > 2 else zn[0] + 16.0
+                need_z = zn[3] if len(zn) > 3 else 3.0
+                if -3.0 < gap_z < 35.0 and (_oncoming(traffic, x, y, hd, za - s_car + 10.0) or
+                                            _in_corridor(traffic, x, y, hd, gap_z + front - 2.0, zn[1] - s_car + 3.0, need_z)):
+                    vz = max(gap_z, 0.0) + stop_gap
+                    if virt is None or vz < virt:
+                        virt, zone_hold = vz, True
+                    break
+        # a left turn yields to the cars coming the other way: the robotaxi waits at the stop line while a car faces it in
+        # the oncoming lanes within reach (a car waiting at its own light counts: it gets the same green)
+        left_hold = False
+        if traffic is not None:
+            lt = next((m_ for m_ in trip.turns if m_["s"] > s_car - 2.0), None)
+            if lt is not None and lt["turn"] == "left":
+                st_ = next((st for st in trip.stops if st["node"] == lt["node"]), None)
+                gap_l = (st_["s"] - s_car - front) if st_ is not None else (lt["s"] - 14.0 - s_car - front)
+                if -1.5 < gap_l < 40.0:
+                    nxy = roads.nodes[lt["node"]]
+                    to_node = (nxy[0] - x) * math.cos(hd) + (nxy[1] - y) * math.sin(hd)
+                    if _oncoming(traffic, x, y, hd, to_node + 14.0, horizon=6.0):
+                        vl_ = max(gap_l, 0.0) + stop_gap
+                        if virt is None or vl_ < virt:
+                            virt, left_hold = vl_, True
         obs_lidar = D.obs
         if virt is not None and (D.obs is None or virt < D.obs):
             D.obs = virt
-        o = D.step(car.t, pose, v_est, route)
+        o = D.step(car.t, pose, v_est, _Ahead(route, 0.8 * v_est + 2.0))
         o["steer"] = _track_steer(route, x, y, hd, v_est)
         if virt is not None and D.obs == virt:
-            o["mode"] = "waiting at the red light" if v_est < 0.3 else "stopping for the light"
+            o["mode"] = ("waiting: a car is coming the other way" if zone_hold else
+                         "yielding before the left turn" if left_hold else
+                         "waiting at the red light" if v_est < 0.3 else "stopping for the light")
         elif o["mode"] == "drive" and light_note == "green" and nxt is not None and nxt["s"] - s_car < 40:
             o["mode"] = "drive · green light"
         D.obs = obs_lidar
@@ -2386,6 +2719,85 @@ def drive_city(ctx):
             o = dict(o, drive=0.0, brake=0.3)
         if car.t < hard_until:                           # the emergency stop test: full brakes, no drive
             o = dict(o, drive=0.0, brake=1.0, mode="emergency stop (test)")
+        if rec is not None and k % rec_every == 0:
+            try:
+                cpos, cR = cam_model_frame(d, yaw_off)
+                fr = rig.frames(cpos, cR, car.t, traffic, signals, roads)
+                pts = pl_rec
+                if traffic is not None:
+                    tp_ = traffic.points(car.R_body(), d.xpos[car.cid].copy(), car.ground_at(x, y))
+                    if tp_ is not None and len(tp_):
+                        pts = tp_ if pts is None or not len(pts) else np.vstack([pts, tp_])
+                vb = car.R_body().T @ np.asarray(d.qvel[0:3], float)
+                acc = (vb - v_prev_rec) / (rec_every * car.dt) if v_prev_rec is not None else np.zeros(3)
+                v_prev_rec = vb
+                st_ang = 0.5 * (float(d.qpos[car.qadr["steer_fl"]]) + float(d.qpos[car.qadr["steer_fr"]]))
+                nt = next((m_ for m_ in trip.turns if m_["s"] > s_car), None)
+                left_m = max(0.0, trip.L - s_car)
+                nav = [REC_TURN.get(nt["turn"], 0) if nt is not None else 3, (nt["s"] - s_car) if nt is not None else left_m, left_m]
+                ego = [float(v_est), float(d.qvel[5]), float(acc[0]), float(acc[1]), st_ang]
+                act = [float(o["drive"]), float(o["brake"]), float(o["steer"]), float(o.get("target_speed") or 0.0)]
+                aux = [REC_LIGHT.get(light_note, 0), float(virt) if virt is not None else -1.0,
+                       float(o["obstacle_m"]) if o.get("obstacle_m") is not None else -1.0]
+                flags = [int(car.t - last_car_hit < rec_every * car.dt + 1e-6), int(bool(on_kerb)), 0]
+                rec.add(car.t, fr, weather_lidar(pts, WEATHER[wx_mode], wx_rng), radar if k % perceive_every == 0 else None, ego, nav, act, aux, [x, y, hd], flags)
+                if car.t - last_cam >= 2.0:                # what is being recorded, live, every 2 s
+                    last_cam = car.t
+                    lab = ("t %.0f s   %.0f km/h   next: %s in %.0f m   light: %s   teacher: steer %+.1f deg, drive %.2f, brake %.2f, target %.0f km/h   (%d samples)"
+                           % (car.t, v_est * 3.6, ["straight", "left", "right", "arrive"][int(nav[0]) % 4], nav[1], light_note or "-",
+                              math.degrees(o["steer"]), o["drive"], o["brake"], (o.get("target_speed") or 0.0) * 3.6, rec.total + len(rec.rows)))
+                    cam_live(ctx, CamRig.sheet(fr, lab), "record · seed %d · t %.0f s" % (seed, car.t), car.t)
+            except Exception as e:
+                import traceback
+                ctx.log("Record stopped: %s\n%s" % (e, traceback.format_exc()[-1500:]))
+                rec = None
+        if stud is not None:
+            if k % stud_every == 0:
+                try:
+                    t_s = time.time()
+                    fr_s, pts_s, ego_s, nav_s = sense_now()
+                    cams_s = np.stack([fr_s[n_] for n_ in stud_names]).transpose(0, 3, 1, 2)[None]
+                    bev_s = stud_bev.bev(pts_s)
+                    with _torch.no_grad():
+                        outs_s = stud(_torch.as_tensor(cams_s, device=sdev), _torch.as_tensor(bev_s[None], device=sdev),
+                                      _torch.tensor([ego_s], dtype=_torch.float32, device=sdev), _torch.tensor([nav_s], dtype=_torch.float32, device=sdev))
+                    a_s = outs_s[0] if isinstance(outs_s, (tuple, list)) else outs_s
+                    stud_hold = a_s[0].float().cpu().numpy()
+                    if isinstance(outs_s, (tuple, list)) and len(outs_s) >= 3 and car.t - last_pv >= 1.0:
+                        last_pv = car.t                    # what the student makes of the world, live, every second
+                        try:
+                            lp = _torch.softmax(outs_s[1][0].float(), 0).cpu().numpy(); dz = outs_s[2][0].float().cpu().numpy()
+                            tch = [float(o["steer"]), float(o["drive"]), float(o["brake"]), float(o.get("target_speed") or 0.0)]
+                            pg_ = student_view(bev_s, stud_hold, lp, dz, tch, REC_LIGHT.get(light_note, 0),
+                                               float(virt) if virt is not None else -1.0,
+                                               float(o["obstacle_m"]) if o.get("obstacle_m") is not None else -1.0,
+                                               v_est, nav_s, "seed %d · t %.0f s · %s" % (seed, car.t, wx_mode))
+                            ctx.telemetry("perception", {"image": cam_live_picture(pg_), "label": "what the student perceives · t %.0f s" % car.t, "t": round(car.t, 1)})
+                            ctx.telemetry("score", {"t": round(car.t, 1), "km": round(odo / 1000.0, 3), "car_hits": stats.get("car_hits", 0),
+                                                    "red_lights_run": stats.get("red_lights_run", 0), "kerb_touches": stud_stats.get("kerbs", 0),
+                                                    "steer_diff_deg": round(abs(math.degrees(float(stud_hold[0]) - float(o["steer"]))), 2),
+                                                    "kmh": round(v_est * 3.6, 1), "teacher_target_kmh": round(tch[3] * 3.6, 1),
+                                                    "student_target_kmh": round(float(stud_hold[3]) * 3.6, 1)})
+                        except Exception as e_:
+                            if "pv" not in why_logged:
+                                why_logged.add("pv"); ctx.log("Student view not sent: %s" % e_)
+                    if car.t - last_lv >= 1.0:             # what the student sees and does, live, every second
+                        last_lv = car.t
+                        lab = ("t %.0f s   %.0f km/h   next: %s in %.0f m\nstudent: steer %+.1f deg, drive %.2f, brake %.2f, target %.0f km/h\nteacher would: steer %+.1f deg, drive %.2f, brake %.2f"
+                               % (car.t, v_est * 3.6, ["straight", "left", "right", "arrive"][int(nav_s[0]) % 4], nav_s[1],
+                                  math.degrees(float(stud_hold[0])), float(stud_hold[1]), float(stud_hold[2]), float(stud_hold[3]) * 3.6,
+                                  math.degrees(o["steer"]), o["drive"], o["brake"]))
+                        cam_live(ctx, CamRig.sheet(fr_s, lab), "the student drives · seed %d · t %.0f s" % (seed, car.t), car.t)
+                    stud_stats["decisions"] += 1
+                    stud_stats["steer_diff_deg"] += abs(math.degrees(float(stud_hold[0]) - float(o["steer"])))
+                    stud_stats["ms"] += (time.time() - t_s) * 1000.0
+                except Exception as e:
+                    import traceback
+                    ctx.log("Student stopped: %s\n%s" % (e, traceback.format_exc()[-1500:]))
+                    stud, stud_hold = None, None
+            if stud_hold is not None:
+                o = dict(o, steer=float(stud_hold[0]), drive=float(stud_hold[1]), brake=float(stud_hold[2]),
+                         target_speed=float(stud_hold[3]), mode="the student drives")
         s = car.step(o["drive"], o["brake"], o["steer"])
         # the tyres' slip, for their squeal: each wheel's rolling speed against the car's speed over the ground along it,
         # and the car's sideways slide; 0 while the tyres grip, toward 1 when they skid
@@ -2404,6 +2816,8 @@ def drive_city(ctx):
             tyres, body = car.contacts()
             g0 = car.ground_at(float(d.qpos[0]), float(d.qpos[1]))
             up = {w for w, z in tyres.items() if z > 0.07}
+            if stud is not None and up - on_kerb and not on_kerb:
+                stud_stats["kerbs"] += 1
             for w in up - on_kerb:
                 ev = "%s wheel up the kerb at %.0f km/h" % ({"fl": "front left", "fr": "front right", "rl": "rear left", "rr": "rear right"}[w], abs(v_est) * 3.6)
                 events.append((car.t, ev)); send(car.t, "event", {"text": ev, "kind": "kerb_up", "v": round(abs(v_est), 2)})
@@ -2423,6 +2837,7 @@ def drive_city(ctx):
                 last_car_touch = car.t
             if carb and fresh_c and Fc > 250 and car.t - last_car_hit > 1.0:
                 last_car_hit = car.t
+                stats["car_hits"] = stats.get("car_hits", 0) + 1
                 bx, by, bz, _, _ = max(carb, key=lambda b_: b_[3])
                 ev = "the robotaxi and another car collided at (%.1f, %.1f): %.1f kN at %.0f km/h" % (bx, by, Fc / 1000, abs(v_est) * 3.6)
                 events.append((car.t, ev)); send(car.t, "event", {"text": ev, "kind": "car_hit", "kn": round(Fc / 1000, 1), "v": round(abs(v_est), 2)})
@@ -2504,7 +2919,7 @@ def drive_city(ctx):
             send(car.t, "car", {"pos": [round(xn, 3), round(yn, 3), round(float(d.qpos[2]), 4)], "quat": [round(x_, 5), round(y_, 5), round(z_, 5), round(w_, 5)],
                                 **parts, "steer_l": round(math.degrees(float(d.qpos[car.qadr["steer_fl"]])), 2),
                                 "steer_r": round(math.degrees(float(d.qpos[car.qadr["steer_fr"]])), 2), "blink": blink, "skid": round(skid, 2),
-                                "kmh": round(s["speed"] * 3.6, 1), "limit": round(float(route.at(s_car)[3]) * 3.6, 0) if arrived_at is None else 40,
+                                "kmh": round(s["speed"] * 3.6, 1), "limit": round(SPEED_LIMIT * 3.6), "advised": round(float(route.at(s_car)[3]) * 3.6, 0) if arrived_at is None else 0,
                                 "target": round(o["target_speed"] * 3.6, 1), "mode": o["mode"], "light": light_note,
                                 "brake": 1 if (o["brake"] > 0.02 or o["drive"] < -0.02) else 0,
                                 "gear": "R" if reversing is not None else "P" if (arrived_at is not None and v_est < 0.1) or car.t < 1.5 else "D",
@@ -2567,10 +2982,647 @@ def drive_city(ctx):
     rep = dict(stats, time_s=round(car.t, 1), driven_m=round(odo, 1), rides=trips, energy_used_wh=round(E, 1),
                wh_per_km=round(E / max(odo / 1000, 1e-6), 1), closest_lidar_obstacle_in_path_m=round(min_obs, 1) if min_obs < 1e8 else None,
                city={"triangles": int(len(F)), "intersections": len(roads.nodes), "segments": nseg})
+    if stud_stats["decisions"]:
+        n_ = stud_stats["decisions"]
+        rep["student"] = {"decisions": n_, "mean_steer_difference_from_teacher_deg": round(stud_stats["steer_diff_deg"] / n_, 2),
+                          "ms_per_decision": round(stud_stats["ms"] / n_, 1), "car_hits": stats.get("car_hits", 0),
+                          "red_lights_run": stats.get("red_lights_run", 0), "driven_m": round(odo, 1), "rides_finished": stats["rides_finished"]}
+        ctx.log("Student: %s" % json.dumps(rep["student"]))
+    if rec is not None:
+        rec.flush()
+        ctx.write_json("result", "dataset.json", rec.meta({"seed": seed, "hour": round(cam_hour, 2), "sample_dt_s": rec_every * car.dt,
+                                                             "camera_px": [rig.W, rig.H], "driven_m": round(odo, 1), "time_s": round(car.t, 1)}))
+        ctx.log("Record: %d samples in %d shards (%.0f MB of camera pictures)." % (rec.total, rec.shards, rec.bytes / 1e6))
+    if cam_ms:
+        rep["cameras_ms_per_10"] = round(float(sum(cam_ms) / len(cam_ms)), 1)
+        ctx.log("Cameras: %d moments rendered, %.0f ms for the ten cameras on average (first %.0f ms)." % (len(cam_ms), rep["cameras_ms_per_10"], cam_ms[0]))
     ctx.write_json("result", "report.json", rep)
     ctx.log("Drive: %.1f km in %.0f min, %d rides (%d finished), %d stops at red lights, %.0f Wh/km."
             % (odo / 1000, car.t / 60, trips, stats["rides_finished"], stats["stops_at_red_lights"], rep["wh_per_km"]))
     return rep
+
+
+# ── The cameras: what the robotaxi's ten cameras see, rendered on the worker's GPU (OpenGL, moderngl) ─────────────────
+#
+# The city pieces (as load_meshes places them), the other cars (their own 3D models, where the traffic puts them) and the
+# traffic signals (pole, arm and head over the right lane at each corner, the lit lamp in the colour the light shows), with
+# the sun and sky of the hour. Each camera sits where the scene file mounts it on the car, moved with the car's body
+# (its pitch and roll too). Only for the cameras: nothing here is told to the driver.
+# the weather, as the cameras and the lidars feel it (the same names as the 3D view's Weather control):
+#   cloud: the sky's cover (dims the sun); haze: the pictures' haze (1/m; fog closes it to ~90 m); rain: streaks in the
+#   pictures; fog: the sky's grey; lidar_keep: the share of returns that come back; lidar_m: how far the lidars still see
+#   (rain and fog scatter the laser); clutter: spurious returns close to the car (raindrops), per sweep
+WEATHER = {
+    "clear":   {"cloud": 0.15, "haze": 0.0012, "rain": 0.0, "fog": 0.0, "lidar_keep": 1.00, "lidar_m": 200.0, "clutter": 0},
+    "cloudy":  {"cloud": 0.75, "haze": 0.0020, "rain": 0.0, "fog": 0.0, "lidar_keep": 1.00, "lidar_m": 200.0, "clutter": 0},
+    "drizzle": {"cloud": 0.88, "haze": 0.0050, "rain": 0.3, "fog": 0.15, "lidar_keep": 0.93, "lidar_m": 120.0, "clutter": 15},
+    "rain":    {"cloud": 0.97, "haze": 0.0080, "rain": 0.85, "fog": 0.0, "lidar_keep": 0.80, "lidar_m": 80.0, "clutter": 60},
+    "fog":     {"cloud": 0.92, "haze": 0.0350, "rain": 0.0, "fog": 1.0, "lidar_keep": 0.85, "lidar_m": 45.0, "clutter": 25},
+}
+
+
+def weather_lidar(pts, wx, rng):
+    """the lidar points (car frame, x ahead) as the weather lets them through: a share lost, none past what the laser
+    still reaches, and spurious returns from raindrops and fog close to the car"""
+    import numpy as np
+    if pts is None or wx is None or (wx["lidar_keep"] >= 1.0 and wx["clutter"] == 0):
+        return pts
+    P = np.asarray(pts, np.float32)
+    if len(P):
+        d = np.hypot(P[:, 0], P[:, 1])
+        keep = (rng.random(len(P)) < wx["lidar_keep"]) & (d < wx["lidar_m"] * (0.8 + 0.4 * rng.random(len(P))))
+        P = P[keep]
+    n = int(wx["clutter"])
+    if n:
+        a, r = rng.uniform(-math.pi, math.pi, n), rng.uniform(1.5, 9.0, n)
+        C = np.c_[r * np.cos(a), r * np.sin(a), rng.uniform(-0.3, 1.8, n)].astype(np.float32)
+        P = np.vstack([P, C]) if len(P) else C
+    return P
+
+
+CAM_MOUNTS = {   # position and look in the car model's frame (x left, y back, z up; its front is -y), up, vertical fov (deg)
+    "cam narrow": ([0.0, -0.57, 1.6958], [-0.0, -0.9998, -0.02], [0.0, -0.02, 0.9998], 12.7),
+    "cam front": ([0.24, -0.57, 1.6952], [-0.0, -0.9996, -0.03], [0.0, -0.03, 0.9996], 27.1),
+    "cam wide": ([-0.24, -0.57, 1.6952], [-0.0, -0.9996, -0.03], [0.0, -0.03, 0.9996], 71.6),
+    "cam left": ([0.6111, -0.5083, 1.6952], [0.7687, -0.6389, -0.0299], [0.023, -0.0191, 0.9996], 52.8),
+    "cam right": ([-0.6111, -0.5083, 1.6952], [-0.7687, -0.6389, -0.0299], [-0.023, -0.0191, 0.9996], 52.8),
+    "cam left back": ([0.5888, 0.1708, 1.591], [0.796, 0.597, -0.0995], [0.0796, 0.0597, 0.995], 52.8),
+    "cam right back": ([-0.5888, 0.1708, 1.591], [-0.796, 0.597, -0.0995], [-0.0796, 0.0597, 0.995], 52.8),
+    "cam rear": ([0.22, 1.0847, 1.676], [0.0, 0.995, -0.0995], [0.0, 0.0995, 0.995], 27.1),
+    "bumper L": ([0.3089, -2.404, 0.5941], [0.1476, -0.9841, -0.0984], [0.0, 0.0, 1.0], 114.5),
+    "bumper R": ([-0.3089, -2.404, 0.5941], [-0.1476, -0.9841, -0.0984], [0.0, 0.0, 1.0], 114.5),
+}
+# the other cars' models (the same four the 3D view draws), and the turn that puts each one's nose along its heading:
+# the Golf and the Jetta have their nose along glTF -z, the Carnival along -x, the X7 along +z
+CAM_CAR_FILES = ["vw_golf_gti", "vw_jetta_gli", "kia_carnival", "bmw_x7"]
+CAM_CAR_YAW = [-math.pi / 2, -math.pi / 2, math.pi, math.pi / 2]
+# the four signals of an intersection, as the 3D view draws them: corner x, y; head x, y; the way the head faces; its way
+CAM_SIG_WAYS = [(8.6, 8.6, 1.85, 8.9, -math.pi / 2, "ns"), (-8.6, -8.6, -1.85, -8.9, math.pi / 2, "ns"),
+                (8.6, -8.6, 8.9, -1.85, math.pi, "ew"), (-8.6, 8.6, -8.9, 1.85, 0.0, "ew")]
+CAM_LAMP = {"r": ((1.0, 0.16, 0.10), 0.34), "y": ((1.0, 0.70, 0.0), 0.0), "g": ((0.10, 1.0, 0.42), -0.34)}
+
+_CAM_VS = """
+#version 330
+uniform mat4 uVP; uniform mat4 uM; uniform mat3 uN;
+in vec3 aP; in vec3 aN; in vec2 aT;
+out vec3 vW; out vec3 vN; out vec2 vT;
+void main(){ vec4 w = uM * vec4(aP, 1.0); vW = w.xyz; vN = uN * aN; vT = aT; gl_Position = uVP * w; }
+"""
+_CAM_FS = """
+#version 330
+uniform sampler2D uTex; uniform bool uHasTex; uniform vec4 uColor; uniform float uEmit;
+uniform vec3 uSun; uniform vec3 uSunC; uniform vec3 uAmb; uniform vec3 uSky; uniform vec3 uEye; uniform float uHaze;
+in vec3 vW; in vec3 vN; in vec2 vT;
+out vec4 o;
+void main(){
+  vec4 c = uColor;
+  if (uHasTex) c *= texture(uTex, vT);
+  if (c.a < 0.5) discard;
+  vec3 n = normalize(vN);
+  if (dot(n, uEye - vW) < 0.0) n = -n;               // single-sided faces seen from either side
+  vec3 lin = pow(c.rgb, vec3(2.2));
+  float hemi = 0.6 + 0.4 * n.z;
+  vec3 col = lin * (uAmb * hemi + uSunC * max(dot(n, uSun), 0.0)) + lin * uEmit;
+  float f = 1.0 - exp(-length(uEye - vW) * uHaze);
+  col = mix(col, pow(uSky, vec3(2.2)), clamp(f, 0.0, 1.0));
+  o = vec4(pow(col, vec3(1.0 / 2.2)), 1.0);
+}
+"""
+
+
+def _cam_up_matrix():
+    import numpy as np
+    return np.array([[1, 0, 0, 0], [0, 0, -1, 0], [0, 1, 0, 0], [0, 0, 0, 1]], float)    # glTF (x, y, z) -> (x, -z, y)
+
+
+def _cam_tile_matrix(X, Y, Z, ang):
+    import numpy as np
+    c, s = math.cos(math.radians(ang)), math.sin(math.radians(ang))
+    return np.array([[c, -s, 0, X], [s, c, 0, Y], [0, 0, 1, Z], [0, 0, 0, 1]], float) @ _cam_up_matrix()
+
+
+def _cam_materials(path, texture_max=512):
+    """a glb merged per material: {name: {V, N, UV|None, F, tex RGBA|None, color}} in its own glTF frame"""
+    import numpy as np
+    import trimesh
+    sc = trimesh.load(path, force="scene")
+    acc = {}
+    for node in sc.graph.nodes_geometry:
+        T, gname = sc.graph[node]
+        g = sc.geometry[gname]
+        if not hasattr(g, "faces") or len(g.faces) == 0:
+            continue
+        vis = g.visual
+        mat = getattr(vis, "material", None)
+        name = getattr(mat, "name", None) or "material_%d" % id(mat)
+        e = acc.get(name)
+        if e is None:
+            tex, color = None, [0.8, 0.8, 0.8, 1.0]
+            im = getattr(mat, "baseColorTexture", None)
+            if im is None:
+                im = getattr(mat, "image", None)
+            if im is not None and hasattr(im, "size"):
+                im = im.convert("RGBA")
+                if max(im.size) > texture_max:
+                    k = texture_max / float(max(im.size))
+                    im = im.resize((max(1, int(im.size[0] * k)), max(1, int(im.size[1] * k))))
+                tex = np.ascontiguousarray(np.asarray(im, np.uint8))
+            f = getattr(mat, "baseColorFactor", None)
+            if f is None:
+                f = getattr(mat, "diffuse", None)
+            if f is not None:
+                f = np.asarray(f, float).ravel()
+                if f.max() > 1.0:
+                    f = f / 255.0
+                color = [float(f[0]), float(f[1]), float(f[2]), float(f[3]) if len(f) > 3 else 1.0]
+            e = acc[name] = {"V": [], "N": [], "F": [], "UV": [], "tex": tex, "color": color, "n": 0, "has_uv": True}
+        v = trimesh.transformations.transform_points(g.vertices, T)
+        R = np.asarray(T, float)[:3, :3]
+        nrm = np.asarray(g.vertex_normals, float) @ np.linalg.inv(R).T
+        nrm /= np.maximum(np.linalg.norm(nrm, axis=1, keepdims=True), 1e-9)
+        uv = getattr(vis, "uv", None)
+        if uv is None or len(uv) != len(v):
+            e["has_uv"] = False
+            uv = np.zeros((len(v), 2))
+        e["V"].append(v.astype(np.float32)); e["N"].append(nrm.astype(np.float32))
+        e["F"].append(g.faces.astype(np.int64) + e["n"]); e["UV"].append(np.asarray(uv, np.float32))
+        e["n"] += len(v)
+    out = {}
+    for name, e in acc.items():
+        out[name] = {"V": np.vstack(e["V"]), "N": np.vstack(e["N"]), "F": np.vstack(e["F"]).astype(np.uint32),
+                     "UV": np.vstack(e["UV"]) if e["has_uv"] else None, "tex": e["tex"], "color": e["color"]}
+    return out
+
+
+def _cam_look_at(eye, target, up):
+    import numpy as np
+    f = target - eye; f = f / np.linalg.norm(f)
+    s = np.cross(f, up); s = s / np.linalg.norm(s)
+    u = np.cross(s, f)
+    M = np.eye(4)
+    M[0, :3], M[1, :3], M[2, :3] = s, u, -f
+    M[:3, 3] = -M[:3, :3] @ eye
+    return M
+
+
+def _cam_perspective(fov_v, aspect, near, far):
+    import numpy as np
+    t = 1.0 / math.tan(math.radians(fov_v) / 2.0)
+    M = np.zeros((4, 4))
+    M[0, 0], M[1, 1] = t / aspect, t
+    M[2, 2], M[2, 3] = (far + near) / (near - far), 2 * far * near / (near - far)
+    M[3, 2] = -1.0
+    return M
+
+
+def _quat_R(q):
+    """rotation matrix of a quaternion (w, x, y, z)"""
+    import numpy as np
+    w, x, y, z = q
+    return np.array([[1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)],
+                     [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)],
+                     [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)]])
+
+
+class CamRig:
+    """the robotaxi's cameras on the GPU. frames(...) renders them all for one moment: {name: (H, W, 3) uint8}"""
+
+    def __init__(self, paths, width=480, height=270, texture_max=512, log=print, samples=4):
+        import os
+        import numpy as np
+        import moderngl
+        self.np, self.log = np, log
+        self.W, self.H = int(width), int(height)
+        self.gl = None
+        for kw in ({}, {"backend": "egl"}):
+            try:
+                self.gl = moderngl.create_standalone_context(require=330, **kw)
+                break
+            except Exception as e:
+                log("Cameras: no OpenGL context %s (%s)" % (kw or "", e))
+        if self.gl is None:
+            raise RuntimeError("no OpenGL 3.3 on this worker")
+        gl = self.gl
+        log("Cameras: OpenGL %s on %s" % (gl.info.get("GL_VERSION"), gl.info.get("GL_RENDERER")))
+        self.prog = gl.program(vertex_shader=_CAM_VS, fragment_shader=_CAM_FS)
+        self.samples = int(samples)
+        self.fbo_ms = gl.framebuffer(gl.renderbuffer((self.W, self.H), 4, samples=self.samples),
+                                     gl.depth_renderbuffer((self.W, self.H), samples=self.samples)) if self.samples > 1 else None
+        self.fbo = gl.framebuffer(gl.renderbuffer((self.W, self.H), 4), gl.depth_renderbuffer((self.W, self.H)))
+        self.white = gl.texture((1, 1), 4, bytes([255, 255, 255, 255]))
+        self.static, self.models, self._box_vao = [], {}, None
+        t0 = time.time()
+        uploaded = {}
+        for (name, X, Y, Z, ang) in TILES:
+            p = sorted((q for q in paths if os.path.basename(q).startswith(name) and q.lower().endswith(".glb")), key=lambda q: (".preview." in q.lower(), q))
+            if not p:
+                continue
+            if name not in uploaded:
+                uploaded[name] = [self._upload(m) for m in _cam_retry(_cam_materials, p[0], texture_max).values()]
+            M = _cam_tile_matrix(X, Y, Z, ang)
+            Nm = np.linalg.inv(M[:3, :3]).T
+            self.static += [(vao, tex, col, M, Nm) for vao, tex, col in uploaded[name]]
+        for i, nm in enumerate(CAM_CAR_FILES):
+            p = sorted((q for q in paths if os.path.basename(q).startswith(nm) and q.lower().endswith(".glb")), key=lambda q: (".preview." in q.lower(), q))
+            if p:
+                self.models[i] = [self._upload(m) for m in _cam_retry(_cam_materials, p[0], 256).values()]
+        log("Cameras: the city (%d drawings) and %d of 4 car models on the GPU in %.1f s; %d x %d pixels a camera."
+            % (len(self.static), len(self.models), time.time() - t0, self.W, self.H, ))
+        self.hour(15.5)
+
+    def _upload(self, m):
+        np, gl = self.np, self.gl
+        uv = m["UV"] if m["UV"] is not None else np.zeros((len(m["V"]), 2), np.float32)
+        uv = uv.copy(); uv[:, 1] = 1.0 - uv[:, 1]                 # the pieces' textures are stored upside down for GL
+        data = np.hstack([m["V"], m["N"], uv]).astype(np.float32)
+        vao = gl.vertex_array(self.prog, [(gl.buffer(data.tobytes()), "3f 3f 2f", "aP", "aN", "aT")],
+                              gl.buffer(m["F"].astype(np.uint32).tobytes()), index_element_size=4)
+        tex = None
+        if m["tex"] is not None and m["UV"] is not None:
+            t = m["tex"]
+            tex = gl.texture((t.shape[1], t.shape[0]), 4, np.ascontiguousarray(t).tobytes())
+            tex.build_mipmaps(); tex.anisotropy = 4.0
+        return vao, tex, list(m["color"])
+
+    def weather(self, mode):
+        """the weather in the pictures: clouds dim the sun and grey the sky, rain and fog close the haze in, rain falls in
+        streaks (the same table as the lidar's: WEATHER)"""
+        self.wx = WEATHER.get(str(mode).lower(), WEATHER["clear"])
+        self.hour(getattr(self, "_h", 15.5))
+
+    def _rain(self, img):
+        """rain on a picture: a little less contrast and light, and bright streaks slanting with the wind"""
+        np = self.np
+        r = self.wx["rain"]
+        if r <= 0:
+            return img
+        rng = getattr(self, "_rrng", None)
+        if rng is None:
+            rng = self._rrng = np.random.default_rng(5)
+        H, W = img.shape[:2]
+        f = img.astype(np.int16)
+        f = (f - 128) * (1.0 - 0.25 * r) + 128 - 18 * r
+        n = int(W * H * 0.004 * r)
+        if n:
+            xs, ys = rng.integers(0, W, n), rng.integers(0, H, n)
+            ln = rng.integers(3, 9, n)
+            for k in range(int(ln.max())):
+                ok = k < ln
+                yy, xx = np.clip(ys[ok] + k, 0, H - 1), np.clip(xs[ok] + k // 3, 0, W - 1)
+                f[yy, xx] = f[yy, xx] * 0.55 + 200 * 0.45
+        return np.clip(f, 0, 255).astype(np.uint8)
+
+    def hour(self, h, cloud=None):
+        """the sun and sky of an hour of the day (0-24), roughly a spring day in New York, under the weather"""
+        np = self.np
+        self._h = float(h)
+        wx = getattr(self, "wx", None) or WEATHER["clear"]
+        cloud = wx["cloud"] if cloud is None else cloud
+        el = math.radians(62.0 * math.sin(math.pi * (h - 6.0) / 12.0))         # up at 6, highest at noon, down at 18
+        az = math.pi / 2 - math.pi * (h - 6.0) / 12.0                           # from the east, by the south, to the west
+        to_sun = np.array([math.cos(el) * math.cos(az - math.pi / 2), math.cos(el) * math.sin(az - math.pi / 2), math.sin(el)])
+        day = max(0.0, min(1.0, (math.degrees(el) + 4.0) / 14.0))
+        low = max(0.0, 1.0 - abs(math.degrees(el) - 3.0) / 12.0) * day         # the warm light near sunrise and sunset
+        sky_d, sky_n, sky_l = np.array([0.62, 0.72, 0.85]), np.array([0.05, 0.06, 0.10]), np.array([0.85, 0.62, 0.45])
+        sky = sky_n + (sky_d - sky_n) * day
+        sky = sky + (sky_l - sky) * 0.5 * low
+        sun_c = np.array([1.0, 0.96, 0.9]) * day * (1.0 - 0.7 * cloud)
+        sun_c = sun_c + (np.array([1.0, 0.62, 0.35]) * day - sun_c) * low
+        amb = np.array([0.42, 0.46, 0.52]) * (0.12 + 0.88 * day) * (1.0 + 0.3 * cloud)
+        grey = np.array([0.66, 0.68, 0.70]) * (0.12 + 0.88 * day)
+        sky = sky + (grey - sky) * min(1.0, 0.8 * cloud + 0.6 * wx["fog"])     # an overcast or foggy sky is grey
+        self.sun, self.sun_c, self.sky, self.amb, self.haze = to_sun / np.linalg.norm(to_sun), sun_c, sky, amb, wx["haze"]
+
+    def _box(self):
+        if self._box_vao is None:
+            np, gl = self.np, self.gl
+            import trimesh
+            b = trimesh.creation.box((1, 1, 1))
+            V = np.asarray(b.vertices, np.float32)[b.faces].reshape(-1, 3)
+            N = np.repeat(np.asarray(b.face_normals, np.float32), 3, axis=0)
+            data = np.hstack([V, N, np.zeros((len(V), 2), np.float32)]).astype(np.float32)
+            self._box_vao = gl.vertex_array(self.prog, [(gl.buffer(data.tobytes()), "3f 3f 2f", "aP", "aN", "aT")])
+        return self._box_vao
+
+    def world(self, x, y, t, traffic=None, signals=None, roads=None, near=160.0):
+        """what moves, for this moment: the other cars (model instances) and the signals' boxes"""
+        np = self.np
+        cars, boxes = [], []
+        if traffic is not None:
+            items = [(c["x"], c["y"], c["yaw"], c["m"]) for c in traffic.cars] + \
+                    [(sp[0], sp[1], sp[2], k % TRAFFIC_MODELS) for k, sp in traffic.parked]
+            for (cx, cy, cyaw, m) in items:
+                if (cx - x) ** 2 + (cy - y) ** 2 < 110.0 ** 2 and m in self.models:
+                    a = cyaw + CAM_CAR_YAW[m]
+                    c_, s_ = math.cos(a), math.sin(a)
+                    M = np.array([[c_, -s_, 0, cx], [s_, c_, 0, cy], [0, 0, 1, 0.0], [0, 0, 0, 1]]) @ _cam_up_matrix()
+                    cars.append((m, M, np.linalg.inv(M[:3, :3]).T))
+        if signals is not None and roads is not None:
+            dark, pole = (0.11, 0.115, 0.125), (0.23, 0.24, 0.26)
+            for i in signals.nodes:
+                nx, ny = roads.nodes[i]
+                if (nx - x) ** 2 + (ny - y) ** 2 > near ** 2:
+                    continue
+                st = signals.state(i, t) or {}
+                for (px, py, hx, hy, face, way) in CAM_SIG_WAYS:
+                    boxes.append(((nx + px, ny + py, 0.15 + 3.1), (0.24, 0.24, 6.2), 0.0, pole, 0.0))
+                    L = math.hypot(hx - px, hy - py)
+                    boxes.append(((nx + (px + hx) / 2, ny + (py + hy) / 2, 0.15 + 5.9), (L, 0.15, 0.15), math.atan2(hy - py, hx - px), pole, 0.0))
+                    boxes.append(((nx + hx, ny + hy, 0.15 + 5.25), (0.36, 0.34, 1.08), face, dark, 0.0))
+                    lit = (st.get(way) or "r")[0]
+                    fx, fy = math.cos(face), math.sin(face)
+                    for k_, (col, dz) in CAM_LAMP.items():
+                        on = k_ == lit
+                        boxes.append(((nx + hx + fx * 0.19, ny + hy + fy * 0.19, 0.15 + 5.25 + dz), (0.06, 0.22, 0.22), face,
+                                      col if on else (0.14, 0.14, 0.14), 6.0 if on else 0.0))
+        return cars, boxes
+
+    def render(self, eye, look, up, fov, cars=(), boxes=(), near=0.1, far=1500.0):
+        np, gl, p = self.np, self.gl, self.prog
+        VP = _cam_perspective(fov, self.W / float(self.H), near, far) @ _cam_look_at(eye, eye + look, up)
+        (self.fbo_ms or self.fbo).use()
+        gl.enable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE)
+        gl.clear(*self.sky, 1.0)
+        p["uVP"].write(VP.T.astype("f4").tobytes())
+        p["uSun"].value = tuple(self.sun); p["uSunC"].value = tuple(self.sun_c); p["uAmb"].value = tuple(self.amb)
+        p["uSky"].value = tuple(self.sky); p["uEye"].value = tuple(eye); p["uHaze"].value = float(self.haze)
+        p["uTex"].value = 0; p["uEmit"].value = 0.0
+
+        def draw(lst, M, Nm):
+            p["uM"].write(M.T.astype("f4").tobytes()); p["uN"].write(Nm.T.astype("f4").tobytes())
+            for vao, tex, color in lst:
+                p["uHasTex"].value = tex is not None
+                (tex or self.white).use(0)
+                p["uColor"].value = tuple(color)
+                vao.render()
+        last = None
+        for vao, tex, color, M, Nm in self.static:
+            if M is not last:
+                p["uM"].write(M.T.astype("f4").tobytes()); p["uN"].write(Nm.T.astype("f4").tobytes()); last = M
+            p["uHasTex"].value = tex is not None
+            (tex or self.white).use(0)
+            p["uColor"].value = tuple(color)
+            vao.render()
+        fwd = look / np.linalg.norm(look)
+        for m, M, Nm in cars:
+            rel = M[:3, 3] - eye
+            if rel @ fwd < -6.0 and fov < 100:            # well behind this camera
+                continue
+            draw(self.models[m], M, Nm)
+        if boxes:
+            vao = self._box(); p["uHasTex"].value = False; self.white.use(0)
+            for (c, s, yaw, color, emit) in boxes:
+                cy, sy = math.cos(yaw), math.sin(yaw)
+                R = np.array([[cy, -sy, 0], [sy, cy, 0], [0, 0, 1.0]])
+                M = np.eye(4); M[:3, :3] = R @ np.diag(s); M[:3, 3] = c
+                p["uM"].write(M.T.astype("f4").tobytes()); p["uN"].write(R.T.astype("f4").tobytes())
+                p["uColor"].value = (color[0], color[1], color[2], 1.0); p["uEmit"].value = float(emit)
+                vao.render()
+            p["uEmit"].value = 0.0
+        if self.fbo_ms is not None:
+            gl.copy_framebuffer(self.fbo, self.fbo_ms)
+        raw = self.fbo.read(components=3, alignment=1)
+        return np.frombuffer(raw, np.uint8).reshape(self.H, self.W, 3)[::-1].copy()
+
+    def frames(self, pos, R_model, t, traffic=None, signals=None, roads=None, names=None):
+        """every camera (or those named) with the car's model frame at pos, turned by R_model (3x3, model to world)"""
+        np = self.np
+        pos = np.asarray(pos, float)
+        cars, boxes = self.world(pos[0], pos[1], t, traffic, signals, roads)
+        out = {}
+        for name in (names or CAM_MOUNTS):
+            mp, lk, up, fov = CAM_MOUNTS[name]
+            out[name] = self.render(pos + R_model @ np.asarray(mp, float), R_model @ np.asarray(lk, float),
+                                    R_model @ np.asarray(up, float), fov, cars, boxes)
+            if getattr(self, "wx", None) and self.wx["rain"] > 0:
+                out[name] = self._rain(out[name])
+        return out
+
+    @staticmethod
+    def sheet(frames, label=""):
+        """the ten pictures on one page (4 x 3), each with its name"""
+        import numpy as np
+        from PIL import Image, ImageDraw
+        names = list(frames)
+        H, W = frames[names[0]].shape[:2]
+        page = Image.new("RGB", (W * 4, H * 3), (16, 18, 22))
+        dr = ImageDraw.Draw(page)
+        for i, n in enumerate(names):
+            x0, y0 = (i % 4) * W, (i // 4) * H
+            page.paste(Image.fromarray(frames[n]), (x0, y0))
+            dr.rectangle([x0, y0, x0 + 8 + 7 * len(n), y0 + 16], fill=(0, 0, 0)); dr.text((x0 + 4, y0 + 3), n, fill=(255, 255, 255))
+        import textwrap
+        wrap = max(20, (W * 2 - 24) // 6)
+        dr.multiline_text((W * 2 + 12, H * 2 + 12), "\n".join(textwrap.fill(ln, wrap) for ln in str(label).split("\n")), fill=(230, 232, 236), spacing=3)
+        return page
+
+
+def _cam_retry(fn, path, *a):
+    """a model file that may be held by the system for a while (drives side by side): another copy, or wait"""
+    return fn(readable_input(path), *a)
+
+
+def cam_live_picture(page, limit=42000):
+    """a page as a live picture for an Images view (its data URL), small enough for a telemetry item (60 KB)"""
+    import base64
+    import io
+    im = page
+    for scale in (1.0, 0.75, 0.55, 0.4):
+        if scale < 1.0:
+            im = page.resize((max(1, int(page.width * scale)), max(1, int(page.height * scale))))
+        for q in (70, 55, 40):
+            b = io.BytesIO(); im.save(b, "JPEG", quality=q)
+            u = "data:image/jpeg;base64," + base64.b64encode(b.getvalue()).decode()
+            if len(u) <= limit:
+                return u
+    return u
+
+
+def cam_live(ctx, page, label, t):
+    """send a page live; never stops the drive (a view that cannot get it misses one picture)"""
+    try:
+        ctx.telemetry("cams", {"image": cam_live_picture(page), "label": label, "t": round(float(t), 1)})
+    except Exception as e:
+        if not getattr(cam_live, "said", False):
+            cam_live.said = True
+            ctx.log("Live camera page not sent: %s" % e)
+
+
+def student_view(bev, act, light_p, dists, teacher, light_true, stop_true, obs_true, speed, nav, label=""):
+    """what the student makes of the world, beside what was true (a page for the live view):
+      - the lidar grid it is given (top view, ahead up, the car at the lower middle; the same 64 x 64 m it learns from)
+      - the path its steering takes over the next seconds (orange) and the teacher's (green)
+      - where it thinks the stop line and the nearest thing in its path are (orange lines), and where they were (green)
+      - the light it reads for its lane (its four chances), its target speed and brake against the teacher's"""
+    import numpy as np
+    from PIL import Image, ImageDraw
+    S, n, cell, back = 3, bev.shape[1], 0.5, 16.0
+    top = bev[0][::-1].astype(np.float32)
+    g = np.clip(top * 3, 0, 255).astype(np.uint8)
+    rgb = np.stack([g, g, np.clip(g.astype(np.int32) + 50 * (top > 0), 0, 255).astype(np.uint8)], -1)
+    B = Image.fromarray(rgb).resize((n * S, n * S), Image.NEAREST)
+    W = n * S + 330
+    page = Image.new("RGB", (W, n * S), (14, 16, 20))
+    page.paste(B, (0, 0))
+    dr = ImageDraw.Draw(page)
+    green, orange, white, grey = (70, 200, 120), (255, 150, 60), (230, 232, 236), (110, 116, 128)
+    cx, cy = n * S / 2.0, n * S - back / cell * S                      # the car's middle on the picture
+
+    def px(xa, yl):                                                    # car frame (x ahead, y left) to picture
+        return cx - yl / cell * S, cy - xa / cell * S
+    for m in (10, 20, 30, 40):
+        y_ = cy - m / cell * S
+        dr.line([0, y_, 8, y_], fill=grey); dr.text((10, y_ - 6), "%d m" % m, fill=grey)
+    dr.rectangle([cx - 0.95 / cell * S, cy - 2.3 / cell * S, cx + 0.95 / cell * S, cy + 2.3 / cell * S], outline=white)
+    for steer, col in ((teacher[0], green), (act[0], orange)):
+        k = math.tan(float(steer)) / 2.988
+        pts, x, y, h = [], 0.0, 0.0, 0.0
+        for _ in range(60):                                            # 30 m of path
+            pts.append(px(x, y)); x += 0.5 * math.cos(h); y += 0.5 * math.sin(h); h += 0.5 * k
+        dr.line(pts, fill=col, width=3)
+    for val, col in ((stop_true, green), (obs_true, green)):
+        if val is not None and val >= 0:
+            y_ = cy - (2.3 + val) / cell * S
+            dr.line([cx - 30, y_, cx + 30, y_], fill=col, width=2)
+    if light_p is not None and int(np.argmax(light_p)) != 0:
+        y_ = cy - (2.3 + float(dists[0]) * 50.0) / cell * S
+        dr.line([cx - 30, y_, cx + 30, y_], fill=orange, width=2); dr.text((cx + 34, y_ - 6), "stop line?", fill=orange)
+    y_ = cy - (2.3 + float(dists[1]) * 50.0) / cell * S
+    dr.line([cx - 22, y_, cx + 22, y_], fill=orange, width=1); dr.text((cx + 26, y_ - 6), "in my path?", fill=orange)
+    x0 = n * S + 14
+    dr.text((x0, 8), "What the student perceives", fill=white)
+    dr.text((x0, 26), "%.0f km/h   next: %s in %.0f m" % (speed * 3.6, ["straight", "left", "right", "arrive"][int(nav[0]) % 4], nav[1]), fill=white)
+    names = ["none", "green", "yellow", "red"]
+    cols = [(140, 140, 150), (70, 200, 120), (240, 200, 60), (240, 80, 70)]
+    dr.text((x0, 52), "light for my lane (true: %s)" % names[int(light_true) % 4], fill=white)
+    for i in range(4):
+        p = float(light_p[i]) if light_p is not None else 0.0
+        yy = 70 + i * 18
+        dr.text((x0, yy), names[i], fill=cols[i])
+        dr.rectangle([x0 + 60, yy + 2, x0 + 260, yy + 12], fill=(34, 38, 46))
+        dr.rectangle([x0 + 60, yy + 2, x0 + 60 + int(200 * p), yy + 12], fill=cols[i])
+        dr.text((x0 + 266, yy), "%.0f%%" % (100 * p), fill=white)
+    rows = [("steer deg", math.degrees(float(act[0])), math.degrees(float(teacher[0])), 35.0),
+            ("target km/h", float(act[3]) * 3.6, float(teacher[3]) * 3.6, 50.0),
+            ("drive", float(act[1]), float(teacher[1]), 1.0), ("brake", float(act[2]), float(teacher[2]), 1.0)]
+    for i, (lab, sv, tv, full) in enumerate(rows):
+        yy = 160 + i * 40
+        dr.text((x0, yy), "%s   student %+.2g   teacher %+.2g" % (lab, sv, tv), fill=white)
+        for q, (v, col) in enumerate(((tv, green), (sv, orange))):
+            w = int(250 * max(0.0, min(1.0, abs(v) / full)))
+            dr.rectangle([x0, yy + 14 + q * 8, x0 + 250, yy + 19 + q * 8], fill=(34, 38, 46))
+            dr.rectangle([x0, yy + 14 + q * 8, x0 + w, yy + 19 + q * 8], fill=col)
+    dr.text((x0, n * S - 34), "orange: the student   green: the truth / the teacher", fill=grey)
+    if label:
+        dr.text((x0, n * S - 18), label, fill=grey)
+    return page
+
+
+def cam_model_frame(d, yaw_off):
+    """the car model's place and turn in the city (as the 3D view draws it): the body's, turned by the model's yaw"""
+    import numpy as np
+    Rb = _quat_R([float(v) for v in d.qpos[3:7]])
+    c, s = math.cos(yaw_off), math.sin(yaw_off)
+    return np.array([float(d.qpos[0]), float(d.qpos[1]), float(d.qpos[2])]), Rb @ np.array([[c, -s, 0], [s, c, 0], [0, 0, 1.0]])
+
+
+# ── The record: training samples for the student driver ─────────────────────────────────────────────────────────────
+#
+# Each sample is what the car's own sensors give at that moment, the route's next turn as a navigation app gives it, and
+# what the teacher did. Inputs (what the student may use): the ten cameras (JPEG), the lidars as a bird's-eye grid (the
+# car at the grid's lower middle: 16 m behind, 48 m ahead, 32 m each side, 0.5 m cells; per cell the highest return above
+# the road and how many returns), the radars' detections, the car's own motion (wheel speed, yaw rate, accelerations, the
+# steering angle) and the next turn (straight / left / right / arrive, how far, how far to the destination). Labels (the
+# teacher's, for training only): its drive, brake and steering commands and target speed, and what it knew (the light
+# for its lane, how far the stop line is, the obstacle in its path). The car's place in the city is kept for checking
+# the data, never as an input.
+REC_TURN = {"straight": 0, "left": 1, "right": 2, "arrive": 3}
+REC_LIGHT = {"": 0, "green": 1, "yellow": 2, "red": 3}
+
+
+class Recorder:
+    def __init__(self, ctx, cam_names, per_shard=200, jpeg_q=88, cell=0.5, n=128, back=16.0):
+        import numpy as np
+        self.np, self.ctx, self.names = np, ctx, list(cam_names)
+        self.per_shard, self.q, self.cell, self.n, self.back = int(per_shard), int(jpeg_q), float(cell), int(n), float(back)
+        self.rows, self.shards, self.total, self.prev_v = [], 0, 0, None
+        self.bytes = 0
+
+    def bev(self, pts):
+        """lidar points in the car's frame (x ahead, y left, z up from the body) -> (2, n, n) uint8: top height (5 cm a
+        step, 0 = nothing) and the number of returns (capped at 255)"""
+        np = self.np
+        g = np.zeros((2, self.n, self.n), np.uint8)
+        if pts is None or not len(pts):
+            return g
+        P = np.asarray(pts, np.float32)
+        i = ((P[:, 0] + self.back) / self.cell).astype(np.int64)             # rows: from behind to ahead
+        j = ((self.n * self.cell / 2 - P[:, 1]) / self.cell).astype(np.int64)  # columns: from left to right
+        z = P[:, 2] + 0.6                                                      # the body is ~0.6 m over the road
+        ok = (i >= 0) & (i < self.n) & (j >= 0) & (j < self.n) & (z > 0.15) & (z < 4.0)
+        i, j, z = i[ok], j[ok], z[ok]
+        flat = i * self.n + j
+        top = np.zeros(self.n * self.n, np.float32)
+        np.maximum.at(top, flat, z)
+        cnt = np.bincount(flat, minlength=self.n * self.n)
+        g[0] = np.clip(top / 0.05, 0, 255).astype(np.uint8).reshape(self.n, self.n)
+        g[1] = np.clip(cnt, 0, 255).astype(np.uint8).reshape(self.n, self.n)
+        return g
+
+    def add(self, t, frames, pts, radar, ego, nav, act, aux, world, flags):
+        import io
+        from PIL import Image
+        np = self.np
+        jp = []
+        for nm in self.names:
+            b = io.BytesIO()
+            Image.fromarray(frames[nm]).save(b, format="JPEG", quality=self.q)
+            jp.append(b.getvalue())
+        R = np.zeros((64, 3), np.float16)
+        rd = [(float(r[0]), float(r[1]), float(r[2]) if len(r) > 2 else 0.0) for r in (radar or [])][:64]
+        if rd:
+            R[:len(rd)] = np.array(rd, np.float16)
+        self.rows.append({"t": t, "jpg": jp, "bev": self.bev(pts), "radar": R, "radar_n": len(rd), "ego": ego, "nav": nav,
+                          "act": act, "aux": aux, "world": world, "flags": flags})
+        if len(self.rows) >= self.per_shard:
+            self.flush()
+
+    def flush(self):
+        np = self.np
+        if not self.rows:
+            return
+        rows, self.rows = self.rows, []
+        off, data, pos = np.zeros((len(rows), len(self.names), 2), np.int64), [], 0
+        for a, r in enumerate(rows):
+            for c, b in enumerate(r["jpg"]):
+                off[a, c] = (pos, len(b)); data.append(b); pos += len(b)
+        path = self.ctx.output("result", "shard_%04d.npz" % self.shards)
+        part = path + ".part"                         # written aside, renamed when whole: no cut-short shard is left
+        try:
+            with open(part, "wb") as fh:
+                np.savez(fh, t=np.array([r["t"] for r in rows], np.float32), cam_names=np.array(self.names),
+                     jpg=np.frombuffer(b"".join(data), np.uint8), jpg_off=off,
+                     bev=np.stack([r["bev"] for r in rows]), radar=np.stack([r["radar"] for r in rows]),
+                     radar_n=np.array([r["radar_n"] for r in rows], np.int16),
+                     ego=np.array([r["ego"] for r in rows], np.float32), nav=np.array([r["nav"] for r in rows], np.float32),
+                     act=np.array([r["act"] for r in rows], np.float32), aux=np.array([r["aux"] for r in rows], np.float32),
+                     world=np.array([r["world"] for r in rows], np.float32), flags=np.array([r["flags"] for r in rows], np.uint8))
+            os.replace(part, path)
+        except BaseException:
+            try:
+                os.remove(part)
+            except OSError:
+                pass
+            raise
+        self.shards += 1; self.total += len(rows); self.bytes += pos
+
+    def meta(self, extra):
+        return dict(extra, samples=self.total, shards=self.shards, cameras=self.names, bev={"cell_m": self.cell, "n": self.n, "behind_m": self.back,
+                    "channels": ["top height above the road, 5 cm a step", "returns in the cell"]},
+                    inputs=["jpg (the cameras)", "bev (lidars)", "radar [x ahead, y left, value] and radar_n", "ego [wheel speed m/s, yaw rate rad/s, accel ahead m/s2, accel left m/s2, steering angle rad]",
+                            "nav [next turn: 0 straight 1 left 2 right 3 arrive, m to it, m to the destination]"],
+                    labels=["act [drive -1..1, brake 0..1, steer rad, target speed m/s]", "aux [light for its lane: 0 none 1 green 2 yellow 3 red, m to the stop line (-1 none), m to the obstacle in its path (-1 none)]"],
+                    not_inputs=["world [x, y, heading] (for checking)", "flags [hit a car, on a kerb, ran a red light]"])
 
 
 def run(ctx):

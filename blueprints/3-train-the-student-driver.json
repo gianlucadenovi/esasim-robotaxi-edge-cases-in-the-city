@@ -1,0 +1,710 @@
+{
+    "esasim": {
+        "kind": "blueprint",
+        "flow_id": 239
+    },
+    "name": "3 · Train the student driver",
+    "description": "The teacher drives and records (cameras, lidars, radars, motion, next turn + its commands); a network learns to drive from the car's sensors only; a first exam drive on an unseen route",
+    "published_version": 3,
+    "updated": "2026-12-13 05:36:52",
+    "graph": {
+        "nodes": [
+            {
+                "id": "model_in",
+                "type": "project-assets",
+                "x": -700,
+                "y": -200,
+                "params": {
+                    "files": "assets/motional_ioniq5_787685573.xml, assets/motional_ioniq5__*.obj, assets/motional_ioniq5__motional_logo_787685573.png"
+                },
+                "title": "The robotaxi"
+            },
+            {
+                "id": "city_in",
+                "type": "project-assets",
+                "x": -700,
+                "y": 100,
+                "params": {
+                    "files": "assets/procedural_city_5_*.glb, assets/new_york_city_*.glb, assets/vw_golf_gti_lite.glb, assets/vw_jetta_gli_lite.glb, assets/kia_carnival_lite.glb, assets/bmw_x7_lite.glb"
+                },
+                "title": "The city and the traffic cars"
+            },
+            {
+                "id": "rec1",
+                "type": "ws-motional-ioniq-5-robotaxi",
+                "x": -300,
+                "y": -420,
+                "params": {
+                    "use": "Drive the city",
+                    "route_m": 3000,
+                    "drive_min": 8,
+                    "live_speed": 0,
+                    "lidar_in_view": "false",
+                    "model_yaw_deg": 90,
+                    "outside_c": 9,
+                    "driver": "teacher",
+                    "cameras": "record",
+                    "cam_hour": -1,
+                    "cam_width": 256,
+                    "cam_height": 144,
+                    "rec_dt": 0.2,
+                    "rec_per_shard": 200,
+                    "seed": 11
+                },
+                "title": "Teacher drive 1 (seed 11, random hour)"
+            },
+            {
+                "id": "rec2",
+                "type": "ws-motional-ioniq-5-robotaxi",
+                "x": -300,
+                "y": -130,
+                "params": {
+                    "use": "Drive the city",
+                    "route_m": 3000,
+                    "drive_min": 8,
+                    "live_speed": 0,
+                    "lidar_in_view": "false",
+                    "model_yaw_deg": 90,
+                    "outside_c": 9,
+                    "driver": "teacher",
+                    "cameras": "record",
+                    "cam_hour": -1,
+                    "cam_width": 256,
+                    "cam_height": 144,
+                    "rec_dt": 0.2,
+                    "rec_per_shard": 200,
+                    "seed": 12
+                },
+                "title": "Teacher drive 2 (seed 12, random hour)"
+            },
+            {
+                "id": "rec3",
+                "type": "ws-motional-ioniq-5-robotaxi",
+                "x": -300,
+                "y": 160,
+                "params": {
+                    "use": "Drive the city",
+                    "route_m": 3000,
+                    "drive_min": 8,
+                    "live_speed": 0,
+                    "lidar_in_view": "false",
+                    "model_yaw_deg": 90,
+                    "outside_c": 9,
+                    "driver": "teacher",
+                    "cameras": "record",
+                    "cam_hour": -1,
+                    "cam_width": 256,
+                    "cam_height": 144,
+                    "rec_dt": 0.2,
+                    "rec_per_shard": 200,
+                    "seed": 13
+                },
+                "title": "Teacher drive 3 (seed 13, random hour)"
+            },
+            {
+                "id": "rec4",
+                "type": "ws-motional-ioniq-5-robotaxi",
+                "x": -300,
+                "y": 460,
+                "params": {
+                    "use": "Drive the city",
+                    "route_m": 3000,
+                    "drive_min": 8,
+                    "live_speed": 0,
+                    "lidar_in_view": "false",
+                    "model_yaw_deg": 90,
+                    "outside_c": 9,
+                    "driver": "teacher",
+                    "cameras": "record",
+                    "cam_hour": -1,
+                    "cam_width": 256,
+                    "cam_height": 144,
+                    "rec_dt": 0.2,
+                    "rec_per_shard": 200,
+                    "seed": 14
+                },
+                "title": "Teacher drive 4 (seed 14, random hour)"
+            },
+            {
+                "id": "check",
+                "type": "ws-robotaxi-record-check",
+                "x": 100,
+                "y": -350,
+                "params": {
+                    "page_every": 200
+                },
+                "title": "Check the records"
+            },
+            {
+                "id": "train",
+                "type": "ws-robotaxi-student-driver-trainer",
+                "x": 100,
+                "y": 80,
+                "params": {
+                    "epochs": 15,
+                    "batch": 16,
+                    "lr": 0.0003,
+                    "val_share": 0.25,
+                    "pretrained": "true",
+                    "seed": 1
+                },
+                "title": "Train the student"
+            },
+            {
+                "id": "keep_student",
+                "type": "dataset-save",
+                "x": 480,
+                "y": -50,
+                "params": {
+                    "name": "Robotaxi student",
+                    "location": "9",
+                    "folder": "robotaxi/student",
+                    "mode": "Replace"
+                },
+                "title": "Keep the student (dataset)"
+            },
+            {
+                "id": "exam",
+                "type": "ws-motional-ioniq-5-robotaxi",
+                "x": 480,
+                "y": 200,
+                "params": {
+                    "use": "Drive the city",
+                    "route_m": 3000,
+                    "drive_min": 4,
+                    "live_speed": 0,
+                    "lidar_in_view": "false",
+                    "model_yaw_deg": 90,
+                    "outside_c": 9,
+                    "driver": "student",
+                    "cameras": "check",
+                    "cam_hour": 10,
+                    "cam_width": 256,
+                    "cam_height": 144,
+                    "cam_check_s": 10,
+                    "rec_dt": 0.2,
+                    "rec_per_shard": 200,
+                    "seed": 101
+                },
+                "title": "Exam drive: the student on an unseen route (seed 101)"
+            },
+            {
+                "id": "v_drives",
+                "type": "image-view",
+                "x": 100,
+                "y": -700,
+                "params": {
+                    "size": "small",
+                    "live": "on top"
+                },
+                "title": "Teacher drives: what is recorded (live)"
+            },
+            {
+                "id": "v_check",
+                "type": "image-view",
+                "x": 480,
+                "y": -500,
+                "params": {
+                    "size": "small"
+                },
+                "title": "Record check: sample pages"
+            },
+            {
+                "id": "v_loss",
+                "type": "chart",
+                "x": 480,
+                "y": -300,
+                "params": {
+                    "kind": "line",
+                    "x": "step",
+                    "y": "train_loss",
+                    "channel": "train",
+                    "title": "Training loss"
+                },
+                "title": "Training loss (live)"
+            },
+            {
+                "id": "v_val",
+                "type": "chart",
+                "x": 880,
+                "y": -300,
+                "params": {
+                    "kind": "line",
+                    "x": "step",
+                    "y": "val_loss",
+                    "channel": "val",
+                    "title": "Checking loss (drives never trained on)"
+                },
+                "title": "Checking loss on unseen drives (live)"
+            },
+            {
+                "id": "v_err",
+                "type": "chart",
+                "x": 880,
+                "y": -100,
+                "params": {
+                    "kind": "line",
+                    "x": "step",
+                    "y": "steer_err_deg, target_err_kmh",
+                    "channel": "val",
+                    "title": "Steering error (deg) and target-speed error (km/h), unseen drives"
+                },
+                "title": "Errors on unseen drives (live)"
+            },
+            {
+                "id": "v_light",
+                "type": "chart",
+                "x": 880,
+                "y": 100,
+                "params": {
+                    "kind": "line",
+                    "x": "step",
+                    "y": "light_right",
+                    "channel": "val",
+                    "title": "Share of traffic lights read right, unseen drives"
+                },
+                "title": "Light read right (live)"
+            },
+            {
+                "id": "v_student",
+                "type": "image-view",
+                "x": 480,
+                "y": 320,
+                "params": {
+                    "size": "medium",
+                    "live": "on top"
+                },
+                "title": "Student vs teacher on unseen samples (live)"
+            },
+            {
+                "id": "v_exam",
+                "type": "image-view",
+                "x": 880,
+                "y": 320,
+                "params": {
+                    "size": "small",
+                    "live": "on top"
+                },
+                "title": "Exam drive: what the student sees and does (live)"
+            }
+        ],
+        "edges": [
+            {
+                "id": "model_in.files>rec1.model",
+                "from": {
+                    "node": "model_in",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "rec1",
+                    "port": "model"
+                }
+            },
+            {
+                "id": "city_in.files>rec1.city",
+                "from": {
+                    "node": "city_in",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "rec1",
+                    "port": "city"
+                }
+            },
+            {
+                "id": "model_in.files>rec2.model",
+                "from": {
+                    "node": "model_in",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "rec2",
+                    "port": "model"
+                }
+            },
+            {
+                "id": "city_in.files>rec2.city",
+                "from": {
+                    "node": "city_in",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "rec2",
+                    "port": "city"
+                }
+            },
+            {
+                "id": "model_in.files>rec3.model",
+                "from": {
+                    "node": "model_in",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "rec3",
+                    "port": "model"
+                }
+            },
+            {
+                "id": "city_in.files>rec3.city",
+                "from": {
+                    "node": "city_in",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "rec3",
+                    "port": "city"
+                }
+            },
+            {
+                "id": "model_in.files>rec4.model",
+                "from": {
+                    "node": "model_in",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "rec4",
+                    "port": "model"
+                }
+            },
+            {
+                "id": "city_in.files>rec4.city",
+                "from": {
+                    "node": "city_in",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "rec4",
+                    "port": "city"
+                }
+            },
+            {
+                "id": "rec1.result>check.record",
+                "from": {
+                    "node": "rec1",
+                    "port": "result"
+                },
+                "to": {
+                    "node": "check",
+                    "port": "record"
+                }
+            },
+            {
+                "id": "rec1.result>train.records",
+                "from": {
+                    "node": "rec1",
+                    "port": "result"
+                },
+                "to": {
+                    "node": "train",
+                    "port": "records"
+                }
+            },
+            {
+                "id": "rec2.result>check.record",
+                "from": {
+                    "node": "rec2",
+                    "port": "result"
+                },
+                "to": {
+                    "node": "check",
+                    "port": "record"
+                }
+            },
+            {
+                "id": "rec2.result>train.records",
+                "from": {
+                    "node": "rec2",
+                    "port": "result"
+                },
+                "to": {
+                    "node": "train",
+                    "port": "records"
+                }
+            },
+            {
+                "id": "rec3.result>check.record",
+                "from": {
+                    "node": "rec3",
+                    "port": "result"
+                },
+                "to": {
+                    "node": "check",
+                    "port": "record"
+                }
+            },
+            {
+                "id": "rec3.result>train.records",
+                "from": {
+                    "node": "rec3",
+                    "port": "result"
+                },
+                "to": {
+                    "node": "train",
+                    "port": "records"
+                }
+            },
+            {
+                "id": "rec4.result>check.record",
+                "from": {
+                    "node": "rec4",
+                    "port": "result"
+                },
+                "to": {
+                    "node": "check",
+                    "port": "record"
+                }
+            },
+            {
+                "id": "rec4.result>train.records",
+                "from": {
+                    "node": "rec4",
+                    "port": "result"
+                },
+                "to": {
+                    "node": "train",
+                    "port": "records"
+                }
+            },
+            {
+                "id": "train.model>keep_student.files",
+                "from": {
+                    "node": "train",
+                    "port": "model"
+                },
+                "to": {
+                    "node": "keep_student",
+                    "port": "files"
+                }
+            },
+            {
+                "id": "train.model>exam.student",
+                "from": {
+                    "node": "train",
+                    "port": "model"
+                },
+                "to": {
+                    "node": "exam",
+                    "port": "student"
+                }
+            },
+            {
+                "id": "model_in.files>exam.model",
+                "from": {
+                    "node": "model_in",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "exam",
+                    "port": "model"
+                }
+            },
+            {
+                "id": "city_in.files>exam.city",
+                "from": {
+                    "node": "city_in",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "exam",
+                    "port": "city"
+                }
+            },
+            {
+                "id": "rec1.telemetry>v_drives.images",
+                "from": {
+                    "node": "rec1",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "v_drives",
+                    "port": "images"
+                }
+            },
+            {
+                "id": "rec2.telemetry>v_drives.images",
+                "from": {
+                    "node": "rec2",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "v_drives",
+                    "port": "images"
+                }
+            },
+            {
+                "id": "rec3.telemetry>v_drives.images",
+                "from": {
+                    "node": "rec3",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "v_drives",
+                    "port": "images"
+                }
+            },
+            {
+                "id": "rec4.telemetry>v_drives.images",
+                "from": {
+                    "node": "rec4",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "v_drives",
+                    "port": "images"
+                }
+            },
+            {
+                "id": "check.pages>v_check.images",
+                "from": {
+                    "node": "check",
+                    "port": "pages"
+                },
+                "to": {
+                    "node": "v_check",
+                    "port": "images"
+                }
+            },
+            {
+                "id": "train.telemetry>v_loss.data",
+                "from": {
+                    "node": "train",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "v_loss",
+                    "port": "data"
+                }
+            },
+            {
+                "id": "train.telemetry>v_val.data",
+                "from": {
+                    "node": "train",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "v_val",
+                    "port": "data"
+                }
+            },
+            {
+                "id": "train.telemetry>v_err.data",
+                "from": {
+                    "node": "train",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "v_err",
+                    "port": "data"
+                }
+            },
+            {
+                "id": "train.telemetry>v_light.data",
+                "from": {
+                    "node": "train",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "v_light",
+                    "port": "data"
+                }
+            },
+            {
+                "id": "train.telemetry>v_student.images",
+                "from": {
+                    "node": "train",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "v_student",
+                    "port": "images"
+                }
+            },
+            {
+                "id": "train.result>v_student.images",
+                "from": {
+                    "node": "train",
+                    "port": "result"
+                },
+                "to": {
+                    "node": "v_student",
+                    "port": "images"
+                }
+            },
+            {
+                "id": "exam.telemetry>v_exam.images",
+                "from": {
+                    "node": "exam",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "v_exam",
+                    "port": "images"
+                }
+            },
+            {
+                "id": "exam.result>v_exam.images",
+                "from": {
+                    "node": "exam",
+                    "port": "result"
+                },
+                "to": {
+                    "node": "v_exam",
+                    "port": "images"
+                }
+            }
+        ],
+        "notes": [],
+        "dash": {
+            "items": {
+                "v_drives": {
+                    "x": 0,
+                    "y": 0,
+                    "w": 6,
+                    "h": 10
+                },
+                "v_check": {
+                    "x": 0,
+                    "y": 26,
+                    "w": 6,
+                    "h": 10
+                },
+                "v_loss": {
+                    "x": 6,
+                    "y": 7,
+                    "w": 6,
+                    "h": 7
+                },
+                "v_val": {
+                    "x": 6,
+                    "y": 0,
+                    "w": 6,
+                    "h": 7
+                },
+                "v_err": {
+                    "x": 6,
+                    "y": 29,
+                    "w": 6,
+                    "h": 7
+                },
+                "v_light": {
+                    "x": 6,
+                    "y": 14,
+                    "w": 6,
+                    "h": 7
+                },
+                "v_student": {
+                    "x": 0,
+                    "y": 10,
+                    "w": 6,
+                    "h": 16
+                },
+                "v_exam": {
+                    "x": 6,
+                    "y": 21,
+                    "w": 6,
+                    "h": 8
+                }
+            }
+        }
+    }
+}

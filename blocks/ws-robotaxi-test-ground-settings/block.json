@@ -1,0 +1,41 @@
+{
+    "id": "ws-robotaxi-test-ground-settings",
+    "version": "1",
+    "name": "Robotaxi test ground settings",
+    "category": "Visualizers",
+    "icon": "sliders",
+    "side": "frontend",
+    "customizable": true,
+    "summary": "The world the trained driver is tested in: weather, hour, cars driving and parked, route; starts a test drive and changes the world live while it goes on",
+    "help": "Wire the drive's live stream (a Telemetry block with the env channel) into Data. Start a test drive starts a run of the flow with these settings on the drive node (setting Drive node). While the run goes on, a change of weather, hour or traffic is sent to the drive at once.",
+    "inputs": [
+        {
+            "id": "data",
+            "label": "Data",
+            "type": "stream",
+            "optional": true,
+            "help": "the drive's live stream (env channel: what it has now)"
+        }
+    ],
+    "outputs": [],
+    "params": [
+        {
+            "key": "node",
+            "label": "Drive node",
+            "type": "text",
+            "default": "drive",
+            "help": "the id of the robotaxi node in the flow the settings go to"
+        }
+    ],
+    "view": {
+        "w": 6,
+        "h": 7,
+        "resize": "both"
+    },
+    "permissions": [
+        "run"
+    ],
+    "esasim": {
+        "version": 1
+    }
+}

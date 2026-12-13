@@ -1,0 +1,63 @@
+{
+    "id": "ws-robotaxi-record-check",
+    "version": "1",
+    "name": "Robotaxi record check",
+    "category": "Simulation",
+    "icon": "check",
+    "side": "backend",
+    "customizable": true,
+    "summary": "Checks a robotaxi training record: pages of sample moments (ten cameras, lidar grid, inputs, teacher labels) and statistics",
+    "help": "",
+    "inputs": [
+        {
+            "id": "record",
+            "label": "Record",
+            "type": "files",
+            "many": true,
+            "formats": [
+                "npz",
+                "json"
+            ],
+            "help": "the drive's shard_*.npz and dataset.json"
+        }
+    ],
+    "outputs": [
+        {
+            "id": "pages",
+            "label": "Pages",
+            "type": "files",
+            "formats": [
+                "jpg"
+            ]
+        },
+        {
+            "id": "stats",
+            "label": "Stats",
+            "type": "files",
+            "formats": [
+                "json"
+            ]
+        }
+    ],
+    "params": [
+        {
+            "key": "page_every",
+            "label": "A page every",
+            "type": "number",
+            "default": 50,
+            "min": 1,
+            "max": 100000,
+            "help": "samples"
+        }
+    ],
+    "hardware": [
+        "cpu"
+    ],
+    "packages": [
+        "numpy",
+        "pillow"
+    ],
+    "esasim": {
+        "version": 1
+    }
+}

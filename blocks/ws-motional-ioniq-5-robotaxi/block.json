@@ -33,7 +33,19 @@
             "formats": [
                 "glb"
             ],
-            "help": "Drive the city: the city pieces of the marketplace (procedural_city_5*.glb, new_york_city*.glb)"
+            "help": "Drive the city: the city pieces of the marketplace (procedural_city_5*.glb, new_york_city*.glb), and the traffic car models for the cameras"
+        },
+        {
+            "id": "student",
+            "label": "Student",
+            "type": "files",
+            "many": true,
+            "optional": true,
+            "formats": [
+                "pt",
+                "json"
+            ],
+            "help": "driver = student: the trained driver (student_ts.pt and student.json from the student driver trainer)"
         }
     ],
     "outputs": [
@@ -151,6 +163,115 @@
             "help": "deg C, for the dashboard and the battery"
         },
         {
+            "key": "traffic_cars",
+            "label": "City: cars driving",
+            "type": "number",
+            "default": 14,
+            "min": 0,
+            "max": 80,
+            "help": "other cars driving round the robotaxi (changed live by the test ground's Settings: control traffic_cars)"
+        },
+        {
+            "key": "parked_cars",
+            "label": "City: parked cars",
+            "type": "number",
+            "default": 26,
+            "min": 0,
+            "max": 80,
+            "help": "parked cars along the kerbs near it (control parked_cars)"
+        },
+        {
+            "key": "weather",
+            "label": "City: weather",
+            "type": "select",
+            "default": "clear",
+            "options": [
+                "clear",
+                "cloudy",
+                "drizzle",
+                "rain",
+                "fog"
+            ],
+            "help": "as the cameras and the lidars feel it: clouds and haze in the pictures, rain streaks, fog closing in to ~90 m; lidar returns lost and spurious ones close by in rain and fog (the teacher's own perception is not affected). Changed live: control weather; the 3D view of the test ground follows it"
+        },
+        {
+            "key": "driver",
+            "label": "City: who drives",
+            "type": "select",
+            "default": "teacher",
+            "options": [
+                "teacher",
+                "student"
+            ],
+            "help": "teacher: the rule-based driver (knows the map and the other cars). student: the trained network wired into Student, from the car's own sensors only (needs cameras check or record, at the size it learnt from); the scorecard goes in report.json, and live: what it perceives (channel perception) and its"
+        },
+        {
+            "key": "cameras",
+            "label": "City: cameras",
+            "type": "select",
+            "default": "off",
+            "options": [
+                "off",
+                "check",
+                "record"
+            ],
+            "help": "check: the ten cameras rendered on the worker's GPU (OpenGL), a page of them saved every few seconds (cams_*.jpg). record: training samples for a student driver (shard_*.npz and dataset.json): the cameras, lidars, radars, the car's motion and the next turn, with the teacher's commands. Wire the four"
+        },
+        {
+            "key": "cam_hour",
+            "label": "City: cameras' hour of the day",
+            "type": "number",
+            "default": 15.5,
+            "min": -1,
+            "max": 24,
+            "help": "the sun and sky in the camera pictures; -1: a random daylight hour for each drive (changed live: control hour)"
+        },
+        {
+            "key": "cam_width",
+            "label": "City: camera width",
+            "type": "number",
+            "default": 480,
+            "min": 64,
+            "max": 1920,
+            "help": "pixels"
+        },
+        {
+            "key": "cam_height",
+            "label": "City: camera height",
+            "type": "number",
+            "default": 270,
+            "min": 36,
+            "max": 1080,
+            "help": "pixels"
+        },
+        {
+            "key": "cam_check_s",
+            "label": "City: a camera page every",
+            "type": "number",
+            "default": 15,
+            "min": 0.1,
+            "max": 600,
+            "help": "s of simulated time (check)"
+        },
+        {
+            "key": "rec_dt",
+            "label": "City: a training sample every",
+            "type": "number",
+            "default": 0.2,
+            "min": 0.1,
+            "max": 5,
+            "help": "s of simulated time (record; and the student's decisions)"
+        },
+        {
+            "key": "rec_per_shard",
+            "label": "City: samples a shard",
+            "type": "number",
+            "default": 200,
+            "min": 10,
+            "max": 5000,
+            "help": "record: samples in each shard_*.npz"
+        },
+        {
             "key": "drag_cd",
             "label": "Drag coefficient (with the sensor kit)",
             "type": "number",
@@ -190,7 +311,8 @@
         "trimesh",
         "open3d",
         "pillow",
-        "scipy"
+        "scipy",
+        "moderngl"
     ],
     "inner": [
         {
@@ -532,6 +654,16 @@
         },
         {
             "from": {
+                "node": "_in",
+                "port": "student"
+            },
+            "to": {
+                "node": "_fn",
+                "port": "student"
+            }
+        },
+        {
+            "from": {
                 "node": "_fn",
                 "port": "lab"
             },
@@ -562,6 +694,6 @@
         }
     ],
     "esasim": {
-        "version": 37
+        "version": 60
     }
 }

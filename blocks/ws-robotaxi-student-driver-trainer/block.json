@@ -1,0 +1,117 @@
+{
+    "id": "ws-robotaxi-student-driver-trainer",
+    "version": "1",
+    "name": "Robotaxi student driver trainer",
+    "category": "AI",
+    "icon": "brain",
+    "side": "backend",
+    "customizable": true,
+    "summary": "Trains a driver network from the robotaxi's own sensors (10 cameras, lidar grid, motion, next turn) by imitating the teacher",
+    "help": "",
+    "inputs": [
+        {
+            "id": "records",
+            "label": "Records",
+            "type": "files",
+            "many": true,
+            "formats": [
+                "npz",
+                "json"
+            ],
+            "help": "the record drives' results (shard_*.npz): each drive is kept whole in training or checking"
+        }
+    ],
+    "outputs": [
+        {
+            "id": "model",
+            "label": "Student",
+            "type": "files",
+            "formats": [
+                "pt"
+            ],
+            "help": "student.pt: the weights with the best checking loss"
+        },
+        {
+            "id": "result",
+            "label": "Training",
+            "type": "files",
+            "formats": [
+                "json",
+                "png"
+            ]
+        }
+    ],
+    "params": [
+        {
+            "key": "epochs",
+            "label": "Epochs",
+            "type": "number",
+            "default": 10,
+            "min": 1,
+            "max": 500
+        },
+        {
+            "key": "batch",
+            "label": "Batch",
+            "type": "number",
+            "default": 16,
+            "min": 1,
+            "max": 256,
+            "help": "samples a step (each sample is ten pictures)"
+        },
+        {
+            "key": "lr",
+            "label": "Learning rate",
+            "type": "number",
+            "default": 0.0003
+        },
+        {
+            "key": "val_share",
+            "label": "Drives kept for checking",
+            "type": "number",
+            "default": 0.2,
+            "min": 0,
+            "max": 0.9,
+            "help": "share of the drives, never trained on"
+        },
+        {
+            "key": "pretrained",
+            "label": "Start from ImageNet weights",
+            "type": "select",
+            "default": "true",
+            "options": [
+                "true",
+                "false"
+            ]
+        },
+        {
+            "key": "cuda_torch",
+            "label": "Use the GPU (CUDA torch)",
+            "type": "select",
+            "default": "true",
+            "options": [
+                "true",
+                "false"
+            ],
+            "help": "true: a CUDA build of torch from the worker's cache (data/cache/torch-cuda), installed there once if missing"
+        },
+        {
+            "key": "seed",
+            "label": "Seed",
+            "type": "number",
+            "default": 1
+        }
+    ],
+    "hardware": [
+        "nvidia"
+    ],
+    "packages": [
+        "torch",
+        "numpy",
+        "pillow",
+        "matplotlib"
+    ],
+    "esasim": {
+        "version": 9
+    }
+}

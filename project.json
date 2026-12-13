@@ -18,16 +18,22 @@
             "nodes": 7
         },
         {
-            "name": "Maintenance · Probe the city",
-            "file": "blueprints/maintenance-probe-the-city.json",
+            "name": "3 · Train the student driver",
+            "file": "blueprints/3-train-the-student-driver.json",
+            "published_version": 3,
+            "nodes": 18
+        },
+        {
+            "name": "4 · Test the student driver",
+            "file": "blueprints/4-test-the-student-driver.json",
             "published_version": 1,
-            "nodes": 2
+            "nodes": 16
         }
     ],
     "blocks": [
         {
             "id": "ws-motional-ioniq-5-robotaxi",
-            "version": 37,
+            "version": 60,
             "name": "Motional IONIQ 5 robotaxi"
         },
         {
@@ -36,9 +42,19 @@
             "name": "City map · click to go"
         },
         {
-            "id": "ws-city-probe-meshes-and-rays",
-            "version": 2,
-            "name": "City probe (meshes and rays)"
+            "id": "ws-robotaxi-record-check",
+            "version": 1,
+            "name": "Robotaxi record check"
+        },
+        {
+            "id": "ws-robotaxi-student-driver-trainer",
+            "version": 9,
+            "name": "Robotaxi student driver trainer"
+        },
+        {
+            "id": "ws-robotaxi-test-ground-settings",
+            "version": 1,
+            "name": "Robotaxi test ground settings"
         }
     ]
 }

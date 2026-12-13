@@ -1,12 +1,12 @@
-# City probe (meshes and rays)
+# Robotaxi record check
 
-Test: loads the city pieces, counts their triangles by material and times lidar rays against them.
+Checks a robotaxi training record: pages of sample moments (ten cameras, lidar grid, inputs, teacher labels) and statistics
 
 An [EsaSim](https://esacode.com/) blueprint block: it runs on a worker, in Python (`backend.py`, `def run(ctx)`).
 
 | | |
 |---|---|
-| Block | `ws-city-probe-meshes-and-rays` · version 2 |
+| Block | `ws-robotaxi-record-check` · version 1 |
 | Workspace | Gianluca De Novi's workspace |
 | Author | Gianluca De Novi |
 | Runs on | Any worker |
@@ -15,13 +15,20 @@ An [EsaSim](https://esacode.com/) blueprint block: it runs on a worker, in Pytho
 
 | Port | Type | Description |
 |---|---|---|
-| `city` City | Files (glb) | Several connections. |
+| `record` Record | Files (npz, json) | the drive's shard_*.npz and dataset.json Several connections. |
 
 ## Outputs
 
 | Port | Type | Description |
 |---|---|---|
-| `result` Result | Metrics (json) |  |
+| `pages` Pages | Files (jpg) |  |
+| `stats` Stats | Files (json) |  |
+
+## Settings
+
+| Key | Type | Default | Description |
+|---|---|---|---|
+| `page_every` A page every | number | `50` | samples |
 
 ## Use it in EsaSim
 

@@ -2441,6 +2441,13 @@
             "in": "repo"
         },
         {
+            "path": "scenes/env.js",
+            "size": 1977,
+            "sha256": "8117afa5113af13bed091ff6db448fd860d5d2c31a5617254822622e0914f4f2",
+            "zip": "assets/scenes/env.js",
+            "in": "repo"
+        },
+        {
             "path": "scenes/errors.js",
             "size": 5336,
             "sha256": "02559b7c03e259f751bbf308fdc6da5f67b3669f5a942e10d8c8fb809d8a060f",
@@ -2522,6 +2529,13 @@
             "size": 12129,
             "sha256": "aebb3fd1802ab7a37d79436139502d5df4a76364de1bd4aa899b223930dafa11",
             "zip": "assets/scenes/taillights.js",
+            "in": "repo"
+        },
+        {
+            "path": "scenes/testground.scene.json",
+            "size": 5798,
+            "sha256": "8ffb8f149fcc9febef6a610fd641eb404755a5cf775bb51298c6e2c61e2962ef",
+            "zip": "assets/scenes/testground.scene.json",
             "in": "repo"
         },
         {
@@ -3198,5 +3212,5 @@
             "asset": "asset--vw_jetta_gli_lite.glb"
         }
     ],
-    "saved": "2026-12-12T22:21:39+00:00"
+    "saved": "2026-12-13T07:17:57+00:00"
 }

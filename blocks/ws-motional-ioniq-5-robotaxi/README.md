@@ -8,7 +8,7 @@ An [EsaSim](https://esacode.com/) blueprint block: it runs on a worker, in Pytho
 
 | | |
 |---|---|
-| Block | `ws-motional-ioniq-5-robotaxi` · version 37 |
+| Block | `ws-motional-ioniq-5-robotaxi` · version 60 |
 | Workspace | Gianluca De Novi's workspace |
 | Author | Gianluca De Novi |
 | Runs on | Any worker |
@@ -18,7 +18,8 @@ An [EsaSim](https://esacode.com/) blueprint block: it runs on a worker, in Pytho
 | Port | Type | Description |
 |---|---|---|
 | `model` Model | Files (xml, obj, png) | Simulate, Drive the city: motional_ioniq5.xml, its .obj meshes and the logo .png Several connections. Optional. |
-| `city` City | Files (glb) | Drive the city: the city pieces of the marketplace (procedural_city_5*.glb, new_york_city*.glb) Several connections. Optional. |
+| `city` City | Files (glb) | Drive the city: the city pieces of the marketplace (procedural_city_5*.glb, new_york_city*.glb), and the traffic car models for the cameras Several connections. Optional. |
+| `student` Student | Files (pt, json) | driver = student: the trained driver (student_ts.pt and student.json from the student driver trainer) Several connections. Optional. |
 
 ## Outputs
 
@@ -41,6 +42,17 @@ An [EsaSim](https://esacode.com/) blueprint block: it runs on a worker, in Pytho
 | `lidar_in_view` City: lidar points in the view | select | `"true"` | the three lidars' points, once a second, in the 3D view |
 | `model_yaw_deg` City: the 3D model's heading | number | `90` | deg about z from the simulation's heading to the view's model (its glTF faces along -y) |
 | `outside_c` City: outside temperature | number | `9` | deg C, for the dashboard and the battery |
+| `traffic_cars` City: cars driving | number | `14` | other cars driving round the robotaxi (changed live by the test ground's Settings: control traffic_cars) |
+| `parked_cars` City: parked cars | number | `26` | parked cars along the kerbs near it (control parked_cars) |
+| `weather` City: weather | select | `"clear"` | as the cameras and the lidars feel it: clouds and haze in the pictures, rain streaks, fog closing in to ~90 m; lidar returns lost and spurious ones close by in rain and fog (the teacher's own perception is not affected). Changed live: control weather; the 3D view of the test ground follows it |
+| `driver` City: who drives | select | `"teacher"` | teacher: the rule-based driver (knows the map and the other cars). student: the trained network wired into Student, from the car's own sensors only (needs cameras check or record, at the size it learnt from); the scorecard goes in report.json, and live: what it perceives (channel perception) and its |
+| `cameras` City: cameras | select | `"off"` | check: the ten cameras rendered on the worker's GPU (OpenGL), a page of them saved every few seconds (cams_*.jpg). record: training samples for a student driver (shard_*.npz and dataset.json): the cameras, lidars, radars, the car's motion and the next turn, with the teacher's commands. Wire the four |
+| `cam_hour` City: cameras' hour of the day | number | `15.5` | the sun and sky in the camera pictures; -1: a random daylight hour for each drive (changed live: control hour) |
+| `cam_width` City: camera width | number | `480` | pixels |
+| `cam_height` City: camera height | number | `270` | pixels |
+| `cam_check_s` City: a camera page every | number | `15` | s of simulated time (check) |
+| `rec_dt` City: a training sample every | number | `0.2` | s of simulated time (record; and the student's decisions) |
+| `rec_per_shard` City: samples a shard | number | `200` | record: samples in each shard_*.npz |
 | `drag_cd` Drag coefficient (with the sensor kit) | number | `0.33` | the IONIQ 5's own is 0.288 (Hyundai); the roof unit and pods add to it (assumed) |
 | `frontal_area_m2` Frontal area | number | `2.75` | m2, with the roof unit (derived from the model) |
 | `rolling_resistance` Rolling resistance | number | `0.011` | coefficient (assumed, low-rolling-resistance EV tyres) |

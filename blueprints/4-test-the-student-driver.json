@@ -1,0 +1,436 @@
+{
+    "esasim": {
+        "kind": "blueprint",
+        "flow_id": 241
+    },
+    "name": "4 · Test the student driver",
+    "description": "The test ground: the trained student drives the city from its own sensors only, in the world you set (weather, hour, traffic) live; its cameras, what it perceives and its scorecard",
+    "published_version": 1,
+    "updated": "2026-12-13 07:13:26",
+    "graph": {
+        "nodes": [
+            {
+                "id": "model_in",
+                "type": "project-assets",
+                "x": -720,
+                "y": -200,
+                "params": {
+                    "files": "assets/motional_ioniq5_787685573.xml, assets/motional_ioniq5__*.obj, assets/motional_ioniq5__motional_logo_787685573.png"
+                },
+                "title": "The robotaxi"
+            },
+            {
+                "id": "city_in",
+                "type": "project-assets",
+                "x": -720,
+                "y": 0,
+                "params": {
+                    "files": "assets/procedural_city_5_*.glb, assets/new_york_city_*.glb, assets/vw_golf_gti_lite.glb, assets/vw_jetta_gli_lite.glb, assets/kia_carnival_lite.glb, assets/bmw_x7_lite.glb"
+                },
+                "title": "The city and the traffic cars"
+            },
+            {
+                "id": "student_in",
+                "type": "dataset",
+                "x": -720,
+                "y": 200,
+                "params": {
+                    "dataset": "81",
+                    "version": "latest",
+                    "pattern": "student_ts.pt, student.json"
+                },
+                "title": "The trained student (dataset Robotaxi student, from 3 · Train the student driver"
+            },
+            {
+                "id": "drive",
+                "type": "ws-motional-ioniq-5-robotaxi",
+                "x": -320,
+                "y": 0,
+                "params": {
+                    "use": "Drive the city",
+                    "route_m": 3000,
+                    "drive_min": 0,
+                    "live_speed": 1,
+                    "lidar_in_view": "true",
+                    "model_yaw_deg": 90,
+                    "outside_c": 9,
+                    "traffic_cars": 14,
+                    "parked_cars": 26,
+                    "weather": "clear",
+                    "driver": "student",
+                    "cameras": "check",
+                    "cam_hour": 10,
+                    "cam_width": 256,
+                    "cam_height": 144,
+                    "cam_check_s": 30,
+                    "rec_dt": 0.2,
+                    "seed": 201
+                },
+                "title": "The student drives the city"
+            },
+            {
+                "id": "tel",
+                "type": "telemetry",
+                "x": 60,
+                "y": -260,
+                "params": {
+                    "interval": 0.2,
+                    "channels": "car,lights,site,nav,event,traffic,env,lidar",
+                    "keep": 3000
+                },
+                "title": "Live"
+            },
+            {
+                "id": "main",
+                "type": "scene-3d",
+                "x": 440,
+                "y": -500,
+                "params": {
+                    "scene": "scenes/testground.scene.json",
+                    "quality": "high"
+                },
+                "title": "The test ground"
+            },
+            {
+                "id": "settings",
+                "type": "ws-robotaxi-test-ground-settings",
+                "x": 440,
+                "y": -300,
+                "params": {
+                    "node": "drive"
+                },
+                "title": "Settings: weather, hour, traffic"
+            },
+            {
+                "id": "map",
+                "type": "ws-city-map-click-to-go",
+                "x": 440,
+                "y": -120,
+                "params": [],
+                "title": "City map · click to send the robotaxi"
+            },
+            {
+                "id": "tel_cams",
+                "type": "telemetry",
+                "x": 60,
+                "y": 0,
+                "params": {
+                    "interval": 0.5,
+                    "channels": "cams",
+                    "keep": 20
+                },
+                "title": "Cameras"
+            },
+            {
+                "id": "v_cams",
+                "type": "image-view",
+                "x": 920,
+                "y": -12,
+                "params": {
+                    "size": "small",
+                    "live": "fill the view",
+                    "render_settings": false
+                },
+                "title": "The ten cameras (what the student sees)"
+            },
+            {
+                "id": "tel_pv",
+                "type": "telemetry",
+                "x": 60,
+                "y": 160,
+                "params": {
+                    "interval": 0.5,
+                    "channels": "perception",
+                    "keep": 20
+                },
+                "title": "Perception"
+            },
+            {
+                "id": "v_pv",
+                "type": "image-view",
+                "x": 920,
+                "y": 168,
+                "params": {
+                    "size": "small",
+                    "live": "fill the view",
+                    "render_settings": false
+                },
+                "title": "What the student perceives (its reconstruction of the world)"
+            },
+            {
+                "id": "tel_score",
+                "type": "telemetry",
+                "x": 60,
+                "y": 320,
+                "params": {
+                    "interval": 0.5,
+                    "channels": "score",
+                    "keep": 3000
+                },
+                "title": "Score"
+            },
+            {
+                "id": "v_speed",
+                "type": "chart",
+                "x": 440,
+                "y": 298,
+                "params": {
+                    "kind": "line",
+                    "x": "t",
+                    "y": "kmh, student_target_kmh, teacher_target_kmh",
+                    "channel": "score",
+                    "title": "Speed and target speed (km/h): student vs teacher"
+                },
+                "title": "Speed: the student against the teacher"
+            },
+            {
+                "id": "v_steer",
+                "type": "chart",
+                "x": 440,
+                "y": 478,
+                "params": {
+                    "kind": "line",
+                    "x": "t",
+                    "y": "steer_diff_deg",
+                    "channel": "score",
+                    "title": "Steering: how far the student is from the teacher (deg)"
+                },
+                "title": "Steering difference from the teacher"
+            },
+            {
+                "id": "v_score",
+                "type": "chart",
+                "x": 440,
+                "y": 658,
+                "params": {
+                    "kind": "step",
+                    "x": "t",
+                    "y": "car_hits, red_lights_run, kerb_touches",
+                    "channel": "score",
+                    "title": "Car hits, red lights run, kerb touches (the student)"
+                },
+                "title": "Scorecard"
+            }
+        ],
+        "edges": [
+            {
+                "id": "model_in.files>drive.model",
+                "from": {
+                    "node": "model_in",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "drive",
+                    "port": "model"
+                }
+            },
+            {
+                "id": "city_in.files>drive.city",
+                "from": {
+                    "node": "city_in",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "drive",
+                    "port": "city"
+                }
+            },
+            {
+                "id": "student_in.files>drive.student",
+                "from": {
+                    "node": "student_in",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "drive",
+                    "port": "student"
+                }
+            },
+            {
+                "id": "drive.telemetry>tel.from",
+                "from": {
+                    "node": "drive",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "tel",
+                    "port": "from"
+                }
+            },
+            {
+                "id": "drive.telemetry>tel_cams.from",
+                "from": {
+                    "node": "drive",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "tel_cams",
+                    "port": "from"
+                }
+            },
+            {
+                "id": "drive.telemetry>tel_pv.from",
+                "from": {
+                    "node": "drive",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "tel_pv",
+                    "port": "from"
+                }
+            },
+            {
+                "id": "drive.telemetry>tel_score.from",
+                "from": {
+                    "node": "drive",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "tel_score",
+                    "port": "from"
+                }
+            },
+            {
+                "id": "tel.stream>main.data",
+                "from": {
+                    "node": "tel",
+                    "port": "stream"
+                },
+                "to": {
+                    "node": "main",
+                    "port": "data"
+                }
+            },
+            {
+                "id": "tel.stream>settings.data",
+                "from": {
+                    "node": "tel",
+                    "port": "stream"
+                },
+                "to": {
+                    "node": "settings",
+                    "port": "data"
+                }
+            },
+            {
+                "id": "tel.stream>map.data",
+                "from": {
+                    "node": "tel",
+                    "port": "stream"
+                },
+                "to": {
+                    "node": "map",
+                    "port": "data"
+                }
+            },
+            {
+                "id": "tel_cams.stream>v_cams.images",
+                "from": {
+                    "node": "tel_cams",
+                    "port": "stream"
+                },
+                "to": {
+                    "node": "v_cams",
+                    "port": "images"
+                }
+            },
+            {
+                "id": "tel_pv.stream>v_pv.images",
+                "from": {
+                    "node": "tel_pv",
+                    "port": "stream"
+                },
+                "to": {
+                    "node": "v_pv",
+                    "port": "images"
+                }
+            },
+            {
+                "id": "tel_score.stream>v_speed.data",
+                "from": {
+                    "node": "tel_score",
+                    "port": "stream"
+                },
+                "to": {
+                    "node": "v_speed",
+                    "port": "data"
+                }
+            },
+            {
+                "id": "tel_score.stream>v_steer.data",
+                "from": {
+                    "node": "tel_score",
+                    "port": "stream"
+                },
+                "to": {
+                    "node": "v_steer",
+                    "port": "data"
+                }
+            },
+            {
+                "id": "tel_score.stream>v_score.data",
+                "from": {
+                    "node": "tel_score",
+                    "port": "stream"
+                },
+                "to": {
+                    "node": "v_score",
+                    "port": "data"
+                }
+            }
+        ],
+        "notes": [],
+        "dash": {
+            "items": {
+                "main": {
+                    "x": 0,
+                    "y": 0,
+                    "w": 12,
+                    "h": 12
+                },
+                "settings": {
+                    "x": 0,
+                    "y": 12,
+                    "w": 6,
+                    "h": 7
+                },
+                "map": {
+                    "x": 6,
+                    "y": 12,
+                    "w": 6,
+                    "h": 7
+                },
+                "v_cams": {
+                    "x": 0,
+                    "y": 19,
+                    "w": 6,
+                    "h": 8
+                },
+                "v_pv": {
+                    "x": 6,
+                    "y": 19,
+                    "w": 6,
+                    "h": 8
+                },
+                "v_speed": {
+                    "x": 0,
+                    "y": 27,
+                    "w": 6,
+                    "h": 7
+                },
+                "v_steer": {
+                    "x": 6,
+                    "y": 27,
+                    "w": 6,
+                    "h": 7
+                },
+                "v_score": {
+                    "x": 0,
+                    "y": 34,
+                    "w": 6,
+                    "h": 7
+                }
+            }
+        }
+    }
+}

@@ -60,13 +60,16 @@ An [EsaSim](https://esacode.com/) project of the workspace Gianluca De Novi's wo
 ### Blueprints in this repository
 
 - [2 · Drive the city](blueprints/2-drive-the-city.json) · 7 blocks · version 9
-- [Maintenance · Probe the city](blueprints/maintenance-probe-the-city.json) · 2 blocks · version 1
+- [3 · Train the student driver](blueprints/3-train-the-student-driver.json) · 18 blocks · version 3
+- [4 · Test the student driver](blueprints/4-test-the-student-driver.json) · 16 blocks · version 1
 
 ### Workspace blocks it uses
 
-- [Motional IONIQ 5 robotaxi](blocks/ws-motional-ioniq-5-robotaxi) · version 37
+- [Motional IONIQ 5 robotaxi](blocks/ws-motional-ioniq-5-robotaxi) · version 60
 - [City map · click to go](blocks/ws-city-map-click-to-go) · version 4
-- [City probe (meshes and rays)](blocks/ws-city-probe-meshes-and-rays) · version 2
+- [Robotaxi record check](blocks/ws-robotaxi-record-check) · version 1
+- [Robotaxi student driver trainer](blocks/ws-robotaxi-student-driver-trainer) · version 9
+- [Robotaxi test ground settings](blocks/ws-robotaxi-test-ground-settings) · version 1
 
 ### Assets
 
@@ -132,6 +135,6 @@ The files the project's views draw with (3D models, textures, sounds), in [asset
 - [bmw_x7__knuckle_fl__Koleso_support_439646052.obj](assets/bmw_x7__knuckle_fl__Koleso_support_439646052.obj) · 68 KB
 - [bmw_x7__knuckle_fr__Koleso_support_439646052.obj](assets/bmw_x7__knuckle_fr__Koleso_support_439646052.obj) · 69 KB
 - [bmw_x7__knuckle_rl__Koleso_support_439646052.obj](assets/bmw_x7__knuckle_rl__Koleso_support_439646052.obj) · 66 KB
-- and 393 more
+- and 395 more
 
 Keys pasted in blocks (secret settings) are not saved here, nor are the team and the results of runs.
