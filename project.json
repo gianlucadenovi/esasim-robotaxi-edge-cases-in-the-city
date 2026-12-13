@@ -5,7 +5,7 @@
         "workspace": "Gianluca De Novi's workspace"
     },
     "name": "Robotaxi edge cases in the city",
-    "description": "Motional's IONIQ 5 robotaxi, with its 29 sensors and real drive units, driving a route through a city with traffic, pedestrians and traffic lights, at every hour and in every weather: synthetic data, a vision system trained on it, and a map of where it fails.",
+    "description": "A simplified robotaxi system modeled on Motional's robotaxi use case: an IONIQ 5-class car with 29 sensors drives a city with traffic, traffic lights, any hour and any weather; a student network learns to drive from the car's own sensors only. Not affiliated with or endorsed by Motional.",
     "type": "autonomous-vehicles",
     "cover": "upload",
     "cover_file": "assets/cover.jpg",
@@ -14,7 +14,7 @@
         {
             "name": "2 · Drive the city",
             "file": "blueprints/2-drive-the-city.json",
-            "published_version": 9,
+            "published_version": 10,
             "nodes": 7
         },
         {
@@ -33,8 +33,8 @@
     "blocks": [
         {
             "id": "ws-motional-ioniq-5-robotaxi",
-            "version": 63,
-            "name": "Motional IONIQ 5 robotaxi"
+            "version": 66,
+            "name": "Robotaxi · IONIQ 5 class (simplified)"
         },
         {
             "id": "ws-city-map-click-to-go",

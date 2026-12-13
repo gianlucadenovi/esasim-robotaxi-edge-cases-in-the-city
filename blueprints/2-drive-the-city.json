@@ -5,8 +5,8 @@
     },
     "name": "2 · Drive the city",
     "description": "The robotaxi drives a route through the city with its 29 sensors in the loop: traffic, pedestrians, traffic lights, any hour and weather.",
-    "published_version": 9,
-    "updated": "2026-12-12 21:18:27",
+    "published_version": 10,
+    "updated": "2026-12-13 17:52:36",
     "graph": {
         "nodes": [
             {
@@ -17,7 +17,7 @@
                 "params": {
                     "files": "assets/motional_ioniq5_787685573.xml, assets/motional_ioniq5__*.obj, assets/motional_ioniq5__motional_logo_787685573.png"
                 },
-                "title": "The robotaxi (marketplace: Motional IONIQ 5 robotaxi)"
+                "title": "The robotaxi model (simplified, EsaSim badges)"
             },
             {
                 "id": "city_in",

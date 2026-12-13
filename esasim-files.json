@@ -987,6 +987,13 @@
             "in": "repo"
         },
         {
+            "path": "esasim_badge.png",
+            "size": 31443,
+            "sha256": "537eb384f71b69157590f93f3aeb63a10b370f46dd27fb4db8d4d930191ec2e8",
+            "zip": "assets/esasim_badge.png",
+            "in": "repo"
+        },
+        {
             "path": "gnss-imu-aptiv-gvpm.component_787685573.json",
             "size": 3157,
             "sha256": "c4e3e6ffbc9e4ff8bf86a7710451941e097d4d16b2efa3cb2050446713a4e08c",
@@ -2065,8 +2072,8 @@
         },
         {
             "path": "motional_ioniq5__motional_logo_787685573.png",
-            "size": 65233,
-            "sha256": "af2c18036055bf4d192069c0ddc9a30049d169732ee5b9fcfa8cfadb24bebe45",
+            "size": 31443,
+            "sha256": "537eb384f71b69157590f93f3aeb63a10b370f46dd27fb4db8d4d930191ec2e8",
             "zip": "assets/motional_ioniq5__motional_logo_787685573.png",
             "in": "repo"
         },
@@ -2428,8 +2435,8 @@
         },
         {
             "path": "scenes/city.scene.json",
-            "size": 10738,
-            "sha256": "e21b9be2c3f5321dbf4e205adc929209bc7d5a1fbb58cb095c5f1a44f93134df",
+            "size": 5472,
+            "sha256": "5b7660b22b1552c66f447e2fc55315983aa223a51f4c64a0498a4b0046d17a6f",
             "zip": "assets/scenes/city.scene.json",
             "in": "repo"
         },
@@ -2473,6 +2480,13 @@
             "size": 7833,
             "sha256": "5f6d4e9033ab8a3dde0d356cf849409439145480c37d8e8618b346e4599fecb5",
             "zip": "assets/scenes/lights_glow.js",
+            "in": "repo"
+        },
+        {
+            "path": "scenes/logo.js",
+            "size": 1740,
+            "sha256": "eeb6e3e6a3b5787cebbdddb5ebe614475d0ea20e75f3a4487c9d8f7be66f768e",
+            "zip": "assets/scenes/logo.js",
             "in": "repo"
         },
         {
@@ -2533,8 +2547,8 @@
         },
         {
             "path": "scenes/testground.scene.json",
-            "size": 5798,
-            "sha256": "8ffb8f149fcc9febef6a610fd641eb404755a5cf775bb51298c6e2c61e2962ef",
+            "size": 5200,
+            "sha256": "7494b98ab31ef6cb87a4c606f937498f81566acba01851771840b641907b499a",
             "zip": "assets/scenes/testground.scene.json",
             "in": "repo"
         },
@@ -3212,5 +3226,5 @@
             "asset": "asset--vw_jetta_gli_lite.glb"
         }
     ],
-    "saved": "2026-12-13T07:17:57+00:00"
+    "saved": "2026-12-13T18:12:58+00:00"
 }

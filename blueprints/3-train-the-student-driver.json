@@ -6,7 +6,7 @@
     "name": "3 · Train the student driver",
     "description": "The teacher drives and records (cameras, lidars, radars, motion, next turn + its commands); a network learns to drive from the car's sensors only; a first exam drive on an unseen route",
     "published_version": 5,
-    "updated": "2026-12-13 07:34:41",
+    "updated": "2026-12-13 17:14:40",
     "graph": {
         "nodes": [
             {

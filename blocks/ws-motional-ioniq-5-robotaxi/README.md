@@ -1,14 +1,14 @@
-# Motional IONIQ 5 robotaxi
+# Robotaxi · IONIQ 5 class (simplified)
 
-The robotaxi as a system of parts (VLS-128 + 2 QT128 lidars, FLR4+ and 10 corner radars, 13 cameras, GVPM, E-GMP drive units, ABS brakes, R-MDPS steering, 77.4 kWh pack): Robot Lab files, a MuJoCo tes
+A simplified robotaxi modeled on Motional's use case (not affiliated): 29 sensors and real drive units as parts, a MuJoCo test drive, and drives through the city with weather and traffic
 
-Use: Give its parts to Robot Lab (Robot in the lab: motional_ioniq5) writes its 33 parts as lab components. Simulate drives it in MuJoCo with the parts in the loop: wire lab/motional_ioniq5/robots/motional_ioniq5/* into Model. A city drive (50 km/h, a lane change round a parked van, a stop for a pedestrian that the lidars and radars see; the controller knows the car's pose only from the GVPM) and the car's own figures against Hyundai's (0-100 km/h, 100-0 km/h braking with ABS, turning circle). Writes drive.csv, report.json, drive.png and demo.json. The sensors' rays hit what is in geom group 0 (the road and the obstacles), never the car itself.
+A simplified robotaxi modeled on Motional's use case (not affiliated with or endorsed by Motional); its flank badges carry the EsaSim logo. Use: Give its parts to Robot Lab (Robot in the lab: motional_ioniq5) writes its 33 parts as lab components. Simulate drives it in MuJoCo with the parts in the loop: wire lab/motional_ioniq5/robots/motional_ioniq5/* into Model. A city drive (50 km/h, a lane change round a parked van, a stop for a pedestrian that the lidars and radars see; the controller knows the car's pose only from the GVPM) and the car's own figures against Hyundai's published ones (0-100 km/h, 100-0 km/h braking with ABS, turning circle). Writes drive.csv, report.json, drive.png and demo.json. The sensors' rays hit what is in geom group 0 (the road and the obstacles), never the car itself.
 
 An [EsaSim](https://esacode.com/) blueprint block: it runs on a worker, in Python (`backend.py`, `def run(ctx)`).
 
 | | |
 |---|---|
-| Block | `ws-motional-ioniq-5-robotaxi` · version 63 |
+| Block | `ws-motional-ioniq-5-robotaxi` · version 66 |
 | Workspace | Gianluca De Novi's workspace |
 | Author | Gianluca De Novi |
 | Runs on | Any worker |
@@ -17,7 +17,7 @@ An [EsaSim](https://esacode.com/) blueprint block: it runs on a worker, in Pytho
 
 | Port | Type | Description |
 |---|---|---|
-| `model` Model | Files (xml, obj, png) | Simulate, Drive the city: motional_ioniq5.xml, its .obj meshes and the logo .png Several connections. Optional. |
+| `model` Model | Files (xml, obj, png) | Simulate, Drive the city: motional_ioniq5.xml, its .obj meshes and the badge .png Several connections. Optional. |
 | `city` City | Files (glb) | Drive the city: the city pieces of the marketplace (procedural_city_5*.glb, new_york_city*.glb), and the traffic car models for the cameras Several connections. Optional. |
 | `student` Student | Files (pt, json) | driver = student: the trained driver (student_ts.pt and student.json from the student driver trainer) Several connections. Optional. |
 

@@ -1,12 +1,12 @@
 # ── EsaSim block ──────────────────────────────────────────────────────
-# Motional IONIQ 5 robotaxi (ws-motional-ioniq-5-robotaxi) · version 63 · worker block, Python: def run(ctx)
-# Hyundai IONIQ 5 (AWD, 77.4 kWh) with Motional's sensor suite; parts from Ouster, Level 4 robotaxi, 4,655 x 1,890 mm, 3,000 mm wheelbase, ~2,180 kg with the sensor kit
-# The robotaxi as a system of parts (VLS-128 + 2 QT128 lidars, FLR4+ and 10 corner radars, 13 cameras, GVPM, E-GMP drive units, ABS brakes, R-MDPS steering, 77.4 kWh pack): Robot Lab files, a MuJoCo tes
+# Robotaxi · IONIQ 5 class (simplified) (ws-motional-ioniq-5-robotaxi) · version 66 · worker block, Python: def run(ctx)
+# Simplified robotaxi modeled on Motional's use case; not affiliated Level 4 robotaxi model, 4,655 x 1,890 mm, 3,000 mm wheelbase, ~2,180 kg with the sensor kit; EsaSim badges on the flanks
+# A simplified robotaxi modeled on Motional's use case (not affiliated): 29 sensors and real drive units as parts, a MuJoCo test drive, and drives through the city with weather and traffic
 # Workspace: Gianluca De Novi's workspace · Author: Gianluca De Novi
 # Saved: 2026-12-13
 #
 # Inputs   ctx.inputs["id"] is a list of files: .path .name .size .read_text() .read_json()
-#   model       Files (xml, obj, png)     Model · several · optional · Simulate, Drive the city: motional_ioniq5.xml, its .obj meshes and the logo .png
+#   model       Files (xml, obj, png)     Model · several · optional · Simulate, Drive the city: motional_ioniq5.xml, its .obj meshes and the badge .png
 #   city        Files (glb)               City · several · optional · Drive the city: the city pieces of the marketplace (procedural_city_5*.glb, new_york_city*.glb), and the traffic car models for the cameras
 #   student     Files (pt, json)          Student · several · optional · driver = student: the trained driver (student_ts.pt and student.json from the student driver trainer)
 # Outputs  ctx.output("id", "name.ext") is the path to write; ctx.write_json / ctx.write_text
@@ -79,7 +79,7 @@
 # EsaSim rewrites these lines from the block's definition each time it is saved: change the definition, not them.
 # ── end of EsaSim block header ────────────────────────────────────────
 
-"""Motional IONIQ 5 robotaxi · the vehicle as a system of parts, each a block of its own.
+"""Robotaxi (IONIQ 5 class, simplified) · the vehicle as a system of parts, each a block of its own.
 
 Inner blocks (ctx.parts):
     gvpm                         GNSS/IMU · Aptiv GVPM
@@ -602,7 +602,7 @@ def simulate(ctx):
         if stopped_at:
             k = min(keys, key=lambda e: abs(e["t"] - stopped_at))
             k["label"] = "Stopped %.1f m short" % min_gap
-        demo = {"format": "esasim.demo/1", "title": "Motional IONIQ 5 robotaxi · city drive", "units": "deg", "loop": True, "ease": "linear",
+        demo = {"format": "esasim.demo/1", "title": "Robotaxi (IONIQ 5 class, simplified) · city drive", "units": "deg", "loop": True, "ease": "linear",
                 "note": "From this block's MuJoCo drive with its parts in the loop: the controller follows the route from the GVPM's pose, "
                         "changes lane round a parked van and stops for a pedestrian its lidars and radars see. The van and the pedestrian are "
                         "not drawn here. Suspension travel in metres.",
@@ -620,7 +620,7 @@ def simulate(ctx):
         ax[2].plot(A[:, 0], A[:, 15], label="obstacle in the path (lidar, radar), m"); ax[2].plot(A[:, 0], A[:, 8], label="steering, deg")
         ax[2].legend(loc="upper right")
         ax[3].plot(A[:, 0], A[:, 11:15]); ax[3].set_ylabel("wheel torque, N m"); ax[3].set_xlabel("s")
-        fig.suptitle("Motional IONIQ 5 robotaxi (MuJoCo, parts in the loop)")
+        fig.suptitle("Robotaxi (IONIQ 5 class, simplified) (MuJoCo, parts in the loop)")
         fig.tight_layout()
         fig.savefig(ctx.output("result", "drive.png"), dpi=90)
     except Exception as e:
