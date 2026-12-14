@@ -5,8 +5,8 @@
     },
     "name": "3 · Train the student driver",
     "description": "The teacher drives and records (cameras, lidars, radars, motion, next turn + its commands); a network learns to drive from the car's sensors only; a first exam drive on an unseen route",
-    "published_version": 5,
-    "updated": "2026-12-13 17:14:40",
+    "published_version": 6,
+    "updated": "2026-12-14 17:35:22",
     "graph": {
         "nodes": [
             {
@@ -47,14 +47,14 @@
                     "weather": "clear",
                     "driver": "teacher",
                     "cameras": "record",
-                    "cam_hour": -1,
+                    "cam_hour": 10.5,
                     "cam_width": 256,
                     "cam_height": 144,
                     "rec_dt": 0.3,
                     "rec_per_shard": 200,
                     "seed": 11
                 },
-                "title": "Teacher drive 1 · easy (seed 11, clear, 0 cars)"
+                "title": "Teacher drive 1 · easy (seed 11, clear, day 10:30, 0 cars)"
             },
             {
                 "id": "rec2",
@@ -74,14 +74,14 @@
                     "weather": "cloudy",
                     "driver": "teacher",
                     "cameras": "record",
-                    "cam_hour": -1,
+                    "cam_hour": 6.6,
                     "cam_width": 256,
                     "cam_height": 144,
                     "rec_dt": 0.3,
                     "rec_per_shard": 200,
                     "seed": 12
                 },
-                "title": "Teacher drive 2 · easy (seed 12, cloudy, 0 cars)"
+                "title": "Teacher drive 2 · easy (seed 12, cloudy, dawn 06:36, 0 cars)"
             },
             {
                 "id": "rec3",
@@ -101,14 +101,14 @@
                     "weather": "clear",
                     "driver": "teacher",
                     "cameras": "record",
-                    "cam_hour": -1,
+                    "cam_hour": 14,
                     "cam_width": 256,
                     "cam_height": 144,
                     "rec_dt": 0.3,
                     "rec_per_shard": 200,
                     "seed": 13
                 },
-                "title": "Teacher drive 3 · easy (seed 13, clear, 0 cars)"
+                "title": "Teacher drive 3 · easy (seed 13, clear, day 14:00, 0 cars)"
             },
             {
                 "id": "rec4",
@@ -128,14 +128,14 @@
                     "weather": "clear",
                     "driver": "teacher",
                     "cameras": "record",
-                    "cam_hour": -1,
+                    "cam_hour": 19.2,
                     "cam_width": 256,
                     "cam_height": 144,
                     "rec_dt": 0.3,
                     "rec_per_shard": 200,
                     "seed": 14
                 },
-                "title": "Teacher drive 4 · easy (seed 14, clear, 0 cars)"
+                "title": "Teacher drive 4 · easy (seed 14, clear, dusk 19:12, 0 cars)"
             },
             {
                 "id": "rec5",
@@ -155,14 +155,14 @@
                     "weather": "clear",
                     "driver": "teacher",
                     "cameras": "record",
-                    "cam_hour": -1,
+                    "cam_hour": 22,
                     "cam_width": 256,
                     "cam_height": 144,
                     "rec_dt": 0.3,
                     "rec_per_shard": 200,
                     "seed": 15
                 },
-                "title": "Teacher drive 5 · ordinary (seed 15, clear, 10 cars)"
+                "title": "Teacher drive 5 · ordinary (seed 15, clear, night 22:00, 10 cars)"
             },
             {
                 "id": "rec6",
@@ -182,14 +182,14 @@
                     "weather": "drizzle",
                     "driver": "teacher",
                     "cameras": "record",
-                    "cam_hour": -1,
+                    "cam_hour": 16,
                     "cam_width": 256,
                     "cam_height": 144,
                     "rec_dt": 0.3,
                     "rec_per_shard": 200,
                     "seed": 16
                 },
-                "title": "Teacher drive 6 · ordinary (seed 16, drizzle, 12 cars)"
+                "title": "Teacher drive 6 · ordinary (seed 16, drizzle, day 16:00, 12 cars)"
             },
             {
                 "id": "rec7",
@@ -209,14 +209,14 @@
                     "weather": "cloudy",
                     "driver": "teacher",
                     "cameras": "record",
-                    "cam_hour": -1,
+                    "cam_hour": 20,
                     "cam_width": 256,
                     "cam_height": 144,
                     "rec_dt": 0.3,
                     "rec_per_shard": 200,
                     "seed": 17
                 },
-                "title": "Teacher drive 7 · ordinary (seed 17, cloudy, 14 cars)"
+                "title": "Teacher drive 7 · ordinary (seed 17, cloudy, dusk 20:00, 14 cars)"
             },
             {
                 "id": "rec8",
@@ -236,14 +236,14 @@
                     "weather": "clear",
                     "driver": "teacher",
                     "cameras": "record",
-                    "cam_hour": -1,
+                    "cam_hour": 1.5,
                     "cam_width": 256,
                     "cam_height": 144,
                     "rec_dt": 0.3,
                     "rec_per_shard": 200,
                     "seed": 18
                 },
-                "title": "Teacher drive 8 · ordinary (seed 18, clear, 8 cars)"
+                "title": "Teacher drive 8 · ordinary (seed 18, clear, night 01:30, 8 cars)"
             },
             {
                 "id": "rec9",
@@ -263,14 +263,14 @@
                     "weather": "rain",
                     "driver": "teacher",
                     "cameras": "record",
-                    "cam_hour": -1,
+                    "cam_hour": 21.5,
                     "cam_width": 256,
                     "cam_height": 144,
                     "rec_dt": 0.3,
                     "rec_per_shard": 200,
                     "seed": 19
                 },
-                "title": "Teacher drive 9 · hard (seed 19, rain, 18 cars)"
+                "title": "Teacher drive 9 · hard (seed 19, rain, night 21:30, 18 cars)"
             },
             {
                 "id": "rec10",
@@ -290,14 +290,14 @@
                     "weather": "clear",
                     "driver": "teacher",
                     "cameras": "record",
-                    "cam_hour": -1,
+                    "cam_hour": 12,
                     "cam_width": 256,
                     "cam_height": 144,
                     "rec_dt": 0.3,
                     "rec_per_shard": 200,
                     "seed": 20
                 },
-                "title": "Teacher drive 10 · hard (seed 20, clear, 28 cars)"
+                "title": "Teacher drive 10 · hard (seed 20, clear, day 12:00, 28 cars)"
             },
             {
                 "id": "rec11",
@@ -317,14 +317,14 @@
                     "weather": "fog",
                     "driver": "teacher",
                     "cameras": "record",
-                    "cam_hour": -1,
+                    "cam_hour": 18.9,
                     "cam_width": 256,
                     "cam_height": 144,
                     "rec_dt": 0.3,
                     "rec_per_shard": 200,
                     "seed": 21
                 },
-                "title": "Teacher drive 11 · hard (seed 21, fog, 14 cars)"
+                "title": "Teacher drive 11 · hard (seed 21, fog, dusk 18:54, 14 cars)"
             },
             {
                 "id": "rec12",
@@ -344,14 +344,14 @@
                     "weather": "cloudy",
                     "driver": "teacher",
                     "cameras": "record",
-                    "cam_hour": -1,
+                    "cam_hour": 9,
                     "cam_width": 256,
                     "cam_height": 144,
                     "rec_dt": 0.3,
                     "rec_per_shard": 200,
                     "seed": 22
                 },
-                "title": "Teacher drive 12 · hard (seed 22, cloudy, 24 cars)"
+                "title": "Teacher drive 12 · hard (seed 22, cloudy, day 09:00, 24 cars)"
             },
             {
                 "id": "check",

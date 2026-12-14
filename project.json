@@ -20,26 +20,26 @@
         {
             "name": "3 · Train the student driver",
             "file": "blueprints/3-train-the-student-driver.json",
-            "published_version": 5,
+            "published_version": 6,
             "nodes": 26
         },
         {
             "name": "4 · Test the student driver",
             "file": "blueprints/4-test-the-student-driver.json",
-            "published_version": 2,
+            "published_version": 5,
             "nodes": 17
         },
         {
             "name": "5 · Teach the student from its mistakes (DAgger)",
             "file": "blueprints/5-teach-the-student-from-its-mistakes-dagger.json",
-            "published_version": 1,
+            "published_version": 2,
             "nodes": 35
         }
     ],
     "blocks": [
         {
             "id": "ws-motional-ioniq-5-robotaxi",
-            "version": 72,
+            "version": 82,
             "name": "Robotaxi · IONIQ 5 class (simplified)"
         },
         {
@@ -59,7 +59,7 @@
         },
         {
             "id": "ws-robotaxi-test-ground-settings",
-            "version": 1,
+            "version": 2,
             "name": "Robotaxi test ground settings"
         }
     ]

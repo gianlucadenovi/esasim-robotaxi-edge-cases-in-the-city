@@ -1,0 +1,15 @@
+{
+  "best_val_loss": 0.42910387446733544,
+  "epochs": 6,
+  "history": {
+    "epoch": 6,
+    "train_loss": 0.183,
+    "val_loss": 0.4291,
+    "val_mae_steer_deg": 1.6,
+    "val_mae_drive": 0.063,
+    "val_mae_brake": 0.035,
+    "val_mae_target_kmh": 1.74,
+    "val_light_accuracy": 0.939,
+    "minutes": 295.5
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.2833,
+      "val_loss": 0.7622,
+      "val_mae_steer_deg": 4.52,
+      "val_mae_drive": 0.022,
+      "val_mae_brake": 0.035,
+      "val_mae_target_kmh": 2.75,
+      "val_light_accuracy": 0.937,
+      "minutes": 40.9
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.2437,
+      "val_loss": 0.8016,
+      "val_mae_steer_deg": 4.38,
+      "val_mae_drive": 0.021,
+      "val_mae_brake": 0.048,
+      "val_mae_target_kmh": 3.35,
+      "val_light_accuracy": 0.939,
+      "minutes": 66.8
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.2135,
+      "val_loss": 0.768,
+      "val_mae_steer_deg": 4.29,
+      "val_mae_drive": 0.022,
+      "val_mae_brake": 0.042,
+      "val_mae_target_kmh": 2.93,
+      "val_light_accuracy": 0.941,
+      "minutes": 87.6
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.1758,
+      "val_loss": 0.6906,
+      "val_mae_steer_deg": 4.13,
+      "val_mae_drive": 0.02,
+      "val_mae_brake": 0.032,
+      "val_mae_target_kmh": 2.33,
+      "val_light_accuracy": 0.942,
+      "minutes": 118.2
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.1714,
+      "val_loss": 0.6872,
+      "val_mae_steer_deg": 4.01,
+      "val_mae_drive": 0.019,
+      "val_mae_brake": 0.03,
+      "val_mae_target_kmh": 2.25,
+      "val_light_accuracy": 0.94,
+      "minutes": 149.0
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.1492,
+      "val_loss": 0.6799,
+      "val_mae_steer_deg": 4.0,
+      "val_mae_drive": 0.019,
+      "val_mae_brake": 0.027,
+      "val_mae_target_kmh": 2.22,
+      "val_light_accuracy": 0.941,
+      "minutes": 179.7
+    }
+  ],
+  "best_val_loss": 0.6798854564552876,
+  "train_samples": 30616,
+  "val_samples": 6365,
+  "train_drives": [
+    "C:\\EsaSim\\worker1\\data\\jobs\\1950\\rec11-01-1\\outputs/result",
+    "C:\\EsaSim\\worker1\\data\\jobs\\1950\\dag3-01-1\\outputs/result",
+    "C:\\EsaSim\\worker1\\data\\jobs\\1950\\rec12-01-1\\outputs/result",
+    "C:\\EsaSim\\worker1\\data\\jobs\\1950\\dag1-01-1\\outputs/result",
+    "C:\\EsaSim\\worker1\\data\\jobs\\1950\\rec7-01-1\\outputs/result",
+    "C:\\EsaSim\\worker1\\data\\jobs\\1950\\rec9-01-1\\outputs/result",
+    "C:\\EsaSim\\worker1\\data\\jobs\\1950\\rec6-01-1\\outputs/result",
+    "C:\\EsaSim\\worker1\\data\\jobs\\1950\\rec10-01-1\\outputs/result",
+    "C:\\EsaSim\\worker1\\data\\jobs\\1950\\rec2-01-1\\outputs/result",
+    "C:\\EsaSim\\worker1\\data\\jobs\\1950\\dag6-01-1\\outputs/result",
+    "C:\\EsaSim\\worker1\\data\\jobs\\1950\\rec5-01-1\\outputs/result",
+    "C:\\EsaSim\\worker1\\data\\jobs\\1950\\rec3-01-1\\outputs/result",
+    "C:\\EsaSim\\worker1\\data\\jobs\\1950\\rec4-01-1\\outputs/result",
+    "C:\\EsaSim\\worker1\\data\\jobs\\1950\\dag4-01-1\\outputs/result",
+    "C:\\EsaSim\\worker1\\data\\jobs\\1950\\dag5-01-1\\outputs/result",
+    "C:\\EsaSim\\worker1\\data\\jobs\\1950\\rec1-01-1\\outputs/result",
+    "C:\\EsaSim\\worker1\\data\\jobs\\1950\\dag2-01-1\\outputs/result"
+  ],
+  "val_drives": [
+    "C:\\EsaSim\\worker1\\data\\jobs\\1950\\dag7-01-1\\outputs/result",
+    "C:\\EsaSim\\worker1\\data\\jobs\\1950\\rec8-01-1\\outputs/result",
+    "C:\\EsaSim\\worker1\\data\\jobs\\1950\\dag8-01-1\\outputs/result"
+  ]
+}

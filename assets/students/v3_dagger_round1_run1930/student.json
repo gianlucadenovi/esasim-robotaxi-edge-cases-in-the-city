@@ -1,0 +1,22 @@
+{
+  "cams": [
+    "cam narrow",
+    "cam front",
+    "cam wide",
+    "cam left",
+    "cam right",
+    "cam left back",
+    "cam right back",
+    "cam rear",
+    "bumper L",
+    "bumper R"
+  ],
+  "img_hw": [
+    144,
+    256
+  ],
+  "epoch": 6,
+  "val_loss": 0.42910387446733544,
+  "inputs": "cams (1, 10, 3, H, W) uint8 RGB in this order; bev (1, 2, 128, 128) uint8; ego (1, 5) float; nav (1, 3) float; route (1, 8, 2) float",
+  "outputs": "act (1, 4): steer rad, drive -1..1, brake 0..1, target m/s; light logits (1, 4); distances (1, 2) /50 m"
+}

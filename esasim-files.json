@@ -105,6 +105,62 @@
             "in": "repo"
         },
         {
+            "path": "blog-robotaxi-cameras-rain.jpg",
+            "size": 72120,
+            "sha256": "04e4036d9679f4bb8adfe0b25c93ad86c8333760563ea2c22704baf76c71d985",
+            "zip": "assets/blog-robotaxi-cameras-rain.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "blog-robotaxi-comfort.png",
+            "size": 84533,
+            "sha256": "eb8e49924f48d924a10d16ea18d40f8e525b11050669b377b21fb39ef76f0dbf",
+            "zip": "assets/blog-robotaxi-comfort.png",
+            "in": "repo"
+        },
+        {
+            "path": "blog-robotaxi-network.png",
+            "size": 229757,
+            "sha256": "4db010e366d2537897bd5273e975873eab67dc526966beba3ae57d17fe0831ae",
+            "zip": "assets/blog-robotaxi-network.png",
+            "in": "repo"
+        },
+        {
+            "path": "blog-robotaxi-night-street.jpg",
+            "size": 71117,
+            "sha256": "ab5c9fc75ea026645cf17481df98a5e8da14d151e3fcdc17208efbffc9632550",
+            "zip": "assets/blog-robotaxi-night-street.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "blog-robotaxi-rain-street.jpg",
+            "size": 123414,
+            "sha256": "f8d93e572d27e178ff6edd6553448ab4bee38d38c6a3f95be7f263132d511f88",
+            "zip": "assets/blog-robotaxi-rain-street.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "blog-robotaxi-robotaxi-cover.jpg",
+            "size": 239408,
+            "sha256": "44efce7cd40d4d476039e4f882c870f0bc8cde2dafbdadc86d5699b26d9557f6",
+            "zip": "assets/blog-robotaxi-robotaxi-cover.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "blog-robotaxi-robotaxi-esasim-badge.png",
+            "size": 327323,
+            "sha256": "221c1e0aa17a10ce4475835803ef19a7de068574aadfc30885a0fcf6118575d9",
+            "zip": "assets/blog-robotaxi-robotaxi-esasim-badge.png",
+            "in": "repo"
+        },
+        {
+            "path": "blog-robotaxi-rounds.png",
+            "size": 50419,
+            "sha256": "dc5d6b8de5924571c33d15efc67b34ca0678545f0cb501a20fa62c1f452d25eb",
+            "zip": "assets/blog-robotaxi-rounds.png",
+            "in": "repo"
+        },
+        {
             "path": "bmw_x7.lab_439646052.json",
             "size": 951,
             "sha256": "d8d241993a951898d7bdecc4b3181455708d74775b7f5cd6c90ea5f096234249",
@@ -2435,8 +2491,8 @@
         },
         {
             "path": "scenes/city.scene.json",
-            "size": 5472,
-            "sha256": "5b7660b22b1552c66f447e2fc55315983aa223a51f4c64a0498a4b0046d17a6f",
+            "size": 5597,
+            "sha256": "57e23eeb59848022f89306551c7f4d551b730e2ea4918eb23fc6663d29b9308e",
             "zip": "assets/scenes/city.scene.json",
             "in": "repo"
         },
@@ -2448,9 +2504,16 @@
             "in": "repo"
         },
         {
+            "path": "scenes/door.js",
+            "size": 8191,
+            "sha256": "da121bd4b2f7efafdf576a952b2a823e3f2bd7238a71f142772305df3c03b91b",
+            "zip": "assets/scenes/door.js",
+            "in": "repo"
+        },
+        {
             "path": "scenes/env.js",
-            "size": 1977,
-            "sha256": "8117afa5113af13bed091ff6db448fd860d5d2c31a5617254822622e0914f4f2",
+            "size": 3872,
+            "sha256": "886aedfe91e8bd7b21af858a21d343fc4222adc4fb964d93450d409a10666fce",
             "zip": "assets/scenes/env.js",
             "in": "repo"
         },
@@ -2547,8 +2610,8 @@
         },
         {
             "path": "scenes/testground.scene.json",
-            "size": 5200,
-            "sha256": "7494b98ab31ef6cb87a4c606f937498f81566acba01851771840b641907b499a",
+            "size": 5479,
+            "sha256": "1107a51755ad27ea6f91c3010becf799facd76cd3852bf2ba8d305b9e78649dd",
             "zip": "assets/scenes/testground.scene.json",
             "in": "repo"
         },
@@ -2585,6 +2648,159 @@
             "size": 2392,
             "sha256": "55a1edd8967082e58c4a18aab7b25767520d728337accc12e8482660e3f54b2e",
             "zip": "assets/steering-hyundai-r-mdps.component_787685573.json",
+            "in": "repo"
+        },
+        {
+            "path": "students/v2_curriculum_run1923/result.json",
+            "size": 329,
+            "sha256": "ca239de5802660889ace8c68e99d325a0a0945eece9779902706059a194a7967",
+            "zip": "assets/students/v2_curriculum_run1923/result.json",
+            "in": "repo"
+        },
+        {
+            "path": "students/v2_curriculum_run1923/samples_final.jpg",
+            "size": 214127,
+            "sha256": "a7364b0576eae8ee1a11e5f46f0d3f3fc7436bad0afd0caec6014cab0c4d689a",
+            "zip": "assets/students/v2_curriculum_run1923/samples_final.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "students/v2_curriculum_run1923/samples_start.jpg",
+            "size": 221744,
+            "sha256": "07c78c33172fc7ac8b2c9deabd62070fe639fa10f87d607084edc7bb6c4e942e",
+            "zip": "assets/students/v2_curriculum_run1923/samples_start.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "students/v2_curriculum_run1923/student.json",
+            "size": 567,
+            "sha256": "993e1ed36289f4355cf0079c09c42fecdb70a9992c8f4bd0c1065c4ebbf2b6f5",
+            "zip": "assets/students/v2_curriculum_run1923/student.json",
+            "in": "repo"
+        },
+        {
+            "path": "students/v2_curriculum_run1923/student_ts.pt",
+            "size": 68850188,
+            "sha256": "5fd92fd6ad132c416c9bdd706b3c7f1ee21f11851acaed35f880abb53b123234",
+            "zip": "assets/students/v2_curriculum_run1923/student_ts.pt",
+            "in": "release",
+            "tag": "esasim-files",
+            "asset": "asset--students--v2_curriculum_run1923--student_ts.pt"
+        },
+        {
+            "path": "students/v2_curriculum_run1923/training.json",
+            "size": 3277,
+            "sha256": "052e1d29bcbf80893f47820c4e7a1736fbf02f8f11b4e879b5b859becb45d39b",
+            "zip": "assets/students/v2_curriculum_run1923/training.json",
+            "in": "repo"
+        },
+        {
+            "path": "students/v2_curriculum_run1923/training.png",
+            "size": 52693,
+            "sha256": "3b21bd3b2582241025183a4824d3ca8e6334aa553a402648946a45d37677496d",
+            "zip": "assets/students/v2_curriculum_run1923/training.png",
+            "in": "repo"
+        },
+        {
+            "path": "students/v3_dagger_round1_run1930/result.json",
+            "size": 328,
+            "sha256": "138e363d2d247a1b14a9cba23fe0f6ce6f8402054980226cef47587a5a32b9d4",
+            "zip": "assets/students/v3_dagger_round1_run1930/result.json",
+            "in": "repo"
+        },
+        {
+            "path": "students/v3_dagger_round1_run1930/samples_final.jpg",
+            "size": 186929,
+            "sha256": "ab99e7ff72439507526ffdd71b8c354958e4df561a5cf596c5006b2d36cc5da5",
+            "zip": "assets/students/v3_dagger_round1_run1930/samples_final.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "students/v3_dagger_round1_run1930/samples_start.jpg",
+            "size": 192538,
+            "sha256": "6a5b408f262313ea5b8fab8ca495edf6787073abc5e027984f13a5e8d2dd3e1d",
+            "zip": "assets/students/v3_dagger_round1_run1930/samples_start.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "students/v3_dagger_round1_run1930/student.json",
+            "size": 567,
+            "sha256": "ddf3320014b2a19ce95fed7b2b89cbed6bb54fcc0b7635da7ba1782dc13f46e6",
+            "zip": "assets/students/v3_dagger_round1_run1930/student.json",
+            "in": "repo"
+        },
+        {
+            "path": "students/v3_dagger_round1_run1930/student_ts.pt",
+            "size": 68850316,
+            "sha256": "9f789adb7ffb4240bb28c6ae86b6fd475507bccbfc8689a4c2367aafd45f3ca8",
+            "zip": "assets/students/v3_dagger_round1_run1930/student_ts.pt",
+            "in": "release",
+            "tag": "esasim-files",
+            "asset": "asset--students--v3_dagger_round1_run1930--student_ts.pt"
+        },
+        {
+            "path": "students/v3_dagger_round1_run1930/training.json",
+            "size": 3307,
+            "sha256": "15775b2999ca04c8da55fffb22fdd21d4cc68cd0830e4cfd09bfae7c1a188e8e",
+            "zip": "assets/students/v3_dagger_round1_run1930/training.json",
+            "in": "repo"
+        },
+        {
+            "path": "students/v3_dagger_round1_run1930/training.png",
+            "size": 57192,
+            "sha256": "8089b8cbfa1d6c99b19ce0365e21bd71257e785f58469d3963b068d724456ced",
+            "zip": "assets/students/v3_dagger_round1_run1930/training.png",
+            "in": "repo"
+        },
+        {
+            "path": "students/v4_dagger_round2_comfort_run1950/result.json",
+            "size": 328,
+            "sha256": "f2b09607cf8375a7e8d2b8ff11e7e5d496531b08298d8ba200071821421df6b4",
+            "zip": "assets/students/v4_dagger_round2_comfort_run1950/result.json",
+            "in": "repo"
+        },
+        {
+            "path": "students/v4_dagger_round2_comfort_run1950/samples_final.jpg",
+            "size": 223523,
+            "sha256": "6de6689d7536200b6d6750fd903c6cba484b0d2c9a05eee06ae016912296ecd3",
+            "zip": "assets/students/v4_dagger_round2_comfort_run1950/samples_final.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "students/v4_dagger_round2_comfort_run1950/samples_start.jpg",
+            "size": 224691,
+            "sha256": "e434c7141bd10d3ed4e7673696e7abaadd9c928e06804f42d2b3aa58d21410b2",
+            "zip": "assets/students/v4_dagger_round2_comfort_run1950/samples_start.jpg",
+            "in": "repo"
+        },
+        {
+            "path": "students/v4_dagger_round2_comfort_run1950/student.json",
+            "size": 566,
+            "sha256": "03a9af2d6c7ad6a4cfab14be3b0188b5833ca1c09a0eb87dd0368a8bf986a3c8",
+            "zip": "assets/students/v4_dagger_round2_comfort_run1950/student.json",
+            "in": "repo"
+        },
+        {
+            "path": "students/v4_dagger_round2_comfort_run1950/student_ts.pt",
+            "size": 68850316,
+            "sha256": "ab5db6597590acc1a283d37b8b8691eb162730993e612fcd74f475330825f1e4",
+            "zip": "assets/students/v4_dagger_round2_comfort_run1950/student_ts.pt",
+            "in": "release",
+            "tag": "esasim-files",
+            "asset": "asset--students--v4_dagger_round2_comfort_run1950--student_ts.pt"
+        },
+        {
+            "path": "students/v4_dagger_round2_comfort_run1950/training.json",
+            "size": 3306,
+            "sha256": "34d1a72a62281be0291c1e1135786c6c233f7704d5e9066b6f049320bcbf75ba",
+            "zip": "assets/students/v4_dagger_round2_comfort_run1950/training.json",
+            "in": "repo"
+        },
+        {
+            "path": "students/v4_dagger_round2_comfort_run1950/training.png",
+            "size": 49303,
+            "sha256": "6696a50dd0dbcb1758b78f85c65448d40796f0a88d8a84c59b9a0a864bfbfc3b",
+            "zip": "assets/students/v4_dagger_round2_comfort_run1950/training.png",
             "in": "repo"
         },
         {
@@ -3226,5 +3442,5 @@
             "asset": "asset--vw_jetta_gli_lite.glb"
         }
     ],
-    "saved": "2026-12-13T18:12:58+00:00"
+    "saved": "2026-12-14T22:16:04+00:00"
 }

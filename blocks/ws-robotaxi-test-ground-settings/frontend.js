@@ -1,8 +1,8 @@
 // ── EsaSim block ──────────────────────────────────────────────────────
-// Robotaxi test ground settings (ws-robotaxi-test-ground-settings) · version 1 · view, JavaScript: function render(ctx)
+// Robotaxi test ground settings (ws-robotaxi-test-ground-settings) · version 2 · view, JavaScript: function render(ctx)
 // The world the trained driver is tested in: weather, hour, cars driving and parked, route; starts a test drive and changes the world live while it goes on
 // Workspace: Gianluca De Novi's workspace · Author: Gianluca De Novi
-// Saved: 2026-12-13
+// Saved: 2026-12-14
 //
 // Inputs   ctx.input("id") gives { files, stream }; ctx.rows("id"), ctx.json("id"), ctx.text("id")
 //   data        Stream                    Data · optional · the drive's live stream (env channel: what it has now)
@@ -56,9 +56,10 @@ function render(ctx) {
   }
   function keep() { var s = Object.assign({}, ctx.state || {}); s.tg = S; ctx.saveState(s); }
   function running() { return !!(ctx.run && ctx.run.active); }
-  var LIVE = { weather: "weather", hour: "hour", traffic_cars: "traffic_cars", parked_cars: "parked_cars" }, tm = {};
+  var LIVE = { weather: "weather", hour: "hour", traffic_cars: "traffic_cars", parked_cars: "parked_cars" }, tm = {}, touched = {};
   function set(k, v) {
-    S[k] = v; keep(); paint();
+    S[k] = v; touched[k] = Date.now(); keep(); paint();
+    if (!running() && LIVE[k]) note.textContent = "No test drive is running: this is used when you press Start a test drive.";
     if (running() && LIVE[k] && typeof ctx.send === "function") {
       clearTimeout(tm[k]);
       tm[k] = setTimeout(function () {
@@ -85,6 +86,16 @@ function render(ctx) {
     var x = ctx.input("data"), s = (x && x.stream) || [], last = null;
     for (var i = s.length - 1; i >= 0; i--) if (s[i].channel === "env" && s[i].data) { last = s[i].data; break; }
     el.querySelector(".now").textContent = last ? ("The drive now: " + last.weather + " · " + FMT.hour(+last.hour) + " · " + last.traffic_cars + " cars driving · " + last.parked_cars + " parked") : "";
+    // while a drive runs, the dialog shows what the drive has (a change of yours is kept 10 s while it travels there)
+    if (last && running()) {
+      var moved = false;
+      ["weather", "hour", "traffic_cars", "parked_cars"].forEach(function (k) {
+        if (last[k] == null || Date.now() - (touched[k] || 0) < 10000) return;
+        var v = k === "weather" ? String(last[k]) : +last[k];
+        if (S[k] !== v) { S[k] = v; moved = true; }
+      });
+      if (moved) keep();
+    }
     paint();
   }
   if (ctx.keepAcrossRuns) ctx.keepAcrossRuns();

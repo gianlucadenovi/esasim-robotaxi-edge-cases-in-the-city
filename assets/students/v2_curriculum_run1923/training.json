@@ -1,0 +1,111 @@
+{
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.3855,
+      "val_loss": 1.0497,
+      "val_mae_steer_deg": 2.26,
+      "val_mae_drive": 0.064,
+      "val_mae_brake": 0.094,
+      "val_mae_target_kmh": 6.67,
+      "val_light_accuracy": 0.75,
+      "minutes": 9.8
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.5954,
+      "val_loss": 0.7096,
+      "val_mae_steer_deg": 1.73,
+      "val_mae_drive": 0.045,
+      "val_mae_brake": 0.091,
+      "val_mae_target_kmh": 3.87,
+      "val_light_accuracy": 0.812,
+      "minutes": 19.9
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.437,
+      "val_loss": 0.5976,
+      "val_mae_steer_deg": 2.19,
+      "val_mae_drive": 0.03,
+      "val_mae_brake": 0.032,
+      "val_mae_target_kmh": 3.05,
+      "val_light_accuracy": 0.84,
+      "minutes": 30.6
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.3177,
+      "val_loss": 0.4776,
+      "val_mae_steer_deg": 1.61,
+      "val_mae_drive": 0.036,
+      "val_mae_brake": 0.039,
+      "val_mae_target_kmh": 2.01,
+      "val_light_accuracy": 0.871,
+      "minutes": 44.7
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.2882,
+      "val_loss": 0.3848,
+      "val_mae_steer_deg": 1.19,
+      "val_mae_drive": 0.025,
+      "val_mae_brake": 0.032,
+      "val_mae_target_kmh": 1.59,
+      "val_light_accuracy": 0.899,
+      "minutes": 59.2
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.2546,
+      "val_loss": 0.382,
+      "val_mae_steer_deg": 1.23,
+      "val_mae_drive": 0.026,
+      "val_mae_brake": 0.026,
+      "val_mae_target_kmh": 1.54,
+      "val_light_accuracy": 0.896,
+      "minutes": 72.5
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.2124,
+      "val_loss": 0.3842,
+      "val_mae_steer_deg": 1.24,
+      "val_mae_drive": 0.026,
+      "val_mae_brake": 0.027,
+      "val_mae_target_kmh": 1.62,
+      "val_light_accuracy": 0.9,
+      "minutes": 85.7
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.1821,
+      "val_loss": 0.3714,
+      "val_mae_steer_deg": 1.12,
+      "val_mae_drive": 0.023,
+      "val_mae_brake": 0.025,
+      "val_mae_target_kmh": 1.56,
+      "val_light_accuracy": 0.898,
+      "minutes": 98.3
+    }
+  ],
+  "best_val_loss": 0.37135309340207745,
+  "train_samples": 14761,
+  "val_samples": 3202,
+  "train_drives": [
+    "C:\\EsaSim\\worker1\\data\\jobs\\1923\\rec2-01-1\\outputs/result",
+    "C:\\EsaSim\\worker1\\data\\jobs\\1923\\rec5-01-1\\outputs/result",
+    "C:\\EsaSim\\worker1\\data\\jobs\\1923\\rec3-01-1\\outputs/result",
+    "C:\\EsaSim\\worker1\\data\\jobs\\1923\\rec1-01-1\\outputs/result",
+    "C:\\EsaSim\\worker1\\data\\jobs\\1923\\rec10-01-2\\outputs/result",
+    "C:\\EsaSim\\worker1\\data\\jobs\\1923\\rec7-01-1\\outputs/result",
+    "C:\\EsaSim\\worker1\\data\\jobs\\1923\\rec11-01-1\\outputs/result",
+    "C:\\EsaSim\\worker1\\data\\jobs\\1923\\rec8-01-1\\outputs/result",
+    "C:\\EsaSim\\worker1\\data\\jobs\\1923\\rec4-01-1\\outputs/result",
+    "C:\\EsaSim\\worker1\\data\\jobs\\1923\\rec12-01-1\\outputs/result"
+  ],
+  "val_drives": [
+    "C:\\EsaSim\\worker1\\data\\jobs\\1923\\rec6-01-1\\outputs/result",
+    "C:\\EsaSim\\worker1\\data\\jobs\\1923\\rec9-01-2\\outputs/result"
+  ]
+}
