@@ -8,7 +8,7 @@
 
 **A simplified robotaxi system modeled on Motional's robotaxi use case. An IONIQ 5-class car with 29 sensors and real drive units drives a city with traffic, traffic lights, parked cars, any hour and any weather. A rule-based teacher drives and records; a student network learns to drive from the car's own sensors only, lesson by lesson, and is tested on a test ground where you change the world live.**
 
-![type](https://img.shields.io/badge/type-Autonomous%20vehicles-blue) ![language](https://img.shields.io/badge/language-Python%20%C2%B7%20PyTorch-3776AB) ![runs on](https://img.shields.io/badge/runs%20on-GPU%20worker%20%28CUDA%20%2B%20OpenGL%29-6f42c1) ![status](https://img.shields.io/badge/student-in%20training-orange) [![made with](https://img.shields.io/badge/made%20with-EsaSim-0b7285)](https://esacode.com/)
+![type](https://img.shields.io/badge/type-Autonomous%20vehicles-blue) ![language](https://img.shields.io/badge/language-Python%20%C2%B7%20PyTorch-3776AB) ![runs on](https://img.shields.io/badge/runs%20on-GPU%20worker%20%28CUDA%20%2B%20OpenGL%29-6f42c1) ![status](https://img.shields.io/badge/student-DAgger%20round%202%20%C2%B7%20comfort-orange) [![made with](https://img.shields.io/badge/made%20with-EsaSim-0b7285)](https://esacode.com/)
 
 *An independent research simulation, not affiliated with, sponsored or endorsed by Motional or Hyundai.*
 
@@ -34,13 +34,14 @@
 
 ## Overview
 
-The project has three working flows:
+The project has four working flows:
 
 | Flow | What it does | What you see |
 |---|---|---|
 | **2 · Drive the city** | The robotaxi drives rides one after another through the city, live, with the rule-based teacher at the wheel. Click the map to send it somewhere. | 3D view of the car in the city, city map, speed, power, body motion and events. |
 | **3 · Train the student driver** | Twelve teacher drives record what the sensors read and what the teacher does. A network learns to drive from them with a skills curriculum. An exam drive tests it on an unseen route. | The teacher drives live, record pages, loss and validation charts, the student's guesses on unseen drives, the exam. |
 | **4 · Test the student driver** | The test ground: the trained student drives the city from its own sensors. Change the weather, the hour and the traffic live from a settings dialog. | 3D view, all ten cameras, the student's perception page, its scorecard (car hits, red lights, kerbs, steering difference from the teacher). |
+| **5 · Teach the student from its mistakes (DAgger)** | The student drives while the teacher watches and takes the wheel when it strays or does not brake. The teacher's corrections, recorded at the student's own states, join twelve teacher drives, and the student trains on from where it was. Then an exam. | The drives live, record pages, the training charts, the student's guesses, the exam. |
 
 **The rule of the project.** The student knows only what the car senses: the cameras, the lidars, the radars, the GNSS/IMU and the navigation route it computes from them. It never sees the map, the other cars' positions or the lights' states. Map knowledge appears only as training labels (lane offset, light state, stop-line distance), never as an input.
 
@@ -106,7 +107,7 @@ The same block can also hand its parts to Robot Lab, or run a MuJoCo test drive 
 
 ## The two drivers
 
-**The teacher** (`driver = teacher`) is rule-based and knows the map, the lights and the other cars. It follows the route lane by lane and stops at red and yellow lights. It waits behind blocked lanes, goes round obstacles when the other lane is free, and backs up when it is too close. After 45 s stuck it is placed back on the route. While recording it is **pushed off its line on purpose** every 5-11 s (a steering offset of 0.05-0.14 rad for 0.5-1.4 s, or a late brake), so the student also sees how to recover. The labels stay the teacher's own commands.
+**The teacher** (`driver = teacher`) is rule-based and knows the map, the lights and the other cars. It follows the route lane by lane and stops at red and yellow lights. It waits behind blocked lanes, goes round obstacles when the other lane is free, and backs up when it is too close. After 45 s stuck it is placed back on the route. While recording it is **pushed off its line on purpose** every 5-11 s (a steering offset of 0.05-0.14 rad for 0.5-1.4 s, or a late brake), so the student also sees how to recover. The labels stay the teacher's own commands. Since drive block v71 it also **drives for the passenger's comfort**: it plans its stops at 1.5 m/s², slows for curves earlier and speeds up at most 1.5 m/s² (see *Passenger comfort layer* under the results).
 
 **The student** (`driver = student`) is the trained network, loaded as TorchScript (`student_ts.pt` + `student.json`). Every step it gets:
 
@@ -152,7 +153,7 @@ Views: the teacher's drives live, the record pages, the loss, validation, steeri
 
 ### 4 · Test the student driver
 
-The test ground. The latest student from dataset 81 drives seed 201 at 10:00 in clear weather with 14 cars and 26 parked. Every setting can be changed live:
+The test ground. The latest student from dataset 81 (now version 4, from run 1950; version 3 is the round 1 student) drives seed 201, with the comfort layer on, at 10:00 in clear weather with 14 cars and 26 parked. Every setting can be changed live:
 
 | Node | What it does |
 |---|---|
@@ -163,7 +164,25 @@ The test ground. The latest student from dataset 81 drives seed 201 at 10:00 in 
 | map | City map |
 | v_cams | All ten cameras as the student sees them |
 | v_pv | **The student's perception page**: the lidar grid with its path and the teacher's, the light it reads, the stop line and the obstacle it sees, its commands next to the teacher's |
-| v_speed, v_steer, v_score | Speed (student vs teacher target), steering difference, and the scorecard: km driven, car hits, red lights run, kerb touches |
+| v_speed, v_steer | Speed (student vs teacher target) and the steering difference from the teacher |
+| v_comfort | **Passenger comfort**: the acceleration along the car (braking below 0) and across it, the strongest of each second; ordinary driving stays within ±2 m/s² |
+| v_score | The scorecard: car hits, red lights run, kerb touches, seconds of hard braking (over 2 m/s²) and speed surges |
+
+### 5 · Teach the student from its mistakes (DAgger)
+
+The first student copied the teacher well on the teacher's own drives, but on the road it drifted into states the teacher never shows: off its lane, too close to the car ahead. DAgger fixes this: **the student drives, and the teacher labels what it would do in the student's place.**
+
+| Node | What it does |
+|---|---|
+| student_in | Dataset 81, latest version: the student to improve |
+| rec1-rec12 | The same twelve teacher drives as flow 3 (a sample every 0.3 s) |
+| dag1-dag8 | Eight **student drives with the teacher watching** (seeds 31-38, 8 min, a sample every 0.2 s): clear, cloudy, drizzle, rain, fog; 0 to 24 cars. Every sample stores the teacher's commands at the student's state. The teacher **takes the wheel for 3 s** when the car is more than 1.5 m off its lane, its heading is more than 25° off on a straight (not inside a turn), or it does not brake (something less than 20 m ahead, the teacher brakes, the student does not). Each drive ends with the student's scorecard: takeovers per km, takeovers for braking, red lights, kerbs, car hits, share of time the teacher drove |
+| check | Record check of all 20 drives |
+| train | Trains **on from the previous student** (its weights are loaded first): 6 epochs, learning rate 1e-4, the skills curriculum; the moments the student was off its line count double |
+| keep_student | A new version of dataset 81 |
+| exam | Seed 101, 4 minutes, the teacher counting its takeovers |
+
+The DAgger settings are on the drive block: `takeover` (on/off), `takeover_lat_m`, `takeover_head_deg`, `takeover_s`.
 
 ## Training the student
 
@@ -190,6 +209,9 @@ While it trains, the trainer streams the loss every 5 s and a quick validation e
 
 ## Results so far
 
+**Where it stands (14 December 2026).** The student drives the city from its own sensors, finishes its rides and mostly keeps its lane. With the comfort layer its braking is gentle (no braking over 3 m/s² and no hard jerks in the last exam). Its weak points are braking in time behind other cars, especially in rain and fog, steering that does not yet carry over well to drives it has not seen, and sideways comfort in turns. The best student so far is the round 1 DAgger student (dataset 81, version 3); round 2 drives more gently but is not yet safer.
+
+
 **First student (run 1916, before the curriculum).** It trained well on paper: steering error 1.0°, target speed error 1.4 km/h, the light read right 87-90 % of the time, checking loss 0.385. On the road it did not hold up. It drove a sensible minute in the exam, then flipped at a crossing. On the test ground it did not keep its lane, did not avoid obstacles, ignored the GPS route and hit other cars. The causes were:
 
 - no recoveries in the data;
@@ -202,14 +224,115 @@ All four are fixed in the current round.
 ![Training curves of the first student](pictures/first-student-curves.png)
 ![The first student's guesses on unseen drives](pictures/student-samples.jpg)
 
-**Current round (run 1923, 13 December 2026).** The 12 drives are recorded and the skills curriculum is training on the RTX 3070. The exam and test-ground results will be added here.
+**Curriculum student (run 1923, 13 December 2026).** 12 teacher drives, 17,966 samples, 22.8 km, 8 epochs with the skills curriculum. The best epoch (8) had a checking loss of 0.371, a steering error of 1.12°, a target-speed error of 1.56 km/h and read the light right 89.8 % of the time. In the exam (seed 101) it finished its 867 m ride with no car hits and one red light. On the test ground (seed 201) it drove sensibly at first, then took some curves too fast, drifted into the wrong lane and ran into the back of a car on a straight.
+
+**DAgger round (run 1930, 13 December 2026).** Eight student drives with the teacher watching measured where the curriculum student fails:
+
+![The DAgger round: takeovers per km before training, and the checking loss per epoch](pictures/dagger-round.png)
+
+| | |
+|---|---|
+| Distance | 12.6 km in 8 drives |
+| Teacher takeovers | 53, **4.2 per km** (0.7 per km in clear weather with 10 cars, 7.8 in fog) |
+| ...for not braking behind something | 31 (58 %), with the car ahead 4-14 m away at 4-43 km/h |
+| Red lights run | 14 (7 of them creeping over the same line) |
+| Car hits | 9, all in fog and heavy traffic |
+
+The record set grew to 36,965 samples (38.8 km), with 6,801 samples of the student coming back to its line. Training went on from the curriculum student (all 152 weight tensors carried over) for 6 epochs:
+
+| Epoch | Lesson | Checking loss | Steering error | Target-speed error | Light read right |
+|---|---|---|---|---|---|
+| 1 | obstacles | 0.530 | 1.91° | 2.50 km/h | 93.6 % |
+| 2 | lane | 0.528 | 1.89° | 2.29 km/h | 93.1 % |
+| 3 | route | 0.509 | 1.95° | 2.18 km/h | 94.8 % |
+| 4 | lights | 0.467 | 1.79° | 2.13 km/h | 93.8 % |
+| 5 | give way | 0.440 | 1.62° | 1.83 km/h | 93.9 % |
+| 6 (kept) | all driving | **0.429** | **1.60°** | **1.74 km/h** | 93.9 % |
+
+The checking drives now include the student's own messy drives in fog and heavy traffic, so these errors are not directly comparable with run 1923's.
+
+**Exam** (seed 101, clear, 14 cars, the same route as before):
+
+| | Curriculum student | After DAgger |
+|---|---|---|
+| Ride | 867 m, finished | 857 m, finished |
+| Teacher takeovers | not measured | 1 (1.5 m off its lane), 1.2 per km |
+| ...for braking | not measured | 0 |
+| Red lights run | 1 | 0 |
+| Kerb touches / car hits | - / 0 | 0 / 0 |
+| Steering difference from the teacher | 1.69° | 1.77° |
+
+**Test ground, ride comfort (run 1948, seed 201, clear, 14 cars).** The student kept its lane and drove well, but a passenger would feel it. Its accelerations were worked out from the car's speed and heading every 0.1 s (8.7 minutes, 2.0 km):
+
+| | Student | Teacher (2.4-min sample) | Target for a passenger |
+|---|---|---|---|
+| Speed in turns, typical / fast end | 15 / 19 km/h | 15 / 17 km/h | |
+| Lateral acceleration, 95 % of the time under / peak | 1.5 / 2.5 m/s² | 1.6 / 2.5 m/s² | up to about 2 m/s² in town; passengers accept up to about 4 m/s² in a predictable turn |
+| Hardest braking | 3.4 m/s² | 6.4 m/s² (one emergency stop) | about 1-1.5 m/s² for ordinary stops |
+| Time braking harder than 2 m/s² | 13 s | about 2 s | none outside emergencies |
+| Jerk above 2 m/s³ | 13 s | 7.5 s | about 1 m/s³ |
+| Speed-up then brake within 3 s | 3 a minute | 1.6 a minute | |
+
+The turns are within comfort; the **braking is too hard and the speed pulses**. The student copies the teacher, which was written to drive correctly, not gently.
+
+**Passenger comfort layer (drive block v71-v72).** Every drive now has comfort limits, set on the drive block (`comfort`, `comfort_accel_mps2`, `comfort_decel_mps2`, `comfort_jerk_mps3`):
+
+| | |
+|---|---|
+| Acceleration | at most 1.5 m/s², changing at most 1.5 m/s³ |
+| Ordinary braking | eased in (3 m/s³) up to 2 m/s²; beyond that (an emergency, a late stop) applied fast and never capped |
+| The teacher | plans its stops at 1.5 m/s², slows for curves at 1.6 m/s² sideways and brakes for them at 1.2 m/s², stops for a yellow light only if 2.5 m/s² is enough |
+| Whoever drives | the same limits smooth the student's commands too, like a drive-by-wire's rate limits; it uses no knowledge of the world |
+| Measured | acceleration along and across the car, jerk, seconds of hard braking, speed surges: in `report.json`, the scorecard, the `score` stream and `drive.csv`; the test ground has a chart of them |
+
+The heading takeover also no longer fires inside a turn (where the route bends more than about 11° within 18 m). A check on seed 201 with the same student: hardest braking 2.6 m/s² instead of 3.4, braking over 2 m/s² 4.4 s in 5 minutes instead of 13 s in 8.7, jerk over 2 m/s³ 0.6 s instead of 13 s, sideways at most 1.8 m/s².
+
+**DAgger round 2 (run 1950, 14 December 2026), with the comfort layer.** The gentle teacher's 12 drives: acceleration at most 1.3 m/s²; ordinary braking within 2 m/s²; 0-5 s of harder braking per 8-minute drive, all emergency stops for something seen late (up to 9.8 m/s²); sideways 2.4-3.3 m/s² at the peak, over 2 m/s² for 0.6-2.7 s a drive. The student's 8 drives with the teacher watching:
+
+| | Round 1 (run 1930) | Round 2 (run 1950) |
+|---|---|---|
+| Distance | 12.6 km | 12.4 km |
+| Teacher takeovers | 53, 4.2 per km | 33, 2.7 per km |
+| ...for not braking behind something | 31 | 16 |
+| Red lights run | 14 | 8 |
+| Car hits | 9 | 11 (5 in rain, 3 in drive 8) |
+
+![DAgger round 2: takeovers per km in each student drive, and the steering error per epoch](pictures/dagger-round2.png)
+
+Training went on from the round 1 student for 6 epochs. The worker stopped answering once during epoch 4, so training started again from the beginning:
+
+| Epoch | Lesson | Checking loss | Steering error | Target-speed error | Light read right |
+|---|---|---|---|---|---|
+| before | | 0.83 | 4.35° | 4.03 km/h | 93.9 % |
+| 1 | obstacles | 0.762 | 4.52° | 2.75 km/h | 93.7 % |
+| 2 | lane | 0.802 | 4.38° | 3.35 km/h | 93.9 % |
+| 3 | route | 0.768 | 4.29° | 2.93 km/h | 94.1 % |
+| 4 | lights | 0.691 | 4.13° | 2.33 km/h | 94.2 % |
+| 5 | give way | 0.687 | 4.01° | 2.25 km/h | 94.0 % |
+| 6 (kept) | all driving | **0.680** | **4.00°** | **2.22 km/h** | 94.1 % |
+
+The pedals are learnt much better than before (accelerator error 0.019, a third of round 1's), but the steering error on the checking drives hardly moves. One of the three checking drives (student drive 7) is spoilt: after its first ride the new route started about 40 m away from the car, so the teacher drove it through the city and its steering labels for the rest of the drive are wrong (a mean steering difference of 9.5°, against 1.4-2.6° in the other drives). That drive is a large part of the flat steering error.
+
+**Exam** (seed 101, clear, 14 cars):
+
+| | Round 1 student | Round 2 student |
+|---|---|---|
+| Ride | 857 m, finished | 866 m, finished |
+| Teacher takeovers | 1 (off its lane) | 1 (did not brake: a 5 kN bump at 11 km/h) |
+| Red lights run / car hits | 0 / 0 | 1 / 1 |
+| Steering difference from the teacher | 1.77° | 1.94° |
+| Hardest braking / braking over 2 m/s² | not measured | 2.8 m/s² / 3.0 s |
+| Jerk over 2 m/s³ | not measured | 0 s |
+| Sideways, peak / time over 2 m/s² | not measured | 4.5 m/s² / 3.6 s |
+
+The braking is now gentle, but this student is not yet better than round 1's: it is version 4 of dataset 81. Version 3 is the round 1 student.
 
 ## Blocks, assets and datasets
 
 | Block | Version | Role |
 |---|---|---|
-| `ws-motional-ioniq-5-robotaxi` (*Robotaxi · IONIQ 5 class, simplified*) | v66 | The car, its 33 parts, the city, traffic, weather, the teacher and student drivers, the cameras and the recorder |
-| `ws-robotaxi-student-driver-trainer` | v12 | Reads the shards, trains the network (PyTorch, CUDA), exports TorchScript |
+| `ws-motional-ioniq-5-robotaxi` (*Robotaxi · IONIQ 5 class, simplified*) | v72 | The car, its 33 parts, the city, traffic, weather, the teacher and student drivers, the cameras and the recorder |
+| `ws-robotaxi-student-driver-trainer` | v14 | Reads the shards, trains the network (PyTorch, CUDA), exports TorchScript; can start from a previous student (`init`) |
 | `ws-robotaxi-record-check` | v1 | Statistics and pages of a record set |
 | `ws-robotaxi-test-ground-settings` | v1 | The test ground's settings dialog (a view that controls a running drive) |
 | `ws-city-map-click-to-go` | | The city map view |
@@ -225,7 +348,7 @@ All four are fixed in the current round.
 
 | Dataset | What it holds |
 |---|---|
-| 81 · Robotaxi student | The latest trained student (`student_ts.pt`, `student.json`), one version per training run |
+| 81 · Robotaxi student | The latest trained student (`student_ts.pt`, `student.json`), one version per training run: v2 the curriculum student (run 1923), v3 after DAgger (run 1930), v4 after DAgger round 2 with comfort (run 1950) |
 
 ## What you need
 
@@ -237,25 +360,31 @@ All four are fixed in the current round.
 
 1. Under **Compute**, check that the GPU worker is available.
 2. **Drive the city:** open flow 2, press **Run** and watch the **View** page. Click the map to send the robotaxi somewhere, and use the 3D view's buttons for the weather, the camera and the tests.
-3. **Train:** run flow 3 on the GPU worker with up to 480 minutes. Recording takes about 45 minutes and training about 2 hours, then the exam drive. The student goes to dataset 81.
-4. **Test:** run flow 4. Open **Settings** on the View page to change the weather, the hour and the traffic while the student drives, and watch its perception page and scorecard.
-5. The files a run made are under **Results** and stay on the worker until you save or download them.
+3. **Train:** run flow 3 on the GPU worker with up to 480 minutes. Recording takes about 45 minutes and training about 2 hours (longer if the PC is busy with other work), then the exam drive. The student goes to dataset 81.
+4. **Improve:** run flow 5 (DAgger) with up to 480 minutes. The student drives with the teacher watching, then trains on from where it was; the improved student is a new version of dataset 81.
+5. **Test:** run flow 4. Open **Settings** on the View page to change the weather, the hour and the traffic while the student drives, and watch its perception page, the passenger-comfort chart and the scorecard. The comfort limits can be changed on the drive node (`comfort`, `comfort_accel_mps2`, `comfort_decel_mps2`, `comfort_jerk_mps3`).
+6. The files a run made are under **Results** and stay on the worker until you save or download them.
 
 ## Known issues and next steps
 
 **Known issues**
 
-- **The View page of a training run can stay on "Queued".** The page first asks for all of the run's live data. The recording drives send camera pages often, and with that backlog the server answers with an error. Training runs anyway; this platform fix is pending. The drives will also send fewer camera pages.
-- **A low barrier near (-115, -240) blocks the teacher.** The teacher's obstacle map misses it, so it waits until it is reset. Those waits are kept out of the training data.
+- **The View page of a training run can stay on "Queued".** The page first asks for all of the run's live data, and with a large backlog the server answered with an error. The drives now send a camera page every 10 s of drive time when they are not shown live; the platform fix is pending.
+- **The training charts stay empty until training starts.** In flow 5 the drives come first (about 1.5 hours); only the drives' view fills during that time.
+- **Low barriers on the street at y ≈ -242** (for example at (71.5, -244.2) and (-125, -242)) block the teacher. Its obstacle map misses them, so it waits 45 s until it is reset. Those waits are kept out of the training data.
+- **A new ride can start its route far from the car.** In run 1950 (student drive 7) the route of the second ride began about 40 m away; the teacher then drove through the city to it, and that drive's labels are wrong from there on.
+- **Sideways comfort in turns is not limited yet**: the teacher peaks at 2.4-3.3 m/s², the students up to 4.5-5 m/s².
+- **Training slows down when the PC is busy**: on the RTX 3070, epochs took from 19 to 145 minutes in run 1930 and 20 to 50 in run 1950, with nothing else of EsaSim on the machine; in run 1950 the worker also stopped answering for 3 minutes and the training started again.
 - **The first student flipped its car** at (222, 133) on the exam route; this is not yet investigated.
-- **Give way at crossings has few examples** (392 samples), too few to teach precedence well.
+- **Give way at crossings has few examples** (777 samples in run 1930), too few to teach precedence well.
 
 **Next steps**
 
-1. Test the curriculum student on the test ground (seeds 201-203, all weathers).
-2. **DAgger:** the student drives while the teacher's corrections are recorded, so it learns from its own mistakes.
-3. Drives built round unsignalled crossings, to teach giving way.
-4. **Reinforcement learning** with penalties for kerbs, car hits and red lights.
+1. **Steering that carries to new drives**: score steering separately on teacher and student drives, give steering more weight in training, augment the camera pictures (brightness, small shifts); retrain on the drives already recorded.
+2. **Fix the new-ride route** that can start far from the car, and leave spoilt drives out of training and checking.
+3. **Sideways comfort**: a limit on the teacher's lateral acceleration in turns (about 2 m/s²).
+4. Test the students in rain, fog and heavy traffic; the teacher's obstacle map to see low barriers; drives built round unsignalled crossings, to teach giving way.
+5. **Reinforcement learning** with penalties for kerbs, car hits, red lights and discomfort.
 
 ## Data and licences
 
@@ -274,14 +403,15 @@ An [EsaSim](https://esacode.com/) project of the workspace Gianluca De Novi's wo
 
 - [2 · Drive the city](blueprints/2-drive-the-city.json) · 7 blocks · version 10
 - [3 · Train the student driver](blueprints/3-train-the-student-driver.json) · 26 blocks · version 5
-- [4 · Test the student driver](blueprints/4-test-the-student-driver.json) · 16 blocks · version 1
+- [4 · Test the student driver](blueprints/4-test-the-student-driver.json) · 17 blocks · version 2
+- [5 · Teach the student from its mistakes (DAgger)](blueprints/5-teach-the-student-from-its-mistakes-dagger.json) · 35 blocks · version 1
 
 ### Workspace blocks it uses
 
-- [Robotaxi · IONIQ 5 class (simplified)](blocks/ws-motional-ioniq-5-robotaxi) · version 66
+- [Robotaxi · IONIQ 5 class (simplified)](blocks/ws-motional-ioniq-5-robotaxi) · version 72
 - [City map · click to go](blocks/ws-city-map-click-to-go) · version 4
 - [Robotaxi record check](blocks/ws-robotaxi-record-check) · version 1
-- [Robotaxi student driver trainer](blocks/ws-robotaxi-student-driver-trainer) · version 12
+- [Robotaxi student driver trainer](blocks/ws-robotaxi-student-driver-trainer) · version 14
 - [Robotaxi test ground settings](blocks/ws-robotaxi-test-ground-settings) · version 1
 
 ### Assets

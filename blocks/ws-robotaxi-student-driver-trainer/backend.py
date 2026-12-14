@@ -1,11 +1,12 @@
 # ── EsaSim block ──────────────────────────────────────────────────────
-# Robotaxi student driver trainer (ws-robotaxi-student-driver-trainer) · version 12 · worker block, Python: def run(ctx)
+# Robotaxi student driver trainer (ws-robotaxi-student-driver-trainer) · version 14 · worker block, Python: def run(ctx)
 # Trains a driver network from the robotaxi's own sensors (10 cameras, lidar grid, motion, next turn) by imitating the teacher
 # Workspace: Gianluca De Novi's workspace · Author: Gianluca De Novi
 # Saved: 2026-12-13
 #
 # Inputs   ctx.inputs["id"] is a list of files: .path .name .size .read_text() .read_json()
 #   records     Files (npz, json)         Records · several · the record drives' results (shard_*.npz): each drive is kept whole in training or checking
+#   init        Files (pt, json)          Start from · several · optional · optional: a previous student (student_ts.pt) to go on training from, for a DAgger round
 # Outputs  ctx.output("id", "name.ext") is the path to write; ctx.write_json / ctx.write_text
 #   model       Files (pt)                Student · student.pt: the weights with the best checking loss
 #   result      Files (json, png)         Training
@@ -337,6 +338,17 @@ def run(ctx):
         return T(cams, torch.uint8), T(bev, torch.uint8), T(ego), T(nav), T(act), T(aux)
 
     model = build_model(len(names), torch, pretrained=str(P.get("pretrained", "true")).lower() != "false").to(dev)
+    # a DAgger round: start from the previous student (its TorchScript keeps the same weight names) rather than from scratch
+    init = [str(f.path) for f in ctx.inputs.get("init", []) or [] if str(f.path).endswith("student_ts.pt")]
+    if init:
+        try:
+            sd = torch.jit.load(init[0], map_location="cpu").state_dict()
+            mine = model.state_dict()
+            ok = {k_: v_ for k_, v_ in sd.items() if k_ in mine and tuple(mine[k_].shape) == tuple(v_.shape)}
+            model.load_state_dict(ok, strict=False)
+            ctx.log("Starting from the previous student (%s): %d of %d weights taken." % (os.path.basename(init[0]), len(ok), len(mine)))
+        except Exception as e:
+            ctx.log("The previous student could not be loaded (%s): starting from the ImageNet weights." % e)
     epochs, bs, lr = int(P.get("epochs", 10)), int(P.get("batch", 16)), float(P.get("lr", 3e-4))
     opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=1e-4)
     steps = epochs * max(1, len(trn_i) // bs)

@@ -5,8 +5,8 @@
     },
     "name": "4 · Test the student driver",
     "description": "The test ground: the trained student drives the city from its own sensors only, in the world you set (weather, hour, traffic) live; its cameras, what it perceives and its scorecard",
-    "published_version": 1,
-    "updated": "2026-12-13 07:13:26",
+    "published_version": 2,
+    "updated": "2026-12-14 04:41:25",
     "graph": {
         "nodes": [
             {
@@ -39,7 +39,7 @@
                     "version": "latest",
                     "pattern": "student_ts.pt, student.json"
                 },
-                "title": "The trained student (dataset Robotaxi student, from 3 · Train the student driver"
+                "title": "The trained student (dataset Robotaxi student, latest version)"
             },
             {
                 "id": "drive",
@@ -58,6 +58,10 @@
                     "parked_cars": 26,
                     "weather": "clear",
                     "driver": "student",
+                    "comfort": "on",
+                    "comfort_accel_mps2": 1.5,
+                    "comfort_decel_mps2": 2,
+                    "comfort_jerk_mps3": 1.5,
                     "cameras": "check",
                     "cam_hour": 10,
                     "cam_width": 256,
@@ -184,6 +188,20 @@
                 "title": "Speed: the student against the teacher"
             },
             {
+                "id": "v_comfort",
+                "type": "chart",
+                "x": 920,
+                "y": 348,
+                "params": {
+                    "kind": "line",
+                    "x": "t",
+                    "y": "accel_long, accel_lat",
+                    "channel": "score",
+                    "title": "Passenger comfort: acceleration along (braking below 0) and across the car, m/s2 (strongest each second; ordinary driving within ±2)"
+                },
+                "title": "Passenger comfort: accelerations"
+            },
+            {
                 "id": "v_steer",
                 "type": "chart",
                 "x": 440,
@@ -205,9 +223,9 @@
                 "params": {
                     "kind": "step",
                     "x": "t",
-                    "y": "car_hits, red_lights_run, kerb_touches",
+                    "y": "car_hits, red_lights_run, kerb_touches, hard_braking_s, surges",
                     "channel": "score",
-                    "title": "Car hits, red lights run, kerb touches (the student)"
+                    "title": "Car hits, red lights run, kerb touches; seconds of hard braking (over 2 m/s2) and speed surges"
                 },
                 "title": "Scorecard"
             }
@@ -357,6 +375,17 @@
                 }
             },
             {
+                "id": "tel_score.stream>v_comfort.data",
+                "from": {
+                    "node": "tel_score",
+                    "port": "stream"
+                },
+                "to": {
+                    "node": "v_comfort",
+                    "port": "data"
+                }
+            },
+            {
                 "id": "tel_score.stream>v_steer.data",
                 "from": {
                     "node": "tel_score",
@@ -426,6 +455,12 @@
                 },
                 "v_score": {
                     "x": 0,
+                    "y": 34,
+                    "w": 6,
+                    "h": 7
+                },
+                "v_comfort": {
+                    "x": 6,
                     "y": 34,
                     "w": 6,
                     "h": 7

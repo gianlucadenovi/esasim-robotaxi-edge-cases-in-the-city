@@ -7,7 +7,7 @@
     "side": "backend",
     "customizable": true,
     "summary": "A simplified robotaxi modeled on Motional's use case (not affiliated): 29 sensors and real drive units as parts, a MuJoCo test drive, and drives through the city with weather and traffic",
-    "help": "A simplified robotaxi modeled on Motional's use case (not affiliated with or endorsed by Motional); its flank badges carry the EsaSim logo. Use: Give its parts to Robot Lab (Robot in the lab: motional_ioniq5) writes its 33 parts as lab components. Simulate drives it in MuJoCo with the parts in the loop: wire lab/motional_ioniq5/robots/motional_ioniq5/* into Model. A city drive (50 km/h, a lane change round a parked van, a stop for a pedestrian that the lidars and radars see; the controller knows the car's pose only from the GVPM) and the car's own figures against Hyundai's published ones (0-100 km/h, 100-0 km/h braking with ABS, turning circle). Writes drive.csv, report.json, drive.png and demo.json. The sensors' rays hit what is in geom group 0 (the road and the obstacles), never the car itself.",
+    "help": "A simplified robotaxi modeled on Motional's use case (not affiliated with or endorsed by Motional); its flank badges carry the EsaSim logo. Use: Give its parts to Robot Lab (Robot in the lab: motional_ioniq5) writes its 33 parts as lab components. Simulate drives it in MuJoCo with the parts in the loop: wire lab/motional_ioniq5/robots/motional_ioniq5/* into Model. A city drive (50 km/h, a lane change round a parked van, a stop for a pedestrian that the lidars and radars see; the controller knows the car's pose only from the GVPM) and the car's own figures against Hyundai's published ones (0-100 km/h, 100-0 km/h braking with ABS, turning circle). Writes drive.csv, report.json, drive.png and demo.json. The sensors' rays hit what is in geom group 0 (the road and the obstacles), never the car itself. DAgger: driver = student, cameras = record, takeover = on records the teacher's commands at the student's own states, the teacher taking the wheel when the student strays.",
     "make": "Simplified robotaxi modeled on Motional's use case; not affiliated",
     "product": "Level 4 robotaxi model, 4,655 x 1,890 mm, 3,000 mm wheelbase, ~2,180 kg with the sensor kit; EsaSim badges on the flanks",
     "inputs": [
@@ -204,6 +204,82 @@
                 "student"
             ],
             "help": "teacher: the rule-based driver (knows the map and the other cars). student: the trained network wired into Student, from the car's own sensors only (needs cameras check or record, at the size it learnt from); the scorecard goes in report.json, and live: what it perceives (channel perception) and its"
+        },
+        {
+            "key": "takeover",
+            "label": "City: the teacher takes over",
+            "type": "select",
+            "default": "off",
+            "options": [
+                "off",
+                "on"
+            ],
+            "help": "driver = student: when the student strays from its lane (takeover_lat_m) or its heading (takeover_head_deg), the teacher takes the wheel for takeover_s seconds and hands it back; counted in the scorecard. With cameras = record: a DAgger round, the teacher's commands recorded at the student's own sta"
+        },
+        {
+            "key": "takeover_lat_m",
+            "label": "City: takeover when off its lane by",
+            "type": "number",
+            "default": 1.5,
+            "min": 0.3,
+            "max": 5,
+            "help": "m from its lane's line"
+        },
+        {
+            "key": "takeover_head_deg",
+            "label": "City: takeover when its heading is off by",
+            "type": "number",
+            "default": 25,
+            "min": 5,
+            "max": 90,
+            "help": "deg from its lane's direction"
+        },
+        {
+            "key": "takeover_s",
+            "label": "City: the teacher keeps the wheel for",
+            "type": "number",
+            "default": 3,
+            "min": 0.5,
+            "max": 20,
+            "help": "s"
+        },
+        {
+            "key": "comfort",
+            "label": "City: passenger comfort",
+            "type": "select",
+            "default": "on",
+            "options": [
+                "on",
+                "off"
+            ],
+            "help": "on: the teacher plans gentle stops and curves, and a comfort layer smooths whoever drives: acceleration capped, jerk limited, hard braking only when needed. Comfort figures go in report.json, the scorecard, the score stream and drive.csv"
+        },
+        {
+            "key": "comfort_accel_mps2",
+            "label": "City: most acceleration (comfort)",
+            "type": "number",
+            "default": 1.5,
+            "min": 0.5,
+            "max": 4,
+            "help": "m/s2"
+        },
+        {
+            "key": "comfort_decel_mps2",
+            "label": "City: ordinary braking up to",
+            "type": "number",
+            "default": 2,
+            "min": 0.5,
+            "max": 5,
+            "help": "m/s2: braking eases in up to this; beyond it (an emergency, a late stop) it is applied fast, with no cap"
+        },
+        {
+            "key": "comfort_jerk_mps3",
+            "label": "City: jerk limit",
+            "type": "number",
+            "default": 1.5,
+            "min": 0.3,
+            "max": 10,
+            "help": "m/s3: how fast the acceleration may change (braking eases in at twice this)"
         },
         {
             "key": "cameras",
@@ -694,6 +770,6 @@
         }
     ],
     "esasim": {
-        "version": 66
+        "version": 72
     }
 }

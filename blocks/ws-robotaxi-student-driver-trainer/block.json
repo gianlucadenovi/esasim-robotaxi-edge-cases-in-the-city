@@ -19,6 +19,18 @@
                 "json"
             ],
             "help": "the record drives' results (shard_*.npz): each drive is kept whole in training or checking"
+        },
+        {
+            "id": "init",
+            "label": "Start from",
+            "type": "files",
+            "many": true,
+            "optional": true,
+            "formats": [
+                "pt",
+                "json"
+            ],
+            "help": "optional: a previous student (student_ts.pt) to go on training from, for a DAgger round"
         }
     ],
     "outputs": [
@@ -112,6 +124,6 @@
         "matplotlib"
     ],
     "esasim": {
-        "version": 12
+        "version": 14
     }
 }

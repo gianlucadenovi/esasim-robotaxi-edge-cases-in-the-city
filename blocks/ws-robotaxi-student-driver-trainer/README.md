@@ -6,7 +6,7 @@ An [EsaSim](https://esacode.com/) blueprint block: it runs on a worker, in Pytho
 
 | | |
 |---|---|
-| Block | `ws-robotaxi-student-driver-trainer` · version 12 |
+| Block | `ws-robotaxi-student-driver-trainer` · version 14 |
 | Workspace | Gianluca De Novi's workspace |
 | Author | Gianluca De Novi |
 | Runs on | NVIDIA GPU |
@@ -16,6 +16,7 @@ An [EsaSim](https://esacode.com/) blueprint block: it runs on a worker, in Pytho
 | Port | Type | Description |
 |---|---|---|
 | `records` Records | Files (npz, json) | the record drives' results (shard_*.npz): each drive is kept whole in training or checking Several connections. |
+| `init` Start from | Files (pt, json) | optional: a previous student (student_ts.pt) to go on training from, for a DAgger round Several connections. Optional. |
 
 ## Outputs
 

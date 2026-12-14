@@ -2,13 +2,13 @@
 
 A simplified robotaxi modeled on Motional's use case (not affiliated): 29 sensors and real drive units as parts, a MuJoCo test drive, and drives through the city with weather and traffic
 
-A simplified robotaxi modeled on Motional's use case (not affiliated with or endorsed by Motional); its flank badges carry the EsaSim logo. Use: Give its parts to Robot Lab (Robot in the lab: motional_ioniq5) writes its 33 parts as lab components. Simulate drives it in MuJoCo with the parts in the loop: wire lab/motional_ioniq5/robots/motional_ioniq5/* into Model. A city drive (50 km/h, a lane change round a parked van, a stop for a pedestrian that the lidars and radars see; the controller knows the car's pose only from the GVPM) and the car's own figures against Hyundai's published ones (0-100 km/h, 100-0 km/h braking with ABS, turning circle). Writes drive.csv, report.json, drive.png and demo.json. The sensors' rays hit what is in geom group 0 (the road and the obstacles), never the car itself.
+A simplified robotaxi modeled on Motional's use case (not affiliated with or endorsed by Motional); its flank badges carry the EsaSim logo. Use: Give its parts to Robot Lab (Robot in the lab: motional_ioniq5) writes its 33 parts as lab components. Simulate drives it in MuJoCo with the parts in the loop: wire lab/motional_ioniq5/robots/motional_ioniq5/* into Model. A city drive (50 km/h, a lane change round a parked van, a stop for a pedestrian that the lidars and radars see; the controller knows the car's pose only from the GVPM) and the car's own figures against Hyundai's published ones (0-100 km/h, 100-0 km/h braking with ABS, turning circle). Writes drive.csv, report.json, drive.png and demo.json. The sensors' rays hit what is in geom group 0 (the road and the obstacles), never the car itself. DAgger: driver = student, cameras = record, takeover = on records the teacher's commands at the student's own states, the teacher taking the wheel when the student strays.
 
 An [EsaSim](https://esacode.com/) blueprint block: it runs on a worker, in Python (`backend.py`, `def run(ctx)`).
 
 | | |
 |---|---|
-| Block | `ws-motional-ioniq-5-robotaxi` · version 66 |
+| Block | `ws-motional-ioniq-5-robotaxi` · version 72 |
 | Workspace | Gianluca De Novi's workspace |
 | Author | Gianluca De Novi |
 | Runs on | Any worker |
@@ -46,6 +46,14 @@ An [EsaSim](https://esacode.com/) blueprint block: it runs on a worker, in Pytho
 | `parked_cars` City: parked cars | number | `26` | parked cars along the kerbs near it (control parked_cars) |
 | `weather` City: weather | select | `"clear"` | as the cameras and the lidars feel it: clouds and haze in the pictures, rain streaks, fog closing in to ~90 m; lidar returns lost and spurious ones close by in rain and fog (the teacher's own perception is not affected). Changed live: control weather; the 3D view of the test ground follows it |
 | `driver` City: who drives | select | `"teacher"` | teacher: the rule-based driver (knows the map and the other cars). student: the trained network wired into Student, from the car's own sensors only (needs cameras check or record, at the size it learnt from); the scorecard goes in report.json, and live: what it perceives (channel perception) and its |
+| `takeover` City: the teacher takes over | select | `"off"` | driver = student: when the student strays from its lane (takeover_lat_m) or its heading (takeover_head_deg), the teacher takes the wheel for takeover_s seconds and hands it back; counted in the scorecard. With cameras = record: a DAgger round, the teacher's commands recorded at the student's own sta |
+| `takeover_lat_m` City: takeover when off its lane by | number | `1.5` | m from its lane's line |
+| `takeover_head_deg` City: takeover when its heading is off by | number | `25` | deg from its lane's direction |
+| `takeover_s` City: the teacher keeps the wheel for | number | `3` | s |
+| `comfort` City: passenger comfort | select | `"on"` | on: the teacher plans gentle stops and curves, and a comfort layer smooths whoever drives: acceleration capped, jerk limited, hard braking only when needed. Comfort figures go in report.json, the scorecard, the score stream and drive.csv |
+| `comfort_accel_mps2` City: most acceleration (comfort) | number | `1.5` | m/s2 |
+| `comfort_decel_mps2` City: ordinary braking up to | number | `2` | m/s2: braking eases in up to this; beyond it (an emergency, a late stop) it is applied fast, with no cap |
+| `comfort_jerk_mps3` City: jerk limit | number | `1.5` | m/s3: how fast the acceleration may change (braking eases in at twice this) |
 | `cameras` City: cameras | select | `"off"` | check: the ten cameras rendered on the worker's GPU (OpenGL), a page of them saved every few seconds (cams_*.jpg). record: training samples for a student driver (shard_*.npz and dataset.json): the cameras, lidars, radars, the car's motion and the next turn, with the teacher's commands. Wire the four |
 | `cam_hour` City: cameras' hour of the day | number | `15.5` | the sun and sky in the camera pictures; -1: a random daylight hour for each drive (changed live: control hour) |
 | `cam_width` City: camera width | number | `480` | pixels |

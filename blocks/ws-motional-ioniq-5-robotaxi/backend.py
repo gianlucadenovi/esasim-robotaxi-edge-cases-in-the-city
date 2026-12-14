@@ -1,9 +1,9 @@
 # ── EsaSim block ──────────────────────────────────────────────────────
-# Robotaxi · IONIQ 5 class (simplified) (ws-motional-ioniq-5-robotaxi) · version 66 · worker block, Python: def run(ctx)
+# Robotaxi · IONIQ 5 class (simplified) (ws-motional-ioniq-5-robotaxi) · version 72 · worker block, Python: def run(ctx)
 # Simplified robotaxi modeled on Motional's use case; not affiliated Level 4 robotaxi model, 4,655 x 1,890 mm, 3,000 mm wheelbase, ~2,180 kg with the sensor kit; EsaSim badges on the flanks
 # A simplified robotaxi modeled on Motional's use case (not affiliated): 29 sensors and real drive units as parts, a MuJoCo test drive, and drives through the city with weather and traffic
 # Workspace: Gianluca De Novi's workspace · Author: Gianluca De Novi
-# Saved: 2026-12-13
+# Saved: 2026-12-14
 #
 # Inputs   ctx.inputs["id"] is a list of files: .path .name .size .read_text() .read_json()
 #   model       Files (xml, obj, png)     Model · several · optional · Simulate, Drive the city: motional_ioniq5.xml, its .obj meshes and the badge .png
@@ -63,6 +63,14 @@
 #   parked_cars number    City: parked cars = 26
 #   weather     select    City: weather = "clear" of clear | cloudy | drizzle | rain | fog
 #   driver      select    City: who drives = "teacher" of teacher | student
+#   takeover    select    City: the teacher takes over = "off" of off | on
+#   takeover_lat_m number    City: takeover when off its lane by = 1.5
+#   takeover_head_deg number    City: takeover when its heading is off by = 25
+#   takeover_s  number    City: the teacher keeps the wheel for = 3
+#   comfort     select    City: passenger comfort = "on" of on | off
+#   comfort_accel_mps2 number    City: most acceleration (comfort) = 1.5
+#   comfort_decel_mps2 number    City: ordinary braking up to = 2
+#   comfort_jerk_mps3 number    City: jerk limit = 1.5
 #   cameras     select    City: cameras = "off" of off | check | record
 #   cam_hour    number    City: cameras' hour of the day = 15.5
 #   cam_width   number    City: camera width = 480
@@ -879,7 +887,7 @@ class Roads:
 
 
 # ── the car's path along a route: the right-hand lane, round the corners, with a speed at each point ────────────────
-def lane_path(roads, seq, a_lat=1.8, a_brake=1.6, r_right=9.5, r_left=12.0, step=0.5):
+def lane_path(roads, seq, a_lat=1.6, a_brake=1.2, r_right=9.5, r_left=12.0, step=0.5):
     """points (x, y, speed limit) every `step` m along the route's right-hand lane; the corners are arcs (a right turn
     round the kerb, wide enough that the rear wheel clears it, a left turn wide across the intersection); the speed is the limit, slowed for each corner
     (lateral acceleration a_lat) and for the braking before it. Also the stop lines: for each intersection the car goes
@@ -2191,8 +2199,49 @@ def drive_city(ctx):
     car = CityCar(ctx, rays, float(pts[0, 0]), float(pts[0, 1]), h0, seed=seed)
     d = car.d
     ds = _settings(ctx.parts["driver"])
-    D = _fn(ctx.parts["driver"], "Driver")(ds, 2.988, car.mass, drive_force_n=(255 + 350) * 10.65 / 0.372 * 0.95, brake_force_n=2 * (3200 + 1700) / 0.372)
+    # passenger comfort: the teacher plans its stops and speeds gently, and a comfort layer (like a drive-by-wire's
+    # rate limits) smooths whatever the driver asks: acceleration capped, jerk limited; hard braking only when needed
+    comfort_on = str(P.get("comfort", "on") or "on").lower() in ("on", "true", "1", "yes")
+    C_ACC = float(P.get("comfort_accel_mps2", 1.5) or 1.5)
+    C_DEC = float(P.get("comfort_decel_mps2", 2.0) or 2.0)
+    C_JERK = float(P.get("comfort_jerk_mps3", 1.5) or 1.5)
+    if comfort_on:
+        ds = dict(ds, plan_decel_mps2=min(float(ds.get("plan_decel_mps2", 2.5)), 1.5), max_accel_mps2=min(float(ds.get("max_accel_mps2", 2.0)), C_ACC),
+                  speed_kp=min(float(ds.get("speed_kp", 0.9)), 0.6))
+    F_DRV, B_BRK = (255 + 350) * 10.65 / 0.372 * 0.95, 2 * (3200 + 1700) / 0.372
+    D = _fn(ctx.parts["driver"], "Driver")(ds, 2.988, car.mass, drive_force_n=F_DRV, brake_force_n=B_BRK)
     _fast_perceive(D)
+
+    def cmd_acc(oo):                                     # the acceleration a drive/brake command asks for
+        return (float(oo["drive"]) * F_DRV - max(0.0, float(oo["brake"])) * B_BRK) / car.mass
+
+    def acc_cmd(oo, a, v):                               # and back: regeneration first, the friction brakes for the rest
+        f = car.mass * a
+        if a >= 0:
+            return dict(oo, drive=min(1.0, f / F_DRV), brake=0.0)
+        regen = min(-f, 0.35 * car.mass * 9.81) if v > 1.0 else 0.0
+        return dict(oo, drive=-regen / F_DRV, brake=min(1.0, max(0.0, (-f - regen) / B_BRK)))
+
+    def comfy(oo, a_prev, v, hold):
+        """the command after the comfort layer, and the acceleration it gives: speeding up at most C_ACC and no faster
+        than C_JERK per second; braking eases in at 2 x C_JERK up to C_DEC, beyond that (an emergency, a late stop) at
+        8 m/s3 with no cap; letting go of the brakes at C_JERK. hold: standing, reversing, tests: passed as they are"""
+        a_c = cmd_acc(oo)
+        if not comfort_on or hold:
+            return oo, 0.0 if v < 0.5 else a_c
+        tgt = min(a_c, C_ACC)
+        if tgt < a_prev:
+            j = 2.0 * C_JERK if tgt >= -C_DEC else 8.0
+        else:
+            j = C_JERK
+        a_n = a_prev + max(-j * car.dt, min(j * car.dt, tgt - a_prev))
+        return acc_cmd(oo, a_n, v), a_n
+    a_cmf = 0.0
+    # what a passenger feels: the acceleration along and across the car, smoothed over about 0.3 s, and its jerk
+    cf = {"a_long": 0.0, "a_lat": 0.0, "jerk": 0.0, "v_prev": None, "a_prev": 0.0, "win_long": 0.0, "win_lat": 0.0,
+          "last_sign": 0, "last_sign_t": -1e9}
+    cstat = {"s_brake_over_2": 0.0, "s_brake_over_3": 0.0, "s_accel_over_2": 0.0, "s_lat_over_2": 0.0, "s_jerk_over_2": 0.0,
+             "peak_brake": 0.0, "peak_accel": 0.0, "peak_lat": 0.0, "surges": 0, "s_moving": 0.0, "comfort_layer_s": 0.0}
     front = float(ds.get("front_overhang_m", 2.36))
     stop_gap = float(ds.get("stop_gap_m", 3.0))
     for _ in range(int(1.0 / car.dt)):
@@ -2266,7 +2315,7 @@ def drive_city(ctx):
 
     # ---- the record: written as it goes (the drive has no end until the run is stopped)
     cols = ["t", "trip", "x", "y", "lat", "lon", "heading_deg", "speed_kmh", "target_kmh", "drive_cmd", "brake_cmd", "steer_cmd_deg",
-            "obstacle_m", "light", "battery_kw", "soc_pct", "motor_front_c", "motor_rear_c", "battery_c", "odometer_m", "mode"]
+            "obstacle_m", "light", "battery_kw", "soc_pct", "motor_front_c", "motor_rear_c", "battery_c", "odometer_m", "accel_long", "accel_lat", "mode"]
     fcsv = open(ctx.output("result", "drive.csv"), "w")
     fcsv.write(",".join(cols) + "\n")
 
@@ -2332,8 +2381,18 @@ def drive_city(ctx):
                 % (rec_every * car.dt, rig.W, rig.H))
     # ---- driver = student: a trained network drives, from the car's sensors only (the cameras rendered as for the record,
     # the lidar grid, the car's motion, the next turn); the teacher still works out what it would do, only to compare
-    stud, stud_hold, stud_every, stud_stats, sense_v = None, None, 10, {"decisions": 0, "steer_diff_deg": 0.0, "ms": 0.0, "kerbs": 0}, [None]
+    stud, stud_hold, stud_every, stud_stats, sense_v = None, None, 10, {"decisions": 0, "steer_diff_deg": 0.0, "ms": 0.0, "kerbs": 0, "takeovers": 0, "teacher_s": 0.0}, [None]
     last_pv = last_lv = -1e9
+    # takeover (for DAgger rounds): when the student strays too far from its lane, the teacher takes the wheel for a few
+    # seconds and hands it back; with cameras = record, the teacher's commands are recorded at the student's own states
+    takeover_on = str(P.get("takeover", "off") or "off").lower() in ("on", "true", "1", "yes")
+    take_lat = float(P.get("takeover_lat_m", 1.5) or 1.5)
+    take_head = math.radians(float(P.get("takeover_head_deg", 25) or 25))
+    take_s = float(P.get("takeover_s", 3.0) or 3.0)
+    take_until = -1e9
+    # live pictures (camera pages, the student's view): every 1-2 s when the drive is watched live, every 10 s when it runs
+    # as fast as it can (live speed 0: recording, exams), so a run's live data stays small
+    pic_every = 10.0 if float(P.get("live_speed", 1) or 0) <= 0 else 1.0
     if str(P.get("driver", "teacher") or "teacher").lower().startswith("student"):
         sp_ = [str(f.path) for f in ctx.inputs.get("student", []) or []]
         tsp = next((p_ for p_ in sp_ if p_.endswith("student_ts.pt")), None)
@@ -2648,7 +2707,7 @@ def drive_city(ctx):
                 stop = col == "red"
                 if col == "yellow":
                     if nxt["node"] not in yellow_choice:
-                        can = gap > v_est * 0.8 + v_est * v_est / (2 * 3.0)
+                        can = gap > v_est * 0.8 + v_est * v_est / (2 * 2.5)
                         yellow_choice[nxt["node"]] = "stop" if can else "go"
                         if not can:
                             stats["yellow_lights_driven_through"] += 1
@@ -2738,6 +2797,10 @@ def drive_city(ctx):
             pert.update(kind="late brake" if late else "steer", until=car.t + dur, after=car.t + dur + 2.5,
                         val=float(pert_rng.choice([-1.0, 1.0]) * pert_rng.uniform(0.05, 0.14)), next=car.t + float(pert_rng.uniform(5.0, 11.0)))
             pert["n"] += 1
+        c_hold = (reversing is not None or car.t < hard_until or car.t < swerve_until or v_fw < -0.3 or
+                  (v_est < 0.5 and float(o["brake"]) >= 0.3) or "emergency" in o["mode"])
+        o, a_t = comfy(o, a_cmf, v_est, c_hold)
+        a_next = a_t
         obs_still = obs_still + car.dt if ("obstacle" in o["mode"] and v_est < 0.3) else 0.0
         # (not recorded: the first seconds after the car was put back on the route, and a long wait before something in
         # the lane, which teaches nothing but to stand still)
@@ -2764,10 +2827,12 @@ def drive_city(ctx):
                 herr_ = (hd - rh_ + math.pi) % (2 * math.pi) - math.pi
                 aux = [REC_LIGHT.get(light_note, 0), float(virt) if virt is not None else -1.0,
                        float(o["obstacle_m"]) if o.get("obstacle_m") is not None else -1.0, float(lat_), float(herr_)]
-                flags = [int(car.t - last_car_hit < rec_every * car.dt + 1e-6), int(bool(on_kerb)), int(car.t < pert["after"])]
+                # (a recovery: after a push, or, with the student at the wheel, wherever it has put the car off its line)
+                off_line = stud is not None and (abs(lat_) > 0.5 or abs(herr_) > 0.15)
+                flags = [int(car.t - last_car_hit < rec_every * car.dt + 1e-6), int(bool(on_kerb)), int(car.t < pert["after"] or off_line)]
                 rec.add(car.t, fr, weather_lidar(pts, WEATHER[wx_mode], wx_rng), radar if k % perceive_every == 0 else None, ego, nav, act, aux, [x, y, hd], flags,
                         route=gps_route(route, s_car, x, y, hd, car.t))
-                if car.t - last_cam >= 2.0:                # what is being recorded, live, every 2 s
+                if car.t - last_cam >= max(2.0, pic_every):  # what is being recorded, live, every 2 s (10 s at live speed 0)
                     last_cam = car.t
                     lab = ("t %.0f s   %.0f km/h   next: %s in %.0f m   light: %s   teacher: steer %+.1f deg, drive %.2f, brake %.2f, target %.0f km/h   (%d samples)"
                            % (car.t, v_est * 3.6, ["straight", "left", "right", "arrive"][int(nav[0]) % 4], nav[1], light_note or "-",
@@ -2792,7 +2857,7 @@ def drive_city(ctx):
                         outs_s = stud(*args_s)
                     a_s = outs_s[0] if isinstance(outs_s, (tuple, list)) else outs_s
                     stud_hold = a_s[0].float().cpu().numpy()
-                    if isinstance(outs_s, (tuple, list)) and len(outs_s) >= 3 and car.t - last_pv >= 1.0:
+                    if isinstance(outs_s, (tuple, list)) and len(outs_s) >= 3 and car.t - last_pv >= pic_every:
                         last_pv = car.t                    # what the student makes of the world, live, every second
                         try:
                             lp = _torch.softmax(outs_s[1][0].float(), 0).cpu().numpy(); dz = outs_s[2][0].float().cpu().numpy()
@@ -2804,13 +2869,17 @@ def drive_city(ctx):
                             ctx.telemetry("perception", {"image": cam_live_picture(pg_), "label": "what the student perceives · t %.0f s" % car.t, "t": round(car.t, 1)})
                             ctx.telemetry("score", {"t": round(car.t, 1), "km": round(odo / 1000.0, 3), "car_hits": stats.get("car_hits", 0),
                                                     "red_lights_run": stats.get("red_lights_run", 0), "kerb_touches": stud_stats.get("kerbs", 0),
+                                                    "takeovers": stud_stats.get("takeovers", 0),
                                                     "steer_diff_deg": round(abs(math.degrees(float(stud_hold[0]) - float(o["steer"]))), 2),
                                                     "kmh": round(v_est * 3.6, 1), "teacher_target_kmh": round(tch[3] * 3.6, 1),
-                                                    "student_target_kmh": round(float(stud_hold[3]) * 3.6, 1)})
+                                                    "student_target_kmh": round(float(stud_hold[3]) * 3.6, 1),
+                                                    "accel_long": round(cf["win_long"], 2), "accel_lat": round(cf["win_lat"], 2),
+                                                    "hard_braking_s": round(cstat["s_brake_over_2"], 1), "surges": cstat["surges"]})
+                            cf["win_long"] = cf["win_lat"] = 0.0
                         except Exception as e_:
                             if "pv" not in why_logged:
                                 why_logged.add("pv"); ctx.log("Student view not sent: %s" % e_)
-                    if car.t - last_lv >= 1.0:             # what the student sees and does, live, every second
+                    if car.t - last_lv >= pic_every:       # what the student sees and does, live, every second (10 s at live speed 0)
                         last_lv = car.t
                         lab = ("t %.0f s   %.0f km/h   next: %s in %.0f m\nstudent: steer %+.1f deg, drive %.2f, brake %.2f, target %.0f km/h\nteacher would: steer %+.1f deg, drive %.2f, brake %.2f"
                                % (car.t, v_est * 3.6, ["straight", "left", "right", "arrive"][int(nav_s[0]) % 4], nav_s[1],
@@ -2824,9 +2893,32 @@ def drive_city(ctx):
                     import traceback
                     ctx.log("Student stopped: %s\n%s" % (e, traceback.format_exc()[-1500:]))
                     stud, stud_hold = None, None
-            if stud_hold is not None:
+            if stud_hold is not None and takeover_on and car.t >= take_until and car.t - last_reset_t > 3.0 and arrived_at is None and v_est > 1.0:
+                rx_t, ry_t, rh_t, _ = route.at(s_car)
+                lat_t = -(x - rx_t) * math.sin(rh_t) + (y - ry_t) * math.cos(rh_t)
+                herr_t = (hd - rh_t + math.pi) % (2 * math.pi) - math.pi
+                obs_t = o.get("obstacle_m")
+                no_brake = (obs_t is not None and float(obs_t) < 20.0 and float(o["brake"]) > 0.4 and float(stud_hold[2]) < 0.15)
+                bend = abs((route.at(s_car + 12.0)[2] - route.at(max(0.0, s_car - 6.0))[2] + math.pi) % (2 * math.pi) - math.pi)
+                if abs(lat_t) > take_lat or (abs(herr_t) > take_head and bend < 0.2) or no_brake:
+                    take_until = car.t + take_s
+                    stud_stats["takeovers"] += 1
+                    if no_brake:
+                        stud_stats["brake_takeovers"] = stud_stats.get("brake_takeovers", 0) + 1
+                        ctx.log("t %.0f s: the teacher takes the wheel: the student does not brake for something %.0f m ahead, at %.0f km/h, at (%.1f, %.1f)."
+                                % (car.t, float(obs_t), v_est * 3.6, x, y))
+                    else:
+                        ctx.log("t %.0f s: the teacher takes the wheel (%.1f m off its lane, heading %.0f deg off) at (%.1f, %.1f)."
+                                % (car.t, lat_t, math.degrees(herr_t), x, y))
+            if stud_hold is not None and car.t < take_until:
+                stud_stats["teacher_s"] += car.dt
+                o = dict(o, mode="the teacher has the wheel (takeover)")
+            elif stud_hold is not None:
                 o = dict(o, steer=float(stud_hold[0]), drive=float(stud_hold[1]), brake=float(stud_hold[2]),
                          target_speed=float(stud_hold[3]), mode="the student drives")
+                s_hold = (car.t < hard_until or v_fw < -0.3 or (v_est < 0.5 and float(o["brake"]) >= 0.3))
+                o, a_next = comfy(o, a_cmf, v_est, s_hold)
+        a_cmf = a_next
         o_ap = o
         if do_pert and car.t < pert["until"]:            # the push: applied to the car, not recorded as the teacher's command
             if pert["kind"] == "steer":
@@ -2834,6 +2926,36 @@ def drive_city(ctx):
             elif o["brake"] > 0.05:
                 o_ap = dict(o, brake=0.0, drive=max(float(o["drive"]), 0.05))
         s = car.step(o_ap["drive"], o_ap["brake"], o_ap["steer"])
+        v_fw2 = float((car.R_body().T @ np.asarray(d.qvel[0:3], float))[0])
+        if cf["v_prev"] is not None and car.t - last_reset_t > 1.0:
+            al = cf["a_long"] + (car.dt / 0.3) * ((v_fw2 - cf["v_prev"]) / car.dt - cf["a_long"])
+            at_ = cf["a_lat"] + (car.dt / 0.3) * (v_fw2 * float(d.qvel[5]) - cf["a_lat"])
+            cf["jerk"] = cf["jerk"] + (car.dt / 0.3) * ((al - cf["a_long"]) / car.dt - cf["jerk"])
+            cf["a_long"], cf["a_lat"] = al, at_
+            if abs(al) > abs(cf["win_long"]):
+                cf["win_long"] = al
+            if abs(at_) > abs(cf["win_lat"]):
+                cf["win_lat"] = at_
+            if v_fw2 > 1.0:
+                cstat["s_moving"] += car.dt
+                cstat["s_brake_over_2"] += car.dt if al < -2.0 else 0.0
+                cstat["s_brake_over_3"] += car.dt if al < -3.0 else 0.0
+                cstat["s_accel_over_2"] += car.dt if al > 2.0 else 0.0
+                cstat["s_lat_over_2"] += car.dt if abs(at_) > 2.0 else 0.0
+                cstat["s_jerk_over_2"] += car.dt if abs(cf["jerk"]) > 2.0 else 0.0
+                cstat["peak_brake"] = max(cstat["peak_brake"], -al)
+                cstat["peak_accel"] = max(cstat["peak_accel"], al)
+                cstat["peak_lat"] = max(cstat["peak_lat"], abs(at_))
+                sg = 1 if al > 0.8 else (-1 if al < -0.8 else 0)
+                if sg:                                   # a surge: speeding up then braking (or back) within 3 s
+                    if cf["last_sign"] == -sg and car.t - cf["last_sign_t"] <= 3.0:
+                        cstat["surges"] += 1
+                        cf["last_sign"] = 0
+                    elif cf["last_sign"] != sg:
+                        cf["last_sign"], cf["last_sign_t"] = sg, car.t
+                    else:
+                        cf["last_sign_t"] = car.t
+        cf["v_prev"] = v_fw2
         # the tyres' slip, for their squeal: each wheel's rolling speed against the car's speed over the ground along it,
         # and the car's sideways slide; 0 while the tyres grip, toward 1 when they skid
         if k % 5 == 0:
@@ -2927,7 +3049,8 @@ def drive_city(ctx):
             fcsv.write(",".join(str(v) for v in [round(car.t, 2), trips, round(xn, 2), round(yn, 2), round(la, 7), round(lo, 7), round(math.degrees(hd), 1),
                                                   round(s["speed"] * 3.6, 1), round(o["target_speed"] * 3.6, 1), round(o["drive"], 3), round(o["brake"], 3),
                                                   round(math.degrees(o["steer"]), 2), round(obs_lidar, 1) if obs_lidar is not None else -1, light_note or "-",
-                                                  round(pw / 1000, 2), round(soc * 100, 3), round(tf, 1), round(tr_, 1), round(tb, 1), round(odo, 1), o["mode"]]) + "\n")
+                                                  round(pw / 1000, 2), round(soc * 100, 3), round(tf, 1), round(tr_, 1), round(tb, 1), round(odo, 1),
+                                                  round(cf["a_long"], 2), round(cf["a_lat"], 2), o["mode"]]) + "\n")
             if k % 500 == 0:
                 fcsv.flush()
         # ---- live
@@ -3017,11 +3140,26 @@ def drive_city(ctx):
     rep = dict(stats, time_s=round(car.t, 1), driven_m=round(odo, 1), rides=trips, energy_used_wh=round(E, 1),
                wh_per_km=round(E / max(odo / 1000, 1e-6), 1), closest_lidar_obstacle_in_path_m=round(min_obs, 1) if min_obs < 1e8 else None,
                city={"triangles": int(len(F)), "intersections": len(roads.nodes), "segments": nseg})
+    mins_ = max(cstat["s_moving"] / 60.0, 1e-3)
+    rep["comfort"] = {"layer": "on" if comfort_on else "off", "minutes_moving": round(cstat["s_moving"] / 60.0, 1),
+                      "hard_braking_s": round(cstat["s_brake_over_2"], 1), "braking_over_3_s": round(cstat["s_brake_over_3"], 1),
+                      "accel_over_2_s": round(cstat["s_accel_over_2"], 1), "lateral_over_2_s": round(cstat["s_lat_over_2"], 1),
+                      "jerk_over_2_s": round(cstat["s_jerk_over_2"], 1), "peak_braking_mps2": round(cstat["peak_brake"], 2),
+                      "peak_accel_mps2": round(cstat["peak_accel"], 2), "peak_lateral_mps2": round(cstat["peak_lat"], 2),
+                      "surges_per_min": round(cstat["surges"] / mins_, 2),
+                      "hard_braking_s_per_km": round(cstat["s_brake_over_2"] / max(odo / 1000.0, 1e-3), 2)}
+    ctx.log("Comfort: %s" % json.dumps(rep["comfort"]))
     if stud_stats["decisions"]:
         n_ = stud_stats["decisions"]
         rep["student"] = {"decisions": n_, "mean_steer_difference_from_teacher_deg": round(stud_stats["steer_diff_deg"] / n_, 2),
                           "ms_per_decision": round(stud_stats["ms"] / n_, 1), "car_hits": stats.get("car_hits", 0),
-                          "red_lights_run": stats.get("red_lights_run", 0), "driven_m": round(odo, 1), "rides_finished": stats["rides_finished"]}
+                          "red_lights_run": stats.get("red_lights_run", 0), "kerb_touches": stud_stats["kerbs"], "driven_m": round(odo, 1),
+                          "rides_finished": stats["rides_finished"], "takeovers": stud_stats["takeovers"],
+                          "takeovers_for_braking": stud_stats.get("brake_takeovers", 0),
+                          "takeovers_per_km": round(stud_stats["takeovers"] / max(odo / 1000.0, 1e-3), 2),
+                          "teacher_share_of_time": round(stud_stats["teacher_s"] / max(car.t, 1e-3), 3),
+                          "hard_braking_s_per_km": rep["comfort"]["hard_braking_s_per_km"], "surges_per_min": rep["comfort"]["surges_per_min"],
+                          "peak_braking_mps2": rep["comfort"]["peak_braking_mps2"], "peak_lateral_mps2": rep["comfort"]["peak_lateral_mps2"]}
         ctx.log("Student: %s" % json.dumps(rep["student"]))
     if rec is not None:
         rec.flush()
