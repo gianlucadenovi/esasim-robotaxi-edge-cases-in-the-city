@@ -1,8 +1,8 @@
 # ── EsaSim block ──────────────────────────────────────────────────────
-# Robotaxi student driver trainer (ws-robotaxi-student-driver-trainer) · version 14 · worker block, Python: def run(ctx)
+# Robotaxi student driver trainer (ws-robotaxi-student-driver-trainer) · version 18 · worker block, Python: def run(ctx)
 # Trains a driver network from the robotaxi's own sensors (10 cameras, lidar grid, motion, next turn) by imitating the teacher
 # Workspace: Gianluca De Novi's workspace · Author: Gianluca De Novi
-# Saved: 2026-12-13
+# Saved: 2026-12-15
 #
 # Inputs   ctx.inputs["id"] is a list of files: .path .name .size .read_text() .read_json()
 #   records     Files (npz, json)         Records · several · the record drives' results (shard_*.npz): each drive is kept whole in training or checking
@@ -183,7 +183,7 @@ def use_cuda_torch(ctx, install=True):
     return None
 
 
-def build_model(n_cams, torch, pretrained=True):
+def build_model(n_cams, torch, pretrained=True, bev_ch=2, nav_lim=False):
     import torch.nn as nn
 
     class Student(nn.Module):
@@ -193,10 +193,11 @@ def build_model(n_cams, torch, pretrained=True):
             self.cam = nn.Sequential(r.conv1, r.bn1, r.relu, r.maxpool, r.layer1, r.layer2, r.layer3, r.layer4)  # 512 x H/32 x W/32
             self.cam_proj = nn.Sequential(nn.Conv2d(512, 128, 1), nn.ReLU(), nn.AdaptiveAvgPool2d((2, 4)))     # 128 x 2 x 4 a camera
             self.cam_emb = nn.Parameter(torch.zeros(n_cams, 128 * 8))
-            self.bev = nn.Sequential(nn.Conv2d(2, 32, 5, 2, 2), nn.ReLU(), nn.Conv2d(32, 64, 3, 2, 1), nn.ReLU(),
+            self.bev = nn.Sequential(nn.Conv2d(bev_ch, 32, 5, 2, 2), nn.ReLU(), nn.Conv2d(32, 64, 3, 2, 1), nn.ReLU(),
                                      nn.Conv2d(64, 128, 3, 2, 1), nn.ReLU(), nn.Conv2d(128, 128, 3, 2, 1), nn.ReLU(),
                                      nn.AdaptiveAvgPool2d((4, 4)), nn.Flatten())                                  # 2048
-            self.ego = nn.Sequential(nn.Linear(5 + TURNS + 2 + 2 * ROUTE_N, 128), nn.ReLU(), nn.Linear(128, 128), nn.ReLU())
+            self.nav_lim = bool(nav_lim)          # the street's speed limit as an input (m/s)
+            self.ego = nn.Sequential(nn.Linear(5 + TURNS + 2 + (1 if nav_lim else 0) + 2 * ROUTE_N, 128), nn.ReLU(), nn.Linear(128, 128), nn.ReLU())
             self.cam_red = nn.Linear(128 * 8, 128 * 2)
             self.trunk = nn.Sequential(nn.Linear(n_cams * 256 + 2048 + 128, 1024), nn.ReLU(), nn.Dropout(0.2),
                                        nn.Linear(1024, 512), nn.ReLU())
@@ -218,7 +219,10 @@ def build_model(n_cams, torch, pretrained=True):
             f = torch.relu(self.cam_red(f)).flatten(1)                                # (B, C*256)
             b = self.bev(bev.float() / 64.0)
             turn = torch.nn.functional.one_hot(nav[:, 0].long().clamp(0, TURNS - 1), TURNS).float()
-            e = self.ego(torch.cat([ego * self.ego_mask, turn, nav[:, 1:3] / 200.0, route.flatten(1) / 20.0], 1))
+            if self.nav_lim:
+                e = self.ego(torch.cat([ego * self.ego_mask, turn, nav[:, 1:3] / 200.0, nav[:, 3:4] / 15.0, route.flatten(1) / 20.0], 1))
+            else:
+                e = self.ego(torch.cat([ego * self.ego_mask, turn, nav[:, 1:3] / 200.0, route.flatten(1) / 20.0], 1))
             h = self.trunk(torch.cat([f, b, e], 1))
             a = self.act(h)
             act = torch.stack([0.62 * torch.tanh(a[:, 0]), torch.tanh(a[:, 1]), torch.sigmoid(a[:, 2]),
@@ -294,7 +298,11 @@ def run(ctx):
         if fl is not None and fl.shape[1] >= 3:
             rec_ = fl[:, 2] > 0
             w[rec_] *= float(P.get("recovery_weight", 2.0)); n_rec += int(rec_.sum())
-            w[fl[:, 0] > 0] = 0.0
+            # the seconds before a hit: what the teacher did there (brake, steer away) is what matters most
+            hits = np.flatnonzero((fl[:, 0] > 0) | (fl[:, 1] > 0))      # a hit, or a wheel on a kerb
+            for h_ in hits:
+                w[max(0, h_ - 15):h_] *= 4.0
+            w[(fl[:, 0] > 0) | (fl[:, 1] > 0)] = 0.0
         d["w"] = w
     ctx.log("Sample weights: %d standing still (x%.1f), %d recovering from a push (x%.1f)"
             % (sum(int(((np.abs(d["ego"][:, 0]) < 0.3) & (d["act"][:, 3] < 0.3)).sum()) for d in drives), float(P.get("still_weight", 0.3)),
@@ -337,7 +345,13 @@ def run(ctx):
         batch.last_w = T(wts); batch.last_route = T(rts)
         return T(cams, torch.uint8), T(bev, torch.uint8), T(ego), T(nav), T(act), T(aux)
 
-    model = build_model(len(names), torch, pretrained=str(P.get("pretrained", "true")).lower() != "false").to(dev)
+    bev_ch = int(drives[0]["bev"].shape[1])
+    if any(int(d["bev"].shape[1]) != bev_ch for d in drives):
+        raise RuntimeError("the record drives have lidar grids of different kinds (2 and 3 channels): record them again with the same drive block")
+    ctx.log("Lidar grid: %d channels%s" % (bev_ch, " (height, returns, lane paint seen by the lidar)" if bev_ch == 3 else " (height, returns)"))
+    nav_lim = all(d["nav"].shape[1] >= 4 for d in drives)
+    ctx.log("Navigation input: %s" % ("next turn, distances and the street's speed limit" if nav_lim else "next turn and distances (no speed limit in these records)"))
+    model = build_model(len(names), torch, pretrained=str(P.get("pretrained", "true")).lower() != "false", bev_ch=bev_ch, nav_lim=nav_lim).to(dev)
     # a DAgger round: start from the previous student (its TorchScript keeps the same weight names) rather than from scratch
     init = [str(f.path) for f in ctx.inputs.get("init", []) or [] if str(f.path).endswith("student_ts.pt")]
     if init:
@@ -356,11 +370,42 @@ def run(ctx):
     scaler = torch.amp.GradScaler("cuda", enabled=dev.type == "cuda")
     W = torch.tensor([4.0, 1.0, 1.0, 0.2], device=dev)       # steering matters most
 
-    def losses(out, act, aux, w=None):
+    LIMIT = float(P.get("speed_limit_mps", 11.176))
+    PEN = float(P.get("penalty_weight", 2.0))
+
+    def penalties(a, aux, ego, nav=None):
+        """what the student is penalized for, whatever the teacher did: commands that keep driving at something close
+        ahead faster than it could stop for at 2 m/s2 (a collision coming), the limit exceeded, and accelerating or braking
+        harder than the passenger comfort limits outside an emergency"""
+        v = ego[:, 0].clamp(min=0.0)
+        steer, drv, brk, tgt = a[:, 0], a[:, 1], a[:, 2], a[:, 3]
+        obs = aux[:, 2]
+        has = (obs >= 0).float()
+        need = (v * v / (2.0 * (obs - 3.0).clamp(min=0.5)) / 9.0).clamp(0, 1) * has    # brake needed to stop 3 m short
+        danger = (need > 0.12).float()
+        p_hit = danger * (torch.relu(drv) * 3.0 + torch.relu(need - brk) * 3.0)
+        lim = nav[:, 3] if (nav is not None and nav.shape[1] >= 4) else torch.full_like(v, LIMIT)
+        p_speed = torch.relu(tgt - 0.95 * lim) / lim.clamp(min=1.0) + (v > lim - 0.5).float() * torch.relu(drv) * 3.0
+        emerg = (need > 0.2).float()
+        p_comfort = torch.relu(drv - 0.22) * 3.0 + (1 - emerg) * torch.relu(brk - 0.22) * 2.0
+        if nav is not None:
+            turn_ahead = ((nav[:, 0] == 1) | (nav[:, 0] == 2)).float()
+            dturn = nav[:, 1].clamp(min=0.0)
+            v_ok = torch.sqrt(4.2 ** 2 + 2.0 * 1.5 * dturn)                  # 15 km/h at the corner, slowing at 1.5 m/s2
+            over = torch.relu(v - v_ok) * turn_ahead
+            need_t = ((v * v - 4.2 ** 2) / (2.0 * dturn.clamp(min=2.0)) / 9.0).clamp(0, 1)
+            p_speed = p_speed + (over > 0.3).float() * (torch.relu(drv) * 3.0 + torch.relu(need_t - brk) * 2.0)
+        return p_hit, p_speed, p_comfort
+
+    def losses(out, act, aux, w=None, ego=None, nav=None):
         a, lg, ds = out[0], out[1], out[2]
         w = torch.ones(len(act), device=act.device) if w is None else w
         wn = w / w.sum().clamp(min=1e-6)
         l_act = ((torch.abs(a - act) * W).sum(1) * wn).sum()
+        if ego is not None and PEN > 0:
+            ph, ps, pc = penalties(a, aux, ego, nav)
+            losses.last = (float((ph * wn).sum()), float((ps * wn).sum()), float((pc * wn).sum()))
+            l_act = l_act + PEN * ((ph + ps + pc) * wn).sum()
         lt = aux[:, 0].long().clamp(0, LIGHTS - 1)
         l_light = (torch.nn.functional.cross_entropy(lg, lt, reduction="none") * wn).sum()
         m = (aux[:, 1:3] >= 0).float()
@@ -382,7 +427,7 @@ def run(ctx):
                 cams, bev, ego, nav, act, aux = batch(val_d, it, False)
                 with torch.autocast(dev.type, enabled=dev.type == "cuda"):
                     out = model(cams, bev, ego, nav, batch.last_route)
-                la, ll, ld = losses([o.float() for o in out], act, aux)
+                la, ll, ld = losses([o.float() for o in out], act, aux, ego=ego, nav=nav)
                 tot += float(la + 0.3 * ll + 0.3 * ld) * len(it); n += len(it)
                 err += (torch.abs(out[0].float() - act)).sum(0).cpu().numpy()
                 acc += int((out[1].argmax(1) == aux[:, 0].long()).sum())
@@ -512,7 +557,7 @@ def run(ctx):
             cams, bev, ego, nav, act, aux = batch(trn_d, it, True)
             with torch.autocast(dev.type, enabled=dev.type == "cuda"):
                 out = model(cams, bev, ego, nav, batch.last_route)
-            la, ll, ld = losses([o.float() for o in out], act, aux, batch.last_w)
+            la, ll, ld = losses([o.float() for o in out], act, aux, batch.last_w, ego=ego, nav=nav)
             loss = la + 0.3 * ll + 0.3 * ld
             opt.zero_grad(set_to_none=True)
             scaler.scale(loss).backward()

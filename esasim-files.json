@@ -2491,8 +2491,8 @@
         },
         {
             "path": "scenes/city.scene.json",
-            "size": 5597,
-            "sha256": "57e23eeb59848022f89306551c7f4d551b730e2ea4918eb23fc6663d29b9308e",
+            "size": 5614,
+            "sha256": "846d0884f6951018c11298e346747e97f94922ecddaca481cc6039e749f1de3e",
             "zip": "assets/scenes/city.scene.json",
             "in": "repo"
         },
@@ -2508,6 +2508,13 @@
             "size": 8191,
             "sha256": "da121bd4b2f7efafdf576a952b2a823e3f2bd7238a71f142772305df3c03b91b",
             "zip": "assets/scenes/door.js",
+            "in": "repo"
+        },
+        {
+            "path": "scenes/edge.js",
+            "size": 1784,
+            "sha256": "33ed48c1444d18b89e80a01acb150727b3f9e24db41fd0ebbdaa9cf1acf3003c",
+            "zip": "assets/scenes/edge.js",
             "in": "repo"
         },
         {
@@ -2610,8 +2617,8 @@
         },
         {
             "path": "scenes/testground.scene.json",
-            "size": 5479,
-            "sha256": "1107a51755ad27ea6f91c3010becf799facd76cd3852bf2ba8d305b9e78649dd",
+            "size": 5496,
+            "sha256": "ec83576a03ad66bba5acd3925fa7672151029156354c0fda91204813727f09c8",
             "zip": "assets/scenes/testground.scene.json",
             "in": "repo"
         },
@@ -3442,5 +3449,5 @@
             "asset": "asset--vw_jetta_gli_lite.glb"
         }
     ],
-    "saved": "2026-12-14T22:16:04+00:00"
+    "saved": "2026-12-15T21:43:05+00:00"
 }

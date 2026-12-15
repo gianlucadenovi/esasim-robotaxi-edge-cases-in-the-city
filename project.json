@@ -14,7 +14,7 @@
         {
             "name": "2 · Drive the city",
             "file": "blueprints/2-drive-the-city.json",
-            "published_version": 10,
+            "published_version": 11,
             "nodes": 7
         },
         {
@@ -26,20 +26,32 @@
         {
             "name": "4 · Test the student driver",
             "file": "blueprints/4-test-the-student-driver.json",
-            "published_version": 5,
+            "published_version": 6,
             "nodes": 17
         },
         {
             "name": "5 · Teach the student from its mistakes (DAgger)",
             "file": "blueprints/5-teach-the-student-from-its-mistakes-dagger.json",
-            "published_version": 2,
+            "published_version": 3,
             "nodes": 35
+        },
+        {
+            "name": "tmp · lane and speed audit",
+            "file": "blueprints/tmp-lane-and-speed-audit.json",
+            "published_version": 1,
+            "nodes": 5
+        },
+        {
+            "name": "tmp · new record check",
+            "file": "blueprints/tmp-new-record-check.json",
+            "published_version": 1,
+            "nodes": 7
         }
     ],
     "blocks": [
         {
             "id": "ws-motional-ioniq-5-robotaxi",
-            "version": 82,
+            "version": 99,
             "name": "Robotaxi · IONIQ 5 class (simplified)"
         },
         {
@@ -49,12 +61,12 @@
         },
         {
             "id": "ws-robotaxi-record-check",
-            "version": 1,
+            "version": 2,
             "name": "Robotaxi record check"
         },
         {
             "id": "ws-robotaxi-student-driver-trainer",
-            "version": 14,
+            "version": 18,
             "name": "Robotaxi student driver trainer"
         },
         {

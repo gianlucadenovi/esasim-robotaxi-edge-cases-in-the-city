@@ -5,8 +5,8 @@
     },
     "name": "4 · Test the student driver",
     "description": "The test ground: the trained student drives the city from its own sensors only, in the world you set (weather, hour, traffic) live; its cameras, what it perceives and its scorecard",
-    "published_version": 5,
-    "updated": "2026-12-14 16:50:21",
+    "published_version": 6,
+    "updated": "2026-12-15 00:05:00",
     "graph": {
         "nodes": [
             {

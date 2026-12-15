@@ -1,8 +1,8 @@
 # ── EsaSim block ──────────────────────────────────────────────────────
-# Robotaxi record check (ws-robotaxi-record-check) · version 1 · worker block, Python: def run(ctx)
+# Robotaxi record check (ws-robotaxi-record-check) · version 2 · worker block, Python: def run(ctx)
 # Checks a robotaxi training record: pages of sample moments (ten cameras, lidar grid, inputs, teacher labels) and statistics
 # Workspace: Gianluca De Novi's workspace · Author: Gianluca De Novi
-# Saved: 2026-12-13
+# Saved: 2026-12-15
 #
 # Inputs   ctx.inputs["id"] is a list of files: .path .name .size .read_text() .read_json()
 #   record      Files (npz, json)         Record · several · the drive's shard_*.npz and dataset.json
@@ -58,8 +58,13 @@ def run(ctx):
             g = np.zeros((bev.shape[1], bev.shape[2], 3), np.uint8)
             g[..., 0] = np.clip(bev[0].astype(int) * 4, 0, 255)          # height: red
             g[..., 1] = np.clip(bev[1].astype(int) * 40, 0, 255)         # returns: green
+            if bev.shape[0] >= 3:
+                g[..., 2] = bev[2]                                       # lane paint (the lidar's bright ground returns): blue
             bim = Image.fromarray(g[::-1]).resize((h, h), Image.NEAREST)  # ahead at the top
             page.paste(bim, (2 * w, 2 * h))
+            if bev.shape[0] >= 4:                                        # 0.6 s before (motion), beside it
+                g2 = np.zeros_like(g); g2[..., 0] = np.clip(bev[3].astype(int) * 4, 0, 255); g2[..., 1] = g[..., 0]
+                page.paste(Image.fromarray(g2[::-1]).resize((h, h), Image.NEAREST), (2 * w + h, 2 * h))
             e, nv, a, x = z["ego"][i], z["nav"][i], z["act"][i], z["aux"][i]
             turn = ["straight", "left", "right", "arrive"][int(nv[0])] if 0 <= int(nv[0]) <= 3 else "?"
             txt = ("t %.1f s   (lidar grid at left: height red, returns green; the car at the lower middle)\n\n"

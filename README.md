@@ -401,17 +401,19 @@ An [EsaSim](https://esacode.com/) project of the workspace Gianluca De Novi's wo
 
 ### Blueprints in this repository
 
-- [2 · Drive the city](blueprints/2-drive-the-city.json) · 7 blocks · version 10
+- [2 · Drive the city](blueprints/2-drive-the-city.json) · 7 blocks · version 11
 - [3 · Train the student driver](blueprints/3-train-the-student-driver.json) · 26 blocks · version 6
-- [4 · Test the student driver](blueprints/4-test-the-student-driver.json) · 17 blocks · version 5
-- [5 · Teach the student from its mistakes (DAgger)](blueprints/5-teach-the-student-from-its-mistakes-dagger.json) · 35 blocks · version 2
+- [4 · Test the student driver](blueprints/4-test-the-student-driver.json) · 17 blocks · version 6
+- [5 · Teach the student from its mistakes (DAgger)](blueprints/5-teach-the-student-from-its-mistakes-dagger.json) · 35 blocks · version 3
+- [tmp · lane and speed audit](blueprints/tmp-lane-and-speed-audit.json) · 5 blocks · version 1
+- [tmp · new record check](blueprints/tmp-new-record-check.json) · 7 blocks · version 1
 
 ### Workspace blocks it uses
 
-- [Robotaxi · IONIQ 5 class (simplified)](blocks/ws-motional-ioniq-5-robotaxi) · version 82
+- [Robotaxi · IONIQ 5 class (simplified)](blocks/ws-motional-ioniq-5-robotaxi) · version 99
 - [City map · click to go](blocks/ws-city-map-click-to-go) · version 4
-- [Robotaxi record check](blocks/ws-robotaxi-record-check) · version 1
-- [Robotaxi student driver trainer](blocks/ws-robotaxi-student-driver-trainer) · version 14
+- [Robotaxi record check](blocks/ws-robotaxi-record-check) · version 2
+- [Robotaxi student driver trainer](blocks/ws-robotaxi-student-driver-trainer) · version 18
 - [Robotaxi test ground settings](blocks/ws-robotaxi-test-ground-settings) · version 2
 
 ### Assets
@@ -478,6 +480,6 @@ The files the project's views draw with (3D models, textures, sounds), in [asset
 - [bmw_x7__chassis__baked_dveri_439646052.obj](assets/bmw_x7__chassis__baked_dveri_439646052.obj) · 677 KB
 - [bmw_x7__chassis__baked_front_seats_439646052.obj](assets/bmw_x7__chassis__baked_front_seats_439646052.obj) · 404 KB
 - [bmw_x7__chassis__baked_steering_wheel_tonel_mtl_439646052.obj](assets/bmw_x7__chassis__baked_steering_wheel_tonel_mtl_439646052.obj) · 185 KB
-- and 427 more
+- and 428 more
 
 Keys pasted in blocks (secret settings) are not saved here, nor are the team and the results of runs.

@@ -1,0 +1,226 @@
+{
+    "esasim": {
+        "kind": "blueprint",
+        "flow_id": 266
+    },
+    "name": "tmp · new record check",
+    "description": "Temporary: one short teacher record drive with the new features (lane paint channel, limits, pull over, double-parked car), and the trainer on it",
+    "published_version": 1,
+    "updated": "2026-12-15 05:28:53",
+    "graph": {
+        "nodes": [
+            {
+                "id": "model_in",
+                "type": "project-assets",
+                "x": 40,
+                "y": 40,
+                "params": {
+                    "files": "assets/motional_ioniq5_787685573.xml, assets/motional_ioniq5__*.obj, assets/motional_ioniq5__motional_logo_787685573.png"
+                },
+                "title": "The robotaxi"
+            },
+            {
+                "id": "city_in",
+                "type": "project-assets",
+                "x": 40,
+                "y": 300,
+                "params": {
+                    "files": "assets/procedural_city_5_*.glb, assets/new_york_city_*.glb, assets/vw_golf_gti_lite.glb, assets/vw_jetta_gli_lite.glb, assets/kia_carnival_lite.glb, assets/bmw_x7_lite.glb"
+                },
+                "title": "The city and the traffic cars"
+            },
+            {
+                "id": "rec",
+                "type": "ws-motional-ioniq-5-robotaxi",
+                "x": 380,
+                "y": 40,
+                "params": {
+                    "use": "Drive the city",
+                    "route_m": 3000,
+                    "drive_min": 6,
+                    "live_speed": 0,
+                    "lidar_in_view": "false",
+                    "model_yaw_deg": 90,
+                    "traffic_cars": 12,
+                    "parked_cars": 26,
+                    "weather": "clear",
+                    "driver": "teacher",
+                    "cameras": "record",
+                    "cam_hour": 14,
+                    "cam_width": 256,
+                    "cam_height": 144,
+                    "rec_dt": 0.3,
+                    "rec_per_shard": 200,
+                    "seed": 15
+                },
+                "title": "Teacher record check (seed 15)"
+            },
+            {
+                "id": "rec2",
+                "type": "ws-motional-ioniq-5-robotaxi",
+                "x": 380,
+                "y": 300,
+                "params": {
+                    "use": "Drive the city",
+                    "route_m": 3000,
+                    "drive_min": 6,
+                    "live_speed": 0,
+                    "lidar_in_view": "false",
+                    "model_yaw_deg": 90,
+                    "traffic_cars": 12,
+                    "parked_cars": 26,
+                    "weather": "rain",
+                    "driver": "teacher",
+                    "cameras": "record",
+                    "cam_hour": 21,
+                    "cam_width": 256,
+                    "cam_height": 144,
+                    "rec_dt": 0.3,
+                    "rec_per_shard": 200,
+                    "seed": 16
+                },
+                "title": "Teacher record check (seed 16, rain, night)"
+            },
+            {
+                "id": "check",
+                "type": "ws-robotaxi-record-check",
+                "x": 720,
+                "y": 40,
+                "params": {
+                    "page_every": 60
+                },
+                "title": "Check the records"
+            },
+            {
+                "id": "train",
+                "type": "ws-robotaxi-student-driver-trainer",
+                "x": 720,
+                "y": 300,
+                "params": {
+                    "epochs": 1,
+                    "batch": 16,
+                    "lr": 0.0003,
+                    "val_share": 0.5,
+                    "pretrained": "true",
+                    "seed": 1
+                },
+                "title": "Trainer smoke test (1 epoch)"
+            },
+            {
+                "id": "v_check",
+                "type": "image-view",
+                "x": 1060,
+                "y": 40,
+                "params": {
+                    "size": "small"
+                },
+                "title": "Record pages"
+            }
+        ],
+        "edges": [
+            {
+                "id": "model_in.files>rec.model",
+                "from": {
+                    "node": "model_in",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "rec",
+                    "port": "model"
+                }
+            },
+            {
+                "id": "city_in.files>rec.city",
+                "from": {
+                    "node": "city_in",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "rec",
+                    "port": "city"
+                }
+            },
+            {
+                "id": "model_in.files>rec2.model",
+                "from": {
+                    "node": "model_in",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "rec2",
+                    "port": "model"
+                }
+            },
+            {
+                "id": "city_in.files>rec2.city",
+                "from": {
+                    "node": "city_in",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "rec2",
+                    "port": "city"
+                }
+            },
+            {
+                "id": "rec.result>check.record",
+                "from": {
+                    "node": "rec",
+                    "port": "result"
+                },
+                "to": {
+                    "node": "check",
+                    "port": "record"
+                }
+            },
+            {
+                "id": "rec2.result>check.record",
+                "from": {
+                    "node": "rec2",
+                    "port": "result"
+                },
+                "to": {
+                    "node": "check",
+                    "port": "record"
+                }
+            },
+            {
+                "id": "rec.result>train.records",
+                "from": {
+                    "node": "rec",
+                    "port": "result"
+                },
+                "to": {
+                    "node": "train",
+                    "port": "records"
+                }
+            },
+            {
+                "id": "rec2.result>train.records",
+                "from": {
+                    "node": "rec2",
+                    "port": "result"
+                },
+                "to": {
+                    "node": "train",
+                    "port": "records"
+                }
+            },
+            {
+                "id": "check.pages>v_check.images",
+                "from": {
+                    "node": "check",
+                    "port": "pages"
+                },
+                "to": {
+                    "node": "v_check",
+                    "port": "images"
+                }
+            }
+        ],
+        "notes": [],
+        "dash": {
+            "items": []
+        }
+    }
+}
