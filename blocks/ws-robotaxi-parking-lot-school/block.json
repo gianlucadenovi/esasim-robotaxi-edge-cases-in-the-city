@@ -1,0 +1,374 @@
+{
+    "id": "ws-robotaxi-parking-lot-school",
+    "version": "1",
+    "name": "Robotaxi · parking lot school",
+    "category": "Robots",
+    "icon": "robot-arm",
+    "side": "backend",
+    "customizable": true,
+    "summary": "The robotaxi practises in a walled parking lot from its own lidars and radars: reach a target and stop, without touching cones, posts, parked or moving cars",
+    "help": "Wire the robotaxi model into Model. Each run trains for the hours set, through three stages (reach the target and stop; obstacles in the way; moving cars crossing, braking ahead, pulling out), moving on when 80% of runs arrive and no more than 5% touch anything; then a fixed test. Wire a previous lot_policy.pt into Policy to go on from it. The rewards and penalties come only from what the car senses: progress to the target (GNSS), any touch (larger when its lidar/radar had shown the thing in its path), time to collision from its lidar/radar, the speed limit, harsh motion.",
+    "inputs": [
+        {
+            "id": "model",
+            "label": "Model",
+            "type": "files",
+            "many": true,
+            "formats": [
+                "xml",
+                "obj",
+                "png"
+            ],
+            "help": "motional_ioniq5.xml, its .obj meshes and the badge .png"
+        },
+        {
+            "id": "policy",
+            "label": "Policy",
+            "type": "files",
+            "many": true,
+            "optional": true,
+            "formats": [
+                "pt",
+                "json"
+            ],
+            "help": "optional: lot_policy.pt from an earlier run, to go on from it (its stage too)"
+        }
+    ],
+    "outputs": [
+        {
+            "id": "model",
+            "label": "Policy",
+            "type": "files",
+            "formats": [
+                "pt",
+                "json"
+            ],
+            "help": "lot_policy.pt (saved after every update) and lot_policy.json"
+        },
+        {
+            "id": "result",
+            "label": "Report",
+            "type": "files",
+            "formats": [
+                "json",
+                "png"
+            ],
+            "help": "report.json (the training's history and the test) and pictures of test runs from above"
+        },
+        {
+            "id": "lab",
+            "label": "Lab",
+            "type": "files",
+            "formats": [
+                "json",
+                "py"
+            ],
+            "help": "use = Give its parts to Robot Lab"
+        }
+    ],
+    "params": [
+        {
+            "key": "use",
+            "label": "Use",
+            "type": "select",
+            "default": "Practise in the parking lot",
+            "options": [
+                "Practise in the parking lot",
+                "Give its parts to Robot Lab"
+            ]
+        },
+        {
+            "key": "hours",
+            "label": "Train for",
+            "type": "number",
+            "default": 8,
+            "min": 0.1,
+            "max": 72,
+            "help": "hours, the test included"
+        },
+        {
+            "key": "start_stage",
+            "label": "Start at stage",
+            "type": "number",
+            "default": 1,
+            "min": 1,
+            "max": 3,
+            "help": "1 reach the target and stop; 2 obstacles in the way; 3 moving cars (a policy wired into Policy starts at its own stage)"
+        },
+        {
+            "key": "warmup_runs",
+            "label": "Warm-up runs",
+            "type": "number",
+            "default": 60,
+            "min": 0,
+            "max": 1000,
+            "help": "runs driven by a simple driver (it too sees only through the car's sensors) for the policy to copy first, to get it moving; 0: none. Not with a policy wired into Policy"
+        },
+        {
+            "key": "rollout",
+            "label": "Decisions an update",
+            "type": "number",
+            "default": 2048,
+            "min": 256,
+            "max": 16384,
+            "help": "practice decisions (5 a second) gathered before each learning step"
+        },
+        {
+            "key": "lr",
+            "label": "Learning rate",
+            "type": "number",
+            "default": 0.0003
+        },
+        {
+            "key": "test_runs",
+            "label": "Test runs",
+            "type": "number",
+            "default": 60,
+            "min": 3,
+            "max": 600,
+            "help": "fixed runs at the end, a third at each stage, with its own choices (no exploring)"
+        },
+        {
+            "key": "lab_robot",
+            "label": "Robot in the lab",
+            "type": "text",
+            "default": "motional_ioniq5"
+        },
+        {
+            "key": "drag_cd",
+            "label": "Drag coefficient (with the sensor kit)",
+            "type": "number",
+            "default": 0.33
+        },
+        {
+            "key": "frontal_area_m2",
+            "label": "Frontal area",
+            "type": "number",
+            "default": 2.75
+        },
+        {
+            "key": "rolling_resistance",
+            "label": "Rolling resistance",
+            "type": "number",
+            "default": 0.011
+        },
+        {
+            "key": "seed",
+            "label": "Seed",
+            "type": "number",
+            "default": 1,
+            "help": "the practice runs' layout and the sensors' noise"
+        }
+    ],
+    "hardware": [
+        "nvidia"
+    ],
+    "packages": [
+        "torch",
+        "mujoco>=3.3,<4",
+        "numpy",
+        "matplotlib",
+        "trimesh",
+        "open3d",
+        "pillow",
+        "scipy",
+        "moderngl"
+    ],
+    "inner": [
+        {
+            "id": "gvpm",
+            "block": "ws-gnss-imu-aptiv-gvpm",
+            "version": 1,
+            "title": "GNSS/IMU (Aptiv GVPM)"
+        },
+        {
+            "id": "battery",
+            "block": "ws-battery-hyundai-e-gmp-77-4-kwh",
+            "version": 1,
+            "title": "Battery (77.4 kWh)"
+        },
+        {
+            "id": "drive_front",
+            "block": "ws-drive-unit-hyundai-e-gmp",
+            "version": 1,
+            "title": "Front drive unit (74 kW / 255 Nm)",
+            "params": {
+                "peak_power_kw": 74,
+                "peak_torque_nm": 255
+            }
+        },
+        {
+            "id": "drive_rear",
+            "block": "ws-drive-unit-hyundai-e-gmp",
+            "version": 1,
+            "title": "Rear drive unit (165 kW / 350 Nm)"
+        },
+        {
+            "id": "brakes",
+            "block": "ws-brakes-hyundai-ioniq-5-with-abs",
+            "version": 1,
+            "title": "Brakes with ABS"
+        },
+        {
+            "id": "steering",
+            "block": "ws-steering-hyundai-r-mdps",
+            "version": 1,
+            "title": "Steering (R-MDPS)"
+        },
+        {
+            "id": "lidar_roof",
+            "block": "ws-lidar-ouster-alpha-prime-vls-128",
+            "version": 1,
+            "title": "Roof lidar (VLS-128)"
+        },
+        {
+            "id": "lidar_fender_left",
+            "block": "ws-lidar-hesai-qt128",
+            "version": 1,
+            "title": "Fender lidar left (QT128)"
+        },
+        {
+            "id": "lidar_fender_right",
+            "block": "ws-lidar-hesai-qt128",
+            "version": 1,
+            "title": "Fender lidar right (QT128)"
+        },
+        {
+            "id": "radar_front",
+            "block": "ws-radar-aptiv-flr4-imaging",
+            "version": 1,
+            "title": "Radar front (FLR4+)"
+        },
+        {
+            "id": "radar_front_left",
+            "block": "ws-radar-aptiv-corner-radar-srr-class",
+            "version": 1,
+            "title": "Radar front left (corner)"
+        },
+        {
+            "id": "radar_front_right",
+            "block": "ws-radar-aptiv-corner-radar-srr-class",
+            "version": 1,
+            "title": "Radar front right (corner)"
+        },
+        {
+            "id": "radar_fender_left",
+            "block": "ws-radar-aptiv-corner-radar-srr-class",
+            "version": 1,
+            "title": "Radar fender left (corner)"
+        },
+        {
+            "id": "radar_fender_right",
+            "block": "ws-radar-aptiv-corner-radar-srr-class",
+            "version": 1,
+            "title": "Radar fender right (corner)"
+        },
+        {
+            "id": "radar_roof_left",
+            "block": "ws-radar-aptiv-corner-radar-srr-class",
+            "version": 1,
+            "title": "Radar roof left (corner)"
+        },
+        {
+            "id": "radar_roof_right",
+            "block": "ws-radar-aptiv-corner-radar-srr-class",
+            "version": 1,
+            "title": "Radar roof right (corner)"
+        },
+        {
+            "id": "radar_roof_rear",
+            "block": "ws-radar-aptiv-corner-radar-srr-class",
+            "version": 1,
+            "title": "Radar roof rear (corner)"
+        },
+        {
+            "id": "radar_rear",
+            "block": "ws-radar-aptiv-corner-radar-srr-class",
+            "version": 1,
+            "title": "Radar rear (corner)"
+        },
+        {
+            "id": "radar_rear_left",
+            "block": "ws-radar-aptiv-corner-radar-srr-class",
+            "version": 1,
+            "title": "Radar rear left (corner)"
+        },
+        {
+            "id": "radar_rear_right",
+            "block": "ws-radar-aptiv-corner-radar-srr-class",
+            "version": 1,
+            "title": "Radar rear right (corner)"
+        },
+        {
+            "id": "driver",
+            "block": "ws-driving-controller-robotaxi-simplifi",
+            "version": 1,
+            "title": "Driving controller"
+        }
+    ],
+    "wires": [
+        {
+            "from": {
+                "node": "_in",
+                "port": "model"
+            },
+            "to": {
+                "node": "_fn",
+                "port": "model"
+            }
+        },
+        {
+            "from": {
+                "node": "_in",
+                "port": "policy"
+            },
+            "to": {
+                "node": "_fn",
+                "port": "policy"
+            }
+        },
+        {
+            "from": {
+                "node": "_fn",
+                "port": "model_out"
+            },
+            "to": {
+                "node": "_out",
+                "port": "model"
+            }
+        },
+        {
+            "from": {
+                "node": "_fn",
+                "port": "result"
+            },
+            "to": {
+                "node": "_out",
+                "port": "result"
+            }
+        },
+        {
+            "from": {
+                "node": "_fn",
+                "port": "lab"
+            },
+            "to": {
+                "node": "_out",
+                "port": "lab"
+            }
+        },
+        {
+            "from": {
+                "node": "driver",
+                "port": "_obj"
+            },
+            "to": {
+                "node": "_fn",
+                "port": "driver"
+            }
+        }
+    ],
+    "esasim": {
+        "version": 10
+    }
+}

@@ -1,0 +1,231 @@
+{
+    "esasim": {
+        "kind": "blueprint",
+        "flow_id": 267
+    },
+    "name": "6 · Parking lot school",
+    "description": "Before the city: the robotaxi practises in a walled lot from its own lidars and radars, punished for any touch and for ignoring what its sensors show",
+    "published_version": 4,
+    "updated": "2026-12-16 14:51:20",
+    "graph": {
+        "nodes": [
+            {
+                "id": "model_in",
+                "type": "project-assets",
+                "x": -500,
+                "y": 0,
+                "params": {
+                    "files": "assets/motional_ioniq5_787685573.xml, assets/motional_ioniq5__*.obj, assets/motional_ioniq5__motional_logo_787685573.png"
+                },
+                "title": "The robotaxi"
+            },
+            {
+                "id": "school",
+                "type": "ws-robotaxi-parking-lot-school",
+                "x": -100,
+                "y": 0,
+                "params": {
+                    "use": "Practise in the parking lot",
+                    "hours": 8,
+                    "start_stage": 1,
+                    "warmup_runs": 60,
+                    "rollout": 2048,
+                    "lr": 0.0001,
+                    "test_runs": 60,
+                    "seed": 2
+                },
+                "title": "Practice in the parking lot"
+            },
+            {
+                "id": "keep",
+                "type": "dataset-save",
+                "x": 300,
+                "y": 500,
+                "params": {
+                    "name": "Robotaxi lot policy",
+                    "location": "9",
+                    "folder": "robotaxi/lot_policy",
+                    "mode": "Replace"
+                },
+                "title": "Keep the lot policy (dataset)"
+            },
+            {
+                "id": "v_runs",
+                "type": "image-view",
+                "x": 300,
+                "y": -250,
+                "params": {
+                    "size": "medium",
+                    "live": "on top"
+                },
+                "title": "Practice runs from above (live)"
+            },
+            {
+                "id": "v_reward",
+                "type": "chart",
+                "x": 300,
+                "y": 0,
+                "params": {
+                    "kind": "line",
+                    "x": "iteration",
+                    "y": "reward",
+                    "channel": "train",
+                    "title": "Points a run"
+                },
+                "title": "Points a run (live)"
+            },
+            {
+                "id": "v_rates",
+                "type": "chart",
+                "x": 700,
+                "y": 0,
+                "params": {
+                    "kind": "line",
+                    "x": "iteration",
+                    "y": "arrived, touched, touched_after_warning",
+                    "channel": "train",
+                    "title": "Share of runs: arrived, touched anything, touched after its sensors warned"
+                },
+                "title": "Arrived and touched (live)"
+            },
+            {
+                "id": "v_stage",
+                "type": "chart",
+                "x": 700,
+                "y": 250,
+                "params": {
+                    "kind": "line",
+                    "x": "iteration",
+                    "y": "stage, guide_weight",
+                    "channel": "train",
+                    "title": "Stage, and the simple driver's fading guide"
+                },
+                "title": "Stage (live)"
+            },
+            {
+                "id": "v_test",
+                "type": "image-view",
+                "x": 300,
+                "y": 250,
+                "params": {
+                    "size": "small"
+                },
+                "title": "Test runs from above"
+            }
+        ],
+        "edges": [
+            {
+                "id": "model_in.files>school.model",
+                "from": {
+                    "node": "model_in",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "school",
+                    "port": "model"
+                }
+            },
+            {
+                "id": "school.telemetry>v_runs.images",
+                "from": {
+                    "node": "school",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "v_runs",
+                    "port": "images"
+                }
+            },
+            {
+                "id": "school.telemetry>v_reward.data",
+                "from": {
+                    "node": "school",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "v_reward",
+                    "port": "data"
+                }
+            },
+            {
+                "id": "school.telemetry>v_rates.data",
+                "from": {
+                    "node": "school",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "v_rates",
+                    "port": "data"
+                }
+            },
+            {
+                "id": "school.telemetry>v_stage.data",
+                "from": {
+                    "node": "school",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "v_stage",
+                    "port": "data"
+                }
+            },
+            {
+                "id": "school.result>v_test.images",
+                "from": {
+                    "node": "school",
+                    "port": "result"
+                },
+                "to": {
+                    "node": "v_test",
+                    "port": "images"
+                }
+            },
+            {
+                "id": "school.model>keep.files",
+                "from": {
+                    "node": "school",
+                    "port": "model"
+                },
+                "to": {
+                    "node": "keep",
+                    "port": "files"
+                }
+            }
+        ],
+        "notes": [],
+        "dash": {
+            "items": {
+                "v_runs": {
+                    "x": 0,
+                    "y": 0,
+                    "w": 6,
+                    "h": 8
+                },
+                "v_reward": {
+                    "x": 6,
+                    "y": 0,
+                    "w": 6,
+                    "h": 7
+                },
+                "v_rates": {
+                    "x": 6,
+                    "y": 7,
+                    "w": 6,
+                    "h": 7
+                },
+                "v_stage": {
+                    "x": 0,
+                    "y": 8,
+                    "w": 6,
+                    "h": 7
+                },
+                "v_test": {
+                    "x": 6,
+                    "y": 14,
+                    "w": 6,
+                    "h": 8
+                }
+            }
+        }
+    }
+}

@@ -36,6 +36,12 @@
             "nodes": 35
         },
         {
+            "name": "6 · Parking lot school",
+            "file": "blueprints/6-parking-lot-school.json",
+            "published_version": 4,
+            "nodes": 8
+        },
+        {
             "name": "tmp · lane and speed audit",
             "file": "blueprints/tmp-lane-and-speed-audit.json",
             "published_version": 1,
@@ -73,6 +79,11 @@
             "id": "ws-robotaxi-test-ground-settings",
             "version": 2,
             "name": "Robotaxi test ground settings"
+        },
+        {
+            "id": "ws-robotaxi-parking-lot-school",
+            "version": 10,
+            "name": "Robotaxi · parking lot school"
         }
     ]
 }
